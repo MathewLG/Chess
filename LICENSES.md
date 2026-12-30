@@ -22,6 +22,7 @@ En la práctica:
 | chessops | 0.15.2 | GPL-3.0-or-later | Sí | Licencia y código fuente |
 | @lichess-org/chessground | 10.1.1 | GPL-3.0-or-later | Sí | Licencia y código fuente |
 | Piezas cburnett, de Colin M. L. Burnett | incluidas en chessground | GPL-2.0-or-later | Sí, usando la opción «o posterior» | Atribución y licencia |
+| Icono de la app: caballo de cburnett sobre fondo verde | propio de este repositorio | GPL-2.0-or-later, usado como GPL-3.0 | Sí | Atribución y licencia |
 | Preact | 11.3.0 | MIT | Sí | Conservar el aviso |
 | ts-fsrs (repaso espaciado) | 5.4.2 | MIT | Sí | Conservar el aviso |
 | idb | 8.0.4 | ISC | Sí | Conservar el aviso |
@@ -30,7 +31,13 @@ En la práctica:
 
 ## Solo desarrollo
 
-No se entregan al usuario: TypeScript (Apache-2.0), Vite y Vitest (MIT), fake-indexeddb (Apache-2.0), vite-plugin-pwa (MIT; el código que genere para el service worker se revisará), Playwright (Apache-2.0), Wrangler (MIT o Apache-2.0) y chess.js (BSD-2-Clause, para contrastar reglas en pruebas).
+No se entregan al usuario: TypeScript (Apache-2.0), Vite y Vitest (MIT), fake-indexeddb (Apache-2.0), Playwright (Apache-2.0), Wrangler (MIT o Apache-2.0) y chess.js (BSD-2-Clause, para contrastar reglas en pruebas).
+
+El service worker es código propio de este repositorio.
+
+## Servidor opcional
+
+Solo si activas la interpretación de texto libre. `@anthropic-ai/sdk` 1.25.0 (Apache-2.0, compatible con GPLv3) se ejecuta en tu servidor y no llega al navegador. Si compartes el código ya empaquetado de ese servidor, incluye su licencia.
 
 ## Cómo se cumple la GPL
 

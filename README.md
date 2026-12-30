@@ -2,7 +2,7 @@
 
 App web personal para aprender ajedrez desde cero. Nombre provisional.
 
-Va en la fase 2: una sola habilidad, «Capturar lo que está colgado», completa de principio a fin. El plan está en [PLAN.md](PLAN.md) y el currículo en [CURRICULUM.md](CURRICULUM.md).
+Incluye las tres primeras etapas del curso (reglas, seguridad de piezas y mates básicos), diagnóstico inicial, repaso espaciado y partidas contra Stockfish con revisión. Funciona sin cuenta, sin servidor y sin conexión después de la primera visita. El plan está en [PLAN.md](PLAN.md), el curso en [CURRICULUM.md](CURRICULUM.md) y las decisiones en [DECISIONS.md](DECISIONS.md).
 
 ## Probarla
 
@@ -23,19 +23,55 @@ npm run dev -- --host
 
 Abre en Safari la dirección «Network». Nada se publica en internet. Si la dirección cambia, Safari la trata como otro sitio y el progreso empieza vacío; para llevarlo, exporta una copia en Ajustes.
 
-Si nunca has jugado, abre primero «Ver cómo se mueven y cuánto valen las piezas» en el inicio.
-
-El repaso toca en días posteriores. Para verlo hoy: Ajustes, «Adelantar un día».
+Instalarla en la pantalla de inicio y usarla sin conexión requiere un sitio con HTTPS, así que en el iPhone solo se puede probar cuando esté publicada. En la computadora sí funciona: `npm run build && npm run preview`.
 
 ## Comandos
 
 | Comando | Qué hace |
 | --- | --- |
-| `npm test` | Currículo, reglas, contenido, dominio, diagnóstico y guardado |
+| `npm test` | Currículo, reglas, lecciones, contenido, dominio, diagnóstico y guardado |
 | `npm run build` | Comprueba tipos y pruebas; si algo falla, no genera la app |
 | `npm run e2e` | Recorre la app en un navegador. Necesita Playwright, ver `e2e/flujo.mjs` |
-| `npm run validar` | Revisa las posiciones de Lichess con el Stockfish completo |
-| `node scripts/import-lichess.ts <archivo>` | Vuelve a elegir posiciones de la base de Lichess. Tarda unos 15 minutos. Después, `npm run validar -- --retirar` |
+| `node e2e/flujo.mjs curso:torre` | Recorre una sola habilidad de principio a fin, con la app ya compilada |
+| `npm run validar` | Revisa las posiciones de «Capturar lo que está colgado» con el Stockfish completo |
+| `npm run validar:etapas` | Lo mismo con las posiciones de las etapas 2 y 3. Con `-- --retirar` quita las que no pasen |
+| `npm run curriculum:render` | Vuelve a escribir CURRICULUM.md desde los datos |
+
+Para volver a elegir contenido, con la [base de ejercicios de Lichess](https://database.lichess.org/#puzzles) descargada:
+
+| Comando | Contenido |
+| --- | --- |
+| `node scripts/import-lichess.ts <archivo>` | «Capturar lo que está colgado» |
+| `node scripts/importa-reales.ts <archivo> [lote...]` | Posiciones reales de las etapas 2 y 3 |
+| `node scripts/genera-contadas.ts` | Intercambios y conteo |
+| `node scripts/genera-finales.ts` | Finales básicos |
+| `node scripts/genera-tempranos.ts` | Mates de las primeras jugadas |
+
+Después de importar, ejecuta la validación correspondiente.
+
+## Publicarla
+
+No está publicada. Cuando lo decidas, el plan gratuito de Cloudflare basta:
+
+```sh
+npm run build
+npx wrangler deploy
+```
+
+Quien abra la app recibe una copia del programa, así que debe poder leer el código fuente. Ver [LICENSES.md](LICENSES.md).
+
+## Opcional: explicar tu razón con tus palabras
+
+Está apagado y la app no lo necesita. Al activarlo, puedes escribir tu razón y un modelo de Anthropic indica a cuál de las opciones existentes se parece. No opina sobre la posición. La clave vive solo en el servidor.
+
+```sh
+VITE_TEXTO_LIBRE=si npm run build
+npx wrangler secret put ANTHROPIC_API_KEY -c wrangler.ia.jsonc
+npx wrangler secret put CODIGO_ACCESO -c wrangler.ia.jsonc
+npx wrangler deploy -c wrangler.ia.jsonc
+```
+
+`CODIGO_ACCESO` es una contraseña que tú inventas; se escribe una vez en Ajustes y evita que otra persona gaste tu saldo. Lo que escribes se envía a Anthropic. El modelo configurado en `worker/index.ts` exige que la cuenta permita conservar los datos 30 días; si rechaza una petición, responde otro modelo de Anthropic.
 
 ## Licencia
 

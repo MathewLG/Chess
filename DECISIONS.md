@@ -53,3 +53,45 @@ Decisiones menores tomadas durante la construcción. Las que necesitan tu aproba
 44. **Palabras en lugar de notación hasta que se enseñe.** La app mostraba «Axg4» y las letras del tablero en una lección que se puede abrir sin haber visto las que las explican. Ahora las jugadas se dicen «Alfil captura caballo», el tablero va sin coordenadas y las piezas se señalan con marcas y flechas. La notación en español o inglés queda como opción en Ajustes. En la fase 3 se propondrá al aprobar «Leer y anotar jugadas». `test/palabras.test.ts` y el recorrido en navegador fallan si aparece una casilla o una jugada escrita.
 45. **Resumen de lo básico.** La lección de prueba es la número 22 del orden y supone las 21 anteriores. Mientras no existan, «Lo básico antes de empezar» resume las que se usan aquí, con el texto del currículo y tableros calculados con las reglas. Es consulta, no reemplaza sus lecciones.
 46. **«Recaptura» se define en el paso Concepto** y «candidata» no se usa en pantalla: el currículo la enseña después.
+
+## Fase 3
+
+### Curso y dominio
+
+47. **Tres niveles para nombrar jugadas.** Con palabras hasta aprobar «El tablero», con palabras y casillas hasta aprobar «Leer y anotar jugadas», y después con notación en español. El cambio es automático y se puede fijar en Ajustes, también en inglés. Reemplaza lo dicho en 44: proponerlo en una ventana habría sido un paso más sin nada que decidir.
+48. **Tareas que se reconstruyen desde su nombre.** Cada ejercicio generado se guarda como `tipo|datos`. Con eso se puede retomar un bloque a medias, y una copia del progreso pesa poco.
+49. **Posiciones que se terminan.** En las reglas básicas hay pocas posiciones distintas (el rey en una esquina, por ejemplo). Esas lecciones prefieren lo no visto y, cuando se acaba, usan lo que viste hace más tiempo. En las demás, lo repetido no cuenta para aprobar.
+50. **Formato del progreso, versión 2.** Las copias de la fase 2 se pueden importar.
+51. **Una mini-partida a medias se guarda en cada jugada,** igual que una partida.
+52. **La sesión se cierra al sumar unos 15 minutos estimados** (lección 5, práctica 4, examen 4, repaso 2, partida 10). Son estimaciones mías, no mediciones, y no se muestran.
+53. **Hasta tres repasos por día** y una partida cada tres días a partir del final de la primera etapa.
+54. **Cambios al currículo mientras se construían las lecciones:** en «Evaluar» se practica qué señal decide, en lugar de ordenar tres posiciones, porque ordenar mezcla dos juicios y no permite saber cuál falló. En «Mate en dos», el examen incluye dos ejercicios de contar respuestas. En «Mates de las primeras jugadas», el examen cierra con una partida en la que el rival intenta el mate del pastor.
+
+### Ejercicios y verdad
+
+55. **Contar capturas se calcula con las reglas,** jugando la secuencia completa y dejando que cada bando se detenga cuando le conviene. Stockfish confirma la conclusión de cada posición publicada.
+56. **Los finales básicos usan tablas exactas.** Con tan pocas piezas se puede calcular cada posición hasta el mate, así que ahí no se depende de una evaluación. La computadora se defiende con la resistencia más larga.
+57. **Las posiciones reales pasan dos filtros:** uno rápido que descarta y uno largo que confirma. Después `npm run validar:etapas` las revisa con el Stockfish completo, que usa otra red.
+58. **Los mates tempranos se generan** desde la posición inicial, porque la base de Lichess tiene muy pocos y casi todos iguales.
+59. **Las preguntas de «¿por qué?» se deducen de las reglas,** no se escriben a mano: quién recaptura, qué pieza vigila la casilla, qué impide el escape. Las opciones falsas también son comprobables. Una prueba falla si una habilidad promete preguntar el porqué y no lo hace.
+60. **Acertar la jugada con otra razón no cuenta como acierto** cuando se pregunta el porqué. La app lo dice con esas palabras.
+61. **«No fue eso»** quita un diagnóstico en ejercicios y en la revisión de partidas. La jugada se cuenta igual; ese momento deja de influir en lo que se recomienda.
+
+### Partidas
+
+62. **Seis niveles sin Elo.** Los primeros cinco eligen entre las jugadas de Stockfish: cuanto peor es una, menos probable, y el nivel fija cuánto se permite regalar. El sexto juega siempre la mejor que encuentra.
+63. **Un momento es importante si costó 12 puntos o más de probabilidad de ganar.** Se revisa una segunda vez con más tiempo; si no se confirma, no se muestra. Máximo tres.
+64. **La revisión pregunta antes de mostrar.** Vuelves a la posición y buscas algo mejor. Cuando la causa no es clara, la app lo dice.
+65. **Pausas para pensar en tus jugadas 7, 13 y 21.** Al aprobar «Rutina» piden además la respuesta que esperas del rival, y la revisión la compara con la que hubo.
+
+### Diagnóstico inicial
+
+66. **Siete tramos cortos.** Cada uno se aprueba solo si aciertas todo, y no se pregunta lo que depende de algo que fallaste. «No lo sé» cuenta como respuesta. Lo acreditado entra a repaso, que confirma o corrige el resultado.
+
+### App
+
+67. **Service worker propio** en lugar de `vite-plugin-pwa`. Son unas 30 líneas: guarda todos los archivos y cambia de versión al volver a abrir, nunca a la mitad de una lección.
+68. **Icono provisional:** el caballo de cburnett sobre el verde del tablero, como se planteó en PLAN.md. Dime si quieres otro.
+69. **Recordatorio de copia** en el inicio, con tres habilidades aprobadas y cada dos semanas. Es un renglón, no una ventana. La app también pide al navegador que no borre los datos.
+70. **Se quitó «Adelantar un día»,** que existía solo para probar la fase 2.
+71. **El evaluador de texto libre va aparte y apagado.** Tiene su propia configuración (`wrangler.ia.jsonc`), un código de acceso y la clave como secreto del servidor. Solo puede elegir una de las opciones que ya existen o decir que no sabe; no puede afirmar nada sobre la posición.

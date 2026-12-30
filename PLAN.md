@@ -1,6 +1,6 @@
 # Plan y arquitectura
 
-Estado: **fase 2, en espera de tu prueba.** Hay una habilidad completa, «Capturar lo que está colgado». Cómo abrirla: [README.md](README.md).
+Estado: **fase 3, en construcción.** Faltan las posiciones reales de «Amenaza», «Evaluar», «Rutina» y «Defender del mate», y la revisión final. Cómo abrir la app: [README.md](README.md).
 
 ## Qué se construye
 
