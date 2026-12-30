@@ -4,7 +4,7 @@ Estado: **fase 1, en espera de aprobación.** Todavía no hay aplicación. Exist
 
 ## Qué se construye
 
-Una app web personal que enseña ajedrez desde cero y entrena el proceso de pensamiento, no solo la jugada correcta. Stockfish y las reglas determinan la verdad. Los textos explican y se validan antes de publicarse.
+Un curso dirigido de ajedrez en forma de app web personal. Enseña un concepto a la vez, lo practica con posiciones preparadas y entrena el proceso de pensamiento. Las partidas sirven para aplicar y detectar huecos; no son el medio principal para enseñar. Stockfish y las reglas determinan la verdad. Los textos explican y se validan antes de publicarse.
 
 ## Fases
 
@@ -17,11 +17,31 @@ Una app web personal que enseña ajedrez desde cero y entrena el proceso de pens
 
 Propongo esa habilidad para la fase 2 porque obliga a probar todo: posiciones reales, capturas engañosas, «¿Por qué jugaste eso?», un error que lleva a otra habilidad y repaso.
 
+## Cómo se aprende aquí
+
+La investigación y las decisiones que salen de ella están en [APRENDIZAJE.md](APRENDIZAJE.md). En resumen:
+
+1. **Lección dirigida:** intento breve, un concepto, ejemplo resuelto paso a paso.
+2. **Práctica dirigida:** con ayudas que se retiran, luego sin ellas y al final mezclada con temas anteriores.
+3. **Aplicación:** mini-partidas con pocas piezas y una meta; partidas completas solo después de conocer todas las reglas.
+4. **Repaso espaciado** de todo lo aprobado.
+
+Una sesión de 15 a 20 minutos se compone así. Las proporciones son mi punto de partida, no un dato de la investigación:
+
+| Bloque | Minutos | Contenido |
+| --- | --- | --- |
+| Repaso | 3 a 4 | Posiciones de habilidades anteriores que ya toca revisar |
+| Lección | 5 a 6 | Un concepto nuevo, o continuar el que está en progreso |
+| Práctica | 5 a 7 | Guiada, propia y mezclada |
+| Aplicación | 2 a 3 | Mini-partida o posición para explicar el porqué |
+
+La partida completa con revisión ocupa una sesión propia, cada cuatro sesiones aproximadamente y solo a partir del final de la etapa 1. Siempre puedes jugar más por tu cuenta.
+
 ## Aprender a pensar
 
 El método es observar, evaluar, candidatas, calcular, decidir y revisar. En la app aparece de tres maneras:
 
-1. **Pausa de pensamiento.** En ejercicios y momentos selectos de una partida, la app pide el veredicto de la posición, las candidatas, la respuesta esperada del rival y la razón. Solo después permite mover.
+1. **Pausa de pensamiento.** En lecciones, ejercicios y momentos selectos de una partida, la app pide el veredicto de la posición, las candidatas, la respuesta esperada del rival y la razón. Solo después permite mover.
 2. **Perfil por paso.** Cada paso se califica por separado. Se puede acertar la jugada y fallar el razonamiento, y la app lo dice.
 3. **Ayuda que se retira.** Al principio guía cada paso. Conforme aumenta el dominio, solo pregunta por los pasos débiles.
 
@@ -106,4 +126,4 @@ Lectura: herramienta diaria de estudio para una persona, iPhone primero, tranqui
 | Clasificar mal un error de razonamiento | Clase «sin clasificar», evidencia siempre visible y un botón para decir «no fue eso» |
 | Errores artificiales de los niveles bajos | Pruebas de partidas completas y ajuste con tu experiencia |
 | Rendimiento en iPhone | Aquí solo puedo emularlo. La prueba real es tuya en la fase 2 |
-| El entorno bloquea `database.lichess.org` | Necesito que autorices ese dominio para importar ejercicios |
+| Que la lección se sienta como leer un texto | Nunca más de una idea sin que tengas que hacer algo en el tablero |

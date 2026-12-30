@@ -70,9 +70,9 @@ La versión completa de Stockfish pesa 99 MB y queda descartada.
 
 ## Fuentes consultadas
 
-El entorno bloquea `database.lichess.org` y `developers.cloudflare.com`, así que revisé los repositorios oficiales de los que se generan esas páginas.
+La licencia y el formato de los ejercicios se comprobaron en `database.lichess.org`. El entorno bloquea `developers.cloudflare.com`, así que para Cloudflare revisé el repositorio oficial de su documentación.
 
-- Lichess: `lichess-org/database`, `web/index.html.tpl` (licencia y formato).
+- Lichess: `https://database.lichess.org` (6,217,718 ejercicios; archivo de 311 MB) y `lichess-org/database`, `web/index.html.tpl`.
 - Piezas: `lichess-org/lila`, `COPYING.md`.
 - Stockfish: `official-stockfish/Stockfish`, `README.md`; paquete npm `stockfish@19.0.2`, `README.md` y `Copying.txt`.
 - Cloudflare: `cloudflare/cloudflare-docs`, `workers/platform/limits.mdx` y `workers/static-assets/billing-and-limitations.mdx`, revisión del 30 de diciembre de 2026. El límite de 25 MiB coincide con el código de Wrangler 4.177.0.
