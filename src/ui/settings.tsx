@@ -1,4 +1,6 @@
 import { useRef, useState } from 'preact/hooks';
+import { guardaCodigo, interpreta, leeCodigo } from '../analysis/texto-libre.ts';
+import { dayOf } from '../mastery/mastery.ts';
 import { exportState, importState, initialState, type AppState, type NotationSetting, type Theme } from '../storage/state.ts';
 import { Message } from './block.tsx';
 import { Dialog } from './parts.tsx';
@@ -18,6 +20,7 @@ export function Settings() {
     link.download = `maestro-${new Date().toISOString().slice(0, 10)}.json`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    update((s) => ({ ...s, ultimaCopia: dayOf(new Date()) }));
     setNotice('Se generó la copia. Guárdala donde puedas encontrarla.');
   };
   const read = async (input: HTMLInputElement) => {
@@ -48,6 +51,15 @@ export function Settings() {
         ))}
       </fieldset>
 
+      {interpreta && (
+        <>
+          <h2>Interpretar lo que escribes</h2>
+          <p>Lo que escribas como razón se envía a tu servidor y a un modelo de IA, que solo indica a qué opción se parece. No se envía tu progreso.</p>
+          <label for="codigo-ia">Código de acceso</label>
+          <input id="codigo-ia" type="password" autocomplete="off" defaultValue={leeCodigo()} onChange={(e) => { guardaCodigo(e.currentTarget.value.trim()); setNotice('Código guardado en este dispositivo.'); }} />
+        </>
+      )}
+
       <h2>Copia de tu progreso</h2>
       <p>Tu avance se guarda solo en este dispositivo. Safari puede borrarlo si pasas tiempo sin abrir la app.</p>
       <div class="acciones">
@@ -69,7 +81,7 @@ export function Settings() {
             type="button"
             class="principal"
             onClick={() => {
-              update(() => incoming.state);
+              update(() => (incoming.motivo === 'importar' ? { ...incoming.state, ultimaCopia: dayOf(new Date()) } : incoming.state));
               setNotice(incoming.motivo === 'importar' ? 'Copia importada.' : 'Progreso borrado.');
               setIncoming(undefined);
             }}

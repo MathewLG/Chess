@@ -45,6 +45,7 @@ function IdeaScreen({ idea, avance, onNext, onBack }: { idea: Idea; avance: stri
   return (
     <Stage
       clave={idea.titulo}
+      idea
       avance={avance}
       titulo={idea.titulo}
       tablero={(

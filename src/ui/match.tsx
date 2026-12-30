@@ -27,7 +27,7 @@ const FINALES: [string, string][] = [
 export function Match({ clave, fen, meta, titulo, texto, avance, onEnd }: Props) {
   const { state: app, update } = useStore();
   const [saved] = useState(() => (app.enCurso?.clave === clave ? app.enCurso.jugadas : []));
-  const game = useRival(fen, meta.bando, meta.nivel, (moves) => estadoDe(fen, meta, moves).resultado !== 'sigue', saved);
+  const game = useRival(fen, meta.bando, meta.nivel, (moves) => estadoDe(fen, meta, moves).resultado !== 'sigue', saved, meta.apertura);
   const state = estadoDe(fen, meta, game.moves);
   const own = game.positions.slice(0, -1).filter((p) => p.turn === meta.bando).length;
   const [said, setSaid] = useState<string>();

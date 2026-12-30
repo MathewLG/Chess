@@ -1,11 +1,11 @@
 import { curriculum } from '../curriculum/index.ts';
-import { stateOf } from '../mastery/mastery.ts';
-import { isSessionDone, nextActivity, sessionOf, type Activity } from '../mastery/plan.ts';
+import { dayOf, stateOf } from '../mastery/mastery.ts';
+import { isApproved, isSessionDone, nextActivity, sessionOf, type Activity } from '../mastery/plan.ts';
 import { Sheet, type Line } from './parts.tsx';
 import { course, screensOf, skillOf } from './skills.ts';
 import { pendingBlock } from './result.tsx';
 import { go, useStore } from './store.ts';
-import type { AppState } from '../storage/state.ts';
+import { faltaCopia, type AppState } from '../storage/state.ts';
 
 const DONE: Record<string, string> = { leccion: 'Lección', propia: 'Práctica', examen: 'Examen', repaso: 'Repaso', partida: 'Partida' };
 
@@ -40,7 +40,7 @@ export function Home() {
   const lines: Line[] = [
     ...session.hechas.map((entry) => {
       const [kind, skill] = entry.split(':') as [string, string];
-      return { rotulo: `${DONE[kind]}, hecho`, texto: kind === 'partida' ? 'Partida completa' : skillOf(skill).titulo };
+      return { rotulo: `${DONE[kind]}, hecho`, texto: kind === 'partida' ? 'Partida completa con revisión' : skillOf(skill).titulo };
     }),
     { ...next, rotulo: session.hechas.length > 0 ? `Sigue: ${next.rotulo.toLowerCase()}` : next.rotulo },
   ];
@@ -55,9 +55,12 @@ export function Home() {
       <button type="button" class="principal" onClick={start}>
         {fresh ? 'Empezar la primera lección' : done ? 'Seguir un poco más' : 'Continuar la sesión de hoy'}
       </button>
+      {fresh && <a class="secundario" href="#/diagnostico">Ya sé algo de ajedrez</a>}
       {!fresh && <p>{approved} de {course.length} habilidades aprobadas{weak > 0 ? `. ${weak} ${weak === 1 ? 'necesita' : 'necesitan'} repaso` : ''}.</p>}
+      {faltaCopia(state, dayOf(today)) && <p>Tu avance solo vive en este dispositivo{state.ultimaCopia ? ' y la última copia ya tiene dos semanas' : ''}. <a href="#/ajustes">Guardar una copia</a></p>}
       <nav aria-label="Más opciones">
         <a href="#/mapa">Mapa del curso</a>
+        {isApproved(state, 'primera-partida') && <a href="#/partida">Jugar una partida</a>}
         <a href="#/ajustes">Ajustes</a>
         <a href="#/acerca">Acerca de</a>
       </nav>

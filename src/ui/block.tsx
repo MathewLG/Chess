@@ -84,12 +84,13 @@ export function BlockScreen({ tipo }: { tipo: BlockKind }) {
     avance: `${NAME[tipo]}, ${index + 1} de ${block.ids.length}`,
     onAttempt: (a: Omit<Attempt, 'nueva'>) => { setShown(id); updateProgress((p) => record(p, a)); },
     onNext: () => (last ? finish() : setShown(undefined)),
+    onDismiss: () => updateProgress((p) => dismissDiagnosis(p, id)),
     textoSiguiente: last ? 'Ver mi resultado' : 'Pasar a otra posición',
   };
   if (leccion) return <GeneratedTask key={id} leccion={leccion} id={id} {...common} onLost={() => updateProgress(({ bloque: _lost, ...rest }) => rest)} />;
   const position: TrainingPosition | undefined = (set as PositionSet)[POOL[tipo]].find((p) => p.id === id);
   if (!position) return <LostBlock onLost={() => updateProgress(({ bloque: _lost, ...rest }) => rest)} />;
-  return <Exercise key={id} posicion={position} {...common} porque={ASKS_WHY[tipo].includes(index)} onDismiss={() => updateProgress((p) => dismissDiagnosis(p, id))} />;
+  return <Exercise key={id} posicion={position} {...common} porque={ASKS_WHY[tipo].includes(index)} />;
 }
 
 type TaskProps = Omit<Parameters<typeof TaskScreen>[0], 'tarea'> & { leccion: Leccion; id: string; onLost: () => void };

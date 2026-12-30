@@ -48,10 +48,12 @@ interface StageProps {
   principal?: { texto: string; accion: () => void } | false | undefined;
   /** Al cambiar, el foco va al título para que el lector de pantalla anuncie la pantalla nueva. */
   clave: string;
+  /** Deja más espacio al texto en pantallas chicas. */
+  idea?: boolean;
 }
 
 /** Pantalla de trabajo: tablero y, junto a él, la pregunta, la planilla y las acciones. */
-export function Stage({ avance, titulo, tablero, children, acciones, principal, clave }: StageProps) {
+export function Stage({ avance, titulo, tablero, children, acciones, principal, clave, idea }: StageProps) {
   const heading = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
   useLayoutEffect(() => {
@@ -60,7 +62,7 @@ export function Stage({ avance, titulo, tablero, children, acciones, principal, 
     scrollTo({ top: 0 });
   }, [clave]);
   return (
-    <main class="mesa">
+    <main class={idea ? 'mesa mesa-idea' : 'mesa'}>
       <header class="encabezado">
         <a href="#/inicio">Inicio</a>
         <span>{avance}</span>

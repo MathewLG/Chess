@@ -87,12 +87,19 @@ fieldset { border: 0; }
 legend { font-weight: 700; padding: 0 0 0.25rem; }
 label { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; }
 input[type='radio'] { width: 1.25rem; height: 1.25rem; accent-color: var(--accion); margin: 0; flex: none; }
+textarea, input[type='password'] { font: inherit; width: 100%; min-height: 48px; padding: 0.55rem 0.75rem; border: 1px solid var(--renglon); border-radius: 6px; background: var(--papel); color: var(--tinta); }
+textarea { resize: vertical; }
+progress { width: 100%; height: 0.75rem; accent-color: var(--accion); }
+.lista { list-style: none; margin: 0; padding: 0; }
+a.secundario { display: grid; place-items: center; min-height: 48px; padding: 0.55rem 1rem; border-radius: 6px; text-decoration: none; }
 .alerta { max-width: none; padding: 0.75rem 1.1rem; background: var(--tinta); color: var(--papel); }
 
 /* Mesa: tablero y planilla */
 .mesa { display: grid; gap: 0.6rem; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
 .mesa > .encabezado, .mesa > h1, .mesa-panel { padding-inline: max(1.1rem, env(safe-area-inset-left)) max(1.1rem, env(safe-area-inset-right)); }
-.mesa-tablero { width: min(100%, max(17rem, 100svh - 14rem)); margin-inline: auto; }
+.mesa-tablero { width: min(100%, max(17rem, 100svh - var(--resto, 14rem))); margin-inline: auto; }
+/* Una explicación necesita más renglones que una pregunta. */
+.mesa-idea { --resto: 20rem; }
 .mesa-panel, .mesa-panel > [aria-live] { display: grid; gap: 0.75rem; align-content: start; }
 .mesa-panel { padding-bottom: 0.6rem; }
 .acciones { display: grid; gap: 0.6rem; }

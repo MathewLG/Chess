@@ -11,8 +11,10 @@ import { About } from './about.tsx';
 import { BlockScreen } from './block.tsx';
 import { CourseLesson } from './course-lesson.tsx';
 import { CourseMap } from './course-map.tsx';
+import { Game } from './game.tsx';
 import { Home } from './home.tsx';
 import { HangingLesson } from './lesson.tsx';
+import { Placement } from './placement.tsx';
 import { pendingBlock, Result } from './result.tsx';
 import { Settings } from './settings.tsx';
 import { SkillPage } from './skill-page.tsx';
@@ -43,6 +45,12 @@ function App() {
     saveState(state).then(() => setProblem(undefined), () => setProblem('guardar'));
   }, [state]);
 
+  // Con avance que perder, se pide al navegador que no borre lo guardado cuando le falte espacio.
+  const learned = state !== undefined && Object.values(state.habilidades).some((p) => p.aprobadaEl);
+  useEffect(() => {
+    if (learned) navigator.storage?.persist?.().catch(() => {});
+  }, [learned]);
+
   const update = useCallback((change: (s: AppState) => AppState) => setState((s) => change(s!)), []);
   const store = useMemo(() => state && ({
     state,
@@ -72,6 +80,8 @@ function App() {
 function Screen({ route }: { route: Route }) {
   if (!('skill' in route)) {
     if (route.page === 'mapa') return <CourseMap />;
+    if (route.page === 'diagnostico') return <Placement />;
+    if (route.page === 'partida') return <Game />;
     if (route.page === 'ajustes') return <Settings />;
     if (route.page === 'acerca') return <About />;
     return <Home />;
@@ -103,5 +113,8 @@ function Learn() {
   if (leccion) return <CourseLesson leccion={leccion} step={step as number} onStep={onStep} final="Practicar" />;
   return <HangingLesson step={step as number} onDone={() => onStep((step as number) + 1 < screens ? (step as number) + 1 : undefined)} />;
 }
+
+// Después de la primera visita, la app abre y funciona sin conexión.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
 
 render(<App />, document.getElementById('app')!);

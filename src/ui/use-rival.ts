@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { startEngine, type BrowserEngine } from '../analysis/browser-engine.ts';
-import { chooseMove } from '../analysis/rival.ts';
+import { chooseMove, siguientePastor } from '../analysis/rival.ts';
 import { fenOf, legalMoves, load, play } from '../rules/position.ts';
 
 export type RivalStatus = 'cargando' | 'lista' | 'pensando' | 'error';
 const MIN_PAUSE = 450;
 
 /** Partida contra Stockfish desde cualquier posición. `stop` dice si la partida ya terminó. */
-export function useRival(start: string, side: 'white' | 'black', nivel: number, stop: (moves: string[]) => boolean, initial: string[] = []) {
+export function useRival(start: string, side: 'white' | 'black', nivel: number, stop: (moves: string[]) => boolean, initial: string[] = [], apertura?: 'pastor') {
   const [moves, setMoves] = useState(initial);
   const [status, setStatus] = useState<RivalStatus>('cargando');
   const [error, setError] = useState('');
@@ -46,13 +46,14 @@ export function useRival(start: string, side: 'white' | 'black', nivel: number, 
   useEffect(() => {
     if (!waiting) return;
     setStatus('pensando');
+    const planned = apertura && siguientePastor(pos);
     const pause = new Promise((done) => setTimeout(done, MIN_PAUSE));
     const count = nivel === 6 ? 1 : legalMoves(pos).length;
     const current = engine.current!;
     Promise.all([current.analyse(fenOf(pos), count, 300), pause]).then(
       ([lines]) => {
         if (engine.current !== current) return;
-        setMoves((list) => [...list, chooseMove(lines, nivel, Math.random)]);
+        setMoves((list) => [...list, planned ?? chooseMove(lines, nivel, Math.random)]);
         setStatus('lista');
       },
       (reason: Error) => {
