@@ -1,4 +1,6 @@
 import { emptyProgress } from '../mastery/mastery.ts';
+import type { Momento } from '../analysis/revision.ts';
+import { isLegal, load, play } from '../rules/position.ts';
 import type { Progress } from '../mastery/types.ts';
 
 export type Theme = 'sistema' | 'claro' | 'oscuro';
@@ -17,10 +19,14 @@ export interface OpenGame {
   nivel: number;
   bando: 'white' | 'black';
   jugadas: string[];
+  /** Respuestas del rival que se anticiparon en las pausas: lugar de la jugada y lo que se esperaba. */
+  previstas?: Record<string, string>;
 }
 export interface SavedGame extends OpenGame {
   dia: string;
   resultado: 'ganada' | 'perdida' | 'tablas';
+  /** Momentos importantes que encontró la revisión. Sin valor: falta revisarla. */
+  momentos?: Momento[];
 }
 
 export interface AppState {
@@ -35,7 +41,16 @@ export interface AppState {
   /** Mini-partida o partida de una lección a medias, para no perderla al cerrar la app. */
   enCurso?: { clave: string; jugadas: string[] };
   sesion?: Session;
+  /** Día de la última copia exportada o importada. */
+  ultimaCopia?: string;
 }
+
+const COPIA_CADA = 14;
+/** Safari puede borrar lo guardado: cada dos semanas conviene tener una copia fuera del navegador. */
+export const faltaCopia = (state: AppState, today: string): boolean => {
+  if (Object.values(state.habilidades).filter((p) => p.aprobadaEl).length < 3) return false;
+  return state.ultimaCopia === undefined || (Date.parse(today) - Date.parse(state.ultimaCopia)) / 86_400_000 >= COPIA_CADA;
+};
 
 export const FORMAT = 'maestro-progreso';
 
@@ -76,8 +91,19 @@ const isProgress = (v: unknown) =>
   && (v.tarjeta === undefined || isCard(v.tarjeta))
   && Array.isArray(v.repasos) && v.repasos.every((r) => isObject(r) && isDay(r.dia) && typeof r.bien === 'boolean');
 
+const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+/** Todas las jugadas se pueden hacer, en orden, desde el inicio. */
+const isPlayable = (moves: string[]) => {
+  let pos = load(START);
+  return moves.every((uci) => isLegal(pos, uci) && (pos = play(pos, uci)));
+};
 const isGame = (v: unknown): v is Record<string, unknown> =>
-  isObject(v) && Number.isInteger(v.nivel) && (v.bando === 'white' || v.bando === 'black') && isStrings(v.jugadas);
+  isObject(v) && Number.isInteger(v.nivel) && (v.bando === 'white' || v.bando === 'black') && isStrings(v.jugadas) && isPlayable(v.jugadas)
+  && (v.previstas === undefined || (isObject(v.previstas) && isStrings(Object.values(v.previstas))));
+const isMoment = (v: unknown) =>
+  isObject(v) && Number.isInteger(v.indice) && [v.fen, v.jugada, v.clase, v.practicar].every((x) => typeof x === 'string')
+  && (v.respuesta === undefined || typeof v.respuesta === 'string')
+  && isObject(v.j) && Object.values(v.j).every((x) => Array.isArray(x) && Number.isFinite(x[0]) && (x[1] === null || typeof x[1] === 'string'));
 
 /** Comprueba la forma completa: un archivo dañado no debe dejar la app inservible. */
 export function isState(v: unknown): v is AppState {
@@ -85,9 +111,11 @@ export function isState(v: unknown): v is AppState {
     && isObject(v.habilidades) && Object.values(v.habilidades).every(isProgress)
     && isStrings(v.vistas)
     && isObject(v.ajustes) && ['curso', 'es', 'en'].includes(v.ajustes.notacion as string) && ['sistema', 'claro', 'oscuro'].includes(v.ajustes.tema as string)
-    && (v.partidas === undefined || (Array.isArray(v.partidas) && v.partidas.every((g) => isGame(g) && isDay(g.dia) && ['ganada', 'perdida', 'tablas'].includes(g.resultado as string))))
+    && (v.partidas === undefined || (Array.isArray(v.partidas) && v.partidas.every((g) => isGame(g) && isDay(g.dia) && ['ganada', 'perdida', 'tablas'].includes(g.resultado as string)
+      && (g.momentos === undefined || (Array.isArray(g.momentos) && g.momentos.every(isMoment))))))
     && (v.partidaAbierta === undefined || isGame(v.partidaAbierta))
     && (v.enCurso === undefined || (isObject(v.enCurso) && typeof v.enCurso.clave === 'string' && isStrings(v.enCurso.jugadas)))
+    && (v.ultimaCopia === undefined || isDay(v.ultimaCopia))
     && (v.sesion === undefined || (isObject(v.sesion) && isDay(v.sesion.dia) && Number.isFinite(v.sesion.minutos) && isStrings(v.sesion.hechas)));
 }
 

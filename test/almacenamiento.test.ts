@@ -2,7 +2,7 @@ import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
 import { closeBlock, emptyProgress, isReviewDue, openBlock, record } from '../src/mastery/mastery.ts';
 import { RULES } from '../src/mastery/pick.ts';
-import { exportState, importState, initialState, isState, upgrade, type AppState } from '../src/storage/state.ts';
+import { exportState, importState, faltaCopia, initialState, isState, upgrade, type AppState } from '../src/storage/state.ts';
 import { loadState, saveState } from '../src/storage/db.ts';
 
 function approvedState(): AppState {
@@ -34,6 +34,18 @@ describe('copia en JSON', () => {
     state.habilidades['capturar-gratis'].tarjeta.due = 'ayer';
     expect(isState(state)).toBe(false);
     expect(isState({ ...initialState(), habilidades: { x: { paso: 'intento', repasos: [] } } })).toBe(false);
+  });
+});
+
+describe('recordatorio de copia', () => {
+  it('aparece con avance que perder y cada dos semanas', () => {
+    const one = approvedState().habilidades['capturar-gratis']!;
+    const state = { ...initialState(), habilidades: { a: one, b: one, c: one } };
+    expect(faltaCopia(initialState(), '2026-01-20')).toBe(false);
+    expect(faltaCopia(state, '2026-01-20')).toBe(true);
+    expect(faltaCopia({ ...state, ultimaCopia: '2026-01-10' }, '2026-01-20')).toBe(false);
+    expect(faltaCopia({ ...state, ultimaCopia: '2026-01-06' }, '2026-01-20')).toBe(true);
+    expect(isState({ ...state, ultimaCopia: 'ayer' })).toBe(false);
   });
 });
 
