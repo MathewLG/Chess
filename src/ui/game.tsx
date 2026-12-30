@@ -84,7 +84,7 @@ function Setup({ onReview }: { onReview: (index: number) => void }) {
           </ul>
         </>
       )}
-      <a href="#/inicio">Volver al inicio</a>
+      <a class="enlace" href="#/inicio">Volver al inicio</a>
     </Message>
   );
 }

@@ -58,7 +58,7 @@ const como: Constructor = ([key, uci], id, notacion) => {
   const right = comoSalva(pos, uci!, r.s!);
   return {
     id,
-    titulo: `¿Cómo salva esta jugada ${pieceAt(pos, r.s!, notacion)}?`,
+    titulo: `¿Cómo salva esta jugada ${pieceAt(pos, r.s!, notacion).replace(/^el /, 'al ').replace(/^la /, 'a la ')}?`,
     texto: `La flecha muestra ${quoted(pos, uci!, notacion)}.`,
     vista: { ...vistaDe(r), foco: r.s!, flechas: [flecha(uci!)] },
     accion: { tipo: 'opcion', opciones: opcionesComo },
