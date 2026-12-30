@@ -105,8 +105,9 @@ input[type='radio'] { width: 1.25rem; height: 1.25rem; accent-color: var(--accio
 figcaption { padding-top: 0.35rem; font-size: 0.95rem; }
 
 .planilla { border-top: 2px solid var(--tinta); }
-.renglon { display: grid; grid-template-columns: minmax(6.5rem, 34%) 1fr; gap: 0.75rem; padding: 0.4rem 0; border-bottom: 1px solid var(--renglon); }
-.renglon dt { color: var(--tinta-2); }
+.renglon { display: flex; flex-wrap: wrap; gap: 0 0.75rem; padding: 0.4rem 0; border-bottom: 1px solid var(--renglon); }
+.renglon dt { flex: 1 1 6.5rem; color: var(--tinta-2); }
+.renglon dd { flex: 2 1 11rem; min-width: 0; }
 del { color: var(--tinta-2); text-decoration-thickness: 2px; }
 ins { color: var(--verde); font-weight: 700; text-decoration: none; }
 
@@ -114,8 +115,8 @@ dialog { width: min(100vw - 1.5rem, 34rem); max-width: none; max-height: calc(10
 dialog[open] { display: grid; gap: 0.75rem; align-content: start; }
 dialog::backdrop { background: rgb(0 0 0 / 0.55); }
 
-@media (min-width: 56rem) {
-  .mesa { grid-template-columns: min(100svh - 5rem, 60vw) minmax(20rem, 27rem); grid-template-rows: auto auto 1fr; column-gap: 2.5rem; justify-content: center; padding: 1rem; }
+@media (min-width: 56rem), (orientation: landscape) and (min-width: 34rem) {
+  .mesa { grid-template-columns: min(100svh - 3rem, 60vw) minmax(14rem, 27rem); grid-template-rows: auto auto 1fr; column-gap: 2.5rem; justify-content: center; padding: 1rem; }
   .mesa > .encabezado, .mesa > h1, .mesa-panel { grid-column: 2; padding-inline: 0; }
   .mesa-tablero { grid-column: 1; grid-row: 1 / span 3; width: 100%; }
   .mesa .pareja { padding-inline: 0; }
