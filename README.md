@@ -2,7 +2,7 @@
 
 App web personal para aprender ajedrez desde cero. Nombre provisional.
 
-Incluye las tres primeras etapas del curso (reglas, seguridad de piezas y mates básicos), diagnóstico inicial, repaso espaciado y partidas contra Stockfish con revisión. Funciona sin cuenta, sin servidor y sin conexión después de la primera visita. El plan está en [PLAN.md](PLAN.md), el curso en [CURRICULUM.md](CURRICULUM.md) y las decisiones en [DECISIONS.md](DECISIONS.md).
+Incluye once etapas, de las reglas a la preparación avanzada, con diagnóstico inicial, repaso espaciado y partidas contra Stockfish con revisión. Funciona sin cuenta, sin servidor y sin conexión después de la primera visita. El plan está en [PLAN.md](PLAN.md), el curso en [CURRICULUM.md](CURRICULUM.md) y las decisiones en [DECISIONS.md](DECISIONS.md).
 
 ## Probarla
 
@@ -34,7 +34,7 @@ Instalarla en la pantalla de inicio y usarla sin conexión requiere un sitio con
 | `npm run e2e` | Recorre la app en un navegador. Necesita Playwright, ver `e2e/flujo.mjs` |
 | `node e2e/flujo.mjs curso:torre` | Recorre una sola habilidad de principio a fin, con la app ya compilada |
 | `npm run validar` | Revisa las posiciones de «Capturar lo que está colgado» con el Stockfish completo |
-| `npm run validar:etapas` | Lo mismo con las posiciones de las etapas 2 y 3. Con `-- --retirar` quita las que no pasen |
+| `npm run validar:etapas` | Lo mismo con las posiciones reales de todo el curso. Tarda alrededor de una hora; acepta nombres de grupos para revisar solo algunos. Con `-- --retirar` quita las que no pasen |
 | `npm run curriculum:render` | Vuelve a escribir CURRICULUM.md desde los datos |
 
 Para volver a elegir contenido, con la [base de ejercicios de Lichess](https://database.lichess.org/#puzzles) descargada:
@@ -46,6 +46,12 @@ Para volver a elegir contenido, con la [base de ejercicios de Lichess](https://d
 | `node scripts/genera-contadas.ts` | Intercambios y conteo |
 | `node scripts/genera-finales.ts` | Finales básicos |
 | `node scripts/genera-tempranos.ts` | Mates de las primeras jugadas |
+| `node scripts/importa-avanzadas.ts <archivo> [lote...]` | Táctica, cálculo, ataque y defensa |
+| `node scripts/importa-partidas.ts <carpeta> [lote...]` | Estrategia, planes y análisis, desde las [partidas de torneo](https://database.lichess.org/#broadcasts) |
+| `node scripts/genera-repertorio.ts` | Repertorio y sus sorpresas |
+| `node scripts/genera-tablas.ts <programa> <carpeta>` | Finales exactos. El programa se compila desde `scripts/tablas/tablas.cpp` |
+
+Los importadores usan un Stockfish instalado en la computadora (`STOCKFISH=<ruta>`); la validación usa otro, el del paquete.
 
 Después de importar, ejecuta la validación correspondiente.
 

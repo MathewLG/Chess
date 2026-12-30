@@ -2,7 +2,7 @@
 
 # Currículo
 
-88 habilidades en 11 etapas. Las etapas 1 a 3 están detalladas; las demás son un mapa sin contenido.
+90 habilidades en 11 etapas. Todas tienen lección, práctica, examen y repaso.
 
 El currículo describe habilidades observables. No equivale a un título ni a un Elo.
 
@@ -28,14 +28,14 @@ Cuántas habilidades entrenan cada paso:
 | 1. Reglas y movimiento |  |  |  |  |  |  |
 | 2. Seguridad de piezas | 4 | 3 | 3 | 3 | 3 | 2 |
 | 3. Mates básicos | 3 |  | 2 | 4 | 2 | 2 |
-| 4. Táctica |  |  | 2 | 2 |  |  |
-| 5. Cálculo |  | 2 | 1 | 4 | 1 | 1 |
-| 6. Finales |  | 2 |  | 1 | 1 |  |
+| 4. Táctica | 4 |  | 6 | 2 | 1 |  |
+| 5. Cálculo |  | 2 | 2 | 5 | 2 | 2 |
+| 6. Finales |  | 4 | 1 | 5 | 1 |  |
 | 7. Principios de apertura |  | 3 | 1 |  | 1 |  |
-| 8. Estrategia | 2 | 3 | 2 |  | 2 |  |
+| 8. Estrategia | 2 | 3 | 3 |  | 2 |  |
 | 9. Planes y estructuras de peones |  | 4 |  | 2 | 3 |  |
 | 10. Análisis de partidas |  | 2 | 1 |  |  | 3 |
-| 11. Preparación avanzada |  | 2 | 1 |  | 4 | 2 |
+| 11. Preparación avanzada |  | 2 | 1 | 1 | 5 | 2 |
 
 ## Cómo se enseña cada habilidad
 
@@ -819,7 +819,7 @@ graph TD
 **Ejercicios:**
 
 - Dama contra peones: captura todos antes de que uno corone. (mini-partida)
-- Partida contra el nivel más bajo de Stockfish, con destinos legales visibles. (partida completa)
+- Partida contra el nivel más bajo de Stockfish, con destinos legales visibles. (partida completa o posiciones de partidas)
 - Decir cómo terminó una partida mostrada. (contenido propio)
 
 **Criterio de dominio:** Una partida terminada, con cualquier resultado, y su final identificado correctamente.
@@ -1231,7 +1231,7 @@ graph TD
 **Ejercicios:**
 
 - Registrar candidatas, respuesta esperada y razón. La aplicación compara cada paso con el análisis. (base de Lichess; con «¿Por qué jugaste eso?»)
-- Partida completa con una pausa en tres momentos, en la que se anota la respuesta esperada del rival. (partida completa; con «¿Por qué jugaste eso?»)
+- Partida completa con una pausa en tres momentos, en la que se anota la respuesta esperada del rival. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
 
 **Criterio de dominio:** 7 de 9 posiciones nuevas con jugada correcta, y la respuesta principal del rival prevista en al menos seis.
 
@@ -1612,7 +1612,7 @@ graph TD
 **Ejercicios:**
 
 - Elegir una defensa contra el mate del pastor. (contenido propio; con «¿Por qué jugaste eso?»)
-- Partida en la que la computadora intenta el mate del pastor. (partida completa)
+- Partida en la que la computadora intenta el mate del pastor. (partida completa o posiciones de partidas)
 
 **Criterio de dominio:** 6 de 7: seis posiciones nuevas, con ambos colores, y una partida en la que la computadora intenta el mate.
 
@@ -1621,6 +1621,7 @@ graph TD
 ```mermaid
 graph TD
   rutina(["Etapa 2: El método: pensar antes de mover"])
+  defender_mate(["Etapa 3: Defenderse de un mate"])
   contar(["Etapa 2: Contar atacantes y defensores"])
   mate_en_dos(["Etapa 3: Mate en dos: calcular una línea forzada"])
   horquilla["La horquilla"]
@@ -1632,29 +1633,337 @@ graph TD
   sacrificio["El sacrificio"]
   combinacion["Combinar temas"]
   rutina --> horquilla
+  defender_mate --> horquilla
   rutina --> clavada
+  defender_mate --> clavada
   clavada --> enfilada
   horquilla --> descubierto
   enfilada --> descubierto
   clavada --> defensor
   contar --> defensor
   rutina --> pieza_atrapada
+  defender_mate --> pieza_atrapada
   mate_en_dos --> sacrificio
   defensor --> sacrificio
   descubierto --> combinacion
   sacrificio --> combinacion
+  pieza_atrapada --> combinacion
 ```
 
-| Habilidad | Objetivo | Prerrequisitos | Pasos del método |
-| --- | --- | --- | --- |
-| <a id="horquilla"></a>La horquilla | Ataca dos piezas con una sola jugada. | [El método: pensar antes de mover](#rutina) | candidatas |
-| <a id="clavada"></a>La clavada | Reconoce y aprovecha una pieza que no puede moverse. | [El método: pensar antes de mover](#rutina) |  |
-| <a id="enfilada"></a>La enfilada | Ataca una pieza valiosa que descubre a otra al moverse. | [La clavada](#clavada) |  |
-| <a id="descubierto"></a>Ataque descubierto y jaque doble | Mueve una pieza para abrir el ataque de otra. | [La horquilla](#horquilla), [La enfilada](#enfilada) |  |
-| <a id="defensor"></a>Eliminar o desviar al defensor | Encuentra qué pieza sostiene la defensa y la quita de su puesto. | [La clavada](#clavada), [Contar atacantes y defensores](#contar) |  |
-| <a id="pieza-atrapada"></a>La pieza atrapada | Gana una pieza que se quedó sin casillas seguras. | [El método: pensar antes de mover](#rutina) |  |
-| <a id="sacrificio"></a>El sacrificio | Entrega material cuando el cálculo demuestra lo que recibes. | [Mate en dos: calcular una línea forzada](#mate-en-dos), [Eliminar o desviar al defensor](#defensor) | calcular |
-| <a id="combinacion"></a>Combinar temas | Enlaza dos temas tácticos en una sola secuencia. | [Ataque descubierto y jaque doble](#descubierto), [El sacrificio](#sacrificio) | candidatas, calcular |
+<a id="horquilla"></a>
+
+### La horquilla
+
+**Objetivo:** Ataca dos piezas con una sola jugada.
+
+**Prerrequisitos:** [El método: pensar antes de mover](#rutina), [Defenderse de un mate](#defender-mate)
+
+**Pasos del método que entrena:** candidatas
+
+**Términos nuevos:**
+
+- **horquilla**: Una sola pieza ataca dos cosas a la vez. El rival salva una y pierde la otra.
+
+**Explicación:**
+
+1. El rival solo tiene una jugada por turno. Si atacas dos cosas, no puede atender las dos.
+2. Cuando una de las dos es el rey, está obligado a atenderlo y la otra cae.
+3. El caballo es el que más horquillas hace: ataca sin que lo ataquen de vuelta. También las hacen los peones, la dama y hasta el rey.
+4. Para encontrarlas, busca piezas sin defensa y reyes expuestos. Después pregunta desde qué casilla se atacan juntos.
+5. Antes de jugarla, comprueba que no puedan capturar la pieza que ataca.
+
+**Ejemplos verificados:**
+
+- El caballo va a c7: jaque al rey y ataque a la torre de a8. El rey se mueve y la torre cae.
+  `r3k3/8/8/3N4/8/8/5PPP/6K1 w - - 0 1`
+- El peón avanza a d4 y ataca al caballo y a la torre. Vale tan poco que cualquiera de los dos es ganancia.
+  `6k1/5ppp/8/2n1r3/8/3P3P/5PP1/5RK1 w - - 0 1`
+
+**Errores típicos:**
+
+- Hacer la horquilla en una casilla donde capturan la pieza. (cálculo incompleto; repasar: [¿Es segura la casilla?](#casilla-segura))
+- Atacar dos piezas que están defendidas y valen menos. (mala evaluación; repasar: [Contar atacantes y defensores](#contar))
+- No mirar los saltos del caballo que dan jaque. (candidata omitida)
+
+**Ejercicios:**
+
+- Encontrar la horquilla y decir qué dos piezas ataca. (base de Lichess; con «¿Por qué jugaste eso?»)
+- Jugar la secuencia completa hasta ganar la pieza. (base de Lichess)
+
+**Criterio de dominio:** 7 de 8 posiciones nuevas al primer intento, con horquillas de caballo, dama y peón.
+
+<a id="clavada"></a>
+
+### La clavada
+
+**Objetivo:** Reconoce y aprovecha una pieza que no puede moverse.
+
+**Prerrequisitos:** [El método: pensar antes de mover](#rutina), [Defenderse de un mate](#defender-mate)
+
+**Pasos del método que entrena:** observar
+
+**Términos nuevos:**
+
+- **clavada**: Una pieza que no puede apartarse porque detrás, en la misma línea, hay algo más valioso.
+
+**Explicación:**
+
+1. Solo clavan las piezas que recorren líneas: alfil, torre y dama.
+2. Si detrás está el rey, moverse es ilegal. Si detrás hay una dama o una torre, moverse es legal pero cuesta caro.
+3. Una pieza clavada defiende mal: a menudo no puede recapturar. Lo que parecía defendido queda colgado.
+4. Contra una pieza clavada, lo mejor suele ser atacarla otra vez, sobre todo con un peón.
+5. Cuidado con la clavada contra una dama: la pieza sí puede moverse si al hacerlo gana algo mayor, por ejemplo con mate.
+
+**Ejemplos verificados:**
+
+- El caballo de e5 está clavado contra su rey. El peón avanza a d4, lo ataca y no puede escapar.
+  `4k3/8/3p4/4n3/8/3P4/8/4R1K1 w - - 0 1`
+- El caballo no tiene ninguna jugada legal: apartarse dejaría a su rey en jaque.
+  `4k3/8/3p4/4n3/3P4/8/8/4R1K1 b - - 0 1`
+- Aquí detrás del caballo está la dama. Puede moverse, pero el alfil se la lleva.
+  `q5k1/5ppp/2n5/8/8/5B2/5PPP/6K1 b - - 0 1`
+
+**Errores típicos:**
+
+- Contar como defensora a una pieza clavada. (cálculo incompleto; repasar: [Contar atacantes y defensores](#contar))
+- Capturar enseguida la pieza clavada en vez de atacarla otra vez. (candidata omitida)
+- Creer que toda pieza clavada es ilegal de mover. (regla)
+
+**Ejercicios:**
+
+- Señalar la pieza clavada y decir contra quién. (base de Lichess; con «¿Por qué jugaste eso?»)
+- Clavar una pieza o aprovechar una ya clavada. (base de Lichess)
+
+**Criterio de dominio:** 7 de 8 posiciones nuevas al primer intento: dos de reconocer y seis de aprovechar.
+
+<a id="enfilada"></a>
+
+### La enfilada
+
+**Objetivo:** Ataca una pieza valiosa que descubre a otra al moverse.
+
+**Prerrequisitos:** [La clavada](#clavada)
+
+**Pasos del método que entrena:** candidatas
+
+**Términos nuevos:**
+
+- **enfilada**: Ataque en línea a una pieza valiosa que, al apartarse, deja sin protección a la de atrás.
+
+**Explicación:**
+
+1. Es la clavada al revés: la pieza más valiosa va delante y tiene que moverse.
+2. La más común es un jaque: el rey se aparta y cae lo que estaba detrás.
+3. Búscala cuando el rey rival y otra pieza compartan fila, columna o diagonal.
+4. La pieza de atrás debe quedar sin defensa o valer más que la tuya.
+
+**Ejemplos verificados:**
+
+- La torre da jaque en e1. El rey se aparta y la torre de e8 queda a su alcance.
+  `4r3/8/8/4k3/8/8/8/R5K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Dar el jaque desde una casilla donde capturan la pieza. (cálculo incompleto; repasar: [¿Es segura la casilla?](#casilla-segura))
+- No ver que el rey, al moverse, defiende a la de atrás. (cálculo incompleto)
+
+**Ejercicios:**
+
+- Encontrar la enfilada y decir qué cae después. (base de Lichess; con «¿Por qué jugaste eso?»)
+- Jugar la secuencia completa. (base de Lichess)
+
+**Criterio de dominio:** 6 de 7 posiciones nuevas al primer intento, mezcladas con clavadas.
+
+<a id="descubierto"></a>
+
+### Ataque descubierto y jaque doble
+
+**Objetivo:** Mueve una pieza para abrir el ataque de otra.
+
+**Prerrequisitos:** [La horquilla](#horquilla), [La enfilada](#enfilada)
+
+**Pasos del método que entrena:** candidatas
+
+**Términos nuevos:**
+
+- **ataque descubierto**: Una pieza se aparta y deja libre la línea de otra que estaba detrás. Son dos ataques en una jugada.
+- **jaque doble**: Dos piezas dan jaque a la vez. El rey tiene que moverse: no se puede capturar ni tapar a las dos.
+
+**Explicación:**
+
+1. Busca una torre, un alfil o una dama tuya que apunte a algo importante, con otra pieza tuya en medio.
+2. La pieza de en medio se mueve con libertad. Elige adónde: capturar, amenazar mate o atacar la dama.
+3. Si lo que se abre es un jaque, el rival no tiene tiempo de atender la otra amenaza.
+4. Contra un jaque doble solo sirve mover al rey. Por eso funciona aunque tus dos piezas estén atacadas.
+
+**Ejemplos verificados:**
+
+- El caballo salta a c3: la torre da jaque y el caballo ataca la dama. El rey se mueve y la dama cae.
+  `4k3/8/8/1q6/4N3/8/5PPP/4R1K1 w - - 0 1`
+- El caballo de f6 y la torre de e1 dan jaque al mismo tiempo.
+  `4k3/8/5N2/8/8/8/5PPP/4R1K1 b - - 0 1`
+
+**Errores típicos:**
+
+- Mover la pieza de en medio a cualquier lado y desperdiciar uno de los dos ataques. (candidata omitida)
+- Buscar cómo tapar un jaque doble. (regla; repasar: [El jaque](#jaque))
+
+**Ejercicios:**
+
+- Encontrar la mejor casilla para la pieza que se aparta. (base de Lichess; con «¿Por qué jugaste eso?»)
+- Jugar jaques dobles hasta el final. (base de Lichess)
+
+**Criterio de dominio:** 7 de 8 posiciones nuevas al primer intento: jaques descubiertos, ataques a otra pieza y jaques dobles.
+
+<a id="defensor"></a>
+
+### Eliminar o desviar al defensor
+
+**Objetivo:** Encuentra qué pieza sostiene la defensa y la quita de su puesto.
+
+**Prerrequisitos:** [La clavada](#clavada), [Contar atacantes y defensores](#contar)
+
+**Pasos del método que entrena:** observar, candidatas
+
+**Términos nuevos:**
+
+- **desviación**: Obligar a una pieza a dejar la casilla o la línea que estaba cuidando.
+
+**Explicación:**
+
+1. Cuando algo está defendido, pregunta quién lo defiende. Si es una sola pieza, el blanco es ella.
+2. Primera manera: capturar al defensor, aunque sea un intercambio parejo. Lo que cuidaba queda colgado.
+3. Segunda manera: desviarlo con una entrega o un jaque que lo obligue a irse.
+4. Una pieza con dos tareas está sobrecargada: exígele una y descuidará la otra.
+
+**Ejemplos verificados:**
+
+- El caballo de c6 es el único que defiende al alfil de d4. Lo captura el alfil blanco, recapturan, y la torre se lleva el alfil.
+  `6k1/1p3ppp/2n5/8/B2b4/8/5PPP/3R2K1 w - - 0 1`
+- El rey es quien defiende a su dama. La torre se entrega en h8: si el rey la captura, deja sola a la dama.
+  `5qk1/5pp1/8/8/8/Q7/5PP1/6KR w - - 0 1`
+
+**Errores típicos:**
+
+- Contar puntos de una captura sin ver qué deja de estar defendido. (mala evaluación; repasar: [Contar atacantes y defensores](#contar))
+- Desviar a una pieza que tenía ayuda de otra. (cálculo incompleto; repasar: [Piezas atacadas, defendidas y colgadas](#defendida))
+
+**Ejercicios:**
+
+- Marcar a todos los que defienden una casilla. (base de Lichess)
+- Capturar o desviar al defensor y cobrar después. (base de Lichess; con «¿Por qué jugaste eso?»)
+
+**Criterio de dominio:** 7 de 8 posiciones nuevas al primer intento, con las dos maneras.
+
+<a id="pieza-atrapada"></a>
+
+### La pieza atrapada
+
+**Objetivo:** Gana una pieza que se quedó sin casillas seguras.
+
+**Prerrequisitos:** [El método: pensar antes de mover](#rutina), [Defenderse de un mate](#defender-mate)
+
+**Pasos del método que entrena:** observar, candidatas
+
+**Explicación:**
+
+1. Una pieza está perdida si la atacan y todas sus casillas de salida también son malas.
+2. Pasa sobre todo con alfiles y caballos en las orillas, y con damas que se metieron a capturar peones.
+3. No siempre conviene atacarla primero. A veces la mejor jugada le quita la última salida.
+4. Para no caer tú: antes de capturar un peón lejano, comprueba por dónde regresa tu pieza.
+
+**Ejemplos verificados:**
+
+- El alfil captura el peón de a2, las blancas avanzan b3 y le cierran la salida. Después el rey lo captura.
+  `6k1/5pp1/4b2p/8/8/8/PPP2PPP/2KR4 b - - 0 1`
+
+**Errores típicos:**
+
+- Atacar la pieza sin fijarse en la casilla por la que escapa. (cálculo incompleto; repasar: [¿Es segura la casilla?](#casilla-segura))
+- Capturar un peón lejano sin revisar el regreso. (amenaza no vista; repasar: [¿Qué quiere mi rival?](#amenaza))
+
+**Ejercicios:**
+
+- Señalar qué pieza se quedó sin salida. (base de Lichess)
+- Encontrar la jugada que encierra una pieza y decir cuál. (base de Lichess; con «¿Por qué jugaste eso?»)
+
+**Criterio de dominio:** 6 de 7 posiciones nuevas al primer intento.
+
+<a id="sacrificio"></a>
+
+### El sacrificio
+
+**Objetivo:** Entrega material cuando el cálculo demuestra lo que recibes.
+
+**Prerrequisitos:** [Mate en dos: calcular una línea forzada](#mate-en-dos), [Eliminar o desviar al defensor](#defensor)
+
+**Pasos del método que entrena:** calcular, decidir
+
+**Términos nuevos:**
+
+- **sacrificio**: Entregar material a propósito a cambio de algo mayor: mate, una pieza más valiosa o una posición ganada.
+
+**Explicación:**
+
+1. Un sacrificio no es valentía, es una cuenta. Si no puedes decir qué recibes, no lo hagas.
+2. Busca los que obligan: con jaque o con amenaza de mate el rival tiene pocas respuestas y puedes calcularlas todas.
+3. Calcula también qué pasa si el rival no acepta la pieza.
+4. La mayoría de las entregas posibles son malas. Descartarlas bien vale tanto como encontrar la buena.
+
+**Ejemplos verificados:**
+
+- La dama se entrega en g8. La torre tiene que capturarla y encierra a su propio rey: el caballo da mate en f7.
+  `r4r1k/6pp/7N/8/8/1Q6/6PP/7K w - - 0 1`
+
+**Errores típicos:**
+
+- Sacrificar porque se ve peligroso para el rival, sin línea concreta. (cálculo incompleto; repasar: [Mate en dos: calcular una línea forzada](#mate-en-dos))
+- Descartar una entrega sin calcularla. (candidata omitida)
+
+**Ejercicios:**
+
+- Decidir si una entrega funciona y por qué. (base de Lichess; con «¿Por qué jugaste eso?»)
+- Jugar el sacrificio completo hasta el mate o la ganancia. (base de Lichess)
+
+**Criterio de dominio:** 7 de 8 posiciones nuevas al primer intento, incluidas entregas que no funcionan.
+
+<a id="combinacion"></a>
+
+### Combinar temas
+
+**Objetivo:** Enlaza dos temas tácticos en una sola secuencia.
+
+**Prerrequisitos:** [Ataque descubierto y jaque doble](#descubierto), [El sacrificio](#sacrificio), [La pieza atrapada](#pieza-atrapada)
+
+**Pasos del método que entrena:** observar, candidatas, calcular
+
+**Términos nuevos:**
+
+- **combinación**: Secuencia obligada que enlaza varios temas y termina en ganancia.
+
+**Explicación:**
+
+1. En una partida nadie te dice qué tema hay. Primero busca señales: piezas sin defensa, reyes expuestos, piezas en la misma línea, defensores con dos tareas.
+2. Si ves una buena idea que falla por un detalle, busca la jugada que arregla ese detalle y va antes.
+3. Suele empezar con una entrega o un intercambio que coloca las piezas del rival donde te conviene.
+4. Calcula hasta que ya no queden jaques ni capturas importantes y cuenta el material.
+
+**Ejemplos verificados:**
+
+- Jaque doble del caballo en h6, el rey va a h8, sacrificio de dama en g8 y mate del caballo en f7. Dos temas en cadena.
+  `r4rk1/5Npp/8/8/8/1Q6/6PP/7K w - - 0 1`
+
+**Errores típicos:**
+
+- Probar jugadas al azar sin buscar señales. (candidata omitida)
+- Detenerse cuando la primera idea falla, sin cambiar el orden. (cálculo incompleto)
+
+**Ejercicios:**
+
+- Resolver sin saber el tema y nombrarlo después. (base de Lichess; con «¿Por qué jugaste eso?»)
+- Jugar combinaciones de tres jugadas o más. (base de Lichess)
+
+**Criterio de dominio:** 7 de 9 posiciones nuevas con temas mezclados y sin avisar cuál es. Aquí es normal fallar más.
 
 ## Etapa 5. Cálculo
 
@@ -1669,7 +1978,9 @@ graph TD
   mejor_respuesta["Buscar la mejor respuesta del rival"]
   jugada_intermedia["La jugada intermedia"]
   comparar["Comparar y decidir"]
+  calculo_largo["Calcular líneas largas"]
   mate_en_dos --> visualizar
+  combinacion --> visualizar
   combinacion --> candidatas_amplias
   visualizar --> arbol
   candidatas_amplias --> arbol
@@ -1678,24 +1989,310 @@ graph TD
   mejor_respuesta --> jugada_intermedia
   cuando_parar --> comparar
   mejor_respuesta --> comparar
+  comparar --> calculo_largo
+  jugada_intermedia --> calculo_largo
 ```
 
-| Habilidad | Objetivo | Prerrequisitos | Pasos del método |
-| --- | --- | --- | --- |
-| <a id="visualizar"></a>Ver el tablero sin mover | Describe la posición exacta después de varias jugadas imaginadas. | [Mate en dos: calcular una línea forzada](#mate-en-dos) | calcular |
-| <a id="candidatas-amplias"></a>Buscar candidatas con método | Enumera candidatas forzadas y tranquilas antes de profundizar en una. | [Combinar temas](#combinacion) | candidatas |
-| <a id="arbol"></a>El árbol de variantes | Ordena el cálculo en ramas y vuelve al inicio sin perderse. | [Ver el tablero sin mover](#visualizar), [Buscar candidatas con método](#candidatas-amplias) | calcular |
-| <a id="cuando-parar"></a>Saber cuándo dejar de calcular | Detiene cada variante en una posición tranquila que pueda evaluar. | [El árbol de variantes](#arbol) | calcular, evaluar |
-| <a id="mejor-respuesta"></a>Buscar la mejor respuesta del rival | Intenta refutar su propia jugada antes de confiar en ella. | [El árbol de variantes](#arbol) | revisar |
-| <a id="jugada-intermedia"></a>La jugada intermedia | Considera una jugada más urgente antes de la recaptura esperada. | [Buscar la mejor respuesta del rival](#mejor-respuesta) | calcular |
-| <a id="comparar"></a>Comparar y decidir | Compara las posiciones finales de dos candidatas y elige con una razón. | [Saber cuándo dejar de calcular](#cuando-parar), [Buscar la mejor respuesta del rival](#mejor-respuesta) | evaluar, decidir |
+<a id="visualizar"></a>
+
+### Ver el tablero sin mover
+
+**Objetivo:** Describe la posición exacta después de varias jugadas imaginadas.
+
+**Prerrequisitos:** [Mate en dos: calcular una línea forzada](#mate-en-dos), [Combinar temas](#combinacion)
+
+**Pasos del método que entrena:** calcular
+
+**Términos nuevos:**
+
+- **visualizar**: Ver en la mente cómo queda el tablero después de unas jugadas, sin tocar nada.
+
+**Explicación:**
+
+1. Calcular es imaginar posiciones. Si la imagen es borrosa, la conclusión también.
+2. Los errores más comunes son dos: seguir viendo una pieza donde ya no está y olvidar una que ya fue capturada.
+3. Avanza jugada por jugada y dilo con palabras: qué pieza salió, a dónde llegó y qué línea dejó abierta.
+4. Al terminar, haz un inventario: dónde quedó la pieza que movió, qué ataca y si hay jaque.
+
+**Ejemplos verificados:**
+
+- Imagina Cc7+, Rd7 y Cxa8. El caballo termina en a8 y la torre negra ya no existe.
+  `r3k3/8/8/3N4/8/8/5PPP/6K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Contar con una pieza que ya había sido capturada en la línea. (cálculo incompleto)
+- Olvidar que una jugada anterior abrió o cerró una línea. (cálculo incompleto; repasar: [Ataque descubierto y jaque doble](#descubierto))
+
+**Ejercicios:**
+
+- Tras dos o tres jugadas imaginadas, señalar qué ataca una pieza. (base de Lichess)
+- Contar el material al final de una secuencia sin moverla, y decir en qué casilla quedó la última pieza. (base de Lichess; con «¿Por qué jugaste eso?»)
+
+**Criterio de dominio:** 6 de 8 secuencias nuevas al primer intento, sin ver las piezas moverse.
+
+<a id="candidatas-amplias"></a>
+
+### Buscar candidatas con método
+
+**Objetivo:** Enumera candidatas forzadas y tranquilas antes de profundizar en una.
+
+**Prerrequisitos:** [Combinar temas](#combinacion)
+
+**Pasos del método que entrena:** candidatas
+
+**Explicación:**
+
+1. Primero haz la lista, después calcula. Si te lanzas con la primera idea, nunca sabrás que había otra mejor.
+2. La lista empieza por lo que más obliga: todos los jaques y todas las capturas, incluso los que parecen absurdos.
+3. Luego agrega amenazas y jugadas tranquilas que mejoran algo o quitan una salida al rival.
+4. Muchas jugadas ganadoras no capturan ni dan jaque. Son las que más se pasan por alto.
+
+**Ejemplos verificados:**
+
+- Aquí hay dos jaques que terminan la partida: la dama en d8 y la torre en a8.
+  `6k1/5ppp/8/8/8/8/5PPP/R2Q2K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Descartar un jaque o una captura sin mirarla porque pierde una pieza. (candidata omitida; repasar: [El sacrificio](#sacrificio))
+- Buscar solo jaques y capturas y no ver la jugada tranquila. (candidata omitida)
+
+**Ejercicios:**
+
+- Marcar todos los jaques o todas las capturas de una posición. (base de Lichess)
+- Anotar candidatas y elegir la mejor, sea forzada o tranquila. (base de Lichess; con «¿Por qué jugaste eso?»)
+
+**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento, con jugadas forzadas y tranquilas mezcladas.
+
+<a id="arbol"></a>
+
+### El árbol de variantes
+
+**Objetivo:** Ordena el cálculo en ramas y vuelve al inicio sin perderse.
+
+**Prerrequisitos:** [Ver el tablero sin mover](#visualizar), [Buscar candidatas con método](#candidatas-amplias)
+
+**Pasos del método que entrena:** calcular
+
+**Términos nuevos:**
+
+- **variante**: Una secuencia posible de jugadas a partir de la posición. De cada respuesta del rival nace otra.
+
+**Explicación:**
+
+1. Cada jugada tuya abre tantas ramas como respuestas tenga el rival. Tu jugada es buena solo si funciona en todas.
+2. Por eso convienen las jugadas forzadas: dejan pocas ramas.
+3. Recorre una rama hasta el final, guarda la conclusión en una frase y regresa a la posición inicial antes de empezar la siguiente.
+4. No vuelvas a calcular la misma rama. Si ya tienes su conclusión, confía en ella.
+
+**Ejemplos verificados:**
+
+- Rf7 deja al rey negro una sola respuesta, h7. Una rama y se acabó: la torre da mate en h1.
+  `7k/8/5K2/8/8/8/8/R7 w - - 0 1`
+
+**Errores típicos:**
+
+- Calcular solo la respuesta que te conviene. (cálculo incompleto)
+- Mezclar posiciones de dos ramas distintas. (cálculo incompleto; repasar: [Ver el tablero sin mover](#visualizar))
+
+**Ejercicios:**
+
+- Encontrar el remate que corresponde a cada respuesta del rival. (base de Lichess)
+- Dar mate en dos o tres jugadas revisando todas las ramas y prever la defensa. (base de Lichess; con «¿Por qué jugaste eso?»)
+
+**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
+
+<a id="cuando-parar"></a>
+
+### Saber cuándo dejar de calcular
+
+**Objetivo:** Detiene cada variante en una posición tranquila que pueda evaluar.
+
+**Prerrequisitos:** [El árbol de variantes](#arbol)
+
+**Pasos del método que entrena:** calcular, evaluar
+
+**Términos nuevos:**
+
+- **posición tranquila**: Posición sin jaques peligrosos ni capturas con ganancia pendientes para ningún bando. Ya se puede evaluar.
+
+**Explicación:**
+
+1. Parar antes de tiempo es el error más caro: cuentas el material justo antes de que te recapturen.
+2. Antes de parar, revisa los dos bandos: ¿queda algún jaque fuerte?, ¿alguna captura que gane?, ¿alguna pieza atacada?
+3. Si la respuesta es sí, sigue una jugada más. Si es no, detente y evalúa: seguir solo cansa.
+4. La evaluación final son las mismas señales de siempre: reyes, piezas en peligro y material.
+
+**Ejemplos verificados:**
+
+- Si paras después de Txd5 creerás que ganaste un caballo. Falta la recaptura del peón.
+  `6k1/5ppp/2p5/3n4/8/8/5PPP/3R2K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Evaluar en medio de un intercambio. (cálculo incompleto; repasar: [Contar atacantes y defensores](#contar))
+- Seguir calculando cuando ya no pasa nada forzado. (mala evaluación)
+
+**Ejercicios:**
+
+- Decidir si una posición es tranquila o hay que seguir. (base de Lichess; con «¿Por qué jugaste eso?»)
+- Decir qué falta calcular o cómo quedó el material. (base de Lichess)
+
+**Criterio de dominio:** 7 de 8 posiciones nuevas al primer intento.
+
+<a id="mejor-respuesta"></a>
+
+### Buscar la mejor respuesta del rival
+
+**Objetivo:** Intenta refutar su propia jugada antes de confiar en ella.
+
+**Prerrequisitos:** [El árbol de variantes](#arbol)
+
+**Pasos del método que entrena:** revisar
+
+**Términos nuevos:**
+
+- **refutar**: Encontrar la respuesta que demuestra que una jugada es mala.
+
+**Explicación:**
+
+1. Antes de jugar, cambia de bando. Tu trabajo ahora es demostrar que tu jugada es mala.
+2. Busca los jaques, capturas y amenazas del rival en la posición nueva, no en la que ves.
+3. Fíjate en lo que tu jugada dejó: la casilla que abandonaste, la pieza que ya no defiendes, la línea que abriste.
+4. Si no logras refutarla con un esfuerzo honesto, juégala. Si la refutas, acabas de ahorrarte una derrota.
+
+**Ejemplos verificados:**
+
+- El peón de d4 parece gratis. Pero desde la posición nueva se ve que la torre negra lo defendía de lejos: Txd4 y las blancas perdieron la torre.
+  `3r2k1/5ppp/8/8/3p4/8/5PPP/3R2K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Suponer que el rival contestará lo que esperas. (cálculo incompleto)
+- Buscar la respuesta en la posición actual y no en la que resulta. (cálculo incompleto; repasar: [Ver el tablero sin mover](#visualizar))
+
+**Ejercicios:**
+
+- Ponerse en el lugar del rival y refutar una jugada real. (base de Lichess)
+- Decidir si una jugada se sostiene. (base de Lichess; con «¿Por qué jugaste eso?»)
+
+**Criterio de dominio:** 7 de 8 posiciones nuevas al primer intento.
+
+<a id="jugada-intermedia"></a>
+
+### La jugada intermedia
+
+**Objetivo:** Considera una jugada más urgente antes de la recaptura esperada.
+
+**Prerrequisitos:** [Buscar la mejor respuesta del rival](#mejor-respuesta)
+
+**Pasos del método que entrena:** calcular
+
+**Términos nuevos:**
+
+- **jugada intermedia**: Jugada con una amenaza más fuerte que se hace antes de la recaptura que todos esperan.
+
+**Explicación:**
+
+1. Cuando te capturan algo, la mano va sola a recapturar. Detente: la pieza seguramente seguirá ahí dentro de una jugada.
+2. Pregunta si tienes un jaque o una amenaza mayor que el rival deba atender primero.
+3. Funciona solo si tu amenaza es más grande que lo que el rival puede salvar o ganar mientras tanto.
+4. También el rival puede hacerlo. Cuando cuentes con una recaptura suya, revisa si tiene algo antes.
+
+**Ejemplos verificados:**
+
+- El caballo negro acaba de capturar en c3 y ataca la torre. El peón puede recapturar, pero antes hay algo mejor: la torre da mate en d8.
+  `6k1/5ppp/8/8/8/2n5/1P3PPP/3R2K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Recapturar por reflejo. (candidata omitida; repasar: [Buscar candidatas con método](#candidatas-amplias))
+- Hacer una jugada intermedia que el rival puede ignorar. (cálculo incompleto)
+
+**Ejercicios:**
+
+- Encontrar la jugada que va antes de la recaptura y decir qué la hace urgente. (base de Lichess; con «¿Por qué jugaste eso?»)
+- Jugar la secuencia completa. (base de Lichess)
+
+**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
+
+<a id="comparar"></a>
+
+### Comparar y decidir
+
+**Objetivo:** Compara las posiciones finales de dos candidatas y elige con una razón.
+
+**Prerrequisitos:** [Saber cuándo dejar de calcular](#cuando-parar), [Buscar la mejor respuesta del rival](#mejor-respuesta)
+
+**Pasos del método que entrena:** evaluar, decidir
+
+**Explicación:**
+
+1. No se comparan jugadas: se comparan las posiciones a las que llevan.
+2. Lleva cada candidata hasta una posición tranquila y descríbela en una frase. Después compara las frases.
+3. Si las dos son buenas, elige la que deja menos trabajo al rival para equivocarte a ti: la más simple y segura.
+4. Cuando una pierde algo concreto y la otra no, ya terminaste. No busques más.
+
+**Ejemplos verificados:**
+
+- Dos capturas. Txd5 termina con la recaptura del peón: pierdes 2 puntos. bxa3 gana una torre y nadie recaptura. Comparadas al final, no hay duda.
+  `6k1/5ppp/2p5/3n4/8/r7/1P3PPP/3R2K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Comparar la primera jugada de cada línea y no el final. (mala evaluación; repasar: [Saber cuándo dejar de calcular](#cuando-parar))
+- Calcular mucho una candidata y casi nada la otra. (cálculo incompleto)
+
+**Ejercicios:**
+
+- Elegir entre dos jugadas que se consideraron en partidas reales. (base de Lichess; con «¿Por qué jugaste eso?»)
+- Anotar candidatas, prever la respuesta y jugar. (base de Lichess)
+
+**Criterio de dominio:** 7 de 9 posiciones nuevas al primer intento.
+
+<a id="calculo-largo"></a>
+
+### Calcular líneas largas
+
+**Objetivo:** Resuelve secuencias de tres jugadas propias o más sin que nadie anuncie el tema.
+
+**Prerrequisitos:** [Comparar y decidir](#comparar), [La jugada intermedia](#jugada-intermedia)
+
+**Pasos del método que entrena:** candidatas, calcular, revisar, decidir
+
+**Explicación:**
+
+1. Aquí se junta todo: candidatas, ramas, mejor respuesta y parar a tiempo.
+2. Usa escalones: cuando llegues a una posición importante de la línea, fíjala bien en la mente y sigue desde ahí.
+3. Si te pierdes, regresa al último escalón, no al principio.
+4. Tómate el tiempo que haga falta. En estos ejercicios importa ver toda la línea, no la rapidez.
+
+**Ejemplos verificados:**
+
+- Tres jugadas propias: caballo a h6, dama a g8 y caballo a f7. El escalón es la posición con el rey en h8.
+  `r4rk1/5Npp/8/8/8/1Q6/6PP/7K w - - 0 1`
+
+**Errores típicos:**
+
+- Mover en cuanto la primera jugada parece buena. (cálculo incompleto)
+- Detenerse una jugada antes de la ganancia y descartar la línea. (cálculo incompleto; repasar: [Saber cuándo dejar de calcular](#cuando-parar))
+
+**Ejercicios:**
+
+- Anotar candidatas, jugar la línea completa y prever la defensa. (base de Lichess; con «¿Por qué jugaste eso?»)
+- Resolver posiciones difíciles de partidas reales. (base de Lichess)
+
+**Criterio de dominio:** 5 de 8 líneas nuevas al primer intento. Son difíciles a propósito.
 
 ## Etapa 6. Finales
 
 ```mermaid
 graph TD
   mate_torre(["Etapa 3: Rey y torre contra rey"])
+  mate_dama(["Etapa 3: Rey y dama contra rey"])
   coronacion(["Etapa 1: La coronación"])
+  rutina(["Etapa 2: El método: pensar antes de mover"])
   comparar(["Etapa 5: Comparar y decidir"])
   final_rey_peon["Rey y peón contra rey"]
   regla_cuadrado["La carrera del peón"]
@@ -1705,27 +2302,307 @@ graph TD
   finales_menores["Finales de alfil y caballo"]
   convertir["Convertir una ventaja"]
   mate_torre --> final_rey_peon
+  mate_dama --> final_rey_peon
   coronacion --> final_rey_peon
+  rutina --> final_rey_peon
   final_rey_peon --> regla_cuadrado
   final_rey_peon --> rey_activo
+  comparar --> rey_activo
   final_rey_peon --> zugzwang
+  regla_cuadrado --> zugzwang
   regla_cuadrado --> finales_torre
   rey_activo --> finales_torre
   rey_activo --> finales_menores
   zugzwang --> finales_menores
   finales_torre --> convertir
+  finales_menores --> convertir
   comparar --> convertir
 ```
 
-| Habilidad | Objetivo | Prerrequisitos | Pasos del método |
-| --- | --- | --- | --- |
-| <a id="final-rey-peon"></a>Rey y peón contra rey | Decide si se gana o se empata y lo demuestra. | [Rey y torre contra rey](#mate-torre), [La coronación](#coronacion) | evaluar, calcular |
-| <a id="regla-cuadrado"></a>La carrera del peón | Sabe sin contar jugada por jugada si el rey alcanza un peón pasado. | [Rey y peón contra rey](#final-rey-peon) |  |
-| <a id="rey-activo"></a>El rey activo | Usa el rey como pieza de ataque cuando quedan pocas piezas. | [Rey y peón contra rey](#final-rey-peon) | evaluar |
-| <a id="zugzwang"></a>Zugzwang | Reconoce cuándo tener el turno es una desventaja. | [Rey y peón contra rey](#final-rey-peon) |  |
-| <a id="finales-torre"></a>Finales de torre esenciales | Gana con el puente de Lucena y empata con la defensa de Philidor. | [La carrera del peón](#regla-cuadrado), [El rey activo](#rey-activo) |  |
-| <a id="finales-menores"></a>Finales de alfil y caballo | Elige el plan correcto según las piezas y los peones que quedan. | [El rey activo](#rey-activo), [Zugzwang](#zugzwang) |  |
-| <a id="convertir"></a>Convertir una ventaja | Simplifica sin riesgo hasta un final ganado. | [Finales de torre esenciales](#finales-torre), [Comparar y decidir](#comparar) | decidir |
+<a id="final-rey-peon"></a>
+
+### Rey y peón contra rey
+
+**Objetivo:** Decide si se gana o se empata y lo demuestra.
+
+**Prerrequisitos:** [Rey y torre contra rey](#mate-torre), [Rey y dama contra rey](#mate-dama), [La coronación](#coronacion), [El método: pensar antes de mover](#rutina)
+
+**Pasos del método que entrena:** evaluar, calcular
+
+**Términos nuevos:**
+
+- **final**: Parte de la partida en la que quedan pocas piezas y los peones buscan coronar.
+- **casilla clave**: Casilla que, si la ocupa el rey del bando con peón, asegura que el peón corone.
+
+**Explicación:**
+
+1. El peón solo no llega: necesita que su rey le abra camino. Regla general: el rey va delante del peón, no detrás.
+2. Mientras el peón no pasa de la mitad del tablero, sus casillas clave son tres: dos filas por delante, en su columna y en las vecinas. Si tu rey ocupa una, ganas sin importar a quién le toque.
+3. Cuando los reyes quedan frente a frente, gana la batalla quien no tiene que mover. Es la oposición que ya conoces de los mates.
+4. El que defiende se pone delante del peón, retrocede en línea recta y busca la oposición. Con eso empata muchas veces.
+5. Con peón de la orilla casi siempre es empate: basta con que el rey defensor llegue al rincón.
+
+**Ejemplos verificados:**
+
+- El rey blanco está en una casilla clave, dos filas delante del peón. Gana aunque les toque a las negras.
+  `4k3/8/4K3/8/4P3/8/8/8 b - - 0 1`
+- Los reyes están frente a frente y les toca a las blancas. Tienen que ceder el paso: empate.
+  `8/8/8/4k3/8/4K3/4P3/8 w - - 0 1`
+
+**Errores típicos:**
+
+- Avanzar el peón primero y dejar atrás al rey. (mala evaluación)
+- Defender retrocediendo en diagonal y perder la oposición. (cálculo incompleto; repasar: [Rey y torre contra rey](#mate-torre))
+- Dejar ahogado al rey rival en la última fila. (cálculo incompleto; repasar: [El rey ahogado](#ahogado))
+
+**Ejercicios:**
+
+- Decidir si se gana o se empata, y por qué. (posiciones generadas; con «¿Por qué jugaste eso?»)
+- Encontrar la única jugada que conserva el resultado. (posiciones generadas)
+- Ganar y empatar el final completo contra Stockfish. (mini-partida)
+
+**Criterio de dominio:** 7 de 8 al primer intento, incluidas dos partidas completas: una ganada y una defendida.
+
+<a id="regla-cuadrado"></a>
+
+### La carrera del peón
+
+**Objetivo:** Sabe sin contar jugada por jugada si el rey alcanza un peón pasado.
+
+**Prerrequisitos:** [Rey y peón contra rey](#final-rey-peon)
+
+**Pasos del método que entrena:** calcular
+
+**Términos nuevos:**
+
+- **peón pasado**: Peón que ya no tiene peones rivales delante, ni en su columna ni en las vecinas. Ninguno lo puede frenar.
+- **cuadrado del peón**: Zona entre el peón y su casilla de coronación, tan ancha como larga. Si el rey rival entra en ella, lo alcanza.
+
+**Explicación:**
+
+1. Dibuja un cuadrado desde el peón hasta la última fila, igual de ancho que de largo.
+2. Si el rey rival está dentro, o entra en su turno, alcanza al peón. Si no, el peón corona.
+3. Si el peón sigue en su casilla inicial, dibuja el cuadrado como si ya hubiera avanzado una: puede salir de dos en dos.
+4. En una carrera de dos peones cuenta jugadas y fíjate en dos cosas: quién corona primero y si corona con jaque.
+
+**Ejemplos verificados:**
+
+- El cuadrado del peón va de a5 a d8. El rey negro está justo afuera, pero le toca: entra en él y lo alcanza.
+  `8/8/8/P3k3/8/8/8/6K1 b - - 0 1`
+- La misma posición, pero juegan las blancas: el peón corona.
+  `8/8/8/P3k3/8/8/8/6K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Olvidar de quién es el turno al dibujar el cuadrado. (cálculo incompleto)
+- No ver que un peón corona con jaque y gana la carrera. (cálculo incompleto; repasar: [La coronación](#coronacion))
+
+**Ejercicios:**
+
+- Decidir de un vistazo si el rey alcanza al peón y por qué. (posiciones generadas; con «¿Por qué jugaste eso?»)
+- Jugar la única jugada correcta en carreras de dos peones. (posiciones generadas)
+
+**Criterio de dominio:** 7 de 8 posiciones nuevas al primer intento.
+
+<a id="rey-activo"></a>
+
+### El rey activo
+
+**Objetivo:** Usa el rey como pieza de ataque cuando quedan pocas piezas.
+
+**Prerrequisitos:** [Rey y peón contra rey](#final-rey-peon), [Comparar y decidir](#comparar)
+
+**Pasos del método que entrena:** evaluar, candidatas
+
+**Términos nuevos:**
+
+- **actividad**: Cuánto trabaja una pieza: cuántas casillas útiles alcanza y qué ataca o defiende desde ahí.
+
+**Explicación:**
+
+1. Con damas en el tablero el rey se esconde. Cuando desaparecen, el peligro baja y el rey vale como una pieza más.
+2. Llévalo al centro: desde ahí llega rápido a cualquier lado.
+3. Un rey activo ataca peones, abre camino a los suyos y le quita casillas al otro rey.
+4. En muchos finales la diferencia entre ganar y empatar es una sola jugada de rey.
+
+**Ejemplos verificados:**
+
+- El rey blanco va delante de su peón y controla el camino. Un rey activo gana solo.
+  `8/5k2/8/3K4/8/4P3/8/8 b - - 0 1`
+
+**Errores típicos:**
+
+- Mover peones mientras el rey sigue escondido. (candidata omitida)
+- Acercar el rey a un peón propio que no corre peligro. (mala evaluación)
+
+**Ejercicios:**
+
+- Encontrar la mejor jugada de rey y decir qué busca. (base de Lichess; con «¿Por qué jugaste eso?»)
+- Jugar la secuencia completa. (base de Lichess)
+
+**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
+
+<a id="zugzwang"></a>
+
+### Zugzwang
+
+**Objetivo:** Reconoce cuándo tener el turno es una desventaja.
+
+**Prerrequisitos:** [Rey y peón contra rey](#final-rey-peon), [La carrera del peón](#regla-cuadrado)
+
+**Pasos del método que entrena:** calcular
+
+**Términos nuevos:**
+
+- **zugzwang**: Situación en la que cualquier jugada empeora tu posición. Querrías pasar, pero no se puede.
+
+**Explicación:**
+
+1. En ajedrez no se puede pasar el turno. Casi siempre mover ayuda. En los finales, a veces perjudica.
+2. La prueba es simple: imagina que te saltas el turno. Si estarías mejor así, estás en zugzwang.
+3. Para ponerlo al rival, quítale las jugadas buenas y pásale el turno con una jugada de espera.
+4. Guarda jugadas de peón que no cambien nada: sirven para perder un turno en el momento justo.
+
+**Ejemplos verificados:**
+
+- Aquí las negras tendrían que mover y no tienen jugada legal: ahogado. No siempre basta con dejar al rival sin jugadas buenas.
+  `3k4/3P4/3K4/8/8/8/8/8 b - - 0 1`
+- La única jugada negra es f7, y entonces el rey blanco entra en d7 y el peón corona. Si pudieran pasar, no perderían.
+  `4k3/4P3/3K4/8/8/8/8/8 b - - 0 1`
+
+**Errores típicos:**
+
+- Hacer la jugada fuerte demasiado pronto y quedarse sin espera. (cálculo incompleto)
+- Confundir zugzwang con ahogado. (concepto faltante; repasar: [El rey ahogado](#ahogado))
+
+**Ejercicios:**
+
+- Decidir si a quien le toca le convendría pasar. (posiciones generadas; con «¿Por qué jugaste eso?»)
+- Encontrar la jugada que deja al rival en zugzwang. (posiciones generadas)
+
+**Criterio de dominio:** 7 de 8 posiciones nuevas al primer intento.
+
+<a id="finales-torre"></a>
+
+### Finales de torre esenciales
+
+**Objetivo:** Gana con el puente de Lucena y empata con la defensa de Philidor.
+
+**Prerrequisitos:** [La carrera del peón](#regla-cuadrado), [El rey activo](#rey-activo)
+
+**Pasos del método que entrena:** evaluar, calcular
+
+**Términos nuevos:**
+
+- **posición de Lucena**: Rey delante de su peón en la última fila, con torres. Se gana construyendo un puente con la torre.
+- **defensa de Philidor**: La torre que defiende vigila la fila por la que quiere pasar el rey rival. Cuando el peón avanza, se va atrás a dar jaques.
+
+**Explicación:**
+
+1. Son los finales más comunes. Con un peón de diferencia, casi todo depende de dos posiciones.
+2. Lucena se gana: tu rey está delante del peón y necesita salir. Sube tu torre a la cuarta fila, saca el rey y usa la torre como puente para tapar los jaques.
+3. Philidor se empata: tu rey se queda delante del peón y tu torre controla la fila que está justo delante del peón rival. No la muevas de ahí.
+4. Cuando el peón rival avanza a esa fila, su rey pierde el escondite. Tu torre se va hasta la primera fila y da jaques desde lejos.
+5. Regla general: torres activas y lejos del rey rival. Una torre pasiva pierde finales que eran empate.
+
+**Ejemplos verificados:**
+
+- Lucena. La torre da jaque en d1 para alejar al rey y después sube a la cuarta fila a construir el puente.
+  `1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1`
+- Philidor. La torre negra en la sexta fila no deja pasar al rey blanco. Es empate.
+  `4k3/R7/7r/4P3/4K3/8/8/8 b - - 0 1`
+
+**Errores típicos:**
+
+- Dar jaques desde cerca, donde el rey se acerca a la torre. (mala evaluación)
+- Dejar la sexta fila demasiado pronto en la defensa. (cálculo incompleto)
+- Sacar al rey en Lucena sin preparar el puente. (cálculo incompleto)
+
+**Ejercicios:**
+
+- Decidir si se gana o se empata. (posiciones generadas; con «¿Por qué jugaste eso?»)
+- Encontrar la única jugada que gana o que salva. (posiciones generadas)
+- Ganar Lucena y defender Philidor completas. (mini-partida)
+
+**Criterio de dominio:** 7 de 9 al primer intento, incluidas las dos partidas completas.
+
+<a id="finales-menores"></a>
+
+### Finales de alfil y caballo
+
+**Objetivo:** Elige el plan correcto según las piezas y los peones que quedan.
+
+**Prerrequisitos:** [El rey activo](#rey-activo), [Zugzwang](#zugzwang)
+
+**Pasos del método que entrena:** evaluar, calcular
+
+**Términos nuevos:**
+
+- **alfiles de distinto color**: Uno recorre casillas claras y el otro oscuras. Nunca se tocan ni se disputan una casilla.
+
+**Explicación:**
+
+1. Alfil y peón de la orilla: solo se gana si el alfil controla la casilla donde corona el peón. Si es del otro color, el rey defensor se mete al rincón y es empate.
+2. Con alfiles de distinto color, el que defiende bloquea al peón en una casilla que el alfil rival no puede atacar. Suele ser empate aunque falte un peón.
+3. Con alfiles del mismo color sí se puede expulsar al que defiende, y la ventaja pesa más.
+4. El caballo es lento: es bueno cuando todo ocurre en una zona y malo cuando hay peones en los dos lados.
+
+**Ejemplos verificados:**
+
+- El alfil va por casillas oscuras y a8 es clara. El rey negro no puede ser expulsado del rincón: empate, aunque sobran alfil y peón.
+  `k7/8/1K6/P7/8/8/8/2B5 w - - 0 1`
+- Ahora el alfil va por casillas claras, el color de a8. Se gana.
+  `1k6/8/1K6/P7/8/8/8/5B2 w - - 0 1`
+
+**Errores típicos:**
+
+- Entrar en un final con alfil del color equivocado. (mala evaluación)
+- Contar solo el material con alfiles de distinto color. (mala evaluación; repasar: [Evaluar: ¿quién está mejor?](#evaluar-basico))
+
+**Ejercicios:**
+
+- Decidir el resultado según el color del alfil. (posiciones generadas; con «¿Por qué jugaste eso?»)
+- Encontrar la única jugada que gana o empata. (posiciones generadas)
+
+**Criterio de dominio:** 7 de 8 posiciones nuevas al primer intento.
+
+<a id="convertir"></a>
+
+### Convertir una ventaja
+
+**Objetivo:** Simplifica sin riesgo hasta un final ganado.
+
+**Prerrequisitos:** [Finales de torre esenciales](#finales-torre), [Finales de alfil y caballo](#finales-menores), [Comparar y decidir](#comparar)
+
+**Pasos del método que entrena:** decidir
+
+**Términos nuevos:**
+
+- **simplificar**: Intercambiar piezas para llegar a una posición más sencilla en la que tu ventaja decide.
+
+**Explicación:**
+
+1. Con ventaja de material, cada intercambio de piezas acerca la victoria: hay menos con qué defenderse y tu peón de más pesa más.
+2. Intercambia piezas, no peones. Sin peones ya no hay qué coronar.
+3. Antes de simplificar, evalúa el final al que llegas. Algunos se empatan aunque tengas más: torre y peón, alfil del color equivocado, alfiles de distinto color.
+4. No tengas prisa. Primero quítale al rival toda su actividad y después avanza.
+
+**Ejemplos verificados:**
+
+- Las blancas tienen un peón de más, y además dos juntos y pasados. Intercambian torres: el rey recaptura y queda un final de peones ganado.
+  `3r4/4kpp1/7p/8/8/8/PP3PP1/3R2K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Simplificar a un final empatado. (mala evaluación; repasar: [Finales de torre esenciales](#finales-torre))
+- Evitar intercambios cuando se va ganando. (mala evaluación)
+
+**Ejercicios:**
+
+- Encontrar el intercambio que lleva a un final ganado. (base de Lichess; con «¿Por qué jugaste eso?»)
+- Ganar contra Stockfish un final con ventaja. (mini-partida)
+
+**Criterio de dominio:** 7 de 8 al primer intento, incluida una partida completa.
 
 ## Etapa 7. Principios de apertura
 
@@ -1733,6 +2610,7 @@ graph TD
 graph TD
   mates_tempranos(["Etapa 3: Mates en las primeras jugadas"])
   rutina(["Etapa 2: El método: pensar antes de mover"])
+  enroque(["Etapa 1: El enroque"])
   combinacion(["Etapa 4: Combinar temas"])
   desarrollo["Desarrollo y tiempo"]
   centro["El centro"]
@@ -1743,18 +2621,201 @@ graph TD
   rutina --> desarrollo
   desarrollo --> centro
   centro --> seguridad_rey
+  enroque --> seguridad_rey
   seguridad_rey --> castigar
   combinacion --> castigar
   castigar --> primer_repertorio
 ```
 
-| Habilidad | Objetivo | Prerrequisitos | Pasos del método |
-| --- | --- | --- | --- |
-| <a id="desarrollo"></a>Desarrollo y tiempo | Saca las piezas con propósito sin perder jugadas. | [Mates en las primeras jugadas](#mates-tempranos), [El método: pensar antes de mover](#rutina) | evaluar |
-| <a id="centro"></a>El centro | Explica qué bando controla e4, d4, e5 y d5 y cómo disputarlo. | [Desarrollo y tiempo](#desarrollo) | evaluar |
-| <a id="seguridad-rey"></a>La seguridad del rey | Decide cuándo y hacia dónde enrocar. | [El centro](#centro) | evaluar, decidir |
-| <a id="castigar"></a>Castigar errores de apertura | Encuentra la jugada que aprovecha un desarrollo descuidado. | [La seguridad del rey](#seguridad-rey), [Combinar temas](#combinacion) | candidatas |
-| <a id="primer-repertorio"></a>Un primer repertorio | Juega las primeras jugadas por ideas, no de memoria. | [Castigar errores de apertura](#castigar) |  |
+<a id="desarrollo"></a>
+
+### Desarrollo y tiempo
+
+**Objetivo:** Saca las piezas con propósito sin perder jugadas.
+
+**Prerrequisitos:** [Mates en las primeras jugadas](#mates-tempranos), [El método: pensar antes de mover](#rutina)
+
+**Pasos del método que entrena:** evaluar
+
+**Términos nuevos:**
+
+- **desarrollo**: Sacar las piezas de su casilla inicial a lugares donde trabajen.
+- **tiempo**: En ajedrez, una jugada. Ganas un tiempo si obligas al rival a gastar la suya.
+
+**Explicación:**
+
+1. Al empezar, casi todas tus piezas están encerradas. Cada jugada que saca una pieza nueva te acerca a poder atacar y defender.
+2. Primero salen caballos y alfiles, después enrocas y al final conectas las torres. La dama espera: si sale temprano, la atacan y pierdes tiempos.
+3. No muevas dos veces la misma pieza sin una razón concreta. Una razón es capturar algo, evitar una pérdida o aprovechar un error.
+4. Si desarrollas atacando algo, ganas un tiempo: tú sacas una pieza y el rival solo se defiende.
+
+**Ejemplos verificados:**
+
+- Cf3 saca un caballo y ataca el peón de e5. Desarrolla y crea una amenaza en la misma jugada.
+  `rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2`
+
+**Errores típicos:**
+
+- Sacar la dama en las primeras jugadas para buscar un mate rápido. (mala evaluación; repasar: [Mates en las primeras jugadas](#mates-tempranos))
+- Mover muchos peones de los lados mientras las piezas siguen en casa. (mala evaluación)
+
+**Ejercicios:**
+
+- Contar qué bando tiene más piezas desarrolladas. (partida completa o posiciones de partidas)
+- Encontrar la jugada de desarrollo que eligió un jugador fuerte y decir qué consigue. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+
+**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
+
+<a id="centro"></a>
+
+### El centro
+
+**Objetivo:** Explica qué bando controla e4, d4, e5 y d5 y cómo disputarlo.
+
+**Prerrequisitos:** [Desarrollo y tiempo](#desarrollo)
+
+**Pasos del método que entrena:** evaluar
+
+**Términos nuevos:**
+
+- **control del centro**: Ocupar o atacar las cuatro casillas de en medio: e4, d4, e5 y d5.
+
+**Explicación:**
+
+1. Una pieza en el centro alcanza más casillas y llega rápido a los dos lados. Por eso las primeras jugadas pelean por esas cuatro casillas.
+2. Hay dos formas de pelear: ocupar con un peón o atacar desde lejos con peones y piezas.
+3. Si el rival ocupa el centro con peones, atácalo con los tuyos. Un peón que ataca a otro obliga a decidir: capturar, avanzar o defender.
+4. Antes de avanzar, comprueba que puedes sostener el peón. Un centro que se cae vale menos que uno pequeño y firme.
+
+**Ejemplos verificados:**
+
+- Hay un peón de cada bando en el centro. Los caballos y el alfil lo vigilan desde lejos. Nadie manda todavía.
+  `r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 4`
+
+**Errores típicos:**
+
+- Avanzar un peón central que el rival gana en pocas jugadas. (cálculo incompleto; repasar: [Contar atacantes y defensores](#contar))
+- Dejar que el rival ocupe todo el centro sin atacarlo. (candidata omitida)
+
+**Ejercicios:**
+
+- Decidir quién controla una casilla central contando atacantes. (partida completa o posiciones de partidas)
+- Encontrar el avance central correcto y decir si ocupa o disputa. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+
+**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
+
+<a id="seguridad-rey"></a>
+
+### La seguridad del rey
+
+**Objetivo:** Decide cuándo y hacia dónde enrocar.
+
+**Prerrequisitos:** [El centro](#centro), [El enroque](#enroque)
+
+**Pasos del método que entrena:** evaluar, decidir
+
+**Términos nuevos:**
+
+- **seguridad del rey**: Qué tan difícil es atacar a un rey: peones delante, piezas cerca y pocas líneas abiertas hacia él.
+- **peones del enroque**: Los peones que quedan delante del rey enrocado. Lo protegen mientras no se mueven.
+
+**Explicación:**
+
+1. El centro se abre pronto. Un rey que se queda ahí recibe jaques por todos lados.
+2. El enroque corto es más rápido y deja al rey más cubierto. El largo lleva la torre al centro, pero el rey queda más expuesto.
+3. Antes de elegir lado, mira tres cosas: dónde están completos tus peones, hacia dónde apuntan las piezas rivales y qué columnas están abiertas.
+4. Después de enrocar, no muevas los peones del enroque sin motivo: cada avance deja casillas que ya no puedes cuidar.
+
+**Ejemplos verificados:**
+
+- Las blancas ya pueden enrocar corto. Los tres peones de ese lado siguen en su lugar.
+  `r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R w KQ - 0 6`
+
+**Errores típicos:**
+
+- Aplazar el enroque para capturar un peón. (mala evaluación)
+- Enrocar hacia un lado donde el rival ya tiene piezas apuntando. (amenaza no vista)
+
+**Ejercicios:**
+
+- Decidir si conviene enrocar corto o largo, y por qué. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Comparar qué rey está más seguro. (partida completa o posiciones de partidas)
+
+**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
+
+<a id="castigar"></a>
+
+### Castigar errores de apertura
+
+**Objetivo:** Encuentra la jugada que aprovecha un desarrollo descuidado.
+
+**Prerrequisitos:** [La seguridad del rey](#seguridad-rey), [Combinar temas](#combinacion)
+
+**Pasos del método que entrena:** candidatas
+
+**Términos nuevos:**
+
+- **apertura**: Las primeras jugadas de la partida, mientras los dos bandos sacan sus piezas.
+
+**Explicación:**
+
+1. Los errores de apertura tienen señales: rey en el centro, piezas sin defensa, dama expuesta, casilla junto al rey defendida solo por él.
+2. Busca primero jaques y capturas. Con tantas piezas en casa, el rival tiene pocas defensas.
+3. Si no hay nada forzado, no inventes. El castigo a una jugada lenta suele ser seguir desarrollando.
+
+**Ejemplos verificados:**
+
+- La casilla f7 solo la defiende el rey. Dxf7 es jaque mate.
+  `r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 0 4`
+
+**Errores típicos:**
+
+- Atacar con dos piezas mientras las demás siguen en casa. (mala evaluación)
+- Seguir desarrollando de memoria cuando el rival acaba de dejar algo sin defensa. (amenaza no vista)
+
+**Ejercicios:**
+
+- Aprovechar el error y decir qué señal lo delataba. (base de Lichess; con «¿Por qué jugaste eso?»)
+- Jugar el castigo completo contra las mejores respuestas. (base de Lichess)
+
+**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
+
+<a id="primer-repertorio"></a>
+
+### Un primer repertorio
+
+**Objetivo:** Juega las primeras jugadas por ideas, no de memoria.
+
+**Prerrequisitos:** [Castigar errores de apertura](#castigar)
+
+**Términos nuevos:**
+
+- **repertorio**: Las aperturas que decides jugar siempre, para conocer bien las posiciones que salen de ellas.
+
+**Explicación:**
+
+1. No necesitas saber muchas aperturas. Necesitas pocas y entender para qué sirve cada jugada.
+2. Con blancas empezamos con el peón de rey y desarrollo rápido. Con negras respondemos en el centro: peón de rey contra peón de rey, peón de dama contra peón de dama.
+3. Si el rival juega algo que no conoces, vuelve a los principios: centro, desarrollo, rey seguro. Y pregunta qué dejó sin defensa.
+4. Los nombres sirven para buscar partidas, no para jugar mejor. Aprende primero la idea.
+
+**Ejemplos verificados:**
+
+- La italiana. El peón de c3 prepara avanzar otro peón a d4 y ocupar el centro.
+  `r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4`
+
+**Errores típicos:**
+
+- Repetir la jugada memorizada cuando el rival cambió la suya. (amenaza no vista; repasar: [Castigar errores de apertura](#castigar))
+- Jugar muchas aperturas distintas sin entender ninguna. (concepto faltante)
+
+**Ejercicios:**
+
+- Jugar la siguiente jugada del repertorio y decir qué consigue. (contenido propio; con «¿Por qué jugaste eso?»)
+- Responder cuando el rival se sale de la línea con un error. (contenido propio)
+- Jugar una línea completa. (contenido propio)
+
+**Criterio de dominio:** 7 de 9 posiciones al primer intento, con los dos colores.
 
 ## Etapa 8. Estrategia
 
@@ -1778,6 +2839,7 @@ graph TD
   evaluar_completo --> columnas_abiertas
   evaluar_completo --> casillas_debiles
   peor_pieza --> alfil_o_caballo
+  columnas_abiertas --> alfil_o_caballo
   alfil_o_caballo --> cambios_estrategicos
   casillas_debiles --> cambios_estrategicos
   convertir --> cambios_estrategicos
@@ -1785,23 +2847,285 @@ graph TD
   columnas_abiertas --> prevenir
 ```
 
-| Habilidad | Objetivo | Prerrequisitos | Pasos del método |
-| --- | --- | --- | --- |
-| <a id="evaluar-completo"></a>Evaluar como un jugador fuerte | Evalúa con cinco factores (rey, material, actividad, peones y espacio) y decide cuál pesa más. | [Comparar y decidir](#comparar), [La seguridad del rey](#seguridad-rey), [El rey activo](#rey-activo) | evaluar |
-| <a id="peor-pieza"></a>Mejorar la peor pieza | Identifica su pieza menos útil y le encuentra una ruta. | [Evaluar como un jugador fuerte](#evaluar-completo) | evaluar, candidatas |
-| <a id="columnas-abiertas"></a>Columnas abiertas y séptima fila | Coloca las torres donde más trabajan. | [Evaluar como un jugador fuerte](#evaluar-completo) |  |
-| <a id="casillas-debiles"></a>Casillas débiles | Detecta una casilla que ningún peón puede defender y la ocupa. | [Evaluar como un jugador fuerte](#evaluar-completo) | observar |
-| <a id="alfil-o-caballo"></a>¿Alfil o caballo? | Decide qué pieza conservar según la posición. | [Mejorar la peor pieza](#peor-pieza) | decidir |
-| <a id="cambios-estrategicos"></a>Qué intercambiar y qué conservar | Justifica un intercambio por la posición que resulta, no por los puntos. | [¿Alfil o caballo?](#alfil-o-caballo), [Casillas débiles](#casillas-debiles), [Convertir una ventaja](#convertir) | evaluar, decidir |
-| <a id="prevenir"></a>Prevenir antes de atacar | Encuentra el plan del rival y lo frena a tiempo. | [Casillas débiles](#casillas-debiles), [Columnas abiertas y séptima fila](#columnas-abiertas) | observar, candidatas |
+<a id="evaluar-completo"></a>
+
+### Evaluar como un jugador fuerte
+
+**Objetivo:** Evalúa con cinco factores (rey, material, actividad, peones y espacio) y decide cuál pesa más.
+
+**Prerrequisitos:** [Comparar y decidir](#comparar), [La seguridad del rey](#seguridad-rey), [El rey activo](#rey-activo)
+
+**Pasos del método que entrena:** evaluar
+
+**Términos nuevos:**
+
+- **espacio**: Terreno que controlan tus peones avanzados. Quien tiene más, mueve sus piezas con más libertad.
+
+**Explicación:**
+
+1. Recorre siempre la misma lista: seguridad de los reyes, material, actividad de las piezas, peones y espacio.
+2. En cada punto anota quién está mejor, o si están iguales. No busques un número todavía.
+3. Luego decide cuál pesa más aquí. Con damas y líneas abiertas, el rey manda. En un final, mandan los peones y el rey activo.
+4. Las ventajas duran distinto: un ataque se acaba en pocas jugadas; un peón débil puede durar toda la partida.
+
+**Ejemplos verificados:**
+
+- Reyes seguros, peones iguales, y las blancas tienen un caballo de más. El factor que decide es el material.
+  `6k1/5ppp/8/8/3N4/8/5PPP/6K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Contar solo las piezas y olvidar lo demás. (mala evaluación; repasar: [Evaluar: ¿quién está mejor?](#evaluar-basico))
+- Dar el mismo peso a todos los factores. (mala evaluación)
+
+**Ejercicios:**
+
+- Decir quién está mejor y qué factor lo explica. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Comparar un solo factor entre los dos bandos. (partida completa o posiciones de partidas)
+
+**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
+
+<a id="peor-pieza"></a>
+
+### Mejorar la peor pieza
+
+**Objetivo:** Identifica su pieza menos útil y le encuentra una ruta.
+
+**Prerrequisitos:** [Evaluar como un jugador fuerte](#evaluar-completo)
+
+**Pasos del método que entrena:** evaluar, candidatas
+
+**Términos nuevos:**
+
+- **peor pieza**: La que menos hace en tu posición: tiene pocas casillas útiles y no ataca ni defiende nada importante.
+
+**Explicación:**
+
+1. Cuando no sepas qué jugar, pregunta cuál es tu peor pieza y búscale un lugar mejor. Muchas veces esa es la jugada correcta.
+2. Para encontrarla, mira cuántas casillas útiles alcanza cada una. No cuentes las que controla un peón rival.
+3. Busca la ruta completa, no solo el primer salto. Un caballo puede necesitar dos o tres jugadas para llegar a donde sirve.
+4. Antes de empezar el paseo, comprueba que el rival no tenga nada urgente.
+
+**Ejemplos verificados:**
+
+- El caballo del rincón solo alcanza dos casillas. Cualquier plan empieza por sacarlo de ahí.
+  `6k1/5ppp/8/8/8/8/5PPP/N5K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Mover otra vez la pieza que ya estaba bien colocada. (candidata omitida)
+- Empezar una maniobra larga con una amenaza rival pendiente. (amenaza no vista; repasar: [El método: pensar antes de mover](#rutina))
+
+**Ejercicios:**
+
+- Señalar la pieza que menos hace. (partida completa o posiciones de partidas)
+- Encontrar la jugada que la mejora y decir qué gana. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+
+**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
+
+<a id="columnas-abiertas"></a>
+
+### Columnas abiertas y séptima fila
+
+**Objetivo:** Coloca las torres donde más trabajan.
+
+**Prerrequisitos:** [Evaluar como un jugador fuerte](#evaluar-completo)
+
+**Pasos del método que entrena:** candidatas
+
+**Términos nuevos:**
+
+- **columna abierta**: Columna sin peones de ningún bando. Por ahí entran las torres.
+- **columna semiabierta**: Columna donde solo quedan peones del rival. Tu torre los presiona desde lejos.
+- **séptima fila**: La segunda fila del rival, donde suelen estar sus peones. Una torre ahí los ataca y encierra al rey.
+
+**Explicación:**
+
+1. Una torre detrás de sus propios peones no hace nada. Necesita una columna libre.
+2. Si hay una columna abierta, llega primero. Si los dos la disputan, dobla las torres: una detrás de la otra.
+3. La meta es entrar: la séptima fila suele tener peones sin defensa y deja al rey contra el borde.
+4. Una columna que no lleva a ninguna casilla de entrada vale poco, aunque esté abierta.
+
+**Ejemplos verificados:**
+
+- La columna c está abierta y la torre la controla. Puede entrar en la séptima fila con Tc7.
+  `6k1/pp3ppp/8/8/8/8/PP3PPP/2R3K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Mover una torre por costumbre a la casilla de al lado del rey. (candidata omitida)
+- Intercambiar la única torre activa sin recibir nada. (mala evaluación)
+
+**Ejercicios:**
+
+- Marcar las columnas abiertas y semiabiertas. (partida completa o posiciones de partidas)
+- Encontrar la mejor jugada de torre y decir qué consigue. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+
+**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
+
+<a id="casillas-debiles"></a>
+
+### Casillas débiles
+
+**Objetivo:** Detecta una casilla que ningún peón puede defender y la ocupa.
+
+**Prerrequisitos:** [Evaluar como un jugador fuerte](#evaluar-completo)
+
+**Pasos del método que entrena:** observar
+
+**Términos nuevos:**
+
+- **casilla débil**: Casilla que ya ningún peón de ese bando puede defender.
+- **puesto avanzado**: Casilla débil del rival donde tu pieza se instala apoyada por un peón tuyo.
+
+**Explicación:**
+
+1. Los peones no retroceden. Cada avance deja atrás casillas que ese peón ya no defenderá.
+2. Para saber si una casilla es débil, mira las dos columnas vecinas: ¿queda algún peón rival que pueda llegar a atacarla?
+3. Un caballo en un puesto avanzado, apoyado por un peón, puede valer tanto como una torre. Nadie lo echa sin entregar algo.
+4. Cuida las tuyas: antes de avanzar un peón, mira qué deja sin defensa.
+
+**Ejemplos verificados:**
+
+- Ningún peón negro puede defender d5: no hay en la columna c y el de e ya pasó. El caballo entra ahí apoyado por el peón de e4.
+  `6k1/5ppp/p2p4/4p3/4P3/2N5/PP3PPP/6K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Llamar débil a una casilla que un peón todavía puede defender. (concepto faltante)
+- Avanzar los peones junto al propio rey sin necesidad. (mala evaluación; repasar: [La seguridad del rey](#seguridad-rey))
+
+**Ejercicios:**
+
+- Decidir si una casilla es débil y por qué. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Llevar una pieza al puesto avanzado. (partida completa o posiciones de partidas)
+
+**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
+
+<a id="alfil-o-caballo"></a>
+
+### ¿Alfil o caballo?
+
+**Objetivo:** Decide qué pieza conservar según la posición.
+
+**Prerrequisitos:** [Mejorar la peor pieza](#peor-pieza), [Columnas abiertas y séptima fila](#columnas-abiertas)
+
+**Pasos del método que entrena:** decidir
+
+**Términos nuevos:**
+
+- **pieza menor**: Un alfil o un caballo. Valen casi lo mismo, pero trabajan distinto.
+
+**Explicación:**
+
+1. El alfil es mejor con líneas abiertas y peones en los dos lados. El caballo, con posiciones cerradas y un puesto fijo.
+2. Un alfil detrás de peones propios fijos en su color es malo: no puede pasar por ellos.
+3. Dos alfiles juntos cubren los dos colores y suelen valer un poco más que otra pareja. No los entregues gratis.
+4. La pregunta no es cuál vale más en general, sino cuál trabaja más en esta posición y en la que viene.
+
+**Ejemplos verificados:**
+
+- El alfil va por casillas oscuras y sus propios peones de c3, d4 y e5 están en ese color. Es un alfil malo.
+  `6k1/6pp/4p3/3pP3/2pP4/2P5/5BPP/6K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Cambiar siempre el caballo por el alfil, o al revés, por costumbre. (mala evaluación)
+- No ver que el intercambio le abre una columna al rival. (cálculo incompleto; repasar: [Columnas abiertas y séptima fila](#columnas-abiertas))
+
+**Ejercicios:**
+
+- Decidir si conviene intercambiar alfil por caballo. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Encontrar la mejor jugada cuando ese intercambio es posible. (partida completa o posiciones de partidas)
+
+**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
+
+<a id="cambios-estrategicos"></a>
+
+### Qué intercambiar y qué conservar
+
+**Objetivo:** Justifica un intercambio por la posición que resulta, no por los puntos.
+
+**Prerrequisitos:** [¿Alfil o caballo?](#alfil-o-caballo), [Casillas débiles](#casillas-debiles), [Convertir una ventaja](#convertir)
+
+**Pasos del método que entrena:** evaluar, decidir
+
+**Términos nuevos:**
+
+- **intercambio favorable**: Intercambio parejo en puntos que te deja una posición mejor que la de antes.
+
+**Explicación:**
+
+1. En un intercambio parejo desaparecen dos piezas iguales. La pregunta es cuál trabajaba más.
+2. Intercambia tu pieza mala por una buena del rival. Conserva la que ataca y elimina la que defiende.
+3. Si tienes menos espacio, intercambiar te libera. Si tienes más, evítalo: las piezas rivales se estorban entre ellas.
+4. Si te atacan, busca intercambiar damas o las piezas que apuntan a tu rey.
+
+**Ejemplos verificados:**
+
+- Las torres se miran, pero aquí no hay intercambio: Txd8 es jaque mate. Antes de pensar en lo que queda, revisa si hay algo inmediato.
+  `3r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Intercambiar solo para simplificar cuando no se tiene ventaja. (mala evaluación)
+- Evitar un intercambio que quita la única pieza activa del rival. (candidata omitida)
+
+**Ejercicios:**
+
+- Decidir si intercambiar o conservar, y por qué. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Encontrar la mejor jugada cuando el intercambio no conviene. (partida completa o posiciones de partidas)
+
+**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
+
+<a id="prevenir"></a>
+
+### Prevenir antes de atacar
+
+**Objetivo:** Encuentra el plan del rival y lo frena a tiempo.
+
+**Prerrequisitos:** [Casillas débiles](#casillas-debiles), [Columnas abiertas y séptima fila](#columnas-abiertas)
+
+**Pasos del método que entrena:** observar, candidatas
+
+**Términos nuevos:**
+
+- **profilaxis**: Jugada que frena lo que el rival quiere hacer, antes de que lo haga.
+
+**Explicación:**
+
+1. Imagina que le regalas un turno al rival. ¿Qué jugaría? Eso es lo que quiere.
+2. Si esa jugada mejora mucho su posición, frénala. Si no, sigue con lo tuyo.
+3. La mejor prevención también hace algo por ti: defiende y activa una pieza al mismo tiempo.
+4. No se trata de tener miedo. Se trata de quitar la única idea buena del rival y dejarlo sin plan.
+
+**Ejemplos verificados:**
+
+- Las blancas amenazan Tb8 mate. Una jugada como h6 da una casilla de escape y quita la amenaza.
+  `6k1/5ppp/8/8/8/8/r4PPP/1R4K1 b - - 0 1`
+
+**Errores típicos:**
+
+- Pensar solo en el plan propio. (amenaza no vista; repasar: [El método: pensar antes de mover](#rutina))
+- Gastar una jugada en frenar algo que no era peligroso. (mala evaluación)
+
+**Ejercicios:**
+
+- Decir qué jugaría el rival si le tocara otra vez. (partida completa o posiciones de partidas)
+- Encontrar la jugada que lo frena y decir cómo. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+
+**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
 
 ## Etapa 9. Planes y estructuras de peones
 
 ```mermaid
 graph TD
   evaluar_completo(["Etapa 8: Evaluar como un jugador fuerte"])
+  columnas_abiertas(["Etapa 8: Columnas abiertas y séptima fila"])
   peor_pieza(["Etapa 8: Mejorar la peor pieza"])
   prevenir(["Etapa 8: Prevenir antes de atacar"])
+  castigar(["Etapa 7: Castigar errores de apertura"])
+  cambios_estrategicos(["Etapa 8: Qué intercambiar y qué conservar"])
   combinacion(["Etapa 4: Combinar temas"])
   estructura["Leer una estructura de peones"]
   crear_plan["De la evaluación al plan"]
@@ -1809,46 +3133,391 @@ graph TD
   estructuras_tipicas["Planes por estructura"]
   ataque_rey["Atacar al rey"]
   evaluar_completo --> estructura
+  columnas_abiertas --> estructura
   estructura --> crear_plan
   peor_pieza --> crear_plan
   prevenir --> crear_plan
   crear_plan --> rupturas
   rupturas --> estructuras_tipicas
+  castigar --> estructuras_tipicas
+  cambios_estrategicos --> estructuras_tipicas
   crear_plan --> ataque_rey
   combinacion --> ataque_rey
 ```
 
-| Habilidad | Objetivo | Prerrequisitos | Pasos del método |
-| --- | --- | --- | --- |
-| <a id="estructura"></a>Leer una estructura de peones | Reconoce peones aislados, doblados y retrasados y qué implica cada uno. | [Evaluar como un jugador fuerte](#evaluar-completo) | evaluar |
-| <a id="crear-plan"></a>De la evaluación al plan | Convierte la evaluación en un plan de pocas jugadas con un objetivo claro. | [Leer una estructura de peones](#estructura), [Mejorar la peor pieza](#peor-pieza), [Prevenir antes de atacar](#prevenir) | evaluar, decidir |
-| <a id="rupturas"></a>Rupturas de peones | Prepara y elige el momento de abrir la posición. | [De la evaluación al plan](#crear-plan) | calcular, decidir |
-| <a id="estructuras-tipicas"></a>Planes por estructura | Asocia estructuras frecuentes con los planes de ambos bandos. | [Rupturas de peones](#rupturas) | evaluar |
-| <a id="ataque-rey"></a>Atacar al rey | Decide si un ataque está justificado y suma piezas antes de lanzarlo. | [De la evaluación al plan](#crear-plan), [Combinar temas](#combinacion) | evaluar, calcular, decidir |
+<a id="estructura"></a>
+
+### Leer una estructura de peones
+
+**Objetivo:** Reconoce peones aislados, doblados y retrasados y qué implica cada uno.
+
+**Prerrequisitos:** [Evaluar como un jugador fuerte](#evaluar-completo), [Columnas abiertas y séptima fila](#columnas-abiertas)
+
+**Pasos del método que entrena:** evaluar
+
+**Términos nuevos:**
+
+- **estructura de peones**: El dibujo que forman los peones de los dos bandos. Cambia despacio y decide los planes.
+- **peón aislado**: Peón sin compañeros en las columnas vecinas. Ningún peón lo puede defender.
+- **peones doblados**: Dos peones del mismo bando en la misma columna. Se estorban al avanzar.
+- **peón retrasado**: Peón que se quedó atrás de sus vecinos y no puede avanzar sin que un peón rival lo capture.
+
+**Explicación:**
+
+1. Las piezas van y vienen. Los peones se quedan. Por eso su dibujo dice qué planes tienen sentido.
+2. Un peón aislado obliga a defenderlo con piezas. A cambio, suele dejar columnas abiertas a los lados.
+3. Dos peones doblados avanzan mal y protegen menos. A veces compensan con una columna abierta.
+4. Un peón retrasado es un blanco fijo, y la casilla delante de él es débil.
+5. Una debilidad solo importa si el rival puede atacarla. Pregunta siempre: ¿con qué la van a presionar?
+
+**Ejemplos verificados:**
+
+- El peón de d5 está aislado: no hay peones negros en las columnas c ni e.
+  `6k1/pp3ppp/8/3p4/8/8/PP2PPPP/6K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Llamar aislado a un peón que tiene un compañero en la columna vecina. (concepto faltante)
+- Aceptar una debilidad sin recibir actividad a cambio. (mala evaluación)
+
+**Ejercicios:**
+
+- Marcar los peones débiles de un bando. (partida completa o posiciones de partidas)
+- Decir qué debilidad tiene una posición y qué implica. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+
+**Criterio de dominio:** 7 de 8 posiciones nuevas al primer intento.
+
+<a id="crear-plan"></a>
+
+### De la evaluación al plan
+
+**Objetivo:** Convierte la evaluación en un plan de pocas jugadas con un objetivo claro.
+
+**Prerrequisitos:** [Leer una estructura de peones](#estructura), [Mejorar la peor pieza](#peor-pieza), [Prevenir antes de atacar](#prevenir)
+
+**Pasos del método que entrena:** evaluar, decidir
+
+**Términos nuevos:**
+
+- **plan**: Una meta concreta y las dos o tres jugadas que te acercan a ella.
+
+**Explicación:**
+
+1. Un plan de pocas jugadas responde tres preguntas: qué quiero, con qué pieza y qué hará el rival mientras tanto.
+2. Sale de la evaluación. Si tu ventaja es una columna, ocúpala. Si es una casilla, lleva una pieza. Si no hay ventaja, mejora tu peor pieza.
+3. No hace falta ver veinte jugadas. Basta con una meta y la primera jugada correcta. Después vuelves a evaluar.
+4. Si el rival cambia la posición, cambia el plan. Aferrarse a uno viejo es un error común.
+
+**Ejemplos verificados:**
+
+- Evaluación: tienes una torre de más y una columna abierta. Plan: entrar en la séptima fila y capturar peones.
+  `6k1/pp3ppp/8/8/8/8/PP3PPP/3R2K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Jugar movimientos sueltos que no apuntan a la misma meta. (mala evaluación)
+- Seguir un plan sin mirar qué cambió con la última jugada. (amenaza no vista; repasar: [El método: pensar antes de mover](#rutina))
+
+**Ejercicios:**
+
+- Elegir la meta que corresponde a la posición y su primera jugada. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Mezclar todas las ideas de estrategia sin saber cuál toca. (partida completa o posiciones de partidas)
+
+**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento, mezcladas.
+
+<a id="rupturas"></a>
+
+### Rupturas de peones
+
+**Objetivo:** Prepara y elige el momento de abrir la posición.
+
+**Prerrequisitos:** [De la evaluación al plan](#crear-plan)
+
+**Pasos del método que entrena:** calcular, decidir
+
+**Términos nuevos:**
+
+- **ruptura**: Avance de peón que ataca a un peón rival para abrir líneas o cambiar la estructura.
+
+**Explicación:**
+
+1. Cuando las posiciones se cierran, las piezas no pasan. Solo un peón puede abrir camino: eso es una ruptura.
+2. Busca qué peones rivales puede atacar un peón tuyo. Suelen ser dos o tres posibilidades en cada posición.
+3. Prepárala: coloca antes las piezas que aprovecharán las líneas que se abren.
+4. Abre la posición cuando tus piezas estén mejor colocadas o el rey rival esté en peligro. Si no, espera.
+5. Calcula las tres respuestas: que capture, que avance y que no haga nada.
+
+**Ejemplos verificados:**
+
+- El avance a5 no ataca ningún peón: no es ruptura. El rival no tiene que decidir nada.
+  `6k1/1p3ppp/p2p4/3P4/P7/8/1P3PPP/6K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Romper antes de terminar el desarrollo. (mala evaluación; repasar: [Desarrollo y tiempo](#desarrollo))
+- Calcular solo la captura y no el avance rival. (cálculo incompleto)
+
+**Ejercicios:**
+
+- Encontrar la ruptura correcta y decir a qué peón ataca. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Marcar los avances que serían una ruptura. (partida completa o posiciones de partidas)
+
+**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
+
+<a id="estructuras-tipicas"></a>
+
+### Planes por estructura
+
+**Objetivo:** Asocia estructuras frecuentes con los planes de ambos bandos.
+
+**Prerrequisitos:** [Rupturas de peones](#rupturas), [Castigar errores de apertura](#castigar), [Qué intercambiar y qué conservar](#cambios-estrategicos)
+
+**Pasos del método que entrena:** evaluar
+
+**Términos nuevos:**
+
+- **estructura de Carlsbad**: Peón blanco en d4 y peones negros en c6 y d5, con la columna c semiabierta para las blancas y la e para las negras.
+- **peones colgantes**: Dos peones vecinos en c4 y d4, sin compañeros a los lados.
+- **erizo**: Peones rivales en c4 y e4 contra una posición replegada y sin peón en la columna c.
+
+**Explicación:**
+
+1. Muchas aperturas distintas terminan en el mismo dibujo de peones. Si conoces el dibujo, conoces los planes.
+2. Peón de dama aislado: quien lo tiene busca actividad y ataque. El rival lo bloquea y cambia piezas.
+3. Carlsbad: las blancas avanzan peones en el lado de dama para crear un peón débil en c6. Las negras buscan el centro y el lado de rey.
+4. Peones colgantes: avanzados y apoyados controlan mucho; si los detienen, son dos blancos.
+5. Centro cerrado: cada bando juega en el lado hacia donde apuntan sus peones.
+6. Erizo: las blancas tienen espacio. Las negras esperan el momento de avanzar el peón de b o el de d.
+
+**Ejemplos verificados:**
+
+- Estructura de Carlsbad. El avance del peón blanco de b hasta b5 ataca el peón de c6.
+  `6k1/pp3ppp/2p5/3p4/3P4/4P3/PP3PPP/6K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Jugar el plan de una estructura en otra que solo se parece. (mala evaluación)
+- Cambiar piezas cuando se tiene el peón aislado. (mala evaluación; repasar: [Qué intercambiar y qué conservar](#cambios-estrategicos))
+
+**Ejercicios:**
+
+- Reconocer la estructura y elegir el plan de quien juega. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Encontrar la mejor jugada en cada estructura. (partida completa o posiciones de partidas)
+
+**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
+
+<a id="ataque-rey"></a>
+
+### Atacar al rey
+
+**Objetivo:** Decide si un ataque está justificado y suma piezas antes de lanzarlo.
+
+**Prerrequisitos:** [De la evaluación al plan](#crear-plan), [Combinar temas](#combinacion)
+
+**Pasos del método que entrena:** evaluar, calcular, decidir
+
+**Términos nuevos:**
+
+- **mayoría de atacantes**: Tener más piezas apuntando a la zona del rey que las que el rival tiene para defenderla.
+
+**Explicación:**
+
+1. Un ataque se justifica con números: cuenta tus piezas que llegan a la zona del rey y las que la defienden. Sin mayoría de atacantes, primero trae más.
+2. Busca la señal en el rey: peones avanzados, líneas abiertas, un defensor importante que puedes eliminar.
+3. Si los reyes están en lados distintos, los peones también atacan. Gana quien llega primero.
+4. Un centro cerrado favorece al que ataca por un lado. Si el centro se abre, el rival contraataca por ahí.
+5. Los sacrificios funcionan cuando cada jugada siguiente es forzada. Calcula hasta el final.
+
+**Ejemplos verificados:**
+
+- Dama, alfil y caballo apuntan al rey y nadie lo ayuda. Hay mayoría de atacantes.
+  `6k1/5ppp/8/6N1/8/3B4/5PPP/3Q2K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Atacar con dos piezas contra tres defensores. (mala evaluación)
+- Sacrificar sin ver la jugada tranquila que defiende. (cálculo incompleto; repasar: [El sacrificio](#sacrificio))
+
+**Ejercicios:**
+
+- Encontrar la jugada que empieza el ataque y contar atacantes. (base de Lichess; con «¿Por qué jugaste eso?»)
+- Decidir si un ataque funciona o tiene defensa. (base de Lichess)
+- Llevar el ataque hasta el final. (base de Lichess)
+
+**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
 
 ## Etapa 10. Análisis de partidas
 
 ```mermaid
 graph TD
   crear_plan(["Etapa 9: De la evaluación al plan"])
+  comparar(["Etapa 5: Comparar y decidir"])
+  primer_repertorio(["Etapa 7: Un primer repertorio"])
   estructuras_tipicas(["Etapa 9: Planes por estructura"])
   analizar_solo["Analizar primero sin computadora"]
   usar_motor["Usar el motor para aprender"]
   patrones_error["Encontrar sus errores repetidos"]
   partidas_modelo["Estudiar partidas modelo"]
   crear_plan --> analizar_solo
+  comparar --> analizar_solo
   analizar_solo --> usar_motor
   usar_motor --> patrones_error
+  primer_repertorio --> patrones_error
   usar_motor --> partidas_modelo
   estructuras_tipicas --> partidas_modelo
 ```
 
-| Habilidad | Objetivo | Prerrequisitos | Pasos del método |
-| --- | --- | --- | --- |
-| <a id="analizar-solo"></a>Analizar primero sin computadora | Anota qué pensó en cada momento crítico antes de ver a Stockfish. | [De la evaluación al plan](#crear-plan) | revisar |
-| <a id="usar-motor"></a>Usar el motor para aprender | Traduce una evaluación numérica a una idea que pueda explicar. | [Analizar primero sin computadora](#analizar-solo) | evaluar, revisar |
-| <a id="patrones-error"></a>Encontrar sus errores repetidos | Agrupa sus errores por paso del método y elige qué entrenar. | [Usar el motor para aprender](#usar-motor) | revisar |
-| <a id="partidas-modelo"></a>Estudiar partidas modelo | Predice las jugadas de una partida de alto nivel y compara sus razones. | [Usar el motor para aprender](#usar-motor), [Planes por estructura](#estructuras-tipicas) | evaluar, candidatas |
+<a id="analizar-solo"></a>
+
+### Analizar primero sin computadora
+
+**Objetivo:** Anota qué pensó en cada momento crítico antes de ver a Stockfish.
+
+**Prerrequisitos:** [De la evaluación al plan](#crear-plan), [Comparar y decidir](#comparar)
+
+**Pasos del método que entrena:** revisar
+
+**Términos nuevos:**
+
+- **momento crítico**: Punto de la partida donde una sola decisión cambia quién está mejor.
+
+**Explicación:**
+
+1. Una partida tiene muchas jugadas y pocos momentos críticos. Aprendes más de tres momentos bien estudiados que de cuarenta jugadas revisadas a la carrera.
+2. Primero trabaja sin ayuda. Recorre la partida y marca dónde cambió la situación, dónde dudaste y dónde te sorprendió el rival.
+3. En cada momento anota lo que pensaste entonces: qué candidatas viste, qué respuesta esperabas y por qué elegiste.
+4. Solo después compara con la computadora. Lo valioso no es la jugada correcta, sino saber qué parte de tu pensamiento falló.
+
+**Ejemplos verificados:**
+
+- Momento crítico: las blancas amenazan mate. Una jugada que no lo atienda pierde de inmediato.
+  `6k1/5ppp/8/8/8/8/r4PPP/1R4K1 b - - 0 1`
+
+**Errores típicos:**
+
+- Abrir la computadora antes de haber pensado. (concepto faltante)
+- Revisar solo la última jugada de la derrota, cuando el error vino antes. (mala evaluación)
+
+**Ejercicios:**
+
+- Señalar en un tramo de partida la jugada que cambió el resultado. (partida completa o posiciones de partidas)
+- Anotar candidatas y encontrar lo que debió jugarse. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+
+**Criterio de dominio:** 6 de 8 tramos nuevos al primer intento.
+
+<a id="usar-motor"></a>
+
+### Usar el motor para aprender
+
+**Objetivo:** Traduce una evaluación numérica a una idea que pueda explicar.
+
+**Prerrequisitos:** [Analizar primero sin computadora](#analizar-solo)
+
+**Pasos del método que entrena:** evaluar, revisar
+
+**Términos nuevos:**
+
+- **motor**: Programa que calcula jugadas. Stockfish es un motor.
+
+**Explicación:**
+
+1. El motor da un número: positivo si están mejor las blancas, negativo si están mejor las negras. Uno equivale más o menos a un peón.
+2. El número no explica nada. Tu trabajo es traducirlo: ¿qué factor lo causa?, ¿qué plan sale de ahí?
+3. Las diferencias pequeñas no importan. Dos jugadas separadas por unas décimas son iguales para una persona: elige la que entiendes.
+4. Cuando no entiendas una jugada del motor, juega contra ella: haz tu respuesta y mira cómo te castiga.
+
+**Ejemplos verificados:**
+
+- El motor da una ventaja decisiva a las blancas. Traducción: tienen un caballo de más y nadie lo compensa.
+  `6k1/5ppp/8/8/3N4/8/5PPP/6K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Memorizar la jugada del motor sin saber qué idea tiene. (concepto faltante)
+- Tratar como error una jugada casi igual de buena. (mala evaluación)
+
+**Ejercicios:**
+
+- Traducir el número a palabras y decir qué factor lo explica. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Decidir si una diferencia merece atención. (partida completa o posiciones de partidas)
+- Explicar la idea de una jugada recomendada. (partida completa o posiciones de partidas)
+
+**Criterio de dominio:** 7 de 9 posiciones nuevas al primer intento.
+
+<a id="patrones-error"></a>
+
+### Encontrar sus errores repetidos
+
+**Objetivo:** Agrupa sus errores por paso del método y elige qué entrenar.
+
+**Prerrequisitos:** [Usar el motor para aprender](#usar-motor), [Un primer repertorio](#primer-repertorio)
+
+**Pasos del método que entrena:** revisar
+
+**Términos nuevos:**
+
+- **error repetido**: La misma clase de fallo en varias partidas, aunque las posiciones sean distintas.
+
+**Explicación:**
+
+1. Dos errores en posiciones distintas pueden tener la misma causa. Si arreglas la causa, desaparecen los dos.
+2. Clasifica cada error por el paso que falló: no viste una amenaza, dejaste algo sin defensa al mover, no viste tu oportunidad, o juzgaste mal la posición.
+3. Con diez errores ya se ve un error repetido. Entrena ese, no todos a la vez.
+4. La causa que más puntos cuesta va primero, aunque otra te parezca más interesante.
+
+**Ejemplos verificados:**
+
+- El alfil está clavado contra el rey y la torre lo ataca. Quien pierde piezas así una y otra vez no necesita más aperturas: necesita mirar amenazas.
+  `4k3/8/8/3r4/8/8/3B4/3K4 w - - 0 1`
+
+**Errores típicos:**
+
+- Culpar a la apertura de una pieza perdida en la jugada treinta. (mala evaluación)
+- Cambiar de tema de estudio cada semana. (concepto faltante)
+
+**Ejercicios:**
+
+- Clasificar un error real por el paso que falló. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Leer una lista de errores y elegir qué entrenar primero. (contenido propio)
+
+**Criterio de dominio:** 7 de 8 casos nuevos al primer intento.
+
+<a id="partidas-modelo"></a>
+
+### Estudiar partidas modelo
+
+**Objetivo:** Predice las jugadas de una partida de alto nivel y compara sus razones.
+
+**Prerrequisitos:** [Usar el motor para aprender](#usar-motor), [Planes por estructura](#estructuras-tipicas)
+
+**Pasos del método que entrena:** evaluar, candidatas
+
+**Términos nuevos:**
+
+- **partida modelo**: Partida bien jugada que muestra con claridad cómo se lleva un plan de principio a fin.
+
+**Explicación:**
+
+1. Mirar una partida pasando jugadas enseña poco. Predecir cada jugada antes de verla enseña mucho, porque te obliga a decidir.
+2. Tapa la continuación, decide en serio y anota tu razón. Después mira qué jugó el maestro.
+3. Si acertaste, compara las razones. Si no, busca qué vio que tú no viste.
+4. Elige partidas con estructuras que tú juegas. Así cada plan te servirá pronto.
+
+**Ejemplos verificados:**
+
+- Antes de mirar la respuesta pregunta: ¿qué pieza trabaja más y a dónde puede entrar?
+  `6k1/pp3ppp/8/8/8/8/PP3PPP/2R3K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Pasar las jugadas rápido y creer que se entendieron. (concepto faltante)
+- Copiar un plan en una estructura distinta. (mala evaluación; repasar: [Planes por estructura](#estructuras-tipicas))
+
+**Ejercicios:**
+
+- Predecir la jugada de quien ganó y decir qué clase de decisión fue. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+
+**Criterio de dominio:** 5 de 8 predicciones nuevas al primer intento. También cuentan las jugadas igual de buenas.
 
 ## Etapa 11. Preparación avanzada
 
@@ -1859,6 +3528,7 @@ graph TD
   cambios_estrategicos(["Etapa 8: Qué intercambiar y qué conservar"])
   ataque_rey(["Etapa 9: Atacar al rey"])
   prevenir(["Etapa 8: Prevenir antes de atacar"])
+  calculo_largo(["Etapa 5: Calcular líneas largas"])
   primer_repertorio(["Etapa 7: Un primer repertorio"])
   estructuras_tipicas(["Etapa 9: Planes por estructura"])
   patrones_error(["Etapa 10: Encontrar sus errores repetidos"])
@@ -1867,6 +3537,7 @@ graph TD
   transformar["Transformar ventajas"]
   compensacion["Compensación e iniciativa"]
   defensa_dificil["Defender posiciones difíciles"]
+  calculo_maestro["Cálculo de nivel maestro"]
   repertorio_propio["Repertorio y preparación propia"]
   plan_entrenamiento["Diseñar su propio entrenamiento"]
   partidas_modelo --> decidir_incierto
@@ -1878,19 +3549,322 @@ graph TD
   ataque_rey --> compensacion
   compensacion --> defensa_dificil
   prevenir --> defensa_dificil
+  calculo_largo --> calculo_maestro
+  defensa_dificil --> calculo_maestro
   primer_repertorio --> repertorio_propio
   estructuras_tipicas --> repertorio_propio
   patrones_error --> repertorio_propio
   patrones_error --> plan_entrenamiento
   tiempo_reloj --> plan_entrenamiento
+  repertorio_propio --> plan_entrenamiento
+  calculo_maestro --> plan_entrenamiento
 ```
 
-| Habilidad | Objetivo | Prerrequisitos | Pasos del método |
-| --- | --- | --- | --- |
-| <a id="decidir-incierto"></a>Decidir sin certeza | Elige con buen criterio cuando no es posible calcularlo todo. | [Estudiar partidas modelo](#partidas-modelo), [Comparar y decidir](#comparar) | decidir |
-| <a id="tiempo-reloj"></a>Administrar el reloj | Reserva el cálculo profundo para los momentos críticos. | [Decidir sin certeza](#decidir-incierto) | decidir |
-| <a id="transformar"></a>Transformar ventajas | Entrega una ventaja a cambio de otra más duradera. | [Decidir sin certeza](#decidir-incierto), [Qué intercambiar y qué conservar](#cambios-estrategicos) | evaluar, decidir |
-| <a id="compensacion"></a>Compensación e iniciativa | Evalúa lo que se recibe a cambio del material. | [Transformar ventajas](#transformar), [Atacar al rey](#ataque-rey) | evaluar |
-| <a id="defensa-dificil"></a>Defender posiciones difíciles | Pone el mayor número de obstáculos cuando está peor. | [Compensación e iniciativa](#compensacion), [Prevenir antes de atacar](#prevenir) | candidatas, decidir |
-| <a id="repertorio-propio"></a>Repertorio y preparación propia | Construye un repertorio conectado con estructuras que entiende. | [Un primer repertorio](#primer-repertorio), [Planes por estructura](#estructuras-tipicas), [Encontrar sus errores repetidos](#patrones-error) | revisar |
-| <a id="plan-entrenamiento"></a>Diseñar su propio entrenamiento | Mantiene un ciclo de juego, análisis y corrección con metas medibles. | [Encontrar sus errores repetidos](#patrones-error), [Administrar el reloj](#tiempo-reloj) | revisar |
+<a id="decidir-incierto"></a>
+
+### Decidir sin certeza
+
+**Objetivo:** Elige con buen criterio cuando no es posible calcularlo todo.
+
+**Prerrequisitos:** [Estudiar partidas modelo](#partidas-modelo), [Comparar y decidir](#comparar)
+
+**Pasos del método que entrena:** decidir
+
+**Términos nuevos:**
+
+- **intuición**: Juicio rápido que nace de haber visto muchas posiciones parecidas. Propone jugadas; el cálculo las revisa.
+
+**Explicación:**
+
+1. Muchas veces hay varias jugadas buenas. Buscar la perfecta gasta tiempo y no cambia el resultado.
+2. Usa un orden fijo: tu intuición propone dos o tres, el cálculo descarta las que tienen un problema concreto y tú eliges entre las que quedan.
+3. Descartar es más fácil que elegir. Una jugada se descarta con una sola respuesta fuerte del rival.
+4. Entre dos que sobreviven, prefiere la que mejora una pieza y te deja opciones.
+
+**Ejemplos verificados:**
+
+- Varias jugadas de desarrollo mantienen el equilibrio. No hay una única respuesta.
+  `r1bq1rk1/pp2bppp/2n1pn2/3p4/3P4/2NBPN2/PP3PPP/R1BQ1RK1 w - - 0 9`
+
+**Errores típicos:**
+
+- Gastar mucho tiempo entre dos jugadas iguales. (mala evaluación)
+- Seguir la intuición sin revisar la respuesta más fuerte. (cálculo incompleto; repasar: [Buscar la mejor respuesta del rival](#mejor-respuesta))
+
+**Ejercicios:**
+
+- Descartar la jugada que tiene un problema concreto y decir cuál. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Elegir una buena jugada cuando hay varias. (partida completa o posiciones de partidas)
+
+**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
+
+<a id="tiempo-reloj"></a>
+
+### Administrar el reloj
+
+**Objetivo:** Reserva el cálculo profundo para los momentos críticos.
+
+**Prerrequisitos:** [Decidir sin certeza](#decidir-incierto)
+
+**Pasos del método que entrena:** decidir
+
+**Términos nuevos:**
+
+- **reloj**: En las partidas con tiempo, cada bando tiene una cantidad fija para todas sus jugadas. Si se te acaba, pierdes.
+
+**Explicación:**
+
+1. El tiempo es un recurso, como el material. Gastarlo donde no hace falta te deja sin él cuando importa.
+2. Juega pronto si solo hay una jugada razonable, como una recaptura, o si varias valen lo mismo.
+3. Detente cuando una sola jugada mantiene la posición, cuando puedes entregar material o cuando la estructura va a cambiar para siempre.
+4. Una guía sencilla: guarda la mitad del tiempo para los momentos críticos y reparte la otra mitad entre las jugadas normales.
+
+**Ejemplos verificados:**
+
+- Hay amenaza de mate: aquí sí conviene detenerse.
+  `6k1/5ppp/8/8/8/8/r4PPP/1R4K1 b - - 0 1`
+
+**Errores típicos:**
+
+- Pensar diez minutos una recaptura obligada. (mala evaluación)
+- Jugar al instante cuando el rival acaba de crear una amenaza. (amenaza no vista; repasar: [El método: pensar antes de mover](#rutina))
+
+**Ejercicios:**
+
+- Decidir si la posición pide pensar mucho o poco, y por qué. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Repartir el tiempo que queda. (contenido propio)
+- Resolver los momentos que sí merecían tiempo. (partida completa o posiciones de partidas)
+
+**Criterio de dominio:** 6 de 8 casos nuevos al primer intento.
+
+<a id="transformar"></a>
+
+### Transformar ventajas
+
+**Objetivo:** Entrega una ventaja a cambio de otra más duradera.
+
+**Prerrequisitos:** [Decidir sin certeza](#decidir-incierto), [Qué intercambiar y qué conservar](#cambios-estrategicos)
+
+**Pasos del método que entrena:** evaluar, decidir
+
+**Términos nuevos:**
+
+- **transformar una ventaja**: Cambiar la ventaja que tienes por otra que dure más o sea más fácil de usar.
+
+**Explicación:**
+
+1. Las ventajas no se guardan: se usan. Un ataque que se frena puede convertirse en un peón de más o en un final ganado.
+2. A veces conviene devolver material. Si tienes una pieza de más y te atacan, entrega algo para quitar el ataque y quédate con lo suficiente.
+3. Antes de transformar, compara las dos posiciones: la de ahora y la que queda. Solo hazlo si la nueva es más fácil de ganar.
+4. Quien quiere conservarlo todo suele perderlo todo.
+
+**Ejemplos verificados:**
+
+- Las blancas intercambian torres. Pierden actividad, pero ganan un final de peones sencillo.
+  `3r4/4kpp1/7p/8/8/8/PP3PP1/3R2K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Aferrarse al material extra mientras el rival ataca. (mala evaluación)
+- Simplificar a un final que ya no se gana. (mala evaluación; repasar: [Convertir una ventaja](#convertir))
+
+**Ejercicios:**
+
+- Encontrar la jugada que transforma la ventaja y decir qué se entrega. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Decidir si un intercambio ayuda o ayuda al rival. (partida completa o posiciones de partidas)
+
+**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
+
+<a id="compensacion"></a>
+
+### Compensación e iniciativa
+
+**Objetivo:** Evalúa lo que se recibe a cambio del material.
+
+**Prerrequisitos:** [Transformar ventajas](#transformar), [Atacar al rey](#ataque-rey)
+
+**Pasos del método que entrena:** evaluar
+
+**Términos nuevos:**
+
+- **compensación**: Lo que recibes a cambio de tener menos material: ataque, actividad, espacio o debilidades del rival.
+- **iniciativa**: Llevar el mando: cada jugada tuya crea una amenaza y el rival solo contesta.
+
+**Explicación:**
+
+1. Tener menos material no siempre es estar peor. Pregunta qué recibes: rey rival expuesto, piezas más activas, espacio o peones débiles.
+2. La iniciativa se gasta. Si dejas de crear amenazas, el rival termina de ordenarse y el material cuenta de nuevo.
+3. Comprueba la compensación con una pregunta: si el rival tuviera dos jugadas tranquilas, ¿qué te quedaría?
+4. Si no puedes señalar nada concreto, no hay compensación: hay un peón menos.
+
+**Ejemplos verificados:**
+
+- Las negras tienen una torre menos y nada a cambio. No hay compensación.
+  `6k1/5ppp/8/8/8/8/5PPP/3R2K1 b - - 0 1`
+
+**Errores típicos:**
+
+- Llamar compensación a una esperanza. (mala evaluación)
+- Recuperar el material demasiado pronto y perder la iniciativa. (candidata omitida)
+
+**Ejercicios:**
+
+- Decidir si hay compensación y en qué consiste. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Mantener la iniciativa hasta cobrar. (base de Lichess)
+
+**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
+
+<a id="defensa-dificil"></a>
+
+### Defender posiciones difíciles
+
+**Objetivo:** Pone el mayor número de obstáculos cuando está peor.
+
+**Prerrequisitos:** [Compensación e iniciativa](#compensacion), [Prevenir antes de atacar](#prevenir)
+
+**Pasos del método que entrena:** candidatas, decidir
+
+**Términos nuevos:**
+
+- **recurso defensivo**: Jugada que salva o complica una posición difícil: un contragolpe, un jaque continuo, un bloqueo o un intercambio.
+
+**Explicación:**
+
+1. Estar peor no es estar perdido. El rival todavía tiene que encontrar cada jugada.
+2. Pregunta primero qué amenaza exactamente. Muchas veces solo hay una amenaza y una jugada la resuelve.
+3. Busca recursos defensivos en este orden: contragolpe con jaque, intercambiar a los atacantes, jaque continuo, bloqueo.
+4. Si vas a perder algo, elige qué. Entregar un peón a tiempo puede salvar la partida.
+
+**Ejemplos verificados:**
+
+- La amenaza es una sola: mate en la última fila. Resuelta, la posición es pareja.
+  `6k1/5ppp/8/8/8/8/r4PPP/1R4K1 b - - 0 1`
+
+**Errores típicos:**
+
+- Rendirse por dentro y jugar rápido. (mala evaluación)
+- Defender todo a la vez y no resolver la amenaza principal. (amenaza no vista)
+
+**Ejercicios:**
+
+- Encontrar la única jugada que salva y decir qué recurso usa. (base de Lichess; con «¿Por qué jugaste eso?»)
+- Sostener la defensa durante varias jugadas. (base de Lichess)
+
+**Criterio de dominio:** 5 de 8 posiciones nuevas al primer intento.
+
+<a id="calculo-maestro"></a>
+
+### Cálculo de nivel maestro
+
+**Objetivo:** Resuelve líneas largas con ramas sin mover las piezas.
+
+**Prerrequisitos:** [Calcular líneas largas](#calculo-largo), [Defender posiciones difíciles](#defensa-dificil)
+
+**Pasos del método que entrena:** calcular, decidir
+
+**Términos nuevos:**
+
+- **segunda revisión**: Recorrer otra vez la línea elegida buscando la respuesta que se pasó por alto, antes de mover.
+
+**Explicación:**
+
+1. Son los ejercicios más difíciles del curso. Es normal necesitar diez o quince minutos en uno.
+2. Trabaja por capas: candidatas, línea principal de cada una, respuestas que la rompen y comparación.
+3. Haz siempre una segunda revisión. Muchos errores de jugadores fuertes no son de profundidad: son de una respuesta omitida en la jugada dos.
+4. Pocos y completos valen más que muchos a medias.
+
+**Ejemplos verificados:**
+
+- Caballo con jaque doble, dama entregada y caballo otra vez. La línea entera cabe en la mente si guardas cada posición.
+  `r4rk1/5Npp/8/8/8/1Q6/6PP/7K w - - 0 1`
+
+**Errores típicos:**
+
+- Mover en cuanto la primera jugada se ve fuerte. (cálculo incompleto; repasar: [Calcular líneas largas](#calculo-largo))
+- No regresar a las otras candidatas cuando la favorita falla. (candidata omitida; repasar: [Buscar candidatas con método](#candidatas-amplias))
+
+**Ejercicios:**
+
+- Resolver la línea completa contra las mejores respuestas. (base de Lichess)
+- Encontrar la primera jugada y la respuesta más dura del rival. (base de Lichess; con «¿Por qué jugaste eso?»)
+
+**Criterio de dominio:** 5 de 8 posiciones nuevas al primer intento.
+
+<a id="repertorio-propio"></a>
+
+### Repertorio y preparación propia
+
+**Objetivo:** Construye un repertorio conectado con estructuras que entiende.
+
+**Prerrequisitos:** [Un primer repertorio](#primer-repertorio), [Planes por estructura](#estructuras-tipicas), [Encontrar sus errores repetidos](#patrones-error)
+
+**Pasos del método que entrena:** revisar
+
+**Términos nuevos:**
+
+- **preparación**: Trabajo que haces antes de la partida: qué vas a jugar, qué suele responder el rival y qué plan sigue.
+
+**Explicación:**
+
+1. Un repertorio no es una lista de jugadas. Es una lista de posiciones que sabes jugar.
+2. Para cada apertura escribe tres cosas: la línea principal, la estructura que resulta y el plan de los dos bandos.
+3. Amplía donde pierdes, no donde te diviertes. Tus partidas dicen qué respuesta te falta.
+4. Repasa con posiciones, no leyendo. Si no recuerdas una jugada, reconstruye la idea.
+
+**Ejemplos verificados:**
+
+- A esta estructura se llega desde el gambito de dama y desde la Caro-Kann. Estudiarla una vez sirve para las dos.
+  `6k1/pp3ppp/2p5/3p4/3P4/4P3/PP3PPP/6K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Estudiar veinte jugadas de una línea que casi nadie juega. (mala evaluación)
+- Cambiar de apertura después de cada derrota. (concepto faltante; repasar: [Encontrar sus errores repetidos](#patrones-error))
+
+**Ejercicios:**
+
+- Al terminar una línea, elegir el plan que sigue. (contenido propio)
+- Elegir qué parte del repertorio ampliar según los resultados. (contenido propio)
+- Jugar las líneas completas y responder a las sorpresas, y decir para qué sirve cada jugada. (contenido propio; con «¿Por qué jugaste eso?»)
+
+**Criterio de dominio:** 7 de 9 al primer intento.
+
+<a id="plan-entrenamiento"></a>
+
+### Diseñar su propio entrenamiento
+
+**Objetivo:** Mantiene un ciclo de juego, análisis y corrección con metas medibles.
+
+**Prerrequisitos:** [Encontrar sus errores repetidos](#patrones-error), [Administrar el reloj](#tiempo-reloj), [Repertorio y preparación propia](#repertorio-propio), [Cálculo de nivel maestro](#calculo-maestro)
+
+**Pasos del método que entrena:** revisar
+
+**Términos nuevos:**
+
+- **ciclo de entrenamiento**: Jugar, analizar, elegir un error, practicarlo y volver a jugar para ver si cambió.
+
+**Explicación:**
+
+1. El curso termina, pero el entrenamiento no. Desde aquí lo diriges tú con un ciclo de entrenamiento: jugar, analizar, practicar y comprobar.
+2. Una meta sirve si se puede medir: cuánto, de qué y para cuándo. «Mejorar en finales» no se puede comprobar.
+3. Si cumples la meta, pasa al siguiente error. Si te quedas cerca, sigue. Si estás lejos, baja la dificultad: el material no era para tu nivel.
+4. Practica mezclado y espaciado. Cuesta más y se recuerda mejor que repetir lo mismo muchas veces en un día.
+5. Llegar a nivel de maestro toma años de juego y análisis contra rivales fuertes. Este curso te da el método; las partidas ponen lo demás.
+
+**Ejemplos verificados:**
+
+- Meta medible: dar este mate en una jugada, diez veces de diez, en menos de un minuto.
+  `6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1`
+
+**Errores típicos:**
+
+- Practicar solo lo que ya sale bien. (mala evaluación)
+- Jugar muchas partidas rápidas sin analizar ninguna. (concepto faltante; repasar: [Analizar primero sin computadora](#analizar-solo))
+
+**Ejercicios:**
+
+- Reconocer una meta medible y decir por qué lo es. (contenido propio; con «¿Por qué jugaste eso?»)
+- Decidir el siguiente paso según el resultado de la práctica. (contenido propio)
+- Resolver posiciones mezcladas de todo el curso. (partida completa o posiciones de partidas)
+
+**Criterio de dominio:** 7 de 9 al primer intento, con posiciones mezcladas de las etapas anteriores.

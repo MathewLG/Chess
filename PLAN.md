@@ -1,6 +1,6 @@
 # Plan y arquitectura
 
-Estado: **fase 3 terminada, en espera de revisión.** Las tres primeras etapas y el resto de la V1 están completos. Falta probarla en un iPhone real. Cómo abrir la app: [README.md](README.md).
+Estado: **las once etapas están construidas, en espera de revisión.** Falta probarla en un iPhone real. Cómo abrir la app: [README.md](README.md).
 
 ## Qué se construye
 
@@ -13,6 +13,7 @@ Un curso dirigido de ajedrez en forma de app web personal. Enseña un concepto a
 | 1 | Plan, licencias y grafo del currículo | Tu aprobación |
 | 2 | Una habilidad completa: **Capturar lo que está colgado** | Que la pruebes en tu iPhone y en escritorio |
 | 3 | Etapas 1 a 3, diagnóstico inicial, partidas y revisión, mapa, sesión diaria, PWA | Tu revisión |
+| 3 bis | Etapas 4 a 11 y entrenamiento después del curso | Tu revisión |
 | 4 | Pruebas completas, recorrido en navegador y revisión de accesibilidad | Tu confirmación para desplegar |
 
 Se eligió esa habilidad para la fase 2 porque obliga a probar todo: posiciones reales, capturas engañosas, «¿Por qué jugaste eso?», un error que lleva a otra habilidad y repaso.
@@ -52,7 +53,7 @@ El método es observar, evaluar, candidatas, calcular, decidir y revisar. En la 
 2. **Perfil por paso.** Cada paso se califica por separado. Se puede acertar la jugada y fallar el razonamiento, y la app lo dice.
 3. **Ayuda que se retira.** Al principio guía cada paso. Conforme aumenta el dominio, solo pregunta por los pasos débiles.
 
-Límite honesto: en V1 esto entrena evaluación básica (rey, piezas colgadas, material) y cálculo corto. La evaluación con cinco factores, los planes y las decisiones con incertidumbre están en el mapa, en las etapas 5 a 11, y aún no tienen contenido.
+Límite honesto: el curso enseña el método completo y lo practica con posiciones de todos los niveles. No sustituye los años de partidas serias, contra rivales fuertes, que hacen falta para jugar como maestro.
 
 ### Cómo se clasifica un error
 

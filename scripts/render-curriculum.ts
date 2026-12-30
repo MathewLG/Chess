@@ -1,12 +1,12 @@
 import { writeFileSync } from 'node:fs';
 import { curriculum, etapas } from '../src/curriculum/index.ts';
-import type { DetailedSkill, Exercise, MapSkill, Skill } from '../src/curriculum/types.ts';
+import type { DetailedSkill, Exercise, Skill } from '../src/curriculum/types.ts';
 
 const byId = new Map(curriculum.map((s) => [s.id, s]));
 const link = (id: string) => `[${byId.get(id)!.titulo}](#${id})`;
 const nodeId = (id: string) => id.replaceAll('-', '_');
 const inStage = (etapa: number) => curriculum.filter((s) => s.etapa === etapa);
-const FUENTES = { generador: 'posiciones generadas', lichess: 'base de Lichess', propio: 'contenido propio', 'mini-partida': 'mini-partida', partida: 'partida completa' };
+const FUENTES = { generador: 'posiciones generadas', lichess: 'base de Lichess', propio: 'contenido propio', 'mini-partida': 'mini-partida', partida: 'partida completa o posiciones de partidas' };
 const ERRORES = {
   regla: 'regla', 'amenaza-no-vista': 'amenaza no vista', 'candidata-omitida': 'candidata omitida',
   'calculo-incompleto': 'cálculo incompleto', 'mala-evaluacion': 'mala evaluación', 'concepto-faltante': 'concepto faltante',
@@ -53,9 +53,6 @@ ${s.ejercicios.map((e) => `- ${e.texto} (${FUENTES[e.fuente]}${e.porque ? '; con
 **Criterio de dominio:** ${s.dominio}
 `;
 
-const mapRow = (s: MapSkill) =>
-  `| <a id="${s.id}"></a>${s.titulo} | ${s.objetivo} | ${prereqs(s)} | ${s.piensa?.join(', ') ?? ''} |`;
-
 const STEPS = ['observar', 'evaluar', 'candidatas', 'calcular', 'decidir', 'revisar'] as const;
 const detailed = curriculum.filter((s): s is DetailedSkill => s.nivel === 'detalle');
 const countOf = (etapa: number, ...fuentes: Exercise['fuente'][]) =>
@@ -66,7 +63,7 @@ const doc = `<!-- Archivo generado con "npm run curriculum:render". No editar a 
 
 # Currículo
 
-${curriculum.length} habilidades en ${stages.length} etapas. Las etapas 1 a 3 están detalladas; las demás son un mapa sin contenido.
+${curriculum.length} habilidades en ${stages.length} etapas. Todas tienen lección, práctica, examen y repaso.
 
 El currículo describe habilidades observables. No equivale a un título ni a un Elo.
 
@@ -114,9 +111,7 @@ ${stages.map(({ n, title, skills }) => `## Etapa ${n}. ${title}
 
 ${diagram(skills)}
 
-${skills[0]!.nivel === 'detalle'
-    ? skills.map((s) => detail(s as DetailedSkill)).join('\n')
-    : `| Habilidad | Objetivo | Prerrequisitos | Pasos del método |\n| --- | --- | --- | --- |\n${skills.map((s) => mapRow(s as MapSkill)).join('\n')}\n`}`).join('\n')}`;
+${skills.map((s) => detail(s as DetailedSkill)).join('\n')}`).join('\n')}`;
 
 writeFileSync(new URL('../CURRICULUM.md', import.meta.url), doc);
 console.log(`CURRICULUM.md: ${curriculum.length} habilidades`);

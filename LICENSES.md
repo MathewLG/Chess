@@ -28,6 +28,7 @@ En la práctica:
 | idb | 8.0.4 | ISC | Sí | Conservar el aviso |
 | Atkinson Hyperlegible Next, del Braille Institute | 6.0.0 (paquete de Fontsource) | OFL-1.1 | Sí, se distribuye junto a la app | Conservar la licencia; no venderla por separado |
 | Ejercicios de Lichess | exportación mensual | CC0 | Sí | Ninguna; se dará crédito |
+| Posiciones de partidas de torneo difundidas por Lichess | abril a noviembre de 2026 | CC BY-SA 4.0 | Sí, en un solo sentido: lo tomado de ahí puede distribuirse bajo GPLv3 | Atribución, enlace a la licencia y decir que hubo cambios |
 
 ## Solo desarrollo
 
@@ -56,6 +57,19 @@ Solo si activas la interpretación de texto libre. `@anthropic-ai/sdk` 1.25.0 (A
 - Todas las jugadas de la solución son únicas, salvo en mates en una, donde puede haber varios.
 - `Rating` mide la dificultad del ejercicio. La app no lo mostrará como tu Elo.
 - El nombre y el logo de Lichess no se usan como marca.
+
+## Partidas de torneo difundidas por Lichess
+
+- Licencia: CC BY-SA 4.0. Creative Commons declara la GPLv3 compatible con ella, en un solo sentido.
+- Archivos: `lichess_db_broadcast_2026-04` a `2026-11`, en `database.lichess.org/#broadcasts`.
+- De cada partida se toma una posición, a veces con las cuatro jugadas anteriores. El análisis se rehace con Stockfish y las preguntas son propias.
+- Cada posición guarda jugadores, torneo y dirección de la partida. La app los muestra al resolver y **Acerca de** da crédito a la fuente.
+- En los ejercicios sobre errores no se guardan los nombres de los jugadores: solo el torneo y la dirección.
+- El texto de la licencia viaja con la app en `licencias/cc-by-sa-4.0.txt`.
+
+## Tablas de finales
+
+Los resultados exactos de los finales salen de un programa propio (`scripts/tablas/tablas.cpp`). No se usan ni se distribuyen tablas de terceros.
 
 ## Piezas descartadas
 

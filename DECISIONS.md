@@ -103,3 +103,20 @@ Decisiones menores tomadas durante la construcción. Las que necesitan tu aproba
 74. **Al resolver una amenaza se pregunta cuál era.** Las opciones falsas son piezas que el rival no podía ganar en esa posición.
 75. **Se retiran las posiciones en que las dos versiones de Stockfish no coinciden.** Fueron 52 de 1,226. Quedan suficientes para al menos tres exámenes distintos por habilidad.
 76. **Una prueba recorre las pantallas** en claro y oscuro, de 320 a 1280 px y con la letra al doble. Mide desbordes, botones de menos de 44 px, contraste y texto tapado.
+
+## Etapas 4 a 11
+
+77. **Se construyeron las once etapas.** Pediste terminar el curso completo; esto reemplaza la indicación inicial de dejar de la 4 a la 11 como mapa.
+78. **Dos fuentes de posiciones.** Táctica, cálculo, ataque y defensa salen de los ejercicios de Lichess. Estrategia, planes y análisis salen de partidas de torneo, donde las decisiones tranquilas sí existen. Para enseñar buenas jugadas se exigen 2400 puntos o más a los dos jugadores.
+79. **Cada tema se comprueba con reglas, no con etiquetas.** Una clavada, un puesto avanzado o una ruptura se calculan sobre el tablero. Si la etiqueta de Lichess no coincide, la posición se descarta.
+80. **Los finales se resuelven con tablas exactas propias,** hasta cinco piezas. Ahí no hay opinión del motor: se sabe si se gana, se empata o se pierde.
+81. **La regla del cuadrado se practica solo donde es exacta.** Falla en pocos casos, por ejemplo cuando el rey del peón ayuda; esas posiciones se quitaron.
+82. **Evaluar usa cinco factores que se pueden contar:** rey, material, actividad, peones y espacio. Se eligen posiciones donde uno solo pesa y coincide con Stockfish. Es una simplificación para aprender a mirar, y así se presenta.
+83. **Varias jugadas buenas se aceptan.** En posiciones tranquilas rara vez hay una sola respuesta. Se acepta toda jugada que pierda menos de 5 puntos de probabilidad de ganar.
+84. **Se muestra de qué partida sale cada posición.** Si el ejercicio trata de un error, no se dice quién lo cometió.
+85. **Repertorio corto:** 9 líneas con blancas y 10 con negras, de 4 a 7 jugadas propias. Se eligió por estructuras fáciles de entender. Todas las jugadas propias están entre las buenas de Stockfish.
+86. **Las sorpresas del repertorio** son errores posibles del rival en esas mismas líneas, hallados con Stockfish. Se practica responder con ideas, no de memoria.
+87. **Entrenamiento después del curso.** Al aprobar todo, cada sesión mezcla posiciones sin anunciar el tema, refuerza la habilidad que peor recuerdas y pide partidas.
+88. **El diagnóstico llega hasta los finales.** Se agregaron mates, táctica, cálculo y finales. Apertura, estrategia y lo demás se cursa siempre: ahí un par de aciertos no demuestra que se domine.
+89. **Los exámenes más difíciles piden menos aciertos** (5 de 8 en cálculo largo, defensa y partidas modelo). Fallar parte es lo esperado en ese nivel.
+90. **La app no dice que terminar el curso te haga maestro.** La última lección lo explica: el método está; faltan años de partidas serias.
