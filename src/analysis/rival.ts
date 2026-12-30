@@ -1,3 +1,6 @@
+import type { Chess } from 'chessops/chess';
+import { cambio } from '../rules/cambios.ts';
+import { isLegal, legalMoves, matesInOne, play } from '../rules/position.ts';
 import type { EngineLine } from './engine.ts';
 import { winChance } from './score.ts';
 
@@ -28,4 +31,15 @@ export function chooseMove(lines: EngineLine[], nivel: number, random: () => num
     if (left <= 0) return lines[i]!.move;
   }
   return lines[0]!.move;
+}
+
+/** Jugadas con las que se intenta el mate del pastor, vistas desde las blancas. */
+const PASTOR = ['e2e4', 'f1c4', 'd1h5'];
+/** Siguiente paso del mate del pastor. `undefined` si ya no se puede sin regalar algo. */
+export function siguientePastor(pos: Chess): string | undefined {
+  const side = (u: string) => (pos.turn === 'white' ? u : `${u[0]}${9 - Number(u[1])}${u[2]}${9 - Number(u[3])}`);
+  const mate = matesInOne(pos)[0];
+  if (mate) return mate;
+  if (pos.isCheck() || pos.fullmoves > 6) return undefined;
+  return PASTOR.map(side).find((u) => isLegal(pos, u) && cambio(play(pos, u), u.slice(2, 4)) === 0 && legalMoves(play(pos, u)).length > 0);
 }

@@ -55,6 +55,7 @@ export function estadoDe(start: string, meta: Meta, moves: string[]): EstadoMeta
     if (lastBy === rival && lead(pos) >= 3) return gana('Llevas 3 puntos de ventaja.');
     if (lastBy === mine && lead(pos) <= -3) return pierde('El rival lleva 3 puntos de ventaja.');
   }
+  if (meta.conserva && material(pos, mine) < material(positions[0]!, mine)) return pierde('El rival capturó una de tus piezas.');
   if (final !== 'sigue') {
     if (meta.gana === 'terminar') return gana('La partida terminó en empate.');
     return nadie(final === 'ahogado' ? (meta.gana === 'corona' ? 'Nadie puede avanzar. Termina sin ganador.' : 'El rey se quedó sin jugadas y sin jaque: empate.') : 'La partida terminó en empate.');

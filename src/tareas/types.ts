@@ -16,6 +16,8 @@ export interface Vista {
   ultima?: string | undefined;
   /** No resalta al rey en jaque: es justo lo que se pregunta. */
   ocultaJaque?: boolean;
+  /** Después de `previa` le toca otra vez al mismo bando: para preguntar qué haría si pudiera. */
+  pasa?: boolean;
 }
 
 /** La respuesta es siempre una lista de textos: casillas, jugadas o el id de una opción. */
@@ -45,6 +47,10 @@ export interface Meta {
   maximo?: number;
   gana: 'mate' | 'corona' | 'captura-peones' | 'ventaja-3' | 'terminar' | 'sin-mate';
   nivel: number;
+  /** Se pierde si el rival captura una pieza. */
+  conserva?: true;
+  /** El rival intenta primero esta apertura, mientras sea legal y segura. */
+  apertura?: 'pastor';
 }
 
 /** Resultado de una respuesta. El texto no revela la solución: puede verse antes de otro intento. */
@@ -88,9 +94,16 @@ export interface Tarea {
   pista?: string;
   /** Había una opción que parecía buena y no lo era. */
   engano?: boolean;
-  razon?: Razon;
+  razon?: Razon | ((r: Respuesta) => Razon | undefined);
+  /** Antes de decidir, se anotan al menos dos jugadas candidatas. */
+  candidatas?: true;
+  /** Explica qué parte del razonamiento falló, con todo lo que se anotó en el primer intento. */
+  diagnostica?: (r: Respuesta, notas: Notas) => Diagnostico | undefined;
   prevision?: (r: Respuesta) => Prevision | undefined;
 }
+
+export interface Notas { candidatas: string[]; respuesta?: string | undefined }
+export interface Diagnostico { clase: ErrorClass | 'sin-clasificar'; titulo: string; texto: string; repasar?: string }
 
 export type Azar = () => number;
 /** Crea el identificador de una tarea nueva. Devuelve `undefined` si esta vez no salió ninguna. */
