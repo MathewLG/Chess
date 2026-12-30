@@ -1,5 +1,8 @@
 import { Message } from './block.tsx';
 
+/** Lleva a la versión exacta que se está usando. */
+const CODIGO = `https://github.com/MathewLG/Chess${import.meta.env.VITE_COMMIT ? `/tree/${import.meta.env.VITE_COMMIT}` : ''}`;
+
 const PARTS: { nombre: string; uso: string; licencia: string; archivo?: string; fuente: string }[] = [
   { nombre: 'Stockfish.js 19.0.2', uso: 'Analiza posiciones y responde en el tablero libre. Binario sin modificar.', licencia: 'GPL-3.0', archivo: 'stockfish', fuente: 'https://github.com/nmrugg/stockfish.js/tree/v19.0.2' },
   { nombre: 'chessops', uso: 'Reglas del ajedrez.', licencia: 'GPL-3.0-or-later', archivo: 'chessops', fuente: 'https://github.com/niklasf/chessops' },
@@ -19,7 +22,7 @@ export function About() {
       <p>Maestro es software libre bajo la licencia GPL, versión 3 o posterior, sin garantía. Puedes usarlo, estudiarlo, modificarlo y compartirlo.</p>
       <p class="enlaces">
         <a href="/licencias/maestro-gpl-3.0.txt">Leer la licencia</a>
-        <a href="https://github.com/MathewLG/Chess">Código fuente</a>
+        <a href={CODIGO}>Código fuente</a>
       </p>
       <h2>Con qué está hecho</h2>
       <dl class="definiciones">

@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -29,7 +30,13 @@ function offline(): Plugin {
   };
 }
 
+/** La versión exacta del código, para enlazarla como pide la GPL. */
+function commit(): string {
+  try { return execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return ''; }
+}
+
 export default defineConfig({
+  define: { 'import.meta.env.VITE_COMMIT': JSON.stringify(commit()) },
   oxc: { jsx: { runtime: 'automatic', importSource: 'preact' } },
   build: { target: 'es2022' },
   plugins: [offline()],
