@@ -267,6 +267,20 @@ scenarios.terminado = async (open) => {
   return user;
 };
 
+/** Con muchas etapas aprobadas, el mapa lleva a donde vas. */
+scenarios.mapa = async (open) => {
+  const user = await open({ ...devices['iPhone 15'], colorScheme: 'light' }, 'tocar', CourseUser);
+  user.notation = true;
+  await user.seed({ ...approvedState(curriculum.filter((s) => s.etapa < 6).map((s) => s.id)), partidas: [] });
+  await user.goTo('mapa');
+  await user.shot('arriba');
+  await user.press('Ir a donde vas: etapa 6');
+  const box = await user.page.locator('#etapa-6').boundingBox();
+  assert.ok(box && box.y >= 0 && box.y < 300, `la etapa 6 quedó en ${box?.y}`);
+  await user.shot('etapa');
+  return user;
+};
+
 /** Partida completa con revisión: se guarda, se retoma, termina y manda a practicar. */
 scenarios.partida = async (open) => {
   const user = await open({ ...devices['iPhone 15'], colorScheme: 'light' }, 'tocar', CourseUser);

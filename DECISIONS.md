@@ -125,3 +125,4 @@ Decisiones menores tomadas durante la construcción. Las que necesitan tu aproba
 93. **Solo se usan errores que el tablero permite clasificar.** Si no está claro qué falló, la partida no sirve para enseñar a reconocer errores.
 94. **Defensa difícil sale de ejercicios que terminan en igualdad,** con 50 votos netos como mínimo en lugar de 85: son poco populares, y el motor comprueba cada uno.
 95. **Las explicaciones escritas se releyeron una por una contra su tablero** (211 en total). Se corrigieron las que decían algo que el tablero no mostraba.
+96. **El mapa tiene un atajo a la etapa en curso.** Con 90 habilidades, buscarla bajando era lento.

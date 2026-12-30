@@ -18,12 +18,19 @@ export function CourseMap() {
     return NAME[status];
   };
   const stages = Object.entries(etapas).map(([n, name]) => ({ n: Number(n), name, skills: curriculum.filter((s) => s.etapa === Number(n)) }));
+  const current = stages.find((e) => e.skills.some((s) => ['En progreso', 'Disponible'].includes(label(s))));
+  const jump = () => {
+    const heading = document.getElementById(`etapa-${current!.n}`)!;
+    heading.scrollIntoView();
+    heading.focus({ preventScroll: true });
+  };
   return (
     <Message titulo="Mapa del curso">
       <p>Cada habilidad se abre al aprobar las que necesita. Dominada significa que también pasaste dos repasos en días distintos.</p>
+      {current && current.n > 1 && <button type="button" class="enlace" onClick={jump}>Ir a donde vas: etapa {current.n}</button>}
       {stages.map((e) => (
         <section key={e.n} aria-labelledby={`etapa-${e.n}`}>
-          <h2 id={`etapa-${e.n}`}>Etapa {e.n}. {e.name}</h2>
+          <h2 id={`etapa-${e.n}`} tabIndex={-1}>Etapa {e.n}. {e.name}</h2>
           <ul class="mapa">
             {e.skills.map((s) => {
               const text = label(s);

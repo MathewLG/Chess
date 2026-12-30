@@ -49,6 +49,7 @@ p { max-width: 62ch; }
 p:empty { display: none; }
 :focus-visible { outline: 3px solid var(--accion); outline-offset: 2px; border-radius: 2px; }
 h1:focus-visible { outline: none; text-decoration: underline 2px; text-underline-offset: 0.2em; }
+h2 { scroll-margin-top: 1rem; }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Lo que se toca */
