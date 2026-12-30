@@ -5,10 +5,11 @@ import { parseSquare, parseUci } from 'chessops/util';
 import { play, toSpanishSan } from './position.ts';
 
 /**
- * Cómo se nombran jugadas y casillas. `palabras` no usa letras ni números del tablero:
- * es lo que ve quien todavía no llega a las lecciones que los enseñan.
+ * Cómo se nombran jugadas y casillas. `palabras` no usa letras ni números del tablero: es lo que ve
+ * quien todavía no llega a la lección que los enseña. `casillas` ya los usa, pero dice las jugadas
+ * con palabras. `es` y `en` son la notación escrita.
  */
-export type Notation = 'palabras' | 'es' | 'en';
+export type Notation = 'palabras' | 'casillas' | 'es' | 'en';
 
 const NAME: Record<Role, string> = { pawn: 'peón', knight: 'caballo', bishop: 'alfil', rook: 'torre', queen: 'dama', king: 'rey' };
 const isFeminine = (role: Role) => role === 'rook' || role === 'queen';
@@ -65,16 +66,18 @@ export const list = (items: string[]) => (items.length < 2 ? items.join('') : `$
 
 /** La jugada, suelta: «Axg4» o «Alfil captura caballo». */
 export function san(pos: Chess, uci: string, notation: Notation): string {
-  if (notation === 'palabras') return inWords(pos, uci);
+  if (notation === 'palabras' || notation === 'casillas') return inWords(pos, uci, notation);
   const english = makeSan(pos, parseUci(uci)!);
   return notation === 'es' ? toSpanishSan(english) : english;
 }
 
 /** La jugada dentro de una oración. */
 export const quoted = (pos: Chess, uci: string, notation: Notation) =>
-  notation === 'palabras' ? `«${san(pos, uci, notation)}»` : san(pos, uci, notation);
+  notation === 'palabras' || notation === 'casillas' ? `«${san(pos, uci, notation)}»` : san(pos, uci, notation);
 
-function inWords(pos: Chess, uci: string): string {
+function inWords(pos: Chess, uci: string, notation: 'palabras' | 'casillas'): string {
+  const [from, to] = [uci.slice(0, 2), uci.slice(2, 4)];
+  const squares = notation === 'casillas';
   const { role } = pieceOn(pos, uci.slice(0, 2));
   const target = pos.board.get(parseSquare(uci.slice(2, 4))!);
   const after = play(pos, uci);
@@ -82,8 +85,9 @@ function inWords(pos: Chess, uci: string): string {
   const castles = role === 'king' && (target?.color === pos.turn || Math.abs(uci.charCodeAt(0) - uci.charCodeAt(2)) === 2);
   const enPassant = role === 'pawn' && !target && uci[0] !== uci[2];
   const base = castles ? 'Enroque'
-    : target ? `${capitalize(NAME[role])} captura ${NAME[target.role]}`
-    : enPassant ? 'Peón captura peón al paso'
-    : `Mueve ${pieceAt(pos, uci.slice(0, 2), 'palabras')}`;
+    : target ? `${capitalize(NAME[role])}${squares ? ` de ${from}` : ''} captura ${NAME[target.role]}${squares ? ` en ${to}` : ''}`
+    : enPassant ? `Peón${squares ? ` de ${from}` : ''} captura peón al paso`
+    : squares ? `${capitalize(NAME[role])} de ${from} a ${to}`
+    : `Mueve ${pieceAt(pos, from, 'palabras')}`;
   return base + (promoted ? ` y corona ${NAME[promoted]}` : '') + (after.isCheckmate() ? ', jaque mate' : after.isCheck() ? ', jaque' : '');
 }

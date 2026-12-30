@@ -1,27 +1,47 @@
 import { emptyProgress } from '../mastery/mastery.ts';
 import type { Progress } from '../mastery/types.ts';
-import type { Notation } from '../rules/names.ts';
 
 export type Theme = 'sistema' | 'claro' | 'oscuro';
 
+/** `curso`: se usa solo lo que ya se enseñó. `es` y `en` muestran notación aunque falte la lección. */
+export type NotationSetting = 'curso' | 'es' | 'en';
+
+export interface Session {
+  dia: string;
+  /** Minutos estimados de lo que ya se hizo ese día. */
+  minutos: number;
+  hechas: string[];
+}
+
+export interface OpenGame {
+  nivel: number;
+  bando: 'white' | 'black';
+  jugadas: string[];
+}
+export interface SavedGame extends OpenGame {
+  dia: string;
+  resultado: 'ganada' | 'perdida' | 'tablas';
+}
+
 export interface AppState {
-  version: 1;
+  version: 2;
   habilidades: Record<string, Progress>;
   /** Posiciones ya mostradas. No vuelven a contar para aprobar. */
   vistas: string[];
-  ajustes: { notacion: Notation; tema: Theme };
-  /** Solo para probar el repaso sin esperar: días que se suman al reloj. */
-  diasAdelantados: number;
+  ajustes: { notacion: NotationSetting; tema: Theme };
+  /** Partidas completas terminadas, de la más antigua a la más reciente. */
+  partidas?: SavedGame[];
+  partidaAbierta?: OpenGame;
+  sesion?: Session;
 }
 
 export const FORMAT = 'maestro-progreso';
 
 export const initialState = (): AppState => ({
-  version: 1,
+  version: 2,
   habilidades: {},
   vistas: [],
-  ajustes: { notacion: 'palabras', tema: 'sistema' },
-  diasAdelantados: 0,
+  ajustes: { notacion: 'curso', tema: 'sistema' },
 });
 
 export const progressOf = (state: AppState, skill: string): Progress => state.habilidades[skill] ?? emptyProgress();
@@ -29,7 +49,8 @@ export const progressOf = (state: AppState, skill: string): Progress => state.ha
 export const exportState = (state: AppState, now: Date): string =>
   JSON.stringify({ formato: FORMAT, exportado: now.toISOString(), estado: state }, null, 2);
 
-const STEPS = ['intento', 'concepto', 'ejemplo', 'contraste', 'guiada', 'propia', 'examen'];
+/** Nombres de los pasos en la versión 1. Los primeros cinco eran las pantallas de la única lección. */
+const OLD_STEPS = ['intento', 'concepto', 'ejemplo', 'contraste', 'guiada'];
 const BLOCKS = ['propia', 'examen', 'repaso'];
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -46,20 +67,38 @@ const isCard = (v: unknown) =>
   && (v.last_review === undefined || isDate(v.last_review));
 const isProgress = (v: unknown) =>
   isObject(v)
-  && (v.paso === undefined || STEPS.includes(v.paso as string))
+  && (v.paso === undefined || (Number.isInteger(v.paso) && (v.paso as number) >= 0) || v.paso === 'propia' || v.paso === 'examen')
   && (v.bloque === undefined || isBlock(v.bloque))
   && (v.ultimo === undefined || isBlock(v.ultimo))
   && (v.aprobadaEl === undefined || (isDay(v.aprobadaEl) && isCard(v.tarjeta)))
   && (v.tarjeta === undefined || isCard(v.tarjeta))
   && Array.isArray(v.repasos) && v.repasos.every((r) => isObject(r) && isDay(r.dia) && typeof r.bien === 'boolean');
 
+const isGame = (v: unknown): v is Record<string, unknown> =>
+  isObject(v) && Number.isInteger(v.nivel) && (v.bando === 'white' || v.bando === 'black') && isStrings(v.jugadas);
+
 /** Comprueba la forma completa: un archivo dañado no debe dejar la app inservible. */
 export function isState(v: unknown): v is AppState {
-  return isObject(v) && v.version === 1
+  return isObject(v) && v.version === 2
     && isObject(v.habilidades) && Object.values(v.habilidades).every(isProgress)
     && isStrings(v.vistas)
-    && isObject(v.ajustes) && ['palabras', 'es', 'en'].includes(v.ajustes.notacion as string) && ['sistema', 'claro', 'oscuro'].includes(v.ajustes.tema as string)
-    && Number.isInteger(v.diasAdelantados) && (v.diasAdelantados as number) >= 0;
+    && isObject(v.ajustes) && ['curso', 'es', 'en'].includes(v.ajustes.notacion as string) && ['sistema', 'claro', 'oscuro'].includes(v.ajustes.tema as string)
+    && (v.partidas === undefined || (Array.isArray(v.partidas) && v.partidas.every((g) => isGame(g) && isDay(g.dia) && ['ganada', 'perdida', 'tablas'].includes(g.resultado as string))))
+    && (v.partidaAbierta === undefined || isGame(v.partidaAbierta))
+    && (v.sesion === undefined || (isObject(v.sesion) && isDay(v.sesion.dia) && Number.isFinite(v.sesion.minutos) && isStrings(v.sesion.hechas)));
+}
+
+/** Convierte un estado de versiones anteriores. Lo que no reconoce lo devuelve igual, para que `isState` lo rechace. */
+export function upgrade(v: unknown): unknown {
+  if (!isObject(v) || v.version !== 1 || !isObject(v.habilidades) || !isObject(v.ajustes)) return v;
+  const skills = Object.entries(v.habilidades).map(([id, p]) => {
+    if (!isObject(p) || typeof p.paso !== 'string') return [id, p];
+    const screen = OLD_STEPS.indexOf(p.paso);
+    return [id, screen < 0 ? p : { ...p, paso: screen }];
+  });
+  const notacion = v.ajustes.notacion === 'palabras' ? 'curso' : v.ajustes.notacion;
+  const { diasAdelantados: _clock, ...rest } = v;
+  return { ...rest, version: 2, habilidades: Object.fromEntries(skills), ajustes: { ...v.ajustes, notacion } };
 }
 
 /** Lee un archivo exportado. Lanza un error con un mensaje que se puede mostrar. */
@@ -71,9 +110,10 @@ export function importState(text: string): AppState {
     throw new Error('El archivo no es JSON o está incompleto.');
   }
   if (!isObject(data) || data.formato !== FORMAT) throw new Error('El archivo no es una copia de Maestro.');
-  if (isObject(data.estado) && typeof data.estado.version === 'number' && data.estado.version > 1) {
+  if (isObject(data.estado) && typeof data.estado.version === 'number' && data.estado.version > 2) {
     throw new Error('La copia viene de una versión más nueva de Maestro.');
   }
-  if (!isState(data.estado)) throw new Error('La copia está dañada: le faltan datos o tienen un formato inesperado.');
-  return data.estado;
+  const estado = upgrade(data.estado);
+  if (!isState(estado)) throw new Error('La copia está dañada: le faltan datos o tienen un formato inesperado.');
+  return estado;
 }

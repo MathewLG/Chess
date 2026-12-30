@@ -1,5 +1,5 @@
-import { Chess } from 'chessops/chess';
-import { parseFen } from 'chessops/fen';
+import { Castles, Chess } from 'chessops/chess';
+import { makeFen, parseFen } from 'chessops/fen';
 import { SquareSet } from 'chessops/squareSet';
 import type { Role } from 'chessops/types';
 import { makeUci, parseUci } from 'chessops/util';
@@ -13,6 +13,36 @@ export const toSpanishSan = (san: string) => san.replace(/[KQRBN]/g, (letter) =>
 export function load(fen: string): Chess {
   return Chess.fromSetup(parseFen(fen).unwrap()).unwrap();
 }
+
+/**
+ * Para dibujar y recorrer ejercicios donde el rival no juega: acepta tableros sin reyes
+ * o con el turno repetido, que las reglas rechazan.
+ */
+export function loadLoose(fen: string): Chess {
+  const setup = parseFen(fen).unwrap();
+  const strict = Chess.fromSetup(setup);
+  if (strict.isOk) return strict.value;
+  const pos = Chess.default();
+  pos.board = setup.board.clone();
+  pos.turn = setup.turn;
+  pos.castles = Castles.empty();
+  pos.epSquare = undefined;
+  return pos;
+}
+
+export const fenOf = (pos: Chess) => makeFen(pos.toSetup());
+
+/** Destinos cuando el rival se queda quieto: nunca se captura al rey. */
+export const quietDests = (pos: Chess, square: number): SquareSet => pos.dests(square).diff(pos.board.king);
+
+/** Hace la jugada y deja el turno en el mismo bando. */
+export const playQuiet = (pos: Chess, uci: string): Chess => {
+  const next = pos.clone();
+  next.play(parseUci(uci)!);
+  next.turn = pos.turn;
+  next.epSquare = undefined;
+  return next;
+};
 
 export const isLegal = (pos: Chess, uci: string) => {
   const move = parseUci(uci);

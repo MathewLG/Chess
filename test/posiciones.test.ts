@@ -2,8 +2,7 @@ import { Chess } from 'chess.js';
 import { describe, expect, it } from 'vitest';
 import json from '../src/content/capturar-gratis.json' with { type: 'json' };
 import type { Pool, PositionSet } from '../src/content/types.ts';
-import { EXAM } from '../src/mastery/mastery.ts';
-import { pick } from '../src/mastery/pick.ts';
+import { pick, RULES } from '../src/mastery/pick.ts';
 import { captures } from '../src/rules/captures.ts';
 import { legalMoves, load } from '../src/rules/position.ts';
 import { checkPosition } from '../src/validator/positions.ts';
@@ -38,7 +37,7 @@ describe('posiciones publicadas', () => {
     let exams = 0;
     for (let ids; (ids = pick('examen', set.examen, seen, Math.random)); exams++) {
       const tricky = ids.filter((id) => set.examen.find((p) => p.id === id)!.trampas.length > 0);
-      expect(tricky.length).toBeGreaterThanOrEqual(EXAM.enganos);
+      expect(tricky.length).toBeGreaterThanOrEqual(RULES.examen.enganos!);
       ids.forEach((id) => seen.add(id));
     }
     expect(exams).toBeGreaterThanOrEqual(8);

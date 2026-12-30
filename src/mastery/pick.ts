@@ -1,6 +1,5 @@
 import type { Pool, TrainingPosition } from '../content/types.ts';
-import { EXAM, PRACTICE, REVIEW } from './mastery.ts';
-import type { BlockKind } from './types.ts';
+import type { BlockKind, SkillRules } from './types.ts';
 
 /** Grupo de posiciones que usa cada bloque. No se comparten. */
 export const POOL: Record<BlockKind, Pool> = { propia: 'practica', examen: 'examen', repaso: 'repaso' };
@@ -11,7 +10,8 @@ const MIX: Record<BlockKind, Slot[]> = {
   examen: ['captura', 'captura', 'captura', 'captura-con-engano', 'captura-con-engano', 'nada', 'nada', 'nada'],
   repaso: ['captura', 'captura-con-engano', 'nada', 'nada'],
 };
-export const SIZE: Record<BlockKind, number> = { propia: PRACTICE.total, examen: EXAM.total, repaso: REVIEW.total };
+/** Reglas de «Capturar lo que está colgado». */
+export const RULES: SkillRules = { propia: { total: 6, aciertos: 4 }, examen: { total: 8, aciertos: 7, enganos: 2 }, repaso: { total: 4, aciertos: 3 } };
 
 const slotOf = (p: TrainingPosition): Slot => (p.tipo === 'nada' ? 'nada' : p.trampas.length > 0 ? 'captura-con-engano' : 'captura');
 

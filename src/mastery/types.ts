@@ -1,9 +1,21 @@
 import type { Card } from 'ts-fsrs';
 import type { ErrorClass } from '../curriculum/types.ts';
 
-export type Step = 'intento' | 'concepto' | 'ejemplo' | 'contraste' | 'guiada' | 'propia' | 'examen';
+/** Lugar dentro de la habilidad: número de pantalla de la lección, práctica o examen. */
+export type Step = number | 'propia' | 'examen';
 export type BlockKind = 'propia' | 'examen' | 'repaso';
 export type SkillState = 'nueva' | 'en-progreso' | 'aprobada' | 'consolidada' | 'necesita-repaso';
+
+/** Cuántas posiciones trae un bloque y cuántas hay que acertar. */
+export interface BlockRule {
+  total: number;
+  aciertos: number;
+  /** Mínimo de posiciones con una opción que parece buena y no lo es. */
+  enganos?: number;
+  /** Mínimo de posiciones en las que se anticipó la respuesta del rival. */
+  previstas?: number;
+}
+export type SkillRules = Record<BlockKind, BlockRule>;
 
 /** Primer intento de una posición. Los siguientes sirven para aprender y no se guardan aquí. */
 export interface Attempt {
@@ -14,6 +26,8 @@ export interface Attempt {
   ayuda: boolean;
   /** Había una captura que parecía buena y no lo era. */
   engano: boolean;
+  /** Se preguntó qué respondería el rival y la respuesta fue correcta. */
+  prevista?: true;
   clase?: ErrorClass | 'sin-clasificar';
   /** El usuario indicó que el diagnóstico no describe lo que pensó. */
   descartado?: true;

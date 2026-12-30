@@ -1,10 +1,6 @@
 import { createEmptyCard, fsrs, Rating } from 'ts-fsrs';
-import type { Attempt, Block, BlockKind, Progress, SkillState, Step } from './types.ts';
+import type { Attempt, Block, BlockKind, Progress, SkillRules, SkillState } from './types.ts';
 
-export const STEPS: Step[] = ['intento', 'concepto', 'ejemplo', 'contraste', 'guiada', 'propia', 'examen'];
-export const EXAM = { total: 8, aciertos: 7, enganos: 2 };
-export const REVIEW = { total: 4, aciertos: 3 };
-export const PRACTICE = { total: 6, suficientes: 4 };
 const REVIEWS_TO_CONSOLIDATE = 2;
 
 /** Sin repasos dentro del mismo día: un repaso solo cuenta si pasó al menos una noche. */
@@ -23,21 +19,17 @@ export const isComplete = (block: Block) => block.intentos.length === block.ids.
 /** Posición que toca responder dentro del bloque abierto. */
 export const currentId = (block: Block) => block.ids[block.intentos.length];
 
-export function passes(block: Block): boolean {
+export function passes(block: Block, rules: SkillRules): boolean {
   if (!isComplete(block)) return false;
-  if (block.tipo === 'repaso') return hits(block) >= REVIEW.aciertos;
-  if (block.tipo === 'propia') return hits(block) >= PRACTICE.suficientes;
-  return block.ids.length === EXAM.total
-    && block.intentos.filter((a) => a.engano && counts(a)).length >= EXAM.enganos
-    && hits(block) >= EXAM.aciertos;
+  const rule = rules[block.tipo];
+  const valid = block.intentos.filter(counts);
+  return block.ids.length === rule.total
+    && hits(block) >= rule.aciertos
+    && valid.filter((a) => a.engano).length >= (rule.enganos ?? 0)
+    && valid.filter((a) => a.prevista).length >= (rule.previstas ?? 0);
 }
 
-export const startLesson = (p: Progress): Progress => ({ ...p, paso: 'intento' });
-
-export function nextStep(p: Progress): Progress {
-  const next = STEPS[STEPS.indexOf(p.paso!) + 1];
-  return next ? { ...p, paso: next } : p;
-}
+export const startLesson = (p: Progress): Progress => ({ ...p, paso: 0 });
 
 export function openBlock(p: Progress, tipo: BlockKind, ids: string[], seen: ReadonlySet<string>): Progress {
   return { ...p, bloque: { tipo, ids, repetidas: ids.filter((id) => seen.has(id)), intentos: [] } };
@@ -56,18 +48,22 @@ export function dismissDiagnosis(p: Progress, id: string): Progress {
   return { ...p, bloque: { ...p.bloque, intentos } };
 }
 
+/** Marca la habilidad como aprobada y agenda su primer repaso. */
+export const approve = (p: Progress, now: Date): Progress =>
+  ({ ...p, paso: 'examen', aprobadaEl: dayOf(now), tarjeta: scheduler.next(createEmptyCard(now), now, Rating.Good).card, repasos: [] });
+
 /** Cierra un bloque terminado y aplica sus consecuencias. */
-export function closeBlock(p: Progress, now: Date): Progress {
+export function closeBlock(p: Progress, now: Date, rules: SkillRules): Progress {
   const block = p.bloque;
   if (!block || !isComplete(block)) return p;
   const { bloque: _closed, ...rest } = p;
   const base: Progress = { ...rest, ultimo: block };
-  const ok = passes(block);
+  const ok = passes(block, rules);
 
   if (block.tipo === 'propia') return !p.aprobadaEl && ok ? { ...base, paso: 'examen' } : base;
   if (block.tipo === 'examen') {
     if (!ok) return { ...base, paso: 'propia' };
-    return { ...base, aprobadaEl: dayOf(now), tarjeta: scheduler.next(createEmptyCard(now), now, Rating.Good).card, repasos: [] };
+    return approve(base, now);
   }
   if (!p.tarjeta) return base;
   return {
@@ -80,7 +76,7 @@ export function closeBlock(p: Progress, now: Date): Progress {
 export const isReviewDue = (p: Progress, now: Date) => p.tarjeta !== undefined && dayOf(new Date(p.tarjeta.due)) <= dayOf(now);
 
 export function stateOf(p: Progress): SkillState {
-  if (!p.aprobadaEl) return p.paso ? 'en-progreso' : 'nueva';
+  if (!p.aprobadaEl) return p.paso !== undefined ? 'en-progreso' : 'nueva';
   if (p.repasos.at(-1)?.bien === false) return 'necesita-repaso';
   const lastFailure = p.repasos.findLastIndex((r) => !r.bien);
   const days = new Set(p.repasos.slice(lastFailure + 1).map((r) => r.dia).filter((dia) => dia !== p.aprobadaEl));

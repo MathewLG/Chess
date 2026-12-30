@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { closeBlock, dayOf, emptyProgress, isReviewDue, nextStep, openBlock, passes, record, startLesson, stateOf } from '../src/mastery/mastery.ts';
-import { pick, SIZE } from '../src/mastery/pick.ts';
-import type { Attempt, BlockKind, Progress } from '../src/mastery/types.ts';
+import { closeBlock, dayOf, emptyProgress, isReviewDue, openBlock, passes, record, startLesson, stateOf } from '../src/mastery/mastery.ts';
+import { pick, RULES } from '../src/mastery/pick.ts';
+import type { Attempt, Block, BlockKind, Progress } from '../src/mastery/types.ts';
 import type { TrainingPosition } from '../src/content/types.ts';
 
+const SIZE = { propia: RULES.propia.total, examen: RULES.examen.total, repaso: RULES.repaso.total };
+const passed = (block: Block) => passes(block, RULES);
+const close = (p: Progress, now: Date) => closeBlock(p, now, RULES);
 const at = (day: number, hour = 12) => new Date(2027, 0, day, hour);
 const ids = (n: number) => Array.from({ length: n }, (_, i) => `p${i}`);
 
@@ -16,29 +19,29 @@ function answer(p: Progress, tipo: BlockKind, wrong: number[], options: { seen?:
   return result;
 }
 const exam = (wrong: number[], options = {}) => answer({ ...emptyProgress(), paso: 'examen' }, 'examen', wrong, options);
-const approved = () => closeBlock(exam([]), at(1));
-const review = (p: Progress, day: number, wrong: number[] = []) => closeBlock(answer(p, 'repaso', wrong), at(day));
+const approved = () => close(exam([]), at(1));
+const review = (p: Progress, day: number, wrong: number[] = []) => close(answer(p, 'repaso', wrong), at(day));
 
 describe('criterio de dominio', () => {
   it('aprueba con 7 de 8 y no con 6', () => {
-    expect(passes(exam([0]).bloque!)).toBe(true);
-    expect(passes(exam([0, 1]).bloque!)).toBe(false);
+    expect(passed(exam([0]).bloque!)).toBe(true);
+    expect(passed(exam([0, 1]).bloque!)).toBe(false);
   });
 
   it('exige al menos dos posiciones con captura engañosa', () => {
-    expect(passes(exam([], { traps: 2 }).bloque!)).toBe(true);
-    expect(passes(exam([], { traps: 1 }).bloque!)).toBe(false);
+    expect(passed(exam([], { traps: 2 }).bloque!)).toBe(true);
+    expect(passed(exam([], { traps: 1 }).bloque!)).toBe(false);
   });
 
   it('no cuenta posiciones vistas ni respondidas con ayuda', () => {
-    expect(passes(exam([0], { seen: ['p1'] }).bloque!)).toBe(false);
-    expect(passes(exam([0], { helped: [1] }).bloque!)).toBe(false);
+    expect(passed(exam([0], { seen: ['p1'] }).bloque!)).toBe(false);
+    expect(passed(exam([0], { helped: [1] }).bloque!)).toBe(false);
   });
 
   it('no aprueba un examen a medias', () => {
     const half = record(openBlock(emptyProgress(), 'examen', ids(8), new Set()), { id: 'p0', correcta: true, ayuda: false, engano: true });
-    expect(passes(half.bloque!)).toBe(false);
-    expect(closeBlock(half, at(1))).toBe(half);
+    expect(passed(half.bloque!)).toBe(false);
+    expect(close(half, at(1))).toBe(half);
   });
 
   it('solo cuenta el primer intento', () => {
@@ -50,18 +53,26 @@ describe('criterio de dominio', () => {
 });
 
 describe('avance', () => {
-  it('recorre los pasos en orden y se queda en el examen', () => {
-    let p = startLesson(emptyProgress());
-    const steps = [p.paso];
-    for (let i = 0; i < 7; i++) steps.push((p = nextStep(p)).paso);
-    expect(steps).toEqual(['intento', 'concepto', 'ejemplo', 'contraste', 'guiada', 'propia', 'examen', 'examen']);
+  it('empieza en la primera pantalla y un paso numérico no abre bloques', () => {
+    expect(startLesson(emptyProgress()).paso).toBe(0);
+  });
+
+  it('puede exigir que se anticipe la respuesta del rival', () => {
+    const rules = { ...RULES, examen: { total: 2, aciertos: 1, previstas: 2 } };
+    const run = (second: boolean) => {
+      let p = openBlock(emptyProgress(), 'examen', ['a', 'b'], new Set());
+      p = record(p, { id: 'a', correcta: true, ayuda: false, engano: false, prevista: true });
+      return record(p, { id: 'b', correcta: false, ayuda: false, engano: false, ...(second ? { prevista: true as const } : {}) });
+    };
+    expect(passes(run(true).bloque!, rules)).toBe(true);
+    expect(passes(run(false).bloque!, rules)).toBe(false);
   });
 
   it('la práctica floja no abre el examen y el examen fallado regresa a practicar', () => {
     const base: Progress = { ...emptyProgress(), paso: 'propia' };
-    expect(closeBlock(answer(base, 'propia', [0, 1, 2]), at(1)).paso).toBe('propia');
-    expect(closeBlock(answer(base, 'propia', [0, 1]), at(1)).paso).toBe('examen');
-    expect(closeBlock(exam([0, 1]), at(1)).paso).toBe('propia');
+    expect(close(answer(base, 'propia', [0, 1, 2]), at(1)).paso).toBe('propia');
+    expect(close(answer(base, 'propia', [0, 1]), at(1)).paso).toBe('examen');
+    expect(close(exam([0, 1]), at(1)).paso).toBe('propia');
   });
 
   it('pasa de nueva a en progreso y a aprobada', () => {
@@ -103,7 +114,7 @@ describe('repaso espaciado', () => {
   });
 
   it('practicar después de aprobar no cambia el estado', () => {
-    const p = closeBlock(answer(approved(), 'propia', [0, 1, 2, 3]), at(2));
+    const p = close(answer(approved(), 'propia', [0, 1, 2, 3]), at(2));
     expect(stateOf(p)).toBe('aprobada');
   });
 

@@ -1,5 +1,5 @@
 import { openDB, type IDBPDatabase } from 'idb';
-import { initialState, isState, type AppState } from './state.ts';
+import { initialState, isState, upgrade, type AppState } from './state.ts';
 
 const NAME = 'maestro';
 const STORE = 'estado';
@@ -13,8 +13,9 @@ const db = () => (connection ??= openDB(NAME, 1, { upgrade: (d) => void d.create
 
 /** Lanza un error si hay datos guardados que no se pueden leer, para no sobrescribirlos. */
 export async function loadState(): Promise<AppState> {
-  const saved: unknown = await (await db()).get(STORE, KEY);
-  if (saved === undefined) return initialState();
+  const raw: unknown = await (await db()).get(STORE, KEY);
+  const saved = upgrade(raw);
+  if (raw === undefined) return initialState();
   if (!isState(saved)) throw new Error('El progreso guardado no se puede leer.');
   return saved;
 }
