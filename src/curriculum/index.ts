@@ -2,6 +2,14 @@ import { mapa } from './stages/mapa.ts';
 import { mates } from './stages/03-mates.ts';
 import { reglas } from './stages/01-reglas.ts';
 import { seguridad } from './stages/02-seguridad.ts';
+import { tactica } from './stages/04-tactica.ts';
+import { calculo } from './stages/05-calculo.ts';
+import { finales } from './stages/06-finales.ts';
+import { apertura } from './stages/07-apertura.ts';
+import { estrategia } from './stages/08-estrategia.ts';
+import { planes } from './stages/09-planes.ts';
+import { analisis } from './stages/10-analisis.ts';
+import { avanzado } from './stages/11-avanzado.ts';
 import type { Skill } from './types.ts';
 
 export const etapas: Record<number, string> = {
@@ -18,4 +26,4 @@ export const etapas: Record<number, string> = {
   11: 'Preparación avanzada',
 };
 
-export const curriculum: Skill[] = [...reglas, ...seguridad, ...mates, ...mapa];
+export const curriculum: Skill[] = [...reglas, ...seguridad, ...mates, ...tactica, ...calculo, ...finales, ...apertura, ...estrategia, ...planes, ...analisis, ...avanzado, ...mapa];
