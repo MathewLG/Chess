@@ -1,5 +1,5 @@
 import { createRequire } from 'node:module';
-import { parseInfo, type Engine, type EngineLine } from '../analysis/engine.ts';
+import { lector, type Engine, type EngineLine } from '../analysis/engine.ts';
 
 interface Stockfish {
   processCommand(command: string): void;
@@ -18,11 +18,10 @@ export function createNodeEngine(flavor: 'lite-single' | 'single' = 'lite-single
 
   const run = (fen: string, lines: number, mateIn?: number) =>
     new Promise<EngineLine[]>((resolve) => {
-      const found = new Map<number, EngineLine>();
+      const busqueda = lector();
       onLine = (line) => {
-        if (line.startsWith('bestmove')) return resolve([...found.entries()].sort((a, b) => a[0] - b[0]).map(([, r]) => r));
-        const info = parseInfo(line);
-        if (info) found.set(info.rank, info.result);
+        if (line.startsWith('bestmove')) return resolve(busqueda.lineas());
+        busqueda.lee(line);
       };
       engine.processCommand('ucinewgame');
       engine.processCommand(`setoption name MultiPV value ${lines}`);

@@ -82,8 +82,7 @@ export async function revisa(inicio: string, jugadas: string[], bando: 'white' |
   for (const [n, i] of picked.entries()) {
     const pos = positions[i]!;
     // Segunda mirada, más larga y con todas las jugadas: si no confirma el error, no se muestra.
-    // Al cortarse por tiempo, Stockfish mezcla dos profundidades: el orden se rehace por valor.
-    const lines = (await analiza(fenOf(pos), legalMoves(pos).length, 900)).toSorted((a, b) => b.score - a.score);
+    const lines = await analiza(fenOf(pos), legalMoves(pos).length, 900);
     const own = lines.find((l) => l.move === jugadas[i]);
     avance(0.8 + (0.2 * (n + 1)) / picked.length);
     if (!own || winLoss(lines[0]!.score, own.score) < PERDIDA_MINIMA) continue;

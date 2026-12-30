@@ -1,4 +1,4 @@
-import { parseInfo, type EngineLine } from './engine.ts';
+import { lector, type EngineLine } from './engine.ts';
 
 const URL_MOTOR = '/motor/stockfish-19-lite-single.js';
 const START_TIMEOUT = 30_000;
@@ -30,13 +30,13 @@ export function startEngine(): Promise<BrowserEngine> {
       clearTimeout(timer);
       resolve({
         analyse: (fen, lines = 1, ms = THINK_MS) => new Promise((done, failed) => {
-          const found = new Map<number, EngineLine>();
+          const busqueda = lector();
           onFail = failed;
           onLine = (text) => {
-            const info = parseInfo(text);
-            if (info) found.set(info.rank, info.result);
+            busqueda.lee(text);
             if (!text.startsWith('bestmove')) return;
-            if (found.size > 0) done([...found.entries()].sort((a, b) => a[0] - b[0]).map(([, line]) => line));
+            const found = busqueda.lineas();
+            if (found.length > 0) done(found);
             else failed(new Error('Stockfish no encontró jugadas.'));
           };
           worker.postMessage(`setoption name MultiPV value ${lines}`);

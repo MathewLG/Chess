@@ -164,8 +164,14 @@ export const PORREGLAS: Record<Importado, (f: Fila) => Real | undefined> = {
 
 const CERCA = SMALL_LOSS;
 
+/** El análisis no cubrió todas las jugadas legales. */
+export class Incompleta extends Error {}
 async function todas(pos: Chess, engine: Engine): Promise<NonNullable<Real['j']>> {
-  const lines = await engine.analyse(fenOf(pos), legalMoves(pos).length);
+  const legal = legalMoves(pos);
+  const lines = await engine.analyse(fenOf(pos), legal.length);
+  const seen = new Set(lines.map((l) => l.move));
+  // Muy rara vez Stockfish deja jugadas sin informar. Esa posición no se puede corregir bien, así que se descarta.
+  if (!legal.every((u) => seen.has(u))) throw new Incompleta();
   return Object.fromEntries(lines.map((l) => [l.move, [l.score, l.reply ?? null] as [number, string | null]]));
 }
 async function amenazaDe(pos: Chess, engine: Engine): Promise<{ a: [string[], number]; segunda: number }> {
