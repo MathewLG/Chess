@@ -29,7 +29,7 @@ export function loQueHace(pos: Chess, uci: string, notacion: Notation): string {
   return target && target.color !== pos.turn ? `${text}, que captura ${roleName(target.role)}` : text;
 }
 /** Por qué una jugada no basta, según el análisis guardado. No revela la solución. */
-const consecuencia = (pos: Chess, r: Real, uci: string, notacion: Notation): string => {
+export const consecuencia = (pos: Chess, r: Real, uci: string, notacion: Notation): string => {
   const [value, reply] = r.j![uci]!;
   const best = r.j![mejor(r.j!)]![0];
   const grave = winLoss(best, value) >= BIG_LOSS;

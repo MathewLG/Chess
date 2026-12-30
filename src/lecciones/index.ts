@@ -17,9 +17,14 @@ import { posicionInicial } from './posicion-inicial.ts';
 import { primeraPartida } from './primera-partida.ts';
 import { casillaSegura, defendida, valorDePiezas } from './seguridad.ts';
 import { tablero } from './tablero.ts';
+import { etapaTactica } from './avanzado/tactica.ts';
+import { etapaCalculo } from './avanzado/calculo.ts';
+import { etapaFinales } from './avanzado/finales.ts';
+import { etapaPosicional } from './avanzado/posicional.ts';
+import { etapaPreparacion } from './avanzado/preparacion.ts';
 import type { Leccion } from './types.ts';
 
-const all: Leccion[] = [tablero, bandos, rey, torre, alfil, dama, caballo, captura, peon, posicionInicial, coronacion, jaque, jaqueMate, ahogado, enroque, alPaso, otrasTablas, notacion, primeraPartida, valorDePiezas, defendida, casillaSegura, salvarPieza, intercambios, contar, amenaza, evaluarBasico, rutina, mateEnUno, mateApoyado, matePasillo, escalera, mateDama, mateTorre, mateEnDos, defenderMate, matesTempranos];
+const all: Leccion[] = [tablero, bandos, rey, torre, alfil, dama, caballo, captura, peon, posicionInicial, coronacion, jaque, jaqueMate, ahogado, enroque, alPaso, otrasTablas, notacion, primeraPartida, valorDePiezas, defendida, casillaSegura, salvarPieza, intercambios, contar, amenaza, evaluarBasico, rutina, mateEnUno, mateApoyado, matePasillo, escalera, mateDama, mateTorre, mateEnDos, defenderMate, matesTempranos, ...etapaTactica, ...etapaCalculo, ...etapaFinales, ...etapaPosicional, ...etapaPreparacion];
 export const lecciones = new Map(all.map((l) => [l.id, l]));
 
 export function construye(leccion: Leccion, id: string, notacion: Notation): Tarea {
