@@ -87,7 +87,8 @@ export const analisis: DetailedSkill[] = [
       { texto: 'Copiar un plan en una estructura distinta.', clase: 'mala-evaluacion', repasar: 'estructuras-tipicas' },
     ],
     ejercicios: [
-      { texto: 'Predecir la jugada de quien ganó y decir qué clase de decisión fue.', fuente: 'torneo', porque: true },
+      { texto: 'Predecir la jugada de quien ganó en el momento decisivo.', fuente: 'torneo' },
+      { texto: 'Decir qué clase de decisión fue y por qué.', fuente: 'torneo', porque: true },
     ],
     dominio: '5 de 8 predicciones nuevas al primer intento. También cuentan las jugadas igual de buenas.',
   },

@@ -3515,7 +3515,8 @@ graph TD
 
 **Ejercicios:**
 
-- Predecir la jugada de quien ganó y decir qué clase de decisión fue. (partidas de torneo; con «¿Por qué jugaste eso?»)
+- Predecir la jugada de quien ganó en el momento decisivo. (partidas de torneo)
+- Decir qué clase de decisión fue y por qué. (partidas de torneo; con «¿Por qué jugaste eso?»)
 
 **Criterio de dominio:** 5 de 8 predicciones nuevas al primer intento. También cuentan las jugadas igual de buenas.
 
