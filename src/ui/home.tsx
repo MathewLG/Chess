@@ -57,7 +57,9 @@ export function Home() {
           </li>
         ))}
       </ol>
-      <p>Esta versión de prueba trae una sola habilidad. Da por hecho que sabes mover las piezas, cuánto valen y cuándo una pieza está defendida.</p>
+      <h2>Si nunca has jugado</h2>
+      <p>Esta versión de prueba trae una sola habilidad, la 22 del curso. Las 21 anteriores todavía no están en la app. Aquí tienes un resumen de lo que esta lección usa de ellas.</p>
+      <a class="secundario boton" href="#/bases">Ver cómo se mueven y cuánto valen las piezas</a>
       <button type="button" class="enlace" onClick={() => setRefresher(true)}>Repasar piezas atacadas y defendidas</button>
       <nav aria-label="Más opciones">
         <a href="#/ajustes">Ajustes y copia de tu progreso</a>
@@ -71,7 +73,7 @@ export function Home() {
 const CLASS_NAME: Record<Diagnosis['clase'], string> = {
   'regla': 'regla del juego',
   'amenaza-no-vista': 'no viste una amenaza',
-  'candidata-omitida': 'te faltó una candidata',
+  'candidata-omitida': 'te faltó considerar una captura',
   'calculo-incompleto': 'te detuviste una jugada antes',
   'mala-evaluacion': 'la cuenta no salía',
   'concepto-faltante': 'contaste mal una defensa',

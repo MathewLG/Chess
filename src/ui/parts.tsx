@@ -1,6 +1,9 @@
 import type { ComponentChildren } from 'preact';
-import { useLayoutEffect, useRef } from 'preact/hooks';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { arrowsFor, describePiece } from '../analysis/diagnosis.ts';
+import { load } from '../rules/position.ts';
 import { stage as seguridad } from './refresher-data.ts';
+import { useStore } from './store.ts';
 import { Board } from './board.tsx';
 
 export interface Line {
@@ -15,8 +18,8 @@ export function Sheet({ titulo, renglones, children }: { titulo: string; renglon
   return (
     <section class="planilla" aria-label={titulo}>
       <dl>
-        {renglones.map((r) => (
-          <div class="renglon" key={r.rotulo}>
+        {renglones.map((r, i) => (
+          <div class="renglon" key={i}>
             <dt>{r.rotulo}</dt>
             <dd>
               {r.correccion === undefined ? r.texto : (
@@ -75,9 +78,12 @@ export function Stage({ avance, titulo, tablero, children, acciones, principal, 
 
 export function Dialog({ titulo, onClose, children }: { titulo: string; onClose: () => void; children: ComponentChildren }) {
   const ref = useRef<HTMLDialogElement>(null);
+  /** El contenido espera a que el diálogo tenga tamaño: el tablero lo mide para dibujar las flechas. */
+  const [open, setOpen] = useState(false);
   useLayoutEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
     ref.current!.showModal();
+    setOpen(true);
     return () => opener?.focus();
   }, []);
   return (
@@ -86,13 +92,14 @@ export function Dialog({ titulo, onClose, children }: { titulo: string; onClose:
         <h2 id="titulo-dialogo">{titulo}</h2>
         <button type="button" class="secundario" onClick={() => ref.current!.close()}>Cerrar</button>
       </header>
-      {children}
+      {open && children}
     </dialog>
   );
 }
 
 /** Contenido de la habilidad previa, tomado del currículo. */
 export function Refresher({ onClose }: { onClose: () => void }) {
+  const { notation } = useStore();
   return (
     <Dialog titulo={seguridad.titulo} onClose={onClose}>
       <dl class="definiciones">
@@ -106,8 +113,8 @@ export function Refresher({ onClose }: { onClose: () => void }) {
       <div class="pareja">
         {seguridad.ejemplos.map((e) => (
           <figure key={e.fen}>
-            <Board fen={e.fen!} etiqueta={e.texto} />
-            <figcaption>{e.texto}</figcaption>
+            <Board fen={e.fen!} etiqueta="Ejemplo" foco="d5" flechas={arrowsFor(load(e.fen!), 'd5')} />
+            <figcaption>{describePiece(load(e.fen!), 'd5', notation)}</figcaption>
           </figure>
         ))}
       </div>

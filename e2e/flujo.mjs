@@ -26,7 +26,14 @@ class User {
   }
   heading() { return this.page.locator('h1').innerText(); }
   async sees(text) { await this.page.getByText(text).first().waitFor(); }
+  /** Con palabras, ninguna pantalla debe mostrar casillas ni jugadas en notación, tampoco al lector de pantalla. */
+  async noNotation() {
+    if (this.notation) return;
+    const text = await this.page.evaluate(() => [document.body.innerText, ...[...document.querySelectorAll('[aria-label]')].map((e) => e.getAttribute('aria-label')), ...[...document.querySelectorAll('coords')].map((e) => `coordenadas ${e.textContent}`)].join('\n'));
+    assert.doesNotMatch(text, /\b[a-h][1-8]\b|x[a-h][1-8]|O-O|coordenadas/);
+  }
   async press(name) {
+    await this.noNotation();
     const target = this.page.getByRole('button', { name }).or(this.page.getByRole('link', { name })).first();
     if (this.input === 'teclado') {
       await target.waitFor();
@@ -83,6 +90,7 @@ class User {
     await this.pick(uci.slice(2, 4));
   }
   async shot(name) {
+    await this.noNotation();
     const overflow = await this.page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     assert.ok(overflow <= 0, `${name}: se desborda ${overflow}px`);
     if (!SHOTS) return;
@@ -107,7 +115,7 @@ class User {
     await this.shot('intento');
     await this.move('c3d5');
     await this.press('Comprobar mi idea');
-    await this.sees('lo defienden el caballo de b6 y el peón de c6');
+    await this.sees(this.notation ? 'lo defienden el caballo de b6 y el peón de c6' : 'lo defienden el caballo y un peón');
     await this.pick('g4');
     await this.sees('nadie lo defiende. Está colgado');
     await this.shot('concepto');
@@ -133,7 +141,7 @@ class User {
         await this.press(/Revisar la siguiente pieza|Hacer la captura/);
       }
       await this.sees('Ahora captura la que está');
-      const pieces = await this.board().locator('[role=gridcell]').evaluateAll((cells) => cells.map((c) => c.getAttribute('aria-label')).join('|'));
+      const pieces = await this.board().locator('[role=gridcell]').evaluateAll((cells) => cells.map((c) => `${c.dataset.casilla}, ${c.getAttribute('aria-label').split(', ').at(-1)}`).join('|'));
       const position = guided.find((g) => describe(g.fen) === pieces);
       await this.move(position.mejor);
       await this.press(i === 2 ? 'Practicar sin ayuda' : 'Pasar a otra posición');
@@ -251,7 +259,12 @@ const scenarios = {
   async escritorio(open) {
     const user = await open({ viewport: { width: 1280, height: 800 }, colorScheme: 'dark' }, 'arrastrar');
     await user.shot('inicio');
+    await user.press('Ajustes y copia');
+    await user.page.getByRole('radio', { name: /español/ }).check();
+    user.notation = true;
+    await user.press('Inicio');
     await user.lesson();
+    await user.page.locator('coords').first().waitFor();
     await user.block('propia', [2, 5]);
     await user.press('Hacer el examen');
     await user.block('examen');
@@ -289,7 +302,8 @@ const scenarios = {
     await user.shot('ajustes');
     const [download] = await Promise.all([page.waitForEvent('download'), user.press('Exportar a un archivo')]);
     const copy = readFileSync(await download.path());
-    await page.getByRole('radio', { name: /Inglés/ }).check();
+    await page.getByRole('radio', { name: /inglés/ }).check();
+    user.notation = true;
     await page.getByRole('radio', { name: 'Oscura' }).check();
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor), 'rgb(18, 22, 20)');
     await user.shot('ajustes-oscuro');
@@ -310,8 +324,13 @@ const scenarios = {
     await user.press('Reemplazar con la copia');
     await user.sees('Copia importada');
     assert.equal((await user.progress()).bloque.intentos.length, 1);
+    user.notation = false;
 
     await user.press('Inicio');
+    await user.press('Ver cómo se mueven');
+    await user.sees('Los puntos marcan a dónde puede ir la torre');
+    await user.shot('bases');
+    await user.press('Volver al inicio');
     await user.press('Acerca de');
     await user.shot('acerca');
     for (const link of await page.locator('a[href^="/licencias/"]').all()) {
@@ -357,10 +376,10 @@ const scenarios = {
     await user.press('No fue eso');
     assert.equal((await user.progress()).bloque.intentos[2].descartado, true);
 
-    await user.press('Probar esta posición contra Stockfish');
+    await user.press('Probar esta posición contra la computadora');
     await user.sees('Te toca');
     await user.move(right(at(2)));
-    await page.getByText(/Jugadas: \S+, \S+\. Material/).waitFor({ timeout: 15_000 });
+    await page.getByText(/Jugadas: .+; .+\. Puntos/).waitFor({ timeout: 15_000 });
     await user.shot('stockfish');
     await user.press('Regresar a la posición inicial');
     await user.press('Cerrar');
@@ -368,7 +387,7 @@ const scenarios = {
 
     await user.play(right(at(3)));
     await page.route('**/motor/*', (r) => r.abort());
-    await user.press('Probar esta posición contra Stockfish');
+    await user.press('Probar esta posición contra la computadora');
     await user.sees('No se pudo cargar Stockfish');
     await user.shot('error-stockfish');
     await page.unroute('**/motor/*');

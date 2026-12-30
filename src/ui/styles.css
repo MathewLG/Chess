@@ -55,6 +55,7 @@ h1:focus-visible { outline: none; text-decoration: underline 2px; text-underline
 button, .principal { font: inherit; min-height: 48px; padding: 0.55rem 1rem; border-radius: 6px; cursor: pointer; touch-action: manipulation; }
 .principal { display: block; width: 100%; border: 2px solid var(--accion); background: var(--accion); color: var(--accion-tinta); font-weight: 700; text-align: center; text-decoration: none; }
 .secundario { border: 1px solid var(--renglon); background: var(--papel); color: var(--tinta); }
+.boton { display: block; min-height: 48px; padding: 0.7rem 1rem; border-radius: 6px; text-align: center; text-decoration: none; }
 .enlace { min-height: 44px; padding: 0.4rem 0; border: 0; background: none; color: inherit; text-align: start; text-decoration: underline; text-underline-offset: 0.2em; }
 a { color: inherit; text-underline-offset: 0.2em; }
 @media (hover: hover) {
@@ -102,6 +103,8 @@ input[type='radio'] { width: 1.25rem; height: 1.25rem; accent-color: var(--accio
 .fila button { padding-inline: 0.4rem; line-height: 1.2; }
 .pareja { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 .mesa .pareja { padding-inline: 1.1rem; }
+.base { display: grid; gap: 0.6rem; padding-top: 1rem; border-top: 1px solid var(--renglon); }
+.base figure { max-width: 20rem; }
 figcaption { padding-top: 0.35rem; font-size: 0.95rem; }
 
 .planilla { border-top: 2px solid var(--tinta); }

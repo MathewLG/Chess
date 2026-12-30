@@ -5,6 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'prea
 import { loadState, saveState } from '../storage/db.ts';
 import { initialState, type AppState } from '../storage/state.ts';
 import { About } from './about.tsx';
+import { Basics } from './basics.tsx';
 import { BlockScreen } from './block.tsx';
 import { Home, pendingBlock, Result } from './home.tsx';
 import { LessonStep } from './lesson.tsx';
@@ -69,6 +70,7 @@ function Screen({ route }: { route: Route }) {
   const { progress, now } = useStore();
   if (route === 'ajustes') return <Settings />;
   if (route === 'acerca') return <About />;
+  if (route === 'bases') return <Basics />;
   if (route === 'resultado') return <Result />;
   if (route === 'inicio' || !progress.paso) return <Home />;
   const block = pendingBlock(progress, now());

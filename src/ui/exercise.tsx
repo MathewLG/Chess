@@ -47,6 +47,10 @@ export function Exercise({ posicion: p, tipo, avance, porque, onAttempt, onDismi
   const asksWhy = porque && !first;
   const show = (value: Answer) => (value === null ? NONE : san(pos, value, notation));
 
+  /** Con palabras, dos capturas pueden decirse igual: el número las relaciona con su flecha. */
+  const numbered = notation === 'palabras';
+  const candidate = (uci: string, i: number) => (numbered ? `${i + 1}: ${show(uci)}` : show(uci));
+
   /** Primer intento: se registra una sola vez. */
   const finish = (value: Answer, reasoning?: Reasoning) => {
     const correct = isCorrect(p, value);
@@ -111,10 +115,12 @@ export function Exercise({ posicion: p, tipo, avance, porque, onAttempt, onDismi
   })();
   const arrows = phase === 'resultado' && !solved
     ? diagnosis?.flechas ?? (p.tipo === 'captura' ? arrowsFor(pos, p.mejor.slice(2, 4)) : [])
+    : asksWhy && phase === 'jugar' && candidates.length > 0
+      ? candidates.map((uci, i) => ({ desde: uci.slice(0, 2), hasta: uci.slice(2, 4), papel: 'ataca' as const, ...(numbered ? { numero: i + 1 } : {}) }))
     : help && phase === 'jugar' ? [...new Set(all.map((c) => c.casilla))].flatMap((s) => arrowsFor(pos, s)) : [];
 
   const lines: Line[] = [];
-  if (porque && candidates.length > 0) lines.push({ rotulo: 'Candidatas', texto: candidates.map(show).join(', ') });
+  if (porque && candidates.length > 0) lines.push({ rotulo: 'Consideraste', texto: candidates.map(candidate).join(', ') });
   if (first && phase !== 'jugar') {
     lines.push({ rotulo: 'Tu jugada', texto: show(first.answer), correccion: failed && phase === 'resultado' ? show(p.tipo === 'nada' ? null : p.mejor) : undefined });
   } else if (answer !== undefined) {
@@ -151,6 +157,7 @@ export function Exercise({ posicion: p, tipo, avance, porque, onAttempt, onDismi
             orientacion={pos.turn}
             etiqueta={`Juegan ${phase === 'respuesta' ? (side === 'blancas' ? 'negras' : 'blancas') : side}`}
             flechas={arrows}
+            foco={phase === 'resultado' && !solved ? diagnosis?.foco ?? (!diagnosis && p.tipo === 'captura' ? p.mejor.slice(2, 4) : undefined) : undefined}
             {...(phase === 'jugar' ? { onMove } : phase === 'respuesta' ? { onMove: (uci: string) => { setReply(uci); setPhase('razon'); } } : {})}
           />
         )}
@@ -174,7 +181,7 @@ export function Exercise({ posicion: p, tipo, avance, porque, onAttempt, onDismi
       if (asksWhy) return <p>Juegan {side}. Haz en el tablero cada captura que quieras considerar; se anota y la pieza regresa. Después elige una.</p>;
       return <p>Juegan {side}. Juega la captura en el tablero, o indica que ninguna conviene.</p>;
     }
-    if (phase === 'respuesta') return <p>Ya capturaste. Mueve la pieza del rival que esperas, o indica que no puede recapturar.</p>;
+    if (phase === 'respuesta') return <p>Ya capturaste. Mueve la pieza con la que crees que contestará el rival, o indica que no puede recapturar.</p>;
     if (phase === 'razon') return <p>Elige la razón que pensaste, aunque ahora dudes.</p>;
     if (phase === 'corregir') return <p>{current!.efecto}</p>;
     const result = outcome(p, first!.answer, notation);
@@ -200,7 +207,7 @@ export function Exercise({ posicion: p, tipo, avance, porque, onAttempt, onDismi
     if (phase === 'jugar') {
       return (
         <>
-          {asksWhy && candidates.map((uci) => <button type="button" class="secundario" key={uci} onClick={() => decide(uci)}>Jugar {show(uci)}</button>)}
+          {asksWhy && candidates.map((uci, i) => <button type="button" class="secundario" key={uci} onClick={() => decide(uci)}>Jugar {candidate(uci, i)}</button>)}
           <button type="button" class="secundario" onClick={() => decide(null)}>{NONE}</button>
           {tipo === 'propia' && !help && <button type="button" class="enlace" onClick={() => setHelp(true)}>Ver ataques y defensas (no contará como acierto propio)</button>}
         </>
@@ -211,6 +218,6 @@ export function Exercise({ posicion: p, tipo, avance, porque, onAttempt, onDismi
       return REASONS[answer === null ? 'ninguna' : 'captura'].map((r) => <button type="button" class="secundario" key={r.id} onClick={() => giveReason(r.id)}>{r.texto}</button>);
     }
     if (phase === 'corregir') return <button type="button" class="secundario" onClick={() => setPhase('resultado')}>Ver la solución</button>;
-    return <button type="button" class="enlace" onClick={() => setDialog('stockfish')}>Probar esta posición contra Stockfish</button>;
+    return <button type="button" class="enlace" onClick={() => setDialog('stockfish')}>Probar esta posición contra la computadora</button>;
   }
 }

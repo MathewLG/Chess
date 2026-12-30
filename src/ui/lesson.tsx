@@ -6,7 +6,7 @@ import { nextStep, STEPS } from '../mastery/mastery.ts';
 import { shuffle } from '../mastery/pick.ts';
 import type { Step } from '../mastery/types.ts';
 import { rivalPieces, statusOf, type PieceStatus } from '../rules/captures.ts';
-import { capitalize, pieceAt, pronounAt, san } from '../rules/names.ts';
+import { capitalize, markedPiece, pieceAt, pronounAt, quoted, san } from '../rules/names.ts';
 import { load, play } from '../rules/position.ts';
 import { makeFen } from 'chessops/fen';
 import { parseSquare } from 'chessops/util';
@@ -67,6 +67,7 @@ function Try({ onDone }: StepProps) {
 }
 
 function Idea({ onDone }: StepProps) {
+  const { notation } = useStore();
   const { fen } = leccion.intento;
   const pos = useMemo(() => load(fen), []);
   const [checked, setChecked] = useState([firstTry?.slice(2, 4) ?? 'g4']);
@@ -88,10 +89,10 @@ function Idea({ onDone }: StepProps) {
     >
       <p>
         {compared
-          ? 'Eso es todo el método. Atacada y sin defensa: está colgada y la capturas gratis. Con defensa, el rival recaptura.'
+          ? 'Atacada y sin defensa está colgada: la capturas gratis. Con defensa, el rival recaptura, es decir, captura de vuelta ahí mismo.'
           : 'Haz estas dos preguntas con cada pieza del rival. Empecé por una; toca otra pieza negra y compárala.'}
       </p>
-      <Sheet titulo="Piezas revisadas" renglones={checked.map((s) => ({ rotulo: capitalize(pieceAt(pos, s)), texto: `${describePiece(pos, s)}${statusOf(pos, s) === 'colgada' ? ` Está ${statusText('colgada', pronounAt(pos, s)).toLowerCase()}.` : ''}` }))} />
+      <Sheet titulo="Piezas revisadas" renglones={checked.map((s) => ({ rotulo: capitalize(s === current ? markedPiece(pos, s, notation) : pieceAt(pos, s, notation)), texto: `${describePiece(pos, s, notation)}${statusOf(pos, s) === 'colgada' ? ` Está ${statusText('colgada', pronounAt(pos, s)).toLowerCase()}.` : ''}` }))} />
       <p class="aviso">{notice}</p>
     </Stage>
   );
@@ -107,14 +108,14 @@ function Worked({ onDone }: StepProps) {
   const [reason, setReason] = useState<string>();
   const right = move === best;
   const square = stop === 'primera' ? 'c6' : 'd5';
-  const lines: Line[] = [{ rotulo: capitalize(pieceAt(pos, 'c6')), texto: `${describePiece(pos, 'c6')} Sigo con otra.` }];
+  const lines: Line[] = [{ rotulo: capitalize(pieceAt(pos, 'c6', notation)), texto: `${describePiece(pos, 'c6', notation)} Sigo con otra.` }];
   if (move) lines.push({ rotulo: 'Tu jugada', texto: san(pos, move, notation), correccion: stop === 'respuesta' && !right ? san(pos, best, notation) : undefined });
   if (reason) lines.push({ rotulo: 'Tu razón', texto: reason, correccion: reason === REASONS.captura[0]!.texto ? undefined : REASONS.captura[0]!.texto });
   return (
     <Stage
       clave={`ejemplo-${stop}`}
       avance={stepProgress('ejemplo')}
-      titulo={{ primera: 'Recorro las piezas negras', jugada: 'Sigue el alfil de d5. ¿Qué jugarías?', razon: '¿Por qué esa jugada?', respuesta: 'El alfil era gratis' }[stop]}
+      titulo={{ primera: 'Recorro las piezas negras', jugada: `Sigue ${markedPiece(pos, 'd5', notation)}. ¿Qué jugarías?`, razon: '¿Por qué esa jugada?', respuesta: 'El alfil era gratis' }[stop]}
       tablero={(
         <Board
           fen={stop === 'respuesta' ? after(fen, best) : fen}
@@ -132,10 +133,10 @@ function Worked({ onDone }: StepProps) {
         <button type="button" class="secundario" key={r.id} onClick={() => { setReason(r.texto); setStop('respuesta'); }}>{r.texto}</button>
       ))}
     >
-      {stop === 'primera' && <p>Empiezo por el caballo de c6 y hago las dos preguntas.</p>}
+      {stop === 'primera' && <p>Empiezo por {markedPiece(pos, 'c6', notation)} y hago las dos preguntas.</p>}
       {stop === 'jugada' && <p>Haz las dos preguntas y juega en el tablero.</p>}
       {stop === 'razon' && <p>Elige la razón que pensaste antes de mover.</p>}
-      {stop === 'respuesta' && <p>{describePiece(pos, 'd5')} Después de {san(pos, best, notation)}, ninguna pieza negra puede recapturar en d5. Esa última revisión evita sorpresas.</p>}
+      {stop === 'respuesta' && <p>{describePiece(pos, 'd5', notation)} Después de {quoted(pos, best, notation)}, ninguna pieza negra puede recapturar. Esa última revisión evita sorpresas.</p>}
       <Sheet titulo="Planilla del ejemplo" renglones={lines} />
     </Stage>
   );
@@ -165,7 +166,7 @@ function Contrast({ onDone }: StepProps) {
         )}
         acciones={([1, 2] as const).map((n) => <button type="button" class="secundario" key={n} onClick={() => setChoice(n)}>Posición {n}</button>)}
       >
-        <p>Juegan blancas. La torre de e1 puede capturar el caballo de e5 en las dos.</p>
+        <p>Juegan blancas. {capitalize(pieceAt(pos, 'e1', notation))} puede capturar {pieceAt(pos, 'e5', notation)} en las dos.</p>
       </Stage>
     );
   }
@@ -180,11 +181,11 @@ function Contrast({ onDone }: StepProps) {
       principal={found && { texto: 'Practicar con ayuda', accion: onDone }}
     >
       {found
-        ? <p>Después de {san(pos, capture, notation)}, el peón de d6 recaptura. Recibes 3 puntos y entregas 5. En la posición 2 nadie defendía al caballo.</p>
+        ? <p>Después de {quoted(pos, capture, notation)}, {notation === 'palabras' ? 'ese peón' : pieceAt(pos, 'd6', notation)} recaptura. Recibes 3 puntos por el caballo y entregas 5 por la torre. En la posición 2 nadie lo defendía.</p>
         : <p>{picked ? 'Esa pieza también está en la posición 2 o no defiende al caballo. ' : ''}Toca en la posición 1 la pieza que hace la diferencia.</p>}
       <Sheet titulo="Contraste" renglones={[
         { rotulo: 'La trampa', texto: `Posición ${choice}`, correccion: choice === 1 ? undefined : 'Posición 1' },
-        ...(found ? [{ rotulo: 'La pieza', texto: capitalize(pieceAt(pos, 'd6')) }] : []),
+        ...(found ? [{ rotulo: 'La pieza', texto: notation === 'palabras' ? 'El peón que recaptura' : capitalize(pieceAt(pos, 'd6', notation)) }] : []),
       ]} />
     </Stage>
   );
@@ -219,7 +220,7 @@ function Guided({ onDone }: StepProps) {
   const lines = answers.map((a, i): Line => {
     const real = statusOf(pos, pieces[i]!);
     const pronoun = pronounAt(pos, pieces[i]!);
-    return { rotulo: capitalize(pieceAt(pos, pieces[i]!)), texto: statusText(a, pronoun), correccion: real === a ? undefined : statusText(real, pronoun) };
+    return { rotulo: capitalize(pieceAt(pos, pieces[i]!, notation)), texto: statusText(a, pronoun), correccion: real === a ? undefined : statusText(real, pronoun) };
   });
 
   const capture = (uci: string) => {
@@ -229,7 +230,7 @@ function Guided({ onDone }: StepProps) {
     }
     const target = uci.slice(2, 4);
     if (!isRival(fen, target)) return setNotice('Eso no es una captura. Busca la pieza que quedó colgada en tu planilla.');
-    setNotice(`${capitalize(pieceAt(pos, target))} tiene defensa: ${describePiece(pos, target)} Prueba con otra captura.`);
+    setNotice(`${capitalize(pieceAt(pos, target, notation))} tiene defensa: ${describePiece(pos, target, notation)} Prueba con otra captura.`);
   };
   const next = () => {
     if (index === positions.length - 1) return onDone();
@@ -246,7 +247,7 @@ function Guided({ onDone }: StepProps) {
     <Stage
       clave={`guiada-${index}-${answers.length}-${reviewing}-${solved}`}
       avance={`${stepProgress('guiada')}, posición ${index + 1} de ${positions.length}`}
-      titulo={solved ? `${san(pos, mejor, notation)}, gratis` : capturing ? 'Ahora captura la que está colgada' : `¿Cómo está ${pieceAt(pos, square!)}?`}
+      titulo={solved ? `${san(pos, mejor, notation)}, gratis` : capturing ? 'Ahora captura la que está colgada' : `¿Cómo está ${markedPiece(pos, square!, notation)}?`}
       tablero={(
         <Board
           fen={solved ? after(fen, mejor) : fen}
@@ -271,9 +272,9 @@ function Guided({ onDone }: StepProps) {
     >
       {asking && index === 0 && answers.length === 0 && <p>Flechas azules: quién ataca. Flechas negras: quién defiende.</p>}
       {asking && index > 0 && answers.length === 0 && <p>{help === 'despues' ? 'Contesta primero; las flechas aparecen después.' : 'Esta última va sin flechas.'}</p>}
-      {reviewing && <p>{describePiece(pos, square!)}</p>}
+      {reviewing && <p>{describePiece(pos, square!, notation)}</p>}
       {capturing && !solved && <p>Juega la captura en el tablero.</p>}
-      {solved && <p>Nadie puede recapturar en {mejor.slice(2, 4)}.</p>}
+      {solved && <p>Nadie puede recapturar.</p>}
       <p class="aviso">{notice}</p>
       {lines.length > 0 && <Sheet titulo="Piezas negras" renglones={lines} />}
     </Stage>

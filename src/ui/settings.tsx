@@ -36,10 +36,11 @@ export function Settings() {
   return (
     <Message titulo="Ajustes">
       <fieldset>
-        <legend>Notación</legend>
-        {([['es', 'Español: R, D, T, A, C'], ['en', 'Inglés: K, Q, R, B, N']] as [Notation, string][]).map(([value, text]) => (
+        <legend>Cómo se escriben las jugadas</legend>
+        {([['palabras', 'Con palabras: «Caballo captura peón»'], ['es', 'Notación en español: R, D, T, A, C'], ['en', 'Notación en inglés: K, Q, R, B, N']] as [Notation, string][]).map(([value, text]) => (
           <label key={value}><input type="radio" name="notacion" checked={state.ajustes.notacion === value} onChange={() => set({ notacion: value })} /> {text}</label>
         ))}
+        <p>La notación usa letras y números para las casillas. Se enseña en dos lecciones que todavía no están en la app. Si no la conoces, quédate con palabras.</p>
       </fieldset>
       <fieldset>
         <legend>Apariencia</legend>

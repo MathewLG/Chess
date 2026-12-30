@@ -26,8 +26,8 @@ export function useStore() {
   };
 }
 
-export type Route = 'inicio' | 'leccion' | 'resultado' | 'ajustes' | 'acerca';
-export const ROUTES: Route[] = ['inicio', 'leccion', 'resultado', 'ajustes', 'acerca'];
+export type Route = 'inicio' | 'leccion' | 'resultado' | 'ajustes' | 'acerca' | 'bases';
+export const ROUTES: Route[] = ['inicio', 'leccion', 'resultado', 'ajustes', 'acerca', 'bases'];
 export const go = (route: Route) => {
   location.hash = `/${route}`;
 };

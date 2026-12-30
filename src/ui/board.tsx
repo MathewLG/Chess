@@ -10,6 +10,7 @@ import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Arrow } from '../analysis/diagnosis.ts';
 import { colorName, roleName } from '../rules/names.ts';
 import { load } from '../rules/position.ts';
+import { useStore } from './store.ts';
 
 interface Props {
   fen: string;
@@ -24,6 +25,8 @@ interface Props {
   /** Casilla que se está preguntando o revisando. */
   foco?: string | undefined;
   ultima?: string | undefined;
+  /** Casillas señaladas con un punto: a dónde puede ir una pieza. */
+  destinos?: string[];
 }
 
 const FILES = 'abcdefgh';
@@ -34,7 +37,9 @@ const BRUSHES = {
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function Board(props: Props) {
-  const { fen, etiqueta, orientacion = 'white', flechas = [], foco, ultima } = props;
+  const { fen, etiqueta, orientacion = 'white', flechas = [], foco, ultima, destinos = [] } = props;
+  const { notation } = useStore();
+  const letters = notation !== 'palabras';
   const host = useRef<HTMLDivElement>(null);
   const grid = useRef<HTMLDivElement>(null);
   const api = useRef<Api | undefined>(undefined);
@@ -54,9 +59,9 @@ export function Board(props: Props) {
     turnColor: pos.turn,
     check: pos.isCheck(),
     lastMove: ultima ? [ultima.slice(0, 2) as Key, ultima.slice(2, 4) as Key] : [],
-    coordinates: true,
+    coordinates: letters,
     animation: { enabled: !reducedMotion(), duration: 250 },
-    highlight: { lastMove: true, check: true, custom: new Map(foco ? [[foco as Key, 'foco']] : []) },
+    highlight: { lastMove: true, check: true, custom: new Map([...(foco ? [[foco as Key, 'foco'] as const] : []), ...destinos.map((s) => [s as Key, pos.board.get(parseSquare(s)!) ? 'move-dest oc' : 'move-dest'] as const)]) },
     selectable: { enabled: canMove },
     draggable: { enabled: canMove },
     movable: { free: false, showDests: true, ...(canMove ? { color: pos.turn, dests: chessgroundDests(pos) } : { dests: new Map() }) },
@@ -65,7 +70,7 @@ export function Board(props: Props) {
       enabled: false,
       visible: true,
       brushes: BRUSHES as never,
-      autoShapes: flechas.map((f) => ({ orig: f.desde as Key, dest: f.hasta as Key, brush: f.papel })),
+      autoShapes: flechas.map((f) => ({ orig: f.desde as Key, dest: f.hasta as Key, brush: f.papel, ...(f.numero ? { label: { text: String(f.numero), fill: '#14181a' } } : {}) })),
     },
     events: {
       select: (key) => {
@@ -114,7 +119,8 @@ export function Board(props: Props) {
   const ranks = orientacion === 'white' ? [8, 7, 6, 5, 4, 3, 2, 1] : [1, 2, 3, 4, 5, 6, 7, 8];
   const describe = (square: string) => {
     const piece = pos.board.get(parseSquare(square)!);
-    return piece ? `${square}, ${roleName(piece.role)} ${colorName(piece.color, piece.role)}` : `${square}, vacía`;
+    const place = letters ? square : `fila ${square[1]}, columna ${FILES.indexOf(square[0]!) + 1}`;
+    return `${place}, ${piece ? `${roleName(piece.role)} ${colorName(piece.color, piece.role)}` : 'vacía'}`;
   };
 
   const onKeyDown = (event: KeyboardEvent) => {
