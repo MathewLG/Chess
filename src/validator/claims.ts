@@ -7,7 +7,7 @@ import { SquareSet } from 'chessops/squareSet';
 import { parseSquare, parseUci } from 'chessops/util';
 import type { Claim, Example } from '../curriculum/types.ts';
 import { isLegal, load, matesInOne, material, passTurn, play, toSpanishSan } from '../rules/position.ts';
-import type { Engine } from './engine.ts';
+import type { Engine } from '../analysis/engine.ts';
 
 /** Diferencia mínima, en centipeones, para afirmar que una jugada es la única buena. */
 const UNIQUE_MARGIN = 100;

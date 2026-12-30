@@ -4,6 +4,8 @@ export interface EngineLine {
   score: number;
   /** Jugadas hasta el mate. Negativo si lo recibe quien tiene el turno. */
   mate?: number;
+  /** Mejor respuesta del rival según el motor. */
+  reply?: string;
 }
 
 export interface Engine {
@@ -15,14 +17,15 @@ export interface Engine {
 const MATE_SCORE = 100_000;
 
 export function parseInfo(line: string): { rank: number; result: EngineLine } | undefined {
-  const match = /multipv (\d+) score (cp|mate) (-?\d+)(?! (?:lower|upper)bound).* pv (\S+)/.exec(line);
+  const match = /multipv (\d+) score (cp|mate) (-?\d+)(?! (?:lower|upper)bound).* pv (\S+)(?: (\S+))?/.exec(line);
   if (!match) return undefined;
-  const [, rank, kind, raw, move] = match as unknown as [string, string, string, string, string];
+  const [, rank, kind, raw, move, reply] = match as unknown as [string, string, string, string, string, string?];
   const value = Number(raw);
+  const extra = reply ? { reply } : {};
   return {
     rank: Number(rank),
     result: kind === 'cp'
-      ? { move, score: value }
-      : { move, score: value > 0 ? MATE_SCORE - value : -MATE_SCORE - value, mate: value },
+      ? { move, score: value, ...extra }
+      : { move, score: value > 0 ? MATE_SCORE - value : -MATE_SCORE - value, mate: value, ...extra },
   };
 }

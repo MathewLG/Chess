@@ -1,5 +1,5 @@
 import { createRequire } from 'node:module';
-import { parseInfo, type Engine, type EngineLine } from './engine.ts';
+import { parseInfo, type Engine, type EngineLine } from '../analysis/engine.ts';
 
 interface Stockfish {
   processCommand(command: string): void;
