@@ -81,7 +81,7 @@ export class User {
     assert.ok(overflow <= 0, `${name}: se desborda ${overflow}px`);
     if (!SHOTS) return;
     await this.page.waitForTimeout(350);
-    await this.page.screenshot({ path: `${SHOTS}/${this.name}-${String(this.shots++).padStart(2, '0')}-${name}.png` });
+    await this.page.screenshot({ path: `${SHOTS}/${this.name.replace(':', '-')}-${String(this.shots++).padStart(2, '0')}-${name}.png` });
   }
   /** Guarda un estado y vuelve a abrir la app, como si se hubiera llegado hasta ahí. */
   async seed(state) {

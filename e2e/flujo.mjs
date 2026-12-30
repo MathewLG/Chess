@@ -15,6 +15,7 @@ import { curriculum } from '../src/curriculum/index.ts';
 import { approve, emptyProgress } from '../src/mastery/mastery.ts';
 import { initialState } from '../src/storage/state.ts';
 import { describe, HangingUser, positions } from './colgadas.mjs';
+import { lecciones } from '../src/lecciones/index.ts';
 import { CourseUser } from './curso.mjs';
 import { SHOTS } from './usuario.mjs';
 
@@ -236,6 +237,19 @@ const scenarios = {
   },
 };
 
+/** Una habilidad del curso, desde que se abre hasta que se aprueba: `node e2e/flujo.mjs curso:rey`. */
+for (const skill of lecciones.keys()) {
+  scenarios[`curso:${skill}`] = async (open) => {
+    const user = await open({ ...devices['iPhone 15'], colorScheme: 'light' }, 'tocar', CourseUser);
+    const known = before(skill);
+    user.notation = true;
+    user.notacion = known.includes('notacion') ? 'es' : known.includes('tablero') ? 'casillas' : 'palabras';
+    await user.seed(approvedState(known));
+    await user.course(skill);
+    return user;
+  };
+}
+
 /** Una jugada legal que no captura, tomada del análisis guardado. */
 function quietMove(p) {
   const occupied = new Set(describe(p.fen).split('|').filter((d) => !d.endsWith('vacía')).map((d) => d.slice(0, 2)));
@@ -246,7 +260,7 @@ const server = await preview({ preview: { port: 0 }, logLevel: 'error' });
 const url = server.resolvedUrls.local[0];
 const browser = await chromium.launch();
 const wanted = process.argv.slice(2);
-const results = await Promise.all(Object.entries(scenarios).filter(([name]) => wanted.length === 0 || wanted.includes(name)).map(async ([name, run]) => {
+const results = await Promise.all(Object.entries(scenarios).filter(([name]) => (wanted.length === 0 ? !name.startsWith('curso:') : wanted.includes(name))).map(async ([name, run]) => {
   const started = Date.now();
   let user;
   const open = async (options, input, Kind = HangingUser) => {
@@ -263,7 +277,7 @@ const results = await Promise.all(Object.entries(scenarios).filter(([name]) => w
     return true;
   } catch (error) {
     console.log(`FALLA  ${name}: ${error.message.slice(0, 700)}\n       pantalla: ${await user?.page.locator('main').innerText().catch(() => '?')}\n${error.stack.split('\n').filter((l) => l.includes('flujo.mjs')).slice(0, 4).join('\n')}`);
-    if (SHOTS) await user?.page.screenshot({ path: `${SHOTS}/falla-${name}.png` });
+    if (SHOTS) await user?.page.screenshot({ path: `${SHOTS}/falla-${name.replace(':', '-')}.png` });
     return false;
   }
 }));

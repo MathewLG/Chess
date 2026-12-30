@@ -1,8 +1,13 @@
 /** Resuelve cualquier lección del curso leyendo el progreso guardado y las respuestas de `src/lecciones`. */
 import assert from 'node:assert/strict';
 import { construye, lecciones } from '../src/lecciones/index.ts';
+import { estadoDe, finalDe } from '../src/analysis/meta.ts';
+import { fenOf, load, play } from '../src/rules/position.ts';
+import { createNodeEngine } from '../src/validator/node-engine.ts';
 import { User } from './usuario.mjs';
 
+/** Un solo Stockfish para todos los recorridos: el paquete no admite dos a la vez. */
+let engine;
 const KIND = { propia: 'Práctica', examen: 'Examen', repaso: 'Repaso' };
 
 export class CourseUser extends User {
@@ -20,7 +25,7 @@ export class CourseUser extends User {
       await this.press(exact(correcta[0][1]));
     } else if (accion.tipo === 'linea') {
       for (const [i, uci] of correcta.entries()) if (i % 2 === 0) { await this.play(uci); await this.page.waitForTimeout(400); }
-    } else if (accion.tipo === 'partida') return false;
+    } else if (accion.tipo === 'partida') return this.game(t);
     else {
       for (const uci of correcta) { await this.play(uci); await this.page.waitForTimeout(80); }
       if (accion.tipo === 'todas') await this.press(exact(accion.ninguna));
@@ -37,6 +42,33 @@ export class CourseUser extends User {
     await this.move(uci.slice(0, 4));
     if (uci.length === 5) await this.press({ q: 'Dama', r: 'Torre', b: 'Alfil', n: 'Caballo' }[uci[4]]);
   }
+  /** Juega la partida contra el rival de la app con jugadas de Stockfish y dice cómo terminó. */
+  async game({ vista, accion: { meta } }) {
+    engine ??= createNodeEngine();
+    const moves = async () => (await this.state()).enCurso?.jugadas ?? [];
+    let list = [];
+    for (let turn = 0; turn < 150 && estadoDe(vista.fen, meta, list).resultado === 'sigue'; turn++) {
+      const pos = list.reduce(play, load(vista.fen));
+      if (pos.turn === meta.bando) {
+        const [best] = await engine.analyse(fenOf(pos), 1);
+        await this.sees('Te toca');
+        await this.play(best.move);
+      }
+      const before = list.length;
+      for (let i = 0; i < 60 && list.length === before; i++) list = await moves();
+      assert.ok(list.length > before, 'la partida se detuvo');
+      if (turn === 6) await this.shot('partida');
+    }
+    if (meta.gana === 'terminar') {
+      await this.sees('¿Cómo terminó la partida?');
+      const end = finalDe(vista.fen, list);
+      const mated = list.reduce(play, load(vista.fen)).turn === meta.bando;
+      await this.shot('partida-terminada');
+      await this.press({ mate: mated ? 'Recibí jaque mate' : 'Di jaque mate', ahogado: 'Tablas: rey ahogado', repeticion: 'Tablas por repetición', insuficiente: 'Tablas por material insuficiente', cincuenta: 'Tablas por 50 jugadas' }[end]);
+    }
+    await this.press('Continuar');
+    return true;
+  }
   level() { return this.notacion ?? 'palabras'; }
 
   /** Lección completa, con capturas de cada pantalla. */
@@ -52,7 +84,7 @@ export class CourseUser extends User {
       if (paso.tipo === 'haz') {
         await this.solve(construye(lesson, paso.tarea, this.level()));
         await this.page.getByRole('button', { name: /^(Seguir|Practicar|Intentar otra vez)$/ }).waitFor();
-        assert.match(await this.heading(), /^(Bien|Ahora sí)$/, `${skill} ${paso.tarea}`);
+        assert.match(await this.heading(), /^(Bien|Ahora sí|Ganaste la guerra de peones)$/, `${skill} ${paso.tarea}`);
       }
       await this.press(/^(Seguir|Practicar)$/);
     }
