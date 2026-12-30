@@ -137,9 +137,8 @@ export function describePiece(pos: Chess, square: string, notation: Notation): s
   const defenders = pointingAt(pos, square, rivalOf(pos));
   const pronoun = pronounAt(pos, square);
   const attack = attackers.length === 0 ? `Nadie ${pronoun} ataca` : `${capitalize(pronoun)} ${attackers.length > 1 ? 'atacan' : 'ataca'} ${piecesAt(pos, attackers, notation)}`;
-  const defense = defenders.length === 0 ? 'nadie la defiende' : `${pronoun} ${defenders.length > 1 ? 'defienden' : 'defiende'} ${piecesAt(pos, defenders, notation)}`;
-  const fix = (text: string) => (pronoun === 'lo' ? text.replace(' la ', ' lo ') : text);
-  return `${fix(attack)}; ${fix(defense)}.`;
+  const defense = defenders.length === 0 ? `nadie ${pronoun} defiende` : `${pronoun} ${defenders.length > 1 ? 'defienden' : 'defiende'} ${piecesAt(pos, defenders, notation)}`;
+  return `${attack}; ${defense}.`;
 }
 
 /** La jugada del rival ya era una amenaza antes de que el usuario moviera. */

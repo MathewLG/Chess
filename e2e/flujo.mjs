@@ -313,6 +313,7 @@ scenarios.diagnostico = async (open) => {
     if (/Ya sé/.test(await user.heading())) break;
     const id = await user.lastSeen(i + 1);
     const [skill] = questions[i - 1];
+    await lecciones.get(skill).datos?.();
     await user.solve(construye(lecciones.get(skill), id, 'es'));
     await user.press(/^Seguir$/);
   }

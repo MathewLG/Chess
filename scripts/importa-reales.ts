@@ -17,6 +17,8 @@ import { pzstdLines } from './pzstd.ts';
 const WORKERS = 4;
 /** Candidatas por cada posición que se necesita, donde Stockfish descarta muchas. */
 const MARGEN = 40;
+/** Las amenazas claras de ganar material son escasas: hacen falta más candidatas. */
+const MARGENES: Partial<Record<Importado, number>> = { amenaza: 150 };
 /** Primero una mirada rápida, que descarta casi todo; lo que pasa se confirma con la revisión completa. */
 const RAPIDA = 60_000;
 const COMPLETA = 700_000;
@@ -55,7 +57,7 @@ async function filter(path: string, lotes: Importado[]): Promise<Map<Importado, 
   const found = new Map(lotes.map((l) => [l, [] as Real[]]));
   const counts = new Map<string, number>();
   const boards = new Set<string>();
-  const need = (l: Importado, t: string) => (CUPOS[l][t] ?? 0) * (ANALISIS[l] ? MARGEN : 1);
+  const need = (l: Importado, t: string) => (CUPOS[l][t] ?? 0) * (ANALISIS[l] ? MARGENES[l] ?? MARGEN : 1);
   const open = (l: Importado) => Object.keys(CUPOS[l]).some((t) => (counts.get(`${l}|${t}`) ?? 0) < need(l, t));
   // Tampoco se repiten posiciones de las lecciones que esta vez no se importan.
   const used = new Set((Object.keys(CUPOS) as Importado[]).filter((l) => !lotes.includes(l)).flatMap((l) => {

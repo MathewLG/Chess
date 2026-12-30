@@ -1,15 +1,15 @@
 /** Etapa 2, última parte: salvar piezas, ver amenazas, evaluar y el método completo. */
 import type { Chess } from 'chessops/chess';
-import { parseSquare } from 'chessops/util';
+import { makeSquare, parseSquare } from 'chessops/util';
 import { comoSalva, type Salvada } from '../analysis/respuestas.ts';
 import { BIG_LOSS, winLoss } from '../analysis/score.ts';
 import { buenas, carga, deReales, posicionDe, real } from '../content/reales.ts';
 import type { Real } from '../content/types.ts';
-import { cambio } from '../rules/cambios.ts';
+import { cambio, saldo } from '../rules/cambios.ts';
 import { pointingAt } from '../rules/captures.ts';
 import { capitalize, list, pieceAt, piecesAt, pronounAt, quoted, roleName, type Notation } from '../rules/names.ts';
-import { fenOf, isLegal, legalMoves, material, passTurn, play } from '../rules/position.ts';
-import type { Constructor, Juicio, Tarea, Vista } from '../tareas/types.ts';
+import { fenOf, isLegal, legalMoves, material, passTurn, PIECE_VALUE, play } from '../rules/position.ts';
+import type { Constructor, Juicio, Razon, Tarea, Vista } from '../tareas/types.ts';
 import { haz, idea, reglas } from './comun.ts';
 import { participio, puntos } from './seguridad.ts';
 import type { Leccion } from './types.ts';
@@ -161,6 +161,30 @@ const quiere: Constructor = ([key], id, notacion) => {
     pista: 'En orden: ¿puede dar jaque mate?, ¿puede capturar algo colgado?, ¿puede tomar algo que valga más de lo que entrega?',
   };
 };
+/** ¿Qué quería el rival? Las opciones falsas son piezas que de verdad no podía ganar. */
+const queQueria = (r: Real, notacion: Notation): Razon | undefined => {
+  const other = passTurn(posicionDe(r));
+  const mine = other.turn === 'white' ? 'black' as const : 'white' as const;
+  const roleAt = (u: string) => other.board.getRole(parseSquare(u.slice(2, 4))!);
+  const captures = r.a![0].filter((u) => roleAt(u) && saldo(other, u) >= 1);
+  const right = r.t === 'mate' ? 'mate' : captures[0] && roleAt(captures[0]);
+  if (!right) return undefined;
+  const safe = (['queen', 'rook', 'bishop', 'knight', 'pawn'] as const).filter((role) => {
+    const squares = [...other.board.pieces(mine, role)].map(makeSquare);
+    return squares.length > 0 && !r.a![0].some((u) => roleAt(u) === role) && squares.every((s) => cambio(other, s) === 0);
+  }).slice(0, 2);
+  return {
+    pregunta: '¿Cuál era la amenaza más seria?',
+    opciones: [
+      { id: 'mate', texto: 'Dar jaque mate' },
+      ...[...(right === 'mate' ? [] : [right]), ...safe].toSorted((a, b) => PIECE_VALUE[b] - PIECE_VALUE[a]).map((role) => ({ id: role, texto: `Ganar material capturando ${UNA[role]}` })),
+      { id: 'nada', texto: 'No había ninguna' },
+    ],
+    correcta: right,
+    explica: `El rival amenazaba ${dicho(r, [right === 'mate' ? r.a![0][0]! : captures[0]!], notacion)[0]}.`,
+  };
+};
+const UNA = { queen: 'una dama', rook: 'una torre', bishop: 'un alfil', knight: 'un caballo', pawn: 'un peón', king: 'el rey' };
 /** `resuelve|id` */
 const resuelve: Constructor = ([key], id, notacion) => {
   const r = real('responde', key!);
@@ -176,13 +200,14 @@ const resuelve: Constructor = ([key], id, notacion) => {
     vista: vistaDe(r),
     accion: { tipo: 'jugada' },
     revisa: ([x]) => {
-      if (ok.includes(x!)) return { bien: true, texto: `El rival amenazaba ${said}. Ya no le funciona.` };
+      if (ok.includes(x!)) return { bien: true, texto: 'La amenaza ya no le funciona.' };
       const reply = r.j![x!]?.[1];
       return { bien: false, clase: reply === threat ? 'amenaza-no-vista' : 'calculo-incompleto', texto: consecuencia(pos, r, x!, notacion) };
     },
     correcta: [best],
     solucion: { texto: `La amenaza era ${said}. La mejor respuesta es ${quoted(pos, best, notacion)}.`, vista: { flechas: [flecha(best), flecha(threat, 'defiende')] } },
     pista: `La amenaza es ${said}.`,
+    razon: ([x]) => (ok.includes(x!) ? queQueria(r, notacion) : undefined),
   };
 };
 /** `veamenaza|fen|jugadas`: ejemplo propio con mate en una del rival. */

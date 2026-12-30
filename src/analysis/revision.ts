@@ -120,7 +120,7 @@ export function relato(m: Momento, notacion: Notation): string {
   if (m.practicar === 'capturar-gratis') return `Jugaste ${played}, pero había una captura que te convenía más.`;
   if (m.clase === 'sin-clasificar' || !target) return `Después de ${played}, la mejor respuesta del rival es ${reply}. No puedo decir con seguridad qué parte de tu razonamiento falló.`;
   const already = m.clase === 'amenaza-no-vista' ? ' Ya podía hacerlo antes de tu jugada.' : '';
-  return `Después de ${played}, el rival puede capturar ${roleName(target.role)}: ${reply}.${already}`;
+  return `Después de ${played}, el rival puede capturar tu ${roleName(target.role)}: ${reply}.${already}`;
 }
 
 export const sirve = (m: Momento, uci: string) => winLoss(Math.max(...Object.values(m.j).map(([v]) => v)), m.j[uci]?.[0] ?? -100_000) < SMALL_LOSS;

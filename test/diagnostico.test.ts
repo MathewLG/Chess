@@ -95,6 +95,7 @@ describe('evidencia', () => {
   it('describe atacantes y defensores con el género correcto', () => {
     expect(describePiece(load(captura.fen), 'd5', 'es')).toBe('Lo ataca el caballo de c3; lo defienden el caballo de b6 y el peón de c6.');
     expect(describePiece(load(captura.fen), 'g4', 'es')).toBe('Lo ataca el alfil de e2; nadie lo defiende.');
+    expect(describePiece(load('4k3/8/8/3b4/8/8/8/3QK3 w - - 0 1'), 'd5', 'es')).toBe('Lo ataca la dama de d1; nadie lo defiende.');
     expect(describePiece(load(captura.fen), 'a8', 'es')).toBe('Nadie la ataca; la defienden el caballo de b6 y la torre de f8.');
   });
 

@@ -125,6 +125,7 @@ describe.each([...lecciones.values()].map((l) => [l.id, l] as const))('lección 
       for (const text of textsOf(t)) {
         for (const c of unknown) if (c.regex.test(text)) problems.push(`${task}: «${c.termino}» en: ${text}`);
         if (/undefined|NaN|—/.test(text)) problems.push(`${task}: ${text}`);
+        if (/\b(lo|el|un|al|del) (dama|torre)\b|\b(la|una) (peón|caballo|alfil|rey)\b/i.test(text)) problems.push(`${task}: concordancia en: ${text}`);
         if (level !== 'es' && id !== 'notacion' && MOVE.test(text)) problems.push(`${task}: notación en: ${text}`);
         if (level === 'palabras' && id !== 'tablero' && SQUARE.test(text)) problems.push(`${task}: casilla en: ${text}`);
       }

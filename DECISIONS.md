@@ -95,3 +95,9 @@ Decisiones menores tomadas durante la construcción. Las que necesitan tu aproba
 69. **Recordatorio de copia** en el inicio, con tres habilidades aprobadas y cada dos semanas. Es un renglón, no una ventana. La app también pide al navegador que no borre los datos.
 70. **Se quitó «Adelantar un día»,** que existía solo para probar la fase 2.
 71. **El evaluador de texto libre va aparte y apagado.** Tiene su propia configuración (`wrangler.ia.jsonc`), un código de acceso y la clave como secreto del servidor. Solo puede elegir una de las opciones que ya existen o decir que no sabe; no puede afirmar nada sobre la posición.
+
+### Correcciones durante la revisión
+
+72. **Solo cuenta la última ronda completa de Stockfish.** Al agotarse el tiempo a media ronda, el motor informa valores de dos profundidades mezclados, y una jugada mala podía parecer la mejor. La validación con el Stockfish completo lo mostró. Se corrigió la lectura y se volvieron a generar todas las posiciones que dependían de ella. La misma lectura se usa en las partidas y en su revisión.
+73. **El enroque se escribe siempre como lo hace Stockfish,** con el destino del rey. También se acepta llevar al rey sobre la torre.
+74. **Al resolver una amenaza se pregunta cuál era.** Las opciones falsas son piezas que el rival no podía ganar en esa posición.
