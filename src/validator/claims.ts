@@ -1,67 +1,23 @@
 import { attacks } from 'chessops/attacks';
-import { Chess } from 'chessops/chess';
+import type { Chess } from 'chessops/chess';
 import { chessgroundDests } from 'chessops/compat';
-import { makeFen, parseFen } from 'chessops/fen';
+import { makeFen } from 'chessops/fen';
 import { makeSan } from 'chessops/san';
 import { SquareSet } from 'chessops/squareSet';
-import type { Role } from 'chessops/types';
-import { makeUci, parseSquare, parseUci } from 'chessops/util';
+import { parseSquare, parseUci } from 'chessops/util';
 import type { Claim, Example } from '../curriculum/types.ts';
+import { isLegal, load, matesInOne, material, passTurn, play, toSpanishSan } from '../rules/position.ts';
 import type { Engine } from './engine.ts';
 
-const PIECE_VALUE: Record<Role, number> = { pawn: 1, knight: 3, bishop: 3, rook: 5, queen: 9, king: 0 };
-const SPANISH: Record<string, string> = { K: 'R', Q: 'D', R: 'T', B: 'A', N: 'C' };
 /** Diferencia mínima, en centipeones, para afirmar que una jugada es la única buena. */
 const UNIQUE_MARGIN = 100;
 const CLEAR_ADVANTAGE = 150;
-
-export const toSpanishSan = (san: string) => san.replace(/[KQRBN]/g, (letter) => SPANISH[letter]!);
 
 const sq = (name: string) => {
   const square = parseSquare(name);
   if (square === undefined) throw new Error(`casilla inválida: ${name}`);
   return square;
 };
-
-/** Lanza un error si la posición no es legal. */
-export function load(fen: string): Chess {
-  return Chess.fromSetup(parseFen(fen).unwrap()).unwrap();
-}
-
-const isLegal = (pos: Chess, uci: string) => {
-  const move = parseUci(uci);
-  return move !== undefined && pos.isLegal(move);
-};
-
-const play = (pos: Chess, uci: string): Chess => {
-  if (!isLegal(pos, uci)) throw new Error(`jugada ilegal: ${uci}`);
-  const next = pos.clone();
-  next.play(parseUci(uci)!);
-  return next;
-};
-
-/** Mismo tablero con el turno cambiado, para preguntar qué amenaza el rival. */
-const passTurn = (pos: Chess): Chess => {
-  const setup = pos.toSetup();
-  setup.turn = setup.turn === 'white' ? 'black' : 'white';
-  setup.epSquare = undefined;
-  return Chess.fromSetup(setup).unwrap();
-};
-
-const legalMoves = (pos: Chess): string[] =>
-  [...pos.allDests()].flatMap(([from, dests]) =>
-    [...dests].flatMap((to) => {
-      const isPromotion = pos.board.pawn.has(from) && SquareSet.backranks().has(to);
-      return isPromotion
-        ? (['queen', 'rook', 'bishop', 'knight'] as const).map((promotion) => makeUci({ from, to, promotion }))
-        : [makeUci({ from, to })];
-    }),
-  );
-
-export const matesInOne = (pos: Chess): string[] => legalMoves(pos).filter((uci) => play(pos, uci).isCheckmate());
-
-const material = (pos: Chess, color: 'white' | 'black') =>
-  (Object.keys(PIECE_VALUE) as Role[]).reduce((sum, role) => sum + PIECE_VALUE[role] * pos.board.pieces(color, role).size(), 0);
 
 const positionKey = (pos: Chess) => makeFen(pos.toSetup()).split(' ').slice(0, 4).join(' ');
 const same = (a: string[], b: string[]) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());

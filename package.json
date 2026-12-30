@@ -1,6 +1,7 @@
 {
   "name": "maestro",
   "private": true,
+  "license": "GPL-3.0-or-later",
   "version": "0.0.0",
   "type": "module",
   "engines": {
@@ -12,13 +13,20 @@
     "curriculum:render": "node scripts/render-curriculum.ts"
   },
   "dependencies": {
-    "chessops": "0.15.2"
+    "@fontsource-variable/atkinson-hyperlegible-next": "6.0.0",
+    "@lichess-org/chessground": "10.1.1",
+    "chessops": "0.15.2",
+    "idb": "8.0.4",
+    "preact": "11.3.0",
+    "ts-fsrs": "5.4.2"
   },
   "devDependencies": {
     "@types/node": "22.20.8",
     "chess.js": "1.4.0",
+    "fake-indexeddb": "6.2.9",
     "stockfish": "19.0.2",
     "typescript": "7.1.2",
+    "vite": "8.4.6",
     "vitest": "5.1.2"
   }
 }
