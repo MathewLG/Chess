@@ -1,0 +1,83 @@
+# Licencias
+
+Revisado el 30 de diciembre de 2026. Es una lectura técnica de las licencias, no asesoría legal.
+
+## Conclusión
+
+Propongo publicar todo el código de la app bajo **GPL-3.0-or-later**. Tres piezas centrales usan GPL (Stockfish, chessops y chessground), y chessops y chessground se integran en el mismo programa. Una licencia cerrada o solo MIT para la app no sería compatible.
+
+En la práctica:
+
+- **Uso solo tuyo:** no hay obligación de publicar nada.
+- **Si otra persona abre la app desplegada:** su navegador recibe una copia del programa. Debes darle acceso al código fuente correspondiente y a la licencia.
+- Se permite cobrar. No se permite impedir que otros copien, modifiquen o compartan el código.
+- La GPL no alcanza a tu progreso ni al archivo JSON que exportas.
+
+## Lo que se entrega al navegador
+
+| Componente | Versión | Licencia | Compatible con GPLv3 | Obligación |
+| --- | --- | --- | --- | --- |
+| Stockfish.js, edición lite de un hilo | 19.0.2 | GPL-3.0 | Sí | Licencia, avisos y código fuente exacto |
+| Red neuronal incluida en Stockfish | la del paquete | Se distribuye con Stockfish; datos de entrenamiento de Leela Chess Zero bajo ODbL | Sí | Mencionar el origen |
+| chessops | 0.15.2 | GPL-3.0-or-later | Sí | Licencia y código fuente |
+| @lichess-org/chessground | 10.1.1 | GPL-3.0-or-later | Sí | Licencia y código fuente |
+| Piezas cburnett, de Colin M. L. Burnett | incluidas en chessground | GPL-2.0-or-later | Sí, usando la opción «o posterior» | Atribución y licencia |
+| Preact | 11.x | MIT | Sí | Conservar el aviso |
+| ts-fsrs (repaso espaciado) | 5.4.2 | MIT | Sí | Conservar el aviso |
+| idb | 8.0.4 | ISC | Sí | Conservar el aviso |
+| Ejercicios de Lichess | exportación mensual | CC0 | Sí | Ninguna; se dará crédito |
+
+Preact, ts-fsrs, idb y chessground todavía no están instalados. Se agregan en la fase 2.
+
+## Solo desarrollo
+
+No se entregan al usuario: TypeScript (Apache-2.0), Vite y Vitest (MIT), vite-plugin-pwa (MIT; el código que genere para el service worker se revisará), Playwright (Apache-2.0), Wrangler (MIT o Apache-2.0) y chess.js (BSD-2-Clause, para contrastar reglas en pruebas).
+
+## Cómo se cumple la GPL
+
+1. Archivo `LICENSE` con el texto completo de GPLv3. Se agrega cuando apruebes la licencia.
+2. Pantalla **Acerca de** con licencias, autores y enlace al código fuente de la versión desplegada.
+3. Los textos de licencia viajan con la app y se pueden leer sin conexión.
+4. Se usa el binario de Stockfish sin modificar. Fuente correspondiente: `github.com/nmrugg/stockfish.js`, etiqueta `v19.0.2`, commit `6ab3d63f7fe06d609b113f1caff2eac039542843`.
+5. Antes de compartir la app con otras personas, conviene guardar una copia propia de esa fuente. Si el repositorio original desaparece, la obligación sigue siendo tuya.
+
+## Ejercicios de Lichess
+
+- Licencia: CC0. Permite usar, modificar y redistribuir sin pedir permiso.
+- Archivo: `lichess_db_puzzle.csv.zst`.
+- Columnas actuales: `PuzzleId, FEN, Moves, Rating, RatingDeviation, Popularity, NbPlays, Themes, GameUrl, OpeningTags, DailyDate`.
+- El FEN es la posición **antes** de la jugada del rival. La primera jugada de `Moves` es del rival y la solución empieza en la segunda.
+- Todas las jugadas de la solución son únicas, salvo en mates en una, donde puede haber varios.
+- `Rating` mide la dificultad del ejercicio. La app no lo mostrará como tu Elo.
+- El nombre y el logo de Lichess no se usan como marca.
+
+## Piezas descartadas
+
+Varios juegos populares de Lichess (maestro, staunty, cardinal, fresca, california y otros) son CC BY-NC-SA. La restricción no comercial los hace incompatibles con distribuir el conjunto bajo GPL. El juego `staunty` también viene dentro de `cm-chessboard`; hay que evitarlo aunque esa librería sea MIT.
+
+Alternativas compatibles, si no te gusta cburnett: chessnut (Apache-2.0), fantasy (MIT) y rhosgfx (CC0).
+
+## Límites de Cloudflare, plan gratuito
+
+| Límite | Valor | Esta app |
+| --- | --- | --- |
+| Tamaño por archivo | 25 MiB | Stockfish lite: 1.85 MB |
+| Archivos por versión | 20,000 | Se esperan menos de 200 |
+| Solicitudes a archivos estáticos | Gratis e ilimitadas | Toda la V1 |
+| Solicitudes a código de servidor | 100,000 al día | Cero en V1 |
+
+La versión completa de Stockfish pesa 99 MB y queda descartada.
+
+## Fuentes consultadas
+
+El entorno bloquea `database.lichess.org` y `developers.cloudflare.com`, así que revisé los repositorios oficiales de los que se generan esas páginas.
+
+- Lichess: `lichess-org/database`, `web/index.html.tpl` (licencia y formato).
+- Piezas: `lichess-org/lila`, `COPYING.md`.
+- Stockfish: `official-stockfish/Stockfish`, `README.md`; paquete npm `stockfish@19.0.2`, `README.md` y `Copying.txt`.
+- Cloudflare: `cloudflare/cloudflare-docs`, `workers/platform/limits.mdx` y `workers/static-assets/billing-and-limitations.mdx`, revisión del 30 de diciembre de 2026. El límite de 25 MiB coincide con el código de Wrangler 4.177.0.
+- Librerías: campo `license` de cada paquete en npm.
+
+## Contenido propio
+
+Las lecciones, explicaciones y posiciones didácticas se escriben para este proyecto. No se copian de Chess.com, libros ni cursos. Los mates y finales elementales son conocimiento común; su redacción es propia.
