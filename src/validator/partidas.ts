@@ -5,6 +5,7 @@ import { opposite, parseSquare } from 'chessops/util';
 import type { Engine } from '../analysis/engine.ts';
 import { winLoss } from '../analysis/score.ts';
 import { buenas, posicionDe } from '../content/reales.ts';
+import { fallo } from '../content/fallos.ts';
 import type { Posicional, Real } from '../content/types.ts';
 import { cambio, saldo } from '../rules/cambios.ts';
 import { fenOf, legalMoves, load, material, passTurn, play } from '../rules/position.ts';
@@ -22,6 +23,8 @@ export interface Criterio {
   analiza: (r: Real, e: Engine) => Promise<Real | undefined>;
   /** Momentos que se toman de una misma partida. Sin valor, uno. */
   porPartida?: number;
+  /** Candidatas por cada lugar. Sin valor, diez; más cuando el motor descarta a casi todas. */
+  margen?: number;
   /** Acepta partidas de cualquier nivel, no solo de maestros. */
   libre?: true;
 }
@@ -127,7 +130,7 @@ export const CRITERIOS: Record<Posicional, Criterio> = {
     analiza: decideCambio,
   },
   prevenir: {
-    cupos: { frena: 120 },
+    porPartida: 2, margen: 30, cupos: { frena: 120 },
     mira(m) { return sana(m) && m.ply >= 20 && !captura(m.pos, m.uci) ? { t: 'frena' } : undefined; },
     async analiza(r, e) {
       const pos = load(r.fen);
@@ -170,14 +173,14 @@ export const CRITERIOS: Record<Posicional, Criterio> = {
     return s && { t: s.tipo, s: s.de };
   }, 4),
   criticos: {
-    libre: true, cupos: { cambia: 160 },
+    libre: true, porPartida: 2, margen: 30, cupos: { cambia: 160 },
     mira(m) { return m.elo < 2300 && m.ply >= 20 && Math.abs(m.eval) <= 150 && m.eval - m.despues >= 180 && !legalMoves(m.pos).some((u) => u.length > 4) && m.previas.length >= 4 ? { t: 'cambia', q: [m.inicio, m.previas.join(' ')] } : undefined; },
     async analiza(r, e) {
       const pos = load(r.fen);
       const j = await todas(pos, e);
       const best = mejorDe(j);
       const played = r.l![0]!;
-      if (Math.abs(j[best]![0]) > 170 || winLoss(j[best]![0], j[played]![0]) < 22 || buenas(j).length > 3) return undefined;
+      if (Math.abs(j[best]![0]) > 170 || winLoss(j[best]![0], j[played]![0]) < 22 || buenas(j).length > 3 || !fallo({ ...r, j })) return undefined;
       // Las jugadas anteriores no debían ser errores: el momento crítico es uno solo.
       let here = load(r.q![0]!);
       const before = r.q![1]!.split(' ');
@@ -208,7 +211,7 @@ export const CRITERIOS: Record<Posicional, Criterio> = {
     },
   },
   reloj: {
-    cupos: { piensa: 60, pronto: 60 },
+    porPartida: 3, margen: 90, cupos: { piensa: 60, pronto: 60 },
     mira(m) {
       if (m.ply < 16 || Math.abs(m.eval) > 200 || m.ply % 4 > 1) return undefined;
       const conPrevia = { fen: fenOf(m.previas.slice(0, -1).reduce(play, load(m.inicio))), previa: m.previas.at(-1)! };
@@ -248,20 +251,25 @@ export const CRITERIOS: Record<Posicional, Criterio> = {
     },
   },
   transforma: {
-    cupos: { devuelve: 60, cambia: 70 },
+    porPartida: 2, margen: 60, cupos: { devuelve: 60, cambia: 70 },
     mira(m) {
-      if (m.pos.isCheck() || m.ply < 24 || m.eval < 170 || m.eval > 800 || m.eval - m.despues > 40 || legalMoves(m.pos).some((u) => u.length > 4)) return undefined;
+      if (m.pos.isCheck() || m.ply < 24 || m.eval < 170 || m.eval > 800 || legalMoves(m.pos).some((u) => u.length > 4)) return undefined;
       const lead = material(m.pos, m.pos.turn) - material(m.pos, opposite(m.pos.turn));
-      if (parejo(m.pos, m.uci)) return { t: 'cambia', s: String(lead) };
-      // Entrega material a propósito cuando ya iba ganando.
-      return lead >= 2 && entrega(m.pos, m.uci) >= 1 ? { t: 'devuelve', s: String(lead) } : undefined;
+      const moves = legalMoves(m.pos);
+      // Se pregunta por la posición, no por lo que se jugó: el motor dirá si transformar era lo mejor.
+      if (lead >= 2 && m.ply % 4 < 2 && moves.some((u) => entrega(m.pos, u) >= 1)) return { t: 'devuelve', s: String(lead) };
+      return moves.some((u) => parejo(m.pos, u)) ? { t: 'cambia', s: String(lead) } : undefined;
     },
     async analiza(r, e) {
       const pos = load(r.fen);
+      const fits = (u: string) => (r.t === 'cambia' ? parejo(pos, u) : entrega(pos, u) >= 1);
+      const [first] = await e.analyse(fenOf(pos), 1);
+      if (!fits(first!.move)) return undefined;
       const j = await todas(pos, e);
       const best = mejorDe(j);
+      const ok = buenas(j);
       const others = Object.entries(j).filter(([u]) => u !== best).map(([, [v]]) => v);
-      return best === r.l![0] && j[best]![0] >= 200 && j[best]![0] < 90_000 && winLoss(j[best]![0], Math.max(...others)) >= 4 && buenas(j).length <= 3 ? { ...r, j } : undefined;
+      return fits(best) && ok.every(fits) && ok.length <= 3 && j[best]![0] >= 200 && j[best]![0] < 90_000 && winLoss(j[best]![0], Math.max(...others)) >= 4 ? { ...r, l: [best], j } : undefined;
     },
   },
   modelo: {

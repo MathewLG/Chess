@@ -70,9 +70,9 @@ async function filter(path: string, lotes: Avanzado[]): Promise<Map<Avanzado, Re
     if (row++ === 0) continue;
     const [id, fen, moves, rating, deviation, popularity, plays, themes] = line.split(',') as [string, string, string, string, string, string, string, string];
     const n = Number(rating);
-    if (n < 800 || Number(deviation) > 100 || Number(popularity) < 85 || Number(plays) < (n > 2200 ? 100 : 300) || used.has(id)) continue;
+    if (n < 800 || Number(deviation) > 100 || Number(popularity) < 50 || Number(plays) < 100 || used.has(id)) continue;
     const temas = new Set(themes.split(' '));
-    const fits = pending.filter((l) => n >= RECETAS[l].dificultad[0] && n <= RECETAS[l].dificultad[1] && RECETAS[l].temas.some((t) => temas.has(t)));
+    const fits = pending.filter((l) => n >= RECETAS[l].dificultad[0] && n <= RECETAS[l].dificultad[1] && Number(popularity) >= (RECETAS[l].votos ?? 85) && (RECETAS[l].votos !== undefined || n > 2200 || Number(plays) >= 300) && RECETAS[l].temas.some((t) => temas.has(t)));
     if (fits.length > 0) {
       const jugadas = moves.split(' ');
       const antes = load(fen);

@@ -14,6 +14,8 @@ export interface Receta {
   /** Temas de Lichess que valen la pena mirar: basta uno. */
   temas: string[];
   dificultad: [number, number];
+  /** Votos mínimos en Lichess, de -100 a 100. Sin valor, 85. */
+  votos?: number;
   regla: (f: Fila) => Real | undefined;
   analiza: (r: Real, e: Engine) => Promise<Real | undefined>;
 }
@@ -280,10 +282,10 @@ export const RECETAS: Record<Avanzado, Receta> = {
     analiza: solucion,
   },
   defensa: {
-    cupos: { salva: 80, unica: 70 }, temas: ['equality', 'defensiveMove'], dificultad: [1500, 2500],
+    cupos: { salva: 80, unica: 70 }, votos: 50, temas: ['equality'], dificultad: [1500, 2500],
     regla(f) {
       if (f.despues.isCheck() && legalMoves(f.despues).length < 3) return undefined;
-      return f.temas.has('equality') ? tras(f, 'salva') : f.temas.has('defensiveMove') ? tras(f, 'unica') : undefined;
+      return f.temas.has('equality') ? tras(f, f.temas.has('defensiveMove') ? 'unica' : 'salva') : undefined;
     },
     analiza: async (r, e) => { const d = await solucion(r, e, 15, -90); const best = d && Math.max(...Object.values(d.j!).map(([v]) => v)); return best !== undefined && best < 100 ? d : undefined; },
   },

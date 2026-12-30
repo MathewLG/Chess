@@ -68,7 +68,9 @@ function* momentos(text: string, elo: number, ganador: Momento['ganador']): Gene
   let before: number | undefined = 20;
   const history: string[] = [];
   const fens: string[] = [];
-  for (const [, san, comment] of text.matchAll(/([KQRBNa-hO][^\s{}]*)\s*(?:\{([^}]*)\})?/g)) {
+  // De cada comentario solo sirve la evaluación: el resto trae palabras que parecen jugadas.
+  const clean = text.replace(/\{([^}]*)\}/g, (_, c: string) => { const e = /\[%eval [^\]]+\]/.exec(c)?.[0]; return e ? `{${e}}` : ''; }).replace(/\([^()]*\)/g, '');
+  for (const [, san, comment] of clean.matchAll(/([KQRBNa-hO][^\s{}]*)\s*(?:\{([^}]*)\})?/g)) {
     const move = parseSan(pos, san!.replace(/[?!]+$/, ''));
     if (!move) return;
     const raw = /\[%eval (#?-?[\d.]+)/.exec(comment ?? '')?.[1];
@@ -90,7 +92,7 @@ async function filtra(folder: string, lotes: Posicional[]): Promise<Map<Posicion
   const found = new Map(lotes.map((l) => [l, [] as Real[]]));
   const counts = new Map<string, number>();
   const seen = new Set<string>();
-  const need = (l: Posicional, t: string) => (CRITERIOS[l].cupos[t] ?? 0) * MARGEN;
+  const need = (l: Posicional, t: string) => (CRITERIOS[l].cupos[t] ?? 0) * (CRITERIOS[l].margen ?? MARGEN);
   const open = (l: Posicional) => Object.keys(CRITERIOS[l].cupos).some((t) => (counts.get(`${l}|${t}`) ?? 0) < need(l, t));
   let pending = lotes;
   let games = 0;

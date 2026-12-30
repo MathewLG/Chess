@@ -3,6 +3,7 @@ import type { Chess } from 'chessops/chess';
 import { parseSquare } from 'chessops/util';
 import { winLoss } from '../../analysis/score.ts';
 import { INICIAL, LINEAS } from '../../content/lineas-repertorio.ts';
+import { fallo, laMejorJ, type Fallo } from '../../content/fallos.ts';
 import { carga, posicionDe } from '../../content/reales.ts';
 import { REPERTORIO } from '../../content/repertorio.ts';
 import type { Lote, Real } from '../../content/types.ts';
@@ -50,28 +51,9 @@ const momento: Constructor = ([key], id, notacion) => {
     falla: 'Después de cada jugada pregunta qué amenaza y qué dejó de defender. Busca la primera que permite algo fuerte.', clase: 'amenaza-no-vista', pista: `La cometieron las ${bandoDe(pos.turn)}.`, solucion: { fen: fenOf(pos), previa: [], flechas: [flecha(mistake), flecha(laMejorJ(r), 'defiende')] },
   });
 };
-const laMejorJ = (r: Real) => Object.keys(r.j!).reduce((a, b) => (r.j![b]![0] > r.j![a]![0] ? b : a));
 /** Los errores guardan la jugada hecha en `l`: la solución es la mejor del análisis. */
 const sinLinea = (build: Constructor): Constructor => (parts, id, n) => build([`${parts[0]}!`, ...parts.slice(1)], id, n);
-const FALLO = { amenaza: 'No atendió algo que ya estaba atacado', suelta: 'La propia jugada dejó algo sin defensa', oportunidad: 'No vio una captura o un jaque que ganaba', juicio: 'Eligió un plan peor sin perder nada de inmediato' };
-type Fallo = keyof typeof FALLO;
-/** Qué paso del método falló, con hechos del tablero. */
-export function fallo(r: Real): Fallo | undefined {
-  const pos = posicionDe(r);
-  const mistake = r.l![0]!;
-  const best = laMejorJ(r);
-  const reply = r.j![mistake]![1];
-  const after = play(pos, mistake);
-  const wins = reply !== null && captura(after, reply) && saldo(after, reply) >= 1;
-  if (wins) {
-    const victim = destino(reply!);
-    const before = enRiesgo(pos)?.map((x) => x.casilla) ?? [];
-    if (before.includes(victim)) return 'amenaza';
-    return victim === destino(mistake) || !before.includes(victim) ? 'suelta' : undefined;
-  }
-  if ((captura(pos, best) && saldo(pos, best) >= 1) || (play(pos, best).isCheck() && r.j![best]![0] >= 150)) return 'oportunidad';
-  return reply && !play(after, reply).isCheck() && !captura(after, reply) && !captura(pos, best) ? 'juicio' : undefined;
-}
+const FALLO: Record<Fallo, string> = { amenaza: 'No atendió algo que ya estaba atacado', suelta: 'La propia jugada dejó algo sin defensa', oportunidad: 'No vio una captura o un jaque que ganaba', juicio: 'Eligió un plan peor sin perder nada de inmediato' };
 const mejora = sinLinea(conCandidatas(encuentra({
   titulo: 'Corrige la partida', texto: 'Aquí se cometió un error. Anota tus candidatas y encuentra lo que debió jugarse.', pista: (pos, r, n) => `Se jugó ${quoted(pos, trae(clave(r)).l![0]!, n)} y fue un error. ¿Por qué?`,
   explica: (pos, r, n) => { const x = trae(clave(r)).l![0]!; const reply = r.j![x]![1]; return `En la partida se jugó ${quoted(pos, x, n)}${reply ? ` y permitía ${quoted(play(pos, x), reply, n)}` : ''}.`; },
