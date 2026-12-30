@@ -34,6 +34,9 @@ interface Props {
   coordenadas?: boolean | undefined;
   /** El rival no juega: el turno no cambia y no se revisa si la posición es alcanzable. */
   quieto?: boolean;
+  ocultaJaque?: boolean | undefined;
+  /** No muestra a dónde puede ir la pieza elegida. */
+  ocultaDestinos?: boolean;
 }
 
 const CROWNS = [['q', 'Dama'], ['r', 'Torre'], ['b', 'Alfil'], ['n', 'Caballo']] as const;
@@ -46,7 +49,7 @@ const BRUSHES = {
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function Board(props: Props) {
-  const { fen, etiqueta, orientacion = 'white', flechas = [], foco, ultima, destinos = [], marcas = [], sobran = [], quieto = false } = props;
+  const { fen, etiqueta, orientacion = 'white', flechas = [], foco, ultima, destinos = [], marcas = [], sobran = [], quieto = false, ocultaJaque = false, ocultaDestinos = false } = props;
   const { notation } = useStore();
   const letters = props.coordenadas ?? notation !== 'palabras';
   const host = useRef<HTMLDivElement>(null);
@@ -80,14 +83,14 @@ export function Board(props: Props) {
     fen,
     orientation: orientacion,
     turnColor: pos.turn,
-    check: pos.isCheck(),
+    check: !ocultaJaque && pos.isCheck(),
     lastMove: ultima ? [ultima.slice(0, 2) as Key, ultima.slice(2, 4) as Key] : [],
     coordinates: letters,
     animation: { enabled: !reducedMotion(), duration: 250 },
     highlight: { lastMove: true, check: true, custom: classes() },
     selectable: { enabled: canMove },
     draggable: { enabled: canMove },
-    movable: { free: false, showDests: true, ...(canMove ? { color: pos.turn, dests } : { dests: new Map() }) },
+    movable: { free: false, showDests: !ocultaDestinos, ...(canMove ? { color: pos.turn, dests } : { dests: new Map() }) },
     premovable: { enabled: false },
     drawable: {
       enabled: false,
@@ -136,14 +139,14 @@ export function Board(props: Props) {
     api.current!.cancelMove();
     api.current!.set(config());
     setSelected(undefined);
-  }, [fen, orientacion, canMove, canPick, foco, ultima, letters, quieto, JSON.stringify([flechas, destinos, marcas, sobran]), moves]);
+  }, [fen, orientacion, canMove, canPick, foco, ultima, letters, quieto, ocultaJaque, ocultaDestinos, JSON.stringify([flechas, destinos, marcas, sobran]), moves]);
 
   const files = orientacion === 'white' ? [...FILES] : [...FILES].reverse();
   const ranks = orientacion === 'white' ? [8, 7, 6, 5, 4, 3, 2, 1] : [1, 2, 3, 4, 5, 6, 7, 8];
   const describe = (square: string) => {
     const piece = pos.board.get(parseSquare(square)!);
     const place = letters ? square : `fila ${square[1]}, columna ${FILES.indexOf(square[0]!) + 1}`;
-    return `${place}, ${piece ? `${roleName(piece.role)} ${colorName(piece.color, piece.role)}` : 'vacía'}${marcas.includes(square) ? ', marcada' : ''}${sobran.includes(square) ? ', marcada de más' : ''}${foco === square ? ', señalada' : ''}${destinos.includes(square) ? ', con círculo' : ''}`;
+    return `${place}, ${piece ? `${roleName(piece.role)} ${colorName(piece.color, piece.role)}` : 'vacía'}${!ocultaJaque && piece?.role === 'king' && piece.color === pos.turn && pos.isCheck() ? ', en jaque' : ''}${marcas.includes(square) ? ', marcada' : ''}${sobran.includes(square) ? ', marcada de más' : ''}${foco === square ? ', señalada' : ''}${destinos.includes(square) ? ', con círculo' : ''}`;
   };
 
   const onKeyDown = (event: KeyboardEvent) => {

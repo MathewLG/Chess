@@ -37,6 +37,8 @@ export function TaskScreen({ tarea: t, tipo, avance, onAttempt, onNext, textoSig
   const [reason, setReason] = useState<string>();
   const [hint, setHint] = useState(false);
   const [notice, setNotice] = useState('');
+  /** Partidas empezadas en esta tarea: cada reintento es una nueva. */
+  const [games, setGames] = useState(0);
   const { fen: start, played, replay, playing } = useReplay(t.vista);
   const practice = tipo === 'propia' || tipo === 'leccion';
   const { accion } = t;
@@ -81,6 +83,7 @@ export function TaskScreen({ tarea: t, tipo, avance, onAttempt, onNext, textoSig
   const retry = () => {
     setDraft([]);
     setAnswer(undefined);
+    setGames((n) => n + 1);
     setPhase('responder');
   };
 
@@ -114,7 +117,7 @@ export function TaskScreen({ tarea: t, tipo, avance, onAttempt, onNext, textoSig
   };
 
   if (accion.tipo === 'partida' && phase === 'responder') {
-    return <Match fen={start} meta={accion.meta} titulo={t.titulo} texto={t.texto} avance={avance} onEnd={(won) => submit([won ? 'ganada' : 'no-ganada'])} />;
+    return <Match key={games} clave={`${tipo}:${t.id}`} fen={start} meta={accion.meta} titulo={t.titulo} texto={t.texto} avance={avance} onEnd={(won) => submit([won ? 'ganada' : 'no-ganada'])} />;
   }
 
   const asking = phase === 'responder' && !playing;
@@ -137,6 +140,8 @@ export function TaskScreen({ tarea: t, tipo, avance, onAttempt, onNext, textoSig
       destinos={view.destinos}
       flechas={view.flechas ?? []}
       ultima={view.ultima}
+      ocultaJaque={view.ocultaJaque && phase === 'responder'}
+      ocultaDestinos={accion.tipo === 'todas'}
       marcas={phase === 'resultado' && !good ? [] : chosen}
       sobran={phase === 'corregir' ? judged?.sobran : undefined}
       quieto={accion.tipo === 'ruta' && phase === 'responder'}
@@ -181,7 +186,7 @@ export function TaskScreen({ tarea: t, tipo, avance, onAttempt, onNext, textoSig
     prevision: '¿Qué responderá el rival?',
     razon: t.razon?.pregunta ?? '',
     corregir: 'Todavía no',
-    resultado: recovered ? 'Ahora sí' : failed ? 'La solución' : reason && reason !== t.razon?.correcta ? 'Acertaste, pero no por esa razón' : 'Bien',
+    resultado: judged?.titulo ?? (recovered ? 'Ahora sí' : failed ? 'La solución' : reason && reason !== t.razon?.correcta ? 'Acertaste, pero no por esa razón' : 'Bien'),
   };
 
   return (

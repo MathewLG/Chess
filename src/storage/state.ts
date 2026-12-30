@@ -32,6 +32,8 @@ export interface AppState {
   /** Partidas completas terminadas, de la más antigua a la más reciente. */
   partidas?: SavedGame[];
   partidaAbierta?: OpenGame;
+  /** Mini-partida o partida de una lección a medias, para no perderla al cerrar la app. */
+  enCurso?: { clave: string; jugadas: string[] };
   sesion?: Session;
 }
 
@@ -85,6 +87,7 @@ export function isState(v: unknown): v is AppState {
     && isObject(v.ajustes) && ['curso', 'es', 'en'].includes(v.ajustes.notacion as string) && ['sistema', 'claro', 'oscuro'].includes(v.ajustes.tema as string)
     && (v.partidas === undefined || (Array.isArray(v.partidas) && v.partidas.every((g) => isGame(g) && isDay(g.dia) && ['ganada', 'perdida', 'tablas'].includes(g.resultado as string))))
     && (v.partidaAbierta === undefined || isGame(v.partidaAbierta))
+    && (v.enCurso === undefined || (isObject(v.enCurso) && typeof v.enCurso.clave === 'string' && isStrings(v.enCurso.jugadas)))
     && (v.sesion === undefined || (isObject(v.sesion) && isDay(v.sesion.dia) && Number.isFinite(v.sesion.minutos) && isStrings(v.sesion.hechas)));
 }
 
