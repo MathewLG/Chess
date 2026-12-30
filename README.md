@@ -23,6 +23,8 @@ npm run dev -- --host
 
 Abre en Safari la dirección «Network». Nada se publica en internet. Si la dirección cambia, Safari la trata como otro sitio y el progreso empieza vacío; para llevarlo, exporta una copia en Ajustes.
 
+Si nunca has jugado, abre primero «Ver cómo se mueven y cuánto valen las piezas» en el inicio.
+
 El repaso toca en días posteriores. Para verlo hoy: Ajustes, «Adelantar un día».
 
 ## Comandos
@@ -33,7 +35,7 @@ El repaso toca en días posteriores. Para verlo hoy: Ajustes, «Adelantar un dí
 | `npm run build` | Comprueba tipos y pruebas; si algo falla, no genera la app |
 | `npm run e2e` | Recorre la app en un navegador. Necesita Playwright, ver `e2e/flujo.mjs` |
 | `npm run validar` | Revisa las posiciones de Lichess con el Stockfish completo |
-| `node scripts/import-lichess.ts <archivo>` | Vuelve a elegir posiciones de la base de Lichess. Tarda unos 15 minutos |
+| `node scripts/import-lichess.ts <archivo>` | Vuelve a elegir posiciones de la base de Lichess. Tarda unos 15 minutos. Después, `npm run validar -- --retirar` |
 
 ## Licencia
 
