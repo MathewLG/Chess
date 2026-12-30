@@ -349,10 +349,10 @@ const compara: Constructor = ([key], id, notacion) => {
 export const comparar: Leccion = {
   id: 'comparar', finito: true, datos: carga('compara', 'combinacion', 'tranquila'), tareas: { compara, elige },
   pasos: [
-    idea('Concepto', 'Compara finales, no comienzos', ['Dos capturas posibles. Con la torre en d5, el peón recaptura y pierdes 2 puntos. Con el peón en a3 ganas una torre y nadie recaptura.', 'Las jugadas no se comparan entre sí. Se comparan las posiciones tranquilas a las que llevan.'], { fen: '6k1/5ppp/2p5/3n4/8/r7/1P3PPP/3R2K1 w - - 0 1', flechas: [{ desde: 'd1', hasta: 'd5', papel: 'ataca', numero: 1 }, { desde: 'b2', hasta: 'a3', papel: 'ataca', numero: 2 }] }),
+    idea('Concepto', 'Compara finales, no comienzos', ['Dos capturas posibles. Si la torre captura en d5, el peón recaptura y pierdes 2 puntos. Si captura en a1, ganas un alfil y nadie recaptura.', 'Las jugadas no se comparan entre sí. Se comparan las posiciones tranquilas a las que llevan.'], { fen: '6k1/5ppp/2p5/3n4/8/8/5PPP/b2R2K1 w - - 0 1', flechas: [{ desde: 'd1', hasta: 'd5', papel: 'ataca', numero: 1 }, { desde: 'd1', hasta: 'a1', papel: 'ataca', numero: 2 }] }),
     haz('compara|=3r2k1/5ppp/8/3p4/8/1n6/P4PPP/3R2K1 w - - 0 1==a2b3 d1d5_d8d5'),
-    idea('Decidir', 'Una frase para cada una', ['Resume: "con esta gano un caballo y mi rey está seguro", "con esta gano un peón pero quedo expuesto". Compara las frases y elige.', 'Si las dos sirven, juega la más simple.'], { fen: '6k1/5ppp/2p5/3n4/8/r7/1P3PPP/3R2K1 w - - 0 1', flechas: [{ desde: 'b2', hasta: 'a3', papel: 'ataca' }] }),
-    haz('elige|=6k1/5ppp/2p5/3n4/8/r7/1P3PPP/3R2K1 w - - 0 1=b2a3'),
+    idea('Decidir', 'Una frase para cada una', ['Resume: "con esta gano un caballo y mi rey está seguro", "con esta gano un peón pero quedo expuesto". Compara las frases y elige.', 'Si las dos sirven, juega la más simple.'], { fen: '6k1/5ppp/2p5/3n4/8/8/5PPP/b2R2K1 w - - 0 1', flechas: [{ desde: 'd1', hasta: 'a1', papel: 'ataca' }] }),
+    haz('elige|=6k1/5ppp/2p5/3n4/8/8/5PPP/b2R2K1 w - - 0 1=d1a1'),
   ],
   bloques: {
     propia: [de('compara', 'compara', ['par'], [0, 3]), de('compara', 'compara', ['par'], [0, 3]), deElige('combinacion', ['dos'], [0, 3]), de('compara', 'compara', ['par'], [0, 3]), deElige('tranquila', ['tranquila'], [0, 3]), de('compara', 'compara', ['par'], [0, 3])],

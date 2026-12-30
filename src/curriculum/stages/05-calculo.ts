@@ -145,7 +145,7 @@ export const calculo: DetailedSkill[] = [
       'Cuando una pierde algo concreto y la otra no, ya terminaste. No busques más.',
     ],
     ejemplos: [
-      { fen: '6k1/5ppp/2p5/3n4/8/r7/1P3PPP/3R2K1 w - - 0 1', texto: 'Dos capturas. Txd5 termina con la recaptura del peón: pierdes 2 puntos. bxa3 gana una torre y nadie recaptura. Comparadas al final, no hay duda.', afirma: [{ tipo: 'linea', jugadas: ['d1d5', 'c6d5'], balance: -2 }, { tipo: 'linea', jugadas: ['b2a3'], balance: 5 }] },
+      { fen: '6k1/5ppp/2p5/3n4/8/8/5PPP/b2R2K1 w - - 0 1', texto: 'Dos capturas. Txd5 termina con la recaptura del peón: pierdes 2 puntos. Txa1 gana un alfil y nadie recaptura. Comparadas al final, no hay duda.', afirma: [{ tipo: 'linea', jugadas: ['d1d5', 'c6d5'], balance: -2 }, { tipo: 'linea', jugadas: ['d1a1'], balance: 3 }] },
     ],
     errores: [
       { texto: 'Comparar la primera jugada de cada línea y no el final.', clase: 'mala-evaluacion', repasar: 'cuando-parar' },

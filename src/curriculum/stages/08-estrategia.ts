@@ -61,7 +61,7 @@ export const estrategia: DetailedSkill[] = [
       'Una columna que no lleva a ninguna casilla de entrada vale poco, aunque esté abierta.',
     ],
     ejemplos: [
-      { fen: '6k1/pp3ppp/8/8/8/8/PP3PPP/2R3K1 w - - 0 1', texto: 'La columna c está abierta y la torre la controla. Puede entrar en la séptima fila con Tc7.', afirma: [{ tipo: 'legal', jugadas: ['c1c7'] }, { tipo: 'favorece', a: 'blancas' }] },
+      { fen: '6k1/pp3pp1/7p/8/8/8/PP3PPP/2R3K1 w - - 0 1', texto: 'La columna c está abierta y la torre la controla. Puede entrar en la séptima fila con Tc7.', afirma: [{ tipo: 'legal', jugadas: ['c1c7'] }, { tipo: 'favorece', a: 'blancas' }] },
     ],
     errores: [
       { texto: 'Mover una torre por costumbre a la casilla de al lado del rey.', clase: 'candidata-omitida' },

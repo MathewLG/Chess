@@ -2236,8 +2236,8 @@ graph TD
 
 **Ejemplos verificados:**
 
-- Dos capturas. Txd5 termina con la recaptura del peón: pierdes 2 puntos. bxa3 gana una torre y nadie recaptura. Comparadas al final, no hay duda.
-  `6k1/5ppp/2p5/3n4/8/r7/1P3PPP/3R2K1 w - - 0 1`
+- Dos capturas. Txd5 termina con la recaptura del peón: pierdes 2 puntos. Txa1 gana un alfil y nadie recaptura. Comparadas al final, no hay duda.
+  `6k1/5ppp/2p5/3n4/8/8/5PPP/b2R2K1 w - - 0 1`
 
 **Errores típicos:**
 
@@ -2949,7 +2949,7 @@ graph TD
 **Ejemplos verificados:**
 
 - La columna c está abierta y la torre la controla. Puede entrar en la séptima fila con Tc7.
-  `6k1/pp3ppp/8/8/8/8/PP3PPP/2R3K1 w - - 0 1`
+  `6k1/pp3pp1/7p/8/8/8/PP3PPP/2R3K1 w - - 0 1`
 
 **Errores típicos:**
 
@@ -3211,7 +3211,7 @@ graph TD
 **Ejemplos verificados:**
 
 - Evaluación: tienes una torre de más y una columna abierta. Plan: entrar en la séptima fila y capturar peones.
-  `6k1/pp3ppp/8/8/8/8/PP3PPP/3R2K1 w - - 0 1`
+  `6k1/pp3pp1/7p/8/8/8/PP3PPP/3R2K1 w - - 0 1`
 
 **Errores típicos:**
 
@@ -3331,7 +3331,7 @@ graph TD
 **Ejemplos verificados:**
 
 - Dama, alfil y caballo apuntan al rey y nadie lo ayuda. Hay mayoría de atacantes.
-  `6k1/5ppp/8/6N1/8/3B4/5PPP/3Q2K1 w - - 0 1`
+  `6k1/5ppp/8/6NQ/8/3B4/5PPP/6K1 w - - 0 1`
 
 **Errores típicos:**
 
@@ -3506,7 +3506,7 @@ graph TD
 **Ejemplos verificados:**
 
 - Antes de mirar la respuesta pregunta: ¿qué pieza trabaja más y a dónde puede entrar?
-  `6k1/pp3ppp/8/8/8/8/PP3PPP/2R3K1 w - - 0 1`
+  `6k1/pp3pp1/7p/8/8/8/PP3PPP/2R3K1 w - - 0 1`
 
 **Errores típicos:**
 

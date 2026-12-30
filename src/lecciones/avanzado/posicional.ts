@@ -190,7 +190,7 @@ export const castigar: Leccion = {
   pasos: [
     idea('Concepto', 'Los errores dejan señales', ['En la apertura casi todo sigue en su casilla. Si el rival se descuida, el golpe suele llegar rápido.', 'La casilla marcada solo la defiende el rey. Es la señal más común en las primeras jugadas.'], { fen: 'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 0 4', foco: 'f7' }),
     haz('castigo|=r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 0 4=f3f7'),
-    idea('Método', 'Si no hay nada, sigue desarrollando', ['Busca jaques y capturas. Si no funcionan, no fuerces: contra una jugada lenta, tu mejor castigo es sacar otra pieza.', 'Aquí el caballo negro capturó un peón y quedó sin defensa frente a la torre y la dama.'], { fen: 'rnbqkb1r/ppp2ppp/3p4/8/4n3/5N2/PPPPQPPP/RNB1KB1R w KQkq - 0 5' }),
+    idea('Método', 'Si no hay nada, sigue desarrollando', ['Busca jaques y capturas. Si no funcionan, no fuerces: contra una jugada lenta, tu mejor castigo es sacar otra pieza.', 'Aquí sí hay algo: el caballo negro capturó un peón y quedó sin defensa frente a la dama.'], { fen: 'rnbqkb1r/ppp2ppp/3p4/8/4n3/5N2/PPPPQPPP/RNB1KB1R w KQkq - 0 5' }),
     haz('castigo|=rnbqkb1r/ppp2ppp/3p4/8/4n3/5N2/PPPPQPPP/RNB1KB1R w KQkq - 0 5=e2e4'),
   ],
   bloques: {
@@ -357,9 +357,9 @@ const dT = (kind: string, tipos: string[], parte: [number, number]) => de(kind, 
 export const columnasAbiertas: Leccion = {
   id: 'columnas-abiertas', finito: true, datos: carga('columnas'), tareas: { columnas: queColumnas, torre: torreActiva },
   pasos: [
-    idea('Concepto', 'Las torres necesitan caminos', ['Una columna abierta no tiene peones. Una columna semiabierta solo tiene peones del rival: tu torre los presiona.', 'Aquí la columna c está abierta y la torre blanca la controla.'], { fen: '6k1/pp3ppp/8/8/8/8/PP3PPP/2R3K1 w - - 0 1', destinos: ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8'] }),
+    idea('Concepto', 'Las torres necesitan caminos', ['Una columna abierta no tiene peones. Una columna semiabierta solo tiene peones del rival: tu torre los presiona.', 'Aquí la columna c está abierta y la torre blanca la controla.'], { fen: '6k1/pp3pp1/7p/8/8/8/PP3PPP/2R3K1 w - - 0 1', destinos: ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8'] }),
     haz('columnas|=r5k1/pp3ppp/4p3/8/8/4P3/PP3PPP/2R3K1 w - - 0 1'),
-    idea('Objetivo', 'Entrar', ['Controlar una columna sirve para entrar. La meta favorita es la séptima fila: la segunda fila del rival.', 'Ahí suelen estar sus peones, y el rey queda encerrado en el borde.'], { fen: '6k1/pp3ppp/8/8/8/8/PP3PPP/2R3K1 w - - 0 1', flechas: [{ desde: 'c1', hasta: 'c7', papel: 'ataca' }] }),
+    idea('Objetivo', 'Entrar', ['Controlar una columna sirve para entrar. La meta favorita es la séptima fila: la segunda fila del rival.', 'Ahí suelen estar sus peones, y el rey queda encerrado en el borde.'], { fen: '6k1/pp3pp1/7p/8/8/8/PP3PPP/2R3K1 w - - 0 1', flechas: [{ desde: 'c1', hasta: 'c7', papel: 'ataca' }] }),
     haz('torre|=5bk1/pp3p1p/6p1/8/8/8/PP3PPP/2R3K1 w - - 0 1=c1c7'),
   ],
   bloques: {
@@ -400,7 +400,7 @@ export const casillasDebiles: Leccion = {
   pasos: [
     idea('Concepto', 'Los peones no regresan', ['Una casilla débil es la que ningún peón de ese bando puede ya defender. En la marcada, las negras no tienen peón en la columna c y el de la columna e ya pasó.', 'Una pieza blanca ahí, apoyada por un peón, no se va fácilmente. Eso es un puesto avanzado.'], { fen: '6k1/5ppp/p2p4/4p3/4P3/2N5/PP3PPP/6K1 w - - 0 1', foco: 'd5' }),
     haz('debil|=6k1/5ppp/p2p4/4p3/4P3/2N5/PP3PPP/6K1 w - - 0 1|d5'),
-    idea('Método', 'Compara las dos columnas vecinas', ['Para comprobarlo, mira a los lados. ¿Queda algún peón rival más atrás que esa casilla? Si queda, todavía puede defenderla.', 'Aquí el peón marcado puede avanzar y defender: la casilla de al lado no es débil.'], { fen: '6k1/2p2ppp/p2p4/4p3/4P3/2N5/PP3PPP/6K1 w - - 0 1', foco: 'c7' }),
+    idea('Método', 'Compara las dos columnas vecinas', ['Para comprobarlo, mira a los lados. ¿Queda algún peón rival más atrás que esa casilla? Si queda, todavía puede defenderla.', 'Aquí el peón marcado puede avanzar a c6 y defender d5: esa casilla todavía no es débil.'], { fen: '6k1/2p2ppp/p2p4/4p3/4P3/2N5/PP3PPP/6K1 w - - 0 1', foco: 'c7' }),
     haz('ocupa|=6k1/5ppp/p2p4/4p3/4P3/2N5/PP3PPP/6K1 w - - 0 1=c3d5'),
   ],
   bloques: {
@@ -460,7 +460,7 @@ const intercambios = (id: string, lote: Lote, no: string, pasos: Leccion['pasos'
   reglas: reglas([5, 3], [8, 6], [4, 3]),
 });
 export const alfilOCaballo = intercambios('alfil-o-caballo', 'menor', 'conserva', [
-  idea('Concepto', 'Valen igual, trabajan distinto', ['Alfil y caballo son las piezas menores. El alfil quiere líneas abiertas y peones en los dos lados. El caballo quiere una casilla fija en el centro.', 'Este alfil va por casillas oscuras y sus propios peones están en ese color: casi no se mueve. Es un alfil malo.'], { fen: '6k1/6pp/4p3/3pP3/2pP4/2P5/5BPP/6K1 w - - 0 1', foco: 'f2' }),
+  idea('Concepto', 'Valen igual, trabajan distinto', ['Alfil y caballo son las piezas menores. El alfil quiere líneas abiertas y peones en los dos lados. El caballo quiere una casilla fija en el centro.', 'Este alfil va por casillas oscuras y casi todos sus peones están en ese color: le cierran el paso. A eso se le llama alfil malo.'], { fen: '6k1/6pp/4p3/3pP3/2pP4/2P5/5BPP/6K1 w - - 0 1', foco: 'f2' }),
   haz('decide|menor:@cambia'),
   idea('Método', 'Imagina el tablero sin las dos', ['Antes de intercambiar, borra mentalmente las dos piezas y mira cómo recaptura el rival.', '¿Le quedan peones débiles? ¿Se le abre una columna? ¿Perdiste a tu mejor pieza? La respuesta decide.'], { fen: '6k1/pp3ppp/2n5/8/B7/8/PP3PPP/6K1 w - - 0 1', flechas: [{ desde: 'a4', hasta: 'c6', papel: 'ataca' }] }),
   haz('decide|menor:@conserva'),
@@ -561,7 +561,7 @@ const cualquiera = (parte: [number, number]) => (azar: () => number) => dL(lotes
 export const crearPlan: Leccion = {
   id: 'crear-plan', finito: true, datos: carga(...lotesPlan), tareas: { plan: planTarea },
   pasos: [
-    idea('Método', 'Qué quiero, con qué y qué hará él', ['Un plan de pocas jugadas es una meta concreta y los primeros pasos. Sale de la evaluación, no de la inspiración.', '¿Tienes una columna? Ocúpala. ¿Una casilla débil? Lleva una pieza. ¿Nada claro? Mejora tu peor pieza.'], { fen: '6k1/pp3ppp/8/8/8/8/PP3PPP/3R2K1 w - - 0 1', flechas: [{ desde: 'd1', hasta: 'd7', papel: 'ataca' }] }),
+    idea('Método', 'Qué quiero, con qué y qué hará él', ['Un plan de pocas jugadas es una meta concreta y los primeros pasos. Sale de la evaluación, no de la inspiración.', '¿Tienes una columna? Ocúpala. ¿Una casilla débil? Lleva una pieza. ¿Nada claro? Mejora tu peor pieza.'], { fen: '6k1/pp3pp1/7p/8/8/8/PP3PPP/3R2K1 w - - 0 1', flechas: [{ desde: 'd1', hasta: 'd7', papel: 'ataca' }] }),
     haz('plan|columnas:@abierta'),
     idea('Método', 'Revisa el plan en cada turno', ['Después de cada jugada del rival, pregunta si algo cambió. Un plan viejo en una posición nueva es un error frecuente.', 'Si el rival tiene una idea más rápida que la tuya, frénala primero.'], { fen: '6k1/5ppp/p2p4/4p3/4P3/2N5/PP3PPP/6K1 w - - 0 1', flechas: [{ desde: 'c3', hasta: 'd5', papel: 'ataca' }] }),
     haz('plan|debiles:@ocupa'),
@@ -676,7 +676,7 @@ const dA = (kind: string, tipos: string[], parte: [number, number]) => de(kind, 
 export const ataqueRey: Leccion = {
   id: 'ataque-rey', finito: true, datos: carga('ataque'), tareas: { cuenta: cuentaAtaque, inicia, final: hastaElFinal },
   pasos: [
-    idea('Método', 'Cuenta antes de atacar', ['Un ataque no depende del valor, sino de la cantidad de piezas. Cuenta las tuyas que llegan a la zona del rey y las que él tiene para defender.', 'Aquí dama, alfil y caballo atacan y nadie defiende: hay mayoría de atacantes.'], { fen: '6k1/5ppp/8/6N1/8/3B4/5PPP/3Q2K1 w - - 0 1', foco: 'g8' }),
+    idea('Método', 'Cuenta antes de atacar', ['Un ataque no depende del valor, sino de la cantidad de piezas. Cuenta las tuyas que llegan a la zona del rey y las que él tiene para defender.', 'Aquí dama, alfil y caballo atacan y nadie defiende: hay mayoría de atacantes.'], { fen: '6k1/5ppp/8/6NQ/8/3B4/5PPP/6K1 w - - 0 1', foco: 'g8' }),
     haz('cuenta|=6k1/5ppp/8/6N1/8/3B4/5PPP/3Q2K1 w - - 0 1'),
     idea('Método', 'Que cada jugada obligue', ['Los sacrificios funcionan si el rival no tiene tiempo de traer defensores. Por eso cada paso debe ser un jaque, una captura o una amenaza directa.', 'Si falta una pieza, tráela primero. Una jugada tranquila que suma otra pieza suele ser la más fuerte.'], { fen: '6k1/5ppp/8/6N1/8/3B4/5PPP/3Q2K1 w - - 0 1', flechas: [{ desde: 'd3', hasta: 'h7', papel: 'ataca' }] }),
     haz('inicia|=5rk1/5ppp/8/6N1/8/3Q4/5PPP/6K1 w - - 0 1=d3h7'),

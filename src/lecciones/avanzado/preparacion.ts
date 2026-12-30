@@ -204,7 +204,7 @@ const dM = (parte: [number, number]) => de('predice', 'modelo', ['momento'], par
 export const partidasModelo: Leccion = {
   id: 'partidas-modelo', finito: true, datos: carga('modelo'), tareas: { predice },
   pasos: [
-    idea('Método', 'Decide antes de mirar', ['Una partida modelo muestra un plan bien llevado. No pases las jugadas: tapa la siguiente, decide y luego compara.', 'Si aciertas, revisa si tu razón era la misma. Si fallas, busca qué vio el maestro.'], { fen: '6k1/pp3ppp/8/8/8/8/PP3PPP/2R3K1 w - - 0 1' }),
+    idea('Método', 'Decide antes de mirar', ['Una partida modelo muestra un plan bien llevado. No pases las jugadas: tapa la siguiente, decide y luego compara.', 'Si aciertas, revisa si tu razón era la misma. Si fallas, busca qué vio el maestro.'], { fen: '6k1/pp3pp1/7p/8/8/8/PP3PPP/2R3K1 w - - 0 1' }),
     haz('predice|modelo:@momento'),
     idea('Método', 'Elige partidas que te sirvan', ['Busca partidas con estructuras que tú juegas. Al final de cada ejercicio verás de qué partida salió: puedes buscarla completa.', 'Otra jugada igual de buena también cuenta como acierto.'], { fen: '6k1/pp3ppp/2p5/3p4/3P4/4P3/PP3PPP/6K1 w - - 0 1' }),
     haz('predice|modelo:@momento+6'),
@@ -314,7 +314,7 @@ const dNo = (parte: [number, number]) => de('conviene', 'cambios', ['evita'], pa
 export const transformar: Leccion = {
   id: 'transformar', finito: true, datos: carga('transforma', 'cambios'), tareas: { transforma, conviene },
   pasos: [
-    idea('Concepto', 'Las ventajas se usan', ['Transformar una ventaja es cambiarla por otra que dure más. Aquí las blancas tienen un peón de más y la torre activa.', 'Intercambian torres y pierden actividad. A cambio queda un final de peones muy sencillo.'], { fen: '3r4/4kpp1/7p/8/8/8/PP3PP1/3R2K1 w - - 0 1', previa: ['d1d8', 'e7d8'] }),
+    idea('Concepto', 'Las ventajas se usan', ['Transformar una ventaja es cambiarla por otra que dure más. Aquí las blancas tienen un peón de más.', 'Intercambian torres. Renuncian a su pieza más fuerte y a cambio queda un final de peones mucho más sencillo de ganar.'], { fen: '3r4/4kpp1/7p/8/8/8/PP3PP1/3R2K1 w - - 0 1', previa: ['d1d8', 'e7d8'] }),
     haz('transforma|transforma:@cambia'),
     idea('Método', 'Devuelve un poco para quedarte con lo demás', ['Si tienes material de más y te atacan, entrega algo para quitar el ataque. Quien quiere conservarlo todo suele perderlo todo.', 'Antes de hacerlo, compara: ¿la posición nueva es más fácil de ganar que la de ahora?'], { fen: '3r4/4kpp1/7p/8/8/8/PP3PP1/3R2K1 w - - 0 1' }),
     haz('conviene|cambios:@evita'),

@@ -41,7 +41,7 @@ export const planes: DetailedSkill[] = [
       'Si el rival cambia la posición, cambia el plan. Aferrarse a uno viejo es un error común.',
     ],
     ejemplos: [
-      { fen: '6k1/pp3ppp/8/8/8/8/PP3PPP/3R2K1 w - - 0 1', texto: 'Evaluación: tienes una torre de más y una columna abierta. Plan: entrar en la séptima fila y capturar peones.', afirma: [{ tipo: 'favorece', a: 'blancas' }, { tipo: 'legal', jugadas: ['d1d7'] }] },
+      { fen: '6k1/pp3pp1/7p/8/8/8/PP3PPP/3R2K1 w - - 0 1', texto: 'Evaluación: tienes una torre de más y una columna abierta. Plan: entrar en la séptima fila y capturar peones.', afirma: [{ tipo: 'favorece', a: 'blancas' }, { tipo: 'legal', jugadas: ['d1d7'] }] },
     ],
     errores: [
       { texto: 'Jugar movimientos sueltos que no apuntan a la misma meta.', clase: 'mala-evaluacion' },
@@ -115,7 +115,7 @@ export const planes: DetailedSkill[] = [
       'Los sacrificios funcionan cuando cada jugada siguiente es forzada. Calcula hasta el final.',
     ],
     ejemplos: [
-      { fen: '6k1/5ppp/8/6N1/8/3B4/5PPP/3Q2K1 w - - 0 1', texto: 'Dama, alfil y caballo apuntan al rey y nadie lo ayuda. Hay mayoría de atacantes.', afirma: [{ tipo: 'favorece', a: 'blancas' }] },
+      { fen: '6k1/5ppp/8/6NQ/8/3B4/5PPP/6K1 w - - 0 1', texto: 'Dama, alfil y caballo apuntan al rey y nadie lo ayuda. Hay mayoría de atacantes.', afirma: [{ tipo: 'favorece', a: 'blancas' }] },
     ],
     errores: [
       { texto: 'Atacar con dos piezas contra tres defensores.', clase: 'mala-evaluacion' },

@@ -80,7 +80,7 @@ export const analisis: DetailedSkill[] = [
       'Elige partidas con estructuras que tú juegas. Así cada plan te servirá pronto.',
     ],
     ejemplos: [
-      { fen: '6k1/pp3ppp/8/8/8/8/PP3PPP/2R3K1 w - - 0 1', texto: 'Antes de mirar la respuesta pregunta: ¿qué pieza trabaja más y a dónde puede entrar?', afirma: [{ tipo: 'favorece', a: 'blancas' }] },
+      { fen: '6k1/pp3pp1/7p/8/8/8/PP3PPP/2R3K1 w - - 0 1', texto: 'Antes de mirar la respuesta pregunta: ¿qué pieza trabaja más y a dónde puede entrar?', afirma: [{ tipo: 'favorece', a: 'blancas' }] },
     ],
     errores: [
       { texto: 'Pasar las jugadas rápido y creer que se entendieron.', clase: 'concepto-faltante' },

@@ -101,7 +101,7 @@ export const clavada: Leccion = {
   pasos: [
     idea('Concepto', 'No puede moverse', ['La torre de e1 apunta al rey negro, con el caballo en medio. Si el caballo se aparta, el rey queda en jaque: eso es ilegal.', 'El caballo está clavado.'], { fen: '4k3/8/3p4/4n3/8/3P4/8/4R1K1 w - - 0 1', foco: 'e5', flechas: [{ desde: 'e1', hasta: 'e8', papel: 'ataca' }] }),
     haz('mueve|=4k3/4q3/8/8/8/8/4R3/4K3 b - - 0 1'),
-    idea('Concepto', 'Atácala otra vez', ['La pieza clavada no puede huir. El peón avanza a d4 y la ataca: el rival va a perder 3 puntos a cambio de 1.', 'Capturarla enseguida con la torre no convenía: el peón de d6 la defiende.'], { fen: '4k3/8/3p4/4n3/8/3P4/8/4R1K1 w - - 0 1', previa: ['d3d4'], flechas: [{ desde: 'd4', hasta: 'e5', papel: 'ataca' }, { desde: 'e1', hasta: 'e5', papel: 'ataca' }] }),
+    idea('Concepto', 'Atácala otra vez', ['La pieza clavada no puede huir. El peón avanza a d4 y la ataca: el rival va a perder por lo menos 3 puntos a cambio de 1.', 'Capturarla enseguida con la torre no convenía: el peón de d6 la defiende.'], { fen: '4k3/8/3p4/4n3/8/3P4/8/4R1K1 w - - 0 1', previa: ['d3d4'], flechas: [{ desde: 'd4', hasta: 'e5', papel: 'ataca' }, { desde: 'e1', hasta: 'e5', papel: 'ataca' }] }),
     haz('crea|=2k5/8/3p4/8/2n5/8/3P1PPP/R5K1 w - - 0 1=a1c1 c8b7 c1c4=c1 c4 c8'),
     idea('Contraste', 'Clavada contra la dama', ['Aquí detrás del caballo está la dama, no el rey. Moverse es legal, pero el alfil se lleva la dama.', 'Por eso una pieza clavada contra otra pieza todavía puede sorprenderte: a veces se mueve con jaque o con mate.'], { fen: 'q5k1/5ppp/2n5/8/8/5B2/5PPP/6K1 b - - 0 1', foco: 'c6', flechas: [{ desde: 'f3', hasta: 'a8', papel: 'ataca' }] }),
     haz('mueve|=q5k1/5ppp/2n5/8/8/5B2/5PPP/6K1 b - - 0 1'),
@@ -227,7 +227,7 @@ export const piezaAtrapada: Leccion = {
   pasos: [
     idea('Concepto', 'Sin camino de regreso', ['El alfil negro capturó el peón de a2. Las blancas avanzaron el peón a b3 y le cerraron la puerta.', 'Todavía no lo capturan, pero ya no tiene salida. El rey va por él.'], { fen: '6k1/5pp1/4b2p/8/8/8/PPP2PPP/2KR4 b - - 0 1', previa: ['e6a2', 'b2b3'], foco: 'a2' }),
     haz('marca|=6k1/5ppp/8/8/7n/8/5PP1/3R2K1 w - - 0 1=g2g3=h4'),
-    idea('Método', 'Quita la última salida', ['Cuando una pieza del rival tenga pocas casillas, anótalas todas. Después busca la jugada que ataque la pieza y a la vez cubra la que queda.', 'Haz la misma cuenta con las tuyas antes de ir a capturar un peón lejano.'], { fen: '6k1/5ppp/8/8/7n/8/5PP1/3R2K1 w - - 0 1', foco: 'h4', destinos: ['f3', 'f5', 'g2', 'g6'], flechas: [] }),
+    idea('Método', 'Quita la última salida', ['Cuando una pieza del rival tenga pocas casillas, anótalas todas. Después busca la jugada que ataque la pieza y a la vez cubra la que queda.', 'Haz la misma cuenta con las tuyas antes de ir a capturar un peón lejano.'], { fen: '6k1/5pp1/7p/8/7n/8/5PP1/3R2K1 w - - 0 1', foco: 'h4', destinos: ['f3', 'f5', 'g2', 'g6'], flechas: [] }),
     haz('encierra|=6k1/p4ppp/1p6/n7/8/8/1P3PPP/6K1 w - - 0 1=b2b4=a5'),
   ],
   bloques: {
