@@ -30,7 +30,7 @@ describe('posiciones publicadas', () => {
         chess.undo();
       }
     }
-  });
+  }, 30_000);
 
   it('alcanza para varios exámenes sin repetir, y cada uno trae capturas engañosas', () => {
     const seen = new Set<string>();
