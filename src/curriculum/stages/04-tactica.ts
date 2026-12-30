@@ -113,7 +113,7 @@ export const tactica: DetailedSkill[] = [
     ],
     ejemplos: [
       { fen: '6k1/1p3ppp/2n5/8/B2b4/8/5PPP/3R2K1 w - - 0 1', texto: 'El caballo de c6 es el único que defiende al alfil de d4. Lo captura el alfil blanco, recapturan, y la torre se lleva el alfil.', afirma: [{ tipo: 'mejor-unica', jugada: 'a4c6' }, { tipo: 'linea', jugadas: ['a4c6', 'b7c6', 'd1d4'], balance: 3 }] },
-      { fen: '5qk1/5pp1/8/8/8/Q7/5PP1/6KR w - - 0 1', texto: 'El rey es quien defiende a su dama. La torre se entrega en h8: si el rey la captura, deja sola a la dama.', afirma: [{ tipo: 'mejor-unica', jugada: 'h1h8' }, { tipo: 'linea', jugadas: ['h1h8', 'g8h8', 'a3f8'], balance: 4 }] },
+      { fen: '5qk1/5pp1/8/8/8/Q5P1/5P2/6KR w - - 0 1', texto: 'El rey es quien defiende a su dama. La torre se entrega en h8: si el rey la captura, deja sola a la dama.', afirma: [{ tipo: 'mejor-unica', jugada: 'h1h8' }, { tipo: 'linea', jugadas: ['h1h8', 'g8h8', 'a3f8'], balance: 4 }] },
     ],
     errores: [
       { texto: 'Contar puntos de una captura sin ver qué deja de estar defendido.', clase: 'mala-evaluacion', repasar: 'contar' },

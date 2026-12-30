@@ -26,8 +26,8 @@ export const planes: DetailedSkill[] = [
       { texto: 'Aceptar una debilidad sin recibir actividad a cambio.', clase: 'mala-evaluacion' },
     ],
     ejercicios: [
-      { texto: 'Marcar los peones débiles de un bando.', fuente: 'partida' },
-      { texto: 'Decir qué debilidad tiene una posición y qué implica.', fuente: 'partida', porque: true },
+      { texto: 'Marcar los peones débiles de un bando.', fuente: 'torneo' },
+      { texto: 'Decir qué debilidad tiene una posición y qué implica.', fuente: 'torneo', porque: true },
     ],
     dominio: '7 de 8 posiciones nuevas al primer intento.',
   },
@@ -48,8 +48,8 @@ export const planes: DetailedSkill[] = [
       { texto: 'Seguir un plan sin mirar qué cambió con la última jugada.', clase: 'amenaza-no-vista', repasar: 'rutina' },
     ],
     ejercicios: [
-      { texto: 'Elegir la meta que corresponde a la posición y su primera jugada.', fuente: 'partida', porque: true },
-      { texto: 'Mezclar todas las ideas de estrategia sin saber cuál toca.', fuente: 'partida' },
+      { texto: 'Elegir la meta que corresponde a la posición y su primera jugada.', fuente: 'torneo', porque: true },
+      { texto: 'Mezclar todas las ideas de estrategia sin saber cuál toca.', fuente: 'torneo' },
     ],
     dominio: '6 de 8 posiciones nuevas al primer intento, mezcladas.',
   },
@@ -71,8 +71,8 @@ export const planes: DetailedSkill[] = [
       { texto: 'Calcular solo la captura y no el avance rival.', clase: 'calculo-incompleto' },
     ],
     ejercicios: [
-      { texto: 'Encontrar la ruptura correcta y decir a qué peón ataca.', fuente: 'partida', porque: true },
-      { texto: 'Marcar los avances que serían una ruptura.', fuente: 'partida' },
+      { texto: 'Encontrar la ruptura correcta y decir a qué peón ataca.', fuente: 'torneo', porque: true },
+      { texto: 'Marcar los avances que serían una ruptura.', fuente: 'torneo' },
     ],
     dominio: '6 de 8 posiciones nuevas al primer intento.',
   },
@@ -99,8 +99,8 @@ export const planes: DetailedSkill[] = [
       { texto: 'Cambiar piezas cuando se tiene el peón aislado.', clase: 'mala-evaluacion', repasar: 'cambios-estrategicos' },
     ],
     ejercicios: [
-      { texto: 'Reconocer la estructura y elegir el plan de quien juega.', fuente: 'partida', porque: true },
-      { texto: 'Encontrar la mejor jugada en cada estructura.', fuente: 'partida' },
+      { texto: 'Reconocer la estructura y elegir el plan de quien juega.', fuente: 'torneo', porque: true },
+      { texto: 'Encontrar la mejor jugada en cada estructura.', fuente: 'torneo' },
     ],
     dominio: '6 de 8 posiciones nuevas al primer intento.',
   },

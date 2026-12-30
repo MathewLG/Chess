@@ -20,8 +20,8 @@ export const avanzado: DetailedSkill[] = [
       { texto: 'Seguir la intuición sin revisar la respuesta más fuerte.', clase: 'calculo-incompleto', repasar: 'mejor-respuesta' },
     ],
     ejercicios: [
-      { texto: 'Descartar la jugada que tiene un problema concreto y decir cuál.', fuente: 'partida', porque: true },
-      { texto: 'Elegir una buena jugada cuando hay varias.', fuente: 'partida' },
+      { texto: 'Descartar la jugada que tiene un problema concreto y decir cuál.', fuente: 'torneo', porque: true },
+      { texto: 'Elegir una buena jugada cuando hay varias.', fuente: 'torneo' },
     ],
     dominio: '6 de 8 posiciones nuevas al primer intento.',
   },
@@ -42,9 +42,9 @@ export const avanzado: DetailedSkill[] = [
       { texto: 'Jugar al instante cuando el rival acaba de crear una amenaza.', clase: 'amenaza-no-vista', repasar: 'rutina' },
     ],
     ejercicios: [
-      { texto: 'Decidir si la posición pide pensar mucho o poco, y por qué.', fuente: 'partida', porque: true },
+      { texto: 'Decidir si la posición pide pensar mucho o poco, y por qué.', fuente: 'torneo', porque: true },
       { texto: 'Repartir el tiempo que queda.', fuente: 'propio' },
-      { texto: 'Resolver los momentos que sí merecían tiempo.', fuente: 'partida' },
+      { texto: 'Resolver los momentos que sí merecían tiempo.', fuente: 'torneo' },
     ],
     dominio: '6 de 8 casos nuevos al primer intento.',
   },
@@ -65,8 +65,8 @@ export const avanzado: DetailedSkill[] = [
       { texto: 'Simplificar a un final que ya no se gana.', clase: 'mala-evaluacion', repasar: 'convertir' },
     ],
     ejercicios: [
-      { texto: 'Encontrar la jugada que transforma la ventaja y decir qué se entrega.', fuente: 'partida', porque: true },
-      { texto: 'Decidir si un intercambio ayuda o ayuda al rival.', fuente: 'partida' },
+      { texto: 'Encontrar la jugada que transforma la ventaja y decir qué se entrega.', fuente: 'torneo', porque: true },
+      { texto: 'Decidir si un intercambio ayuda o ayuda al rival.', fuente: 'torneo' },
     ],
     dominio: '6 de 8 posiciones nuevas al primer intento.',
   },
@@ -90,7 +90,7 @@ export const avanzado: DetailedSkill[] = [
       { texto: 'Recuperar el material demasiado pronto y perder la iniciativa.', clase: 'candidata-omitida' },
     ],
     ejercicios: [
-      { texto: 'Decidir si hay compensación y en qué consiste.', fuente: 'partida', porque: true },
+      { texto: 'Decidir si hay compensación y en qué consiste.', fuente: 'torneo', porque: true },
       { texto: 'Mantener la iniciativa hasta cobrar.', fuente: 'lichess' },
     ],
     dominio: '6 de 8 posiciones nuevas al primer intento.',
@@ -182,7 +182,7 @@ export const avanzado: DetailedSkill[] = [
     ejercicios: [
       { texto: 'Reconocer una meta medible y decir por qué lo es.', fuente: 'propio', porque: true },
       { texto: 'Decidir el siguiente paso según el resultado de la práctica.', fuente: 'propio' },
-      { texto: 'Resolver posiciones mezcladas de todo el curso.', fuente: 'partida' },
+      { texto: 'Resolver posiciones mezcladas de todo el curso.', fuente: 'torneo' },
     ],
     dominio: '7 de 9 al primer intento, con posiciones mezcladas de las etapas anteriores.',
   },

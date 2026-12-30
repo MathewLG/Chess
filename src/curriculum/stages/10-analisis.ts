@@ -20,8 +20,8 @@ export const analisis: DetailedSkill[] = [
       { texto: 'Revisar solo la última jugada de la derrota, cuando el error vino antes.', clase: 'mala-evaluacion' },
     ],
     ejercicios: [
-      { texto: 'Señalar en un tramo de partida la jugada que cambió el resultado.', fuente: 'partida' },
-      { texto: 'Anotar candidatas y encontrar lo que debió jugarse.', fuente: 'partida', porque: true },
+      { texto: 'Señalar en un tramo de partida la jugada que cambió el resultado.', fuente: 'torneo' },
+      { texto: 'Anotar candidatas y encontrar lo que debió jugarse.', fuente: 'torneo', porque: true },
     ],
     dominio: '6 de 8 tramos nuevos al primer intento.',
   },
@@ -42,9 +42,9 @@ export const analisis: DetailedSkill[] = [
       { texto: 'Tratar como error una jugada casi igual de buena.', clase: 'mala-evaluacion' },
     ],
     ejercicios: [
-      { texto: 'Traducir el número a palabras y decir qué factor lo explica.', fuente: 'partida', porque: true },
-      { texto: 'Decidir si una diferencia merece atención.', fuente: 'partida' },
-      { texto: 'Explicar la idea de una jugada recomendada.', fuente: 'partida' },
+      { texto: 'Traducir el número a palabras y decir qué factor lo explica.', fuente: 'torneo', porque: true },
+      { texto: 'Decidir si una diferencia merece atención.', fuente: 'torneo' },
+      { texto: 'Explicar la idea de una jugada recomendada.', fuente: 'torneo' },
     ],
     dominio: '7 de 9 posiciones nuevas al primer intento.',
   },
@@ -65,7 +65,7 @@ export const analisis: DetailedSkill[] = [
       { texto: 'Cambiar de tema de estudio cada semana.', clase: 'concepto-faltante' },
     ],
     ejercicios: [
-      { texto: 'Clasificar un error real por el paso que falló.', fuente: 'partida', porque: true },
+      { texto: 'Clasificar un error real por el paso que falló.', fuente: 'torneo', porque: true },
       { texto: 'Leer una lista de errores y elegir qué entrenar primero.', fuente: 'propio' },
     ],
     dominio: '7 de 8 casos nuevos al primer intento.',
@@ -87,7 +87,7 @@ export const analisis: DetailedSkill[] = [
       { texto: 'Copiar un plan en una estructura distinta.', clase: 'mala-evaluacion', repasar: 'estructuras-tipicas' },
     ],
     ejercicios: [
-      { texto: 'Predecir la jugada de quien ganó y decir qué clase de decisión fue.', fuente: 'partida', porque: true },
+      { texto: 'Predecir la jugada de quien ganó y decir qué clase de decisión fue.', fuente: 'torneo', porque: true },
     ],
     dominio: '5 de 8 predicciones nuevas al primer intento. También cuentan las jugadas igual de buenas.',
   },

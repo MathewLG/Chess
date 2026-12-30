@@ -50,8 +50,8 @@ export interface TypicalError {
 
 export interface Exercise {
   texto: string;
-  /** `mini-partida`: pocas piezas y una meta concreta. `partida`: ajedrez completo. */
-  fuente: 'generador' | 'lichess' | 'propio' | 'mini-partida' | 'partida';
+  /** `torneo`: posiciones tomadas de partidas de torneo. `mini-partida`: pocas piezas y una meta concreta. `partida`: ajedrez completo. */
+  fuente: 'generador' | 'lichess' | 'torneo' | 'propio' | 'mini-partida' | 'partida';
   porque?: true;
 }
 

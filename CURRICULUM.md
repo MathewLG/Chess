@@ -819,7 +819,7 @@ graph TD
 **Ejercicios:**
 
 - Dama contra peones: captura todos antes de que uno corone. (mini-partida)
-- Partida contra el nivel más bajo de Stockfish, con destinos legales visibles. (partida completa o posiciones de partidas)
+- Partida contra el nivel más bajo de Stockfish, con destinos legales visibles. (partida completa)
 - Decir cómo terminó una partida mostrada. (contenido propio)
 
 **Criterio de dominio:** Una partida terminada, con cualquier resultado, y su final identificado correctamente.
@@ -1231,7 +1231,7 @@ graph TD
 **Ejercicios:**
 
 - Registrar candidatas, respuesta esperada y razón. La aplicación compara cada paso con el análisis. (base de Lichess; con «¿Por qué jugaste eso?»)
-- Partida completa con una pausa en tres momentos, en la que se anota la respuesta esperada del rival. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Partida completa con una pausa en tres momentos, en la que se anota la respuesta esperada del rival. (partida completa; con «¿Por qué jugaste eso?»)
 
 **Criterio de dominio:** 7 de 9 posiciones nuevas con jugada correcta, y la respuesta principal del rival prevista en al menos seis.
 
@@ -1612,7 +1612,7 @@ graph TD
 **Ejercicios:**
 
 - Elegir una defensa contra el mate del pastor. (contenido propio; con «¿Por qué jugaste eso?»)
-- Partida en la que la computadora intenta el mate del pastor. (partida completa o posiciones de partidas)
+- Partida en la que la computadora intenta el mate del pastor. (partida completa)
 
 **Criterio de dominio:** 6 de 7: seis posiciones nuevas, con ambos colores, y una partida en la que la computadora intenta el mate.
 
@@ -1841,7 +1841,7 @@ graph TD
 - El caballo de c6 es el único que defiende al alfil de d4. Lo captura el alfil blanco, recapturan, y la torre se lleva el alfil.
   `6k1/1p3ppp/2n5/8/B2b4/8/5PPP/3R2K1 w - - 0 1`
 - El rey es quien defiende a su dama. La torre se entrega en h8: si el rey la captura, deja sola a la dama.
-  `5qk1/5pp1/8/8/8/Q7/5PP1/6KR w - - 0 1`
+  `5qk1/5pp1/8/8/8/Q5P1/5P2/6KR w - - 0 1`
 
 **Errores típicos:**
 
@@ -2661,8 +2661,8 @@ graph TD
 
 **Ejercicios:**
 
-- Contar qué bando tiene más piezas desarrolladas. (partida completa o posiciones de partidas)
-- Encontrar la jugada de desarrollo que eligió un jugador fuerte y decir qué consigue. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Contar qué bando tiene más piezas desarrolladas. (partidas de torneo)
+- Encontrar la jugada de desarrollo que eligió un jugador fuerte y decir qué consigue. (partidas de torneo; con «¿Por qué jugaste eso?»)
 
 **Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
 
@@ -2699,8 +2699,8 @@ graph TD
 
 **Ejercicios:**
 
-- Decidir quién controla una casilla central contando atacantes. (partida completa o posiciones de partidas)
-- Encontrar el avance central correcto y decir si ocupa o disputa. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Decidir quién controla una casilla central contando atacantes. (partidas de torneo)
+- Encontrar el avance central correcto y decir si ocupa o disputa. (partidas de torneo; con «¿Por qué jugaste eso?»)
 
 **Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
 
@@ -2738,8 +2738,8 @@ graph TD
 
 **Ejercicios:**
 
-- Decidir si conviene enrocar corto o largo, y por qué. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
-- Comparar qué rey está más seguro. (partida completa o posiciones de partidas)
+- Decidir si conviene enrocar corto o largo, y por qué. (partidas de torneo; con «¿Por qué jugaste eso?»)
+- Comparar qué rey está más seguro. (partidas de torneo)
 
 **Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
 
@@ -2880,8 +2880,8 @@ graph TD
 
 **Ejercicios:**
 
-- Decir quién está mejor y qué factor lo explica. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
-- Comparar un solo factor entre los dos bandos. (partida completa o posiciones de partidas)
+- Decir quién está mejor y qué factor lo explica. (partidas de torneo; con «¿Por qué jugaste eso?»)
+- Comparar un solo factor entre los dos bandos. (partidas de torneo)
 
 **Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
 
@@ -2918,8 +2918,8 @@ graph TD
 
 **Ejercicios:**
 
-- Señalar la pieza que menos hace. (partida completa o posiciones de partidas)
-- Encontrar la jugada que la mejora y decir qué gana. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Señalar la pieza que menos hace. (partidas de torneo)
+- Encontrar la jugada que la mejora y decir qué gana. (partidas de torneo; con «¿Por qué jugaste eso?»)
 
 **Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
 
@@ -2958,8 +2958,8 @@ graph TD
 
 **Ejercicios:**
 
-- Marcar las columnas abiertas y semiabiertas. (partida completa o posiciones de partidas)
-- Encontrar la mejor jugada de torre y decir qué consigue. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Marcar las columnas abiertas y semiabiertas. (partidas de torneo)
+- Encontrar la mejor jugada de torre y decir qué consigue. (partidas de torneo; con «¿Por qué jugaste eso?»)
 
 **Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
 
@@ -2997,8 +2997,8 @@ graph TD
 
 **Ejercicios:**
 
-- Decidir si una casilla es débil y por qué. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
-- Llevar una pieza al puesto avanzado. (partida completa o posiciones de partidas)
+- Decidir si una casilla es débil y por qué. (partidas de torneo; con «¿Por qué jugaste eso?»)
+- Llevar una pieza al puesto avanzado. (partidas de torneo)
 
 **Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
 
@@ -3035,8 +3035,8 @@ graph TD
 
 **Ejercicios:**
 
-- Decidir si conviene intercambiar alfil por caballo. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
-- Encontrar la mejor jugada cuando ese intercambio es posible. (partida completa o posiciones de partidas)
+- Decidir si conviene intercambiar alfil por caballo. (partidas de torneo; con «¿Por qué jugaste eso?»)
+- Encontrar la mejor jugada cuando ese intercambio es posible. (partidas de torneo)
 
 **Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
 
@@ -3073,8 +3073,8 @@ graph TD
 
 **Ejercicios:**
 
-- Decidir si intercambiar o conservar, y por qué. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
-- Encontrar la mejor jugada cuando el intercambio no conviene. (partida completa o posiciones de partidas)
+- Decidir si intercambiar o conservar, y por qué. (partidas de torneo; con «¿Por qué jugaste eso?»)
+- Encontrar la mejor jugada cuando el intercambio no conviene. (partidas de torneo)
 
 **Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
 
@@ -3111,8 +3111,8 @@ graph TD
 
 **Ejercicios:**
 
-- Decir qué jugaría el rival si le tocara otra vez. (partida completa o posiciones de partidas)
-- Encontrar la jugada que lo frena y decir cómo. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Decir qué jugaría el rival si le tocara otra vez. (partidas de torneo)
+- Encontrar la jugada que lo frena y decir cómo. (partidas de torneo; con «¿Por qué jugaste eso?»)
 
 **Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
 
@@ -3182,8 +3182,8 @@ graph TD
 
 **Ejercicios:**
 
-- Marcar los peones débiles de un bando. (partida completa o posiciones de partidas)
-- Decir qué debilidad tiene una posición y qué implica. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Marcar los peones débiles de un bando. (partidas de torneo)
+- Decir qué debilidad tiene una posición y qué implica. (partidas de torneo; con «¿Por qué jugaste eso?»)
 
 **Criterio de dominio:** 7 de 8 posiciones nuevas al primer intento.
 
@@ -3220,8 +3220,8 @@ graph TD
 
 **Ejercicios:**
 
-- Elegir la meta que corresponde a la posición y su primera jugada. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
-- Mezclar todas las ideas de estrategia sin saber cuál toca. (partida completa o posiciones de partidas)
+- Elegir la meta que corresponde a la posición y su primera jugada. (partidas de torneo; con «¿Por qué jugaste eso?»)
+- Mezclar todas las ideas de estrategia sin saber cuál toca. (partidas de torneo)
 
 **Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento, mezcladas.
 
@@ -3259,8 +3259,8 @@ graph TD
 
 **Ejercicios:**
 
-- Encontrar la ruptura correcta y decir a qué peón ataca. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
-- Marcar los avances que serían una ruptura. (partida completa o posiciones de partidas)
+- Encontrar la ruptura correcta y decir a qué peón ataca. (partidas de torneo; con «¿Por qué jugaste eso?»)
+- Marcar los avances que serían una ruptura. (partidas de torneo)
 
 **Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
 
@@ -3301,8 +3301,8 @@ graph TD
 
 **Ejercicios:**
 
-- Reconocer la estructura y elegir el plan de quien juega. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
-- Encontrar la mejor jugada en cada estructura. (partida completa o posiciones de partidas)
+- Reconocer la estructura y elegir el plan de quien juega. (partidas de torneo; con «¿Por qué jugaste eso?»)
+- Encontrar la mejor jugada en cada estructura. (partidas de torneo)
 
 **Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
 
@@ -3400,8 +3400,8 @@ graph TD
 
 **Ejercicios:**
 
-- Señalar en un tramo de partida la jugada que cambió el resultado. (partida completa o posiciones de partidas)
-- Anotar candidatas y encontrar lo que debió jugarse. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Señalar en un tramo de partida la jugada que cambió el resultado. (partidas de torneo)
+- Anotar candidatas y encontrar lo que debió jugarse. (partidas de torneo; con «¿Por qué jugaste eso?»)
 
 **Criterio de dominio:** 6 de 8 tramos nuevos al primer intento.
 
@@ -3438,9 +3438,9 @@ graph TD
 
 **Ejercicios:**
 
-- Traducir el número a palabras y decir qué factor lo explica. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
-- Decidir si una diferencia merece atención. (partida completa o posiciones de partidas)
-- Explicar la idea de una jugada recomendada. (partida completa o posiciones de partidas)
+- Traducir el número a palabras y decir qué factor lo explica. (partidas de torneo; con «¿Por qué jugaste eso?»)
+- Decidir si una diferencia merece atención. (partidas de torneo)
+- Explicar la idea de una jugada recomendada. (partidas de torneo)
 
 **Criterio de dominio:** 7 de 9 posiciones nuevas al primer intento.
 
@@ -3477,7 +3477,7 @@ graph TD
 
 **Ejercicios:**
 
-- Clasificar un error real por el paso que falló. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Clasificar un error real por el paso que falló. (partidas de torneo; con «¿Por qué jugaste eso?»)
 - Leer una lista de errores y elegir qué entrenar primero. (contenido propio)
 
 **Criterio de dominio:** 7 de 8 casos nuevos al primer intento.
@@ -3515,7 +3515,7 @@ graph TD
 
 **Ejercicios:**
 
-- Predecir la jugada de quien ganó y decir qué clase de decisión fue. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Predecir la jugada de quien ganó y decir qué clase de decisión fue. (partidas de torneo; con «¿Por qué jugaste eso?»)
 
 **Criterio de dominio:** 5 de 8 predicciones nuevas al primer intento. También cuentan las jugadas igual de buenas.
 
@@ -3593,8 +3593,8 @@ graph TD
 
 **Ejercicios:**
 
-- Descartar la jugada que tiene un problema concreto y decir cuál. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
-- Elegir una buena jugada cuando hay varias. (partida completa o posiciones de partidas)
+- Descartar la jugada que tiene un problema concreto y decir cuál. (partidas de torneo; con «¿Por qué jugaste eso?»)
+- Elegir una buena jugada cuando hay varias. (partidas de torneo)
 
 **Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
 
@@ -3631,9 +3631,9 @@ graph TD
 
 **Ejercicios:**
 
-- Decidir si la posición pide pensar mucho o poco, y por qué. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Decidir si la posición pide pensar mucho o poco, y por qué. (partidas de torneo; con «¿Por qué jugaste eso?»)
 - Repartir el tiempo que queda. (contenido propio)
-- Resolver los momentos que sí merecían tiempo. (partida completa o posiciones de partidas)
+- Resolver los momentos que sí merecían tiempo. (partidas de torneo)
 
 **Criterio de dominio:** 6 de 8 casos nuevos al primer intento.
 
@@ -3670,8 +3670,8 @@ graph TD
 
 **Ejercicios:**
 
-- Encontrar la jugada que transforma la ventaja y decir qué se entrega. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
-- Decidir si un intercambio ayuda o ayuda al rival. (partida completa o posiciones de partidas)
+- Encontrar la jugada que transforma la ventaja y decir qué se entrega. (partidas de torneo; con «¿Por qué jugaste eso?»)
+- Decidir si un intercambio ayuda o ayuda al rival. (partidas de torneo)
 
 **Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
 
@@ -3709,7 +3709,7 @@ graph TD
 
 **Ejercicios:**
 
-- Decidir si hay compensación y en qué consiste. (partida completa o posiciones de partidas; con «¿Por qué jugaste eso?»)
+- Decidir si hay compensación y en qué consiste. (partidas de torneo; con «¿Por qué jugaste eso?»)
 - Mantener la iniciativa hasta cobrar. (base de Lichess)
 
 **Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
@@ -3865,6 +3865,6 @@ graph TD
 
 - Reconocer una meta medible y decir por qué lo es. (contenido propio; con «¿Por qué jugaste eso?»)
 - Decidir el siguiente paso según el resultado de la práctica. (contenido propio)
-- Resolver posiciones mezcladas de todo el curso. (partida completa o posiciones de partidas)
+- Resolver posiciones mezcladas de todo el curso. (partidas de torneo)
 
 **Criterio de dominio:** 7 de 9 al primer intento, con posiciones mezcladas de las etapas anteriores.

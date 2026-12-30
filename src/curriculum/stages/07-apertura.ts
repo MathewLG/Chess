@@ -23,8 +23,8 @@ export const apertura: DetailedSkill[] = [
       { texto: 'Mover muchos peones de los lados mientras las piezas siguen en casa.', clase: 'mala-evaluacion' },
     ],
     ejercicios: [
-      { texto: 'Contar qué bando tiene más piezas desarrolladas.', fuente: 'partida' },
-      { texto: 'Encontrar la jugada de desarrollo que eligió un jugador fuerte y decir qué consigue.', fuente: 'partida', porque: true },
+      { texto: 'Contar qué bando tiene más piezas desarrolladas.', fuente: 'torneo' },
+      { texto: 'Encontrar la jugada de desarrollo que eligió un jugador fuerte y decir qué consigue.', fuente: 'torneo', porque: true },
     ],
     dominio: '6 de 8 posiciones nuevas al primer intento.',
   },
@@ -45,8 +45,8 @@ export const apertura: DetailedSkill[] = [
       { texto: 'Dejar que el rival ocupe todo el centro sin atacarlo.', clase: 'candidata-omitida' },
     ],
     ejercicios: [
-      { texto: 'Decidir quién controla una casilla central contando atacantes.', fuente: 'partida' },
-      { texto: 'Encontrar el avance central correcto y decir si ocupa o disputa.', fuente: 'partida', porque: true },
+      { texto: 'Decidir quién controla una casilla central contando atacantes.', fuente: 'torneo' },
+      { texto: 'Encontrar el avance central correcto y decir si ocupa o disputa.', fuente: 'torneo', porque: true },
     ],
     dominio: '6 de 8 posiciones nuevas al primer intento.',
   },
@@ -70,8 +70,8 @@ export const apertura: DetailedSkill[] = [
       { texto: 'Enrocar hacia un lado donde el rival ya tiene piezas apuntando.', clase: 'amenaza-no-vista' },
     ],
     ejercicios: [
-      { texto: 'Decidir si conviene enrocar corto o largo, y por qué.', fuente: 'partida', porque: true },
-      { texto: 'Comparar qué rey está más seguro.', fuente: 'partida' },
+      { texto: 'Decidir si conviene enrocar corto o largo, y por qué.', fuente: 'torneo', porque: true },
+      { texto: 'Comparar qué rey está más seguro.', fuente: 'torneo' },
     ],
     dominio: '6 de 8 posiciones nuevas al primer intento.',
   },

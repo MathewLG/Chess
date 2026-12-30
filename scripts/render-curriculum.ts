@@ -6,7 +6,7 @@ const byId = new Map(curriculum.map((s) => [s.id, s]));
 const link = (id: string) => `[${byId.get(id)!.titulo}](#${id})`;
 const nodeId = (id: string) => id.replaceAll('-', '_');
 const inStage = (etapa: number) => curriculum.filter((s) => s.etapa === etapa);
-const FUENTES = { generador: 'posiciones generadas', lichess: 'base de Lichess', propio: 'contenido propio', 'mini-partida': 'mini-partida', partida: 'partida completa o posiciones de partidas' };
+const FUENTES = { generador: 'posiciones generadas', lichess: 'base de Lichess', propio: 'contenido propio', 'mini-partida': 'mini-partida', partida: 'partida completa', torneo: 'partidas de torneo' };
 const ERRORES = {
   regla: 'regla', 'amenaza-no-vista': 'amenaza no vista', 'candidata-omitida': 'candidata omitida',
   'calculo-incompleto': 'cálculo incompleto', 'mala-evaluacion': 'mala evaluación', 'concepto-faltante': 'concepto faltante',

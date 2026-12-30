@@ -191,7 +191,7 @@ export const defensor: Leccion = {
   pasos: [
     idea('Concepto', 'Captura al que cuida', ['El alfil de d4 solo lo defiende el caballo de c6. El alfil blanco captura ese caballo y recapturan: intercambio parejo.', 'Pero ahora nadie cuida al alfil negro y la torre se lo lleva.'], { fen: '6k1/1p3ppp/2n5/8/B2b4/8/5PPP/3R2K1 w - - 0 1', previa: ['a4c6', 'b7c6', 'd1d4'] }),
     haz('quien|=6k1/1p3ppp/2n5/8/B2b4/8/5PPP/3R2K1 w - - 0 1=a4c6 b7c6 d1d4=c6 d4'),
-    idea('Concepto', 'Oblígalo a irse', ['La dama negra solo la defiende su rey. La torre se entrega en h8 con jaque: si el rey la captura, ya no cuida la dama.', 'A esto se le llama desviación. Entregaste 5 puntos y ganaste 9.'], { fen: '5qk1/5pp1/8/8/8/Q7/5PP1/6KR w - - 0 1', previa: ['h1h8', 'g8h8', 'a3f8'] }),
+    idea('Concepto', 'Oblígalo a irse', ['La dama negra solo la defiende su rey. La torre se entrega en h8 con jaque: si el rey la captura, ya no cuida la dama.', 'A esto se le llama desviación. Entregaste 5 puntos y ganaste 9.'], { fen: '5qk1/5pp1/8/8/8/Q5P1/5P2/6KR w - - 0 1', previa: ['h1h8', 'g8h8', 'a3f8'] }),
     haz('quita|=6k1/5ppp/5n2/3b4/8/2B5/5PPP/3R2K1 w - - 0 1=c3f6 g7f6 d1d5=f6 d5'),
   ],
   bloques: {
