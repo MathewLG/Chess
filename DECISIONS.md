@@ -120,3 +120,8 @@ Decisiones menores tomadas durante la construcción. Las que necesitan tu aproba
 88. **El diagnóstico llega hasta los finales.** Se agregaron mates, táctica, cálculo y finales. Apertura, estrategia y lo demás se cursa siempre: ahí un par de aciertos no demuestra que se domine.
 89. **Los exámenes más difíciles piden menos aciertos** (5 de 8 en cálculo largo, defensa y partidas modelo). Fallar parte es lo esperado en ese nivel.
 90. **La app no dice que terminar el curso te haga maestro.** La última lección lo explica: el método está; faltan años de partidas serias.
+91. **Dos motores para el contenido.** Stockfish 16 elige las posiciones y Stockfish 19, el que lleva la app, las revisa. Si no coinciden, la posición se retira.
+92. **Transformar ventajas pregunta por la posición, no por lo que se jugó.** Se toma de partidas de maestros, pero la respuesta es la mejor jugada según el motor.
+93. **Solo se usan errores que el tablero permite clasificar.** Si no está claro qué falló, la partida no sirve para enseñar a reconocer errores.
+94. **Defensa difícil sale de ejercicios que terminan en igualdad,** con 50 votos netos como mínimo en lugar de 85: son poco populares, y el motor comprueba cada uno.
+95. **Las explicaciones escritas se releyeron una por una contra su tablero** (211 en total). Se corrigieron las que decían algo que el tablero no mostraba.
