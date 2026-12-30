@@ -1,6 +1,6 @@
 # Plan y arquitectura
 
-Estado: **fase 3, en construcción.** Faltan las posiciones reales de «Amenaza», «Evaluar», «Rutina» y «Defender del mate», y la revisión final. Cómo abrir la app: [README.md](README.md).
+Estado: **fase 3 terminada, en espera de revisión.** Las tres primeras etapas y el resto de la V1 están completos. Falta probarla en un iPhone real. Cómo abrir la app: [README.md](README.md).
 
 ## Qué se construye
 

@@ -101,3 +101,5 @@ Decisiones menores tomadas durante la construcción. Las que necesitan tu aproba
 72. **Solo cuenta la última ronda completa de Stockfish.** Al agotarse el tiempo a media ronda, el motor informa valores de dos profundidades mezclados, y una jugada mala podía parecer la mejor. La validación con el Stockfish completo lo mostró. Se corrigió la lectura y se volvieron a generar todas las posiciones que dependían de ella. La misma lectura se usa en las partidas y en su revisión.
 73. **El enroque se escribe siempre como lo hace Stockfish,** con el destino del rey. También se acepta llevar al rey sobre la torre.
 74. **Al resolver una amenaza se pregunta cuál era.** Las opciones falsas son piezas que el rival no podía ganar en esa posición.
+75. **Se retiran las posiciones en que las dos versiones de Stockfish no coinciden.** Fueron 52 de 1,226. Quedan suficientes para al menos tres exámenes distintos por habilidad.
+76. **Una prueba recorre las pantallas** en claro y oscuro, de 320 a 1280 px y con la letra al doble. Mide desbordes, botones de menos de 44 px, contraste y texto tapado.
