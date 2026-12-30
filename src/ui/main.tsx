@@ -1,7 +1,7 @@
 import '@fontsource-variable/atkinson-hyperlegible-next';
 import './styles.css';
 import { render } from 'preact';
-import { useCallback, useEffect, useMemo, useState } from 'preact/hooks';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'preact/hooks';
 import { loadState, saveState } from '../storage/db.ts';
 import { initialState, type AppState } from '../storage/state.ts';
 import { About } from './about.tsx';
@@ -28,7 +28,8 @@ function App() {
     return () => removeEventListener('hashchange', onHash);
   }, []);
 
-  useEffect(() => {
+  // Antes de pintar: si la app se cierra justo después de responder, la respuesta ya se envió a guardar.
+  useLayoutEffect(() => {
     if (!state) return;
     document.documentElement.dataset.tema = state.ajustes.tema;
     saveState(state).then(() => setProblem(undefined), () => setProblem('guardar'));

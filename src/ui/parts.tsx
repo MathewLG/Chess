@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useRef } from 'preact/hooks';
+import { useLayoutEffect, useRef } from 'preact/hooks';
 import { stage as seguridad } from './refresher-data.ts';
 import { Board } from './board.tsx';
 
@@ -51,7 +51,7 @@ interface StageProps {
 export function Stage({ avance, titulo, tablero, children, acciones, principal, clave }: StageProps) {
   const heading = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!first.current) heading.current?.focus({ preventScroll: true });
     first.current = false;
     scrollTo({ top: 0 });
@@ -75,7 +75,7 @@ export function Stage({ avance, titulo, tablero, children, acciones, principal, 
 
 export function Dialog({ titulo, onClose, children }: { titulo: string; onClose: () => void; children: ComponentChildren }) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
     ref.current!.showModal();
     return () => opener?.focus();

@@ -6,7 +6,7 @@ import type { Config } from '@lichess-org/chessground/config';
 import type { Key } from '@lichess-org/chessground/types';
 import { chessgroundDests } from 'chessops/compat';
 import { parseSquare } from 'chessops/util';
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Arrow } from '../analysis/diagnosis.ts';
 import { colorName, roleName } from '../rules/names.ts';
 import { load } from '../rules/position.ts';
@@ -76,7 +76,7 @@ export function Board(props: Props) {
     },
   });
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const board = Chessground(host.current!, {
       ...config(),
       movable: {
@@ -104,7 +104,7 @@ export function Board(props: Props) {
     };
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     api.current!.cancelMove();
     api.current!.set(config());
     setSelected(undefined);
@@ -126,11 +126,12 @@ export function Board(props: Props) {
       setSelected(undefined);
       return;
     }
-    if (!step) return;
+    const from = (event.target as HTMLElement).dataset.casilla;
+    if (!step || !from) return;
     event.preventDefault();
-    const column = files.indexOf(cursor[0]!) + step[0]!;
-    const row = ranks.indexOf(Number(cursor[1])) + step[1]!;
-    const next = files[column] && ranks[row] ? `${files[column]}${ranks[row]}` : cursor;
+    const column = files.indexOf(from[0]!) + step[0]!;
+    const row = ranks.indexOf(Number(from[1])) + step[1]!;
+    const next = files[column] && ranks[row] ? `${files[column]}${ranks[row]}` : from;
     setCursor(next);
     grid.current!.querySelector<HTMLElement>(`[data-casilla="${next}"]`)!.focus();
   };

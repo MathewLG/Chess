@@ -405,7 +405,7 @@ const results = await Promise.all(Object.entries(scenarios).filter(([name]) => w
     console.log(`bien   ${name} (${Math.round((Date.now() - started) / 1000)} s)`);
     return true;
   } catch (error) {
-    console.log(`FALLA  ${name}: ${error.message.slice(0, 700)}\n       pantalla: ${await user?.heading().catch(() => '?')}\n${error.stack.split('\n').filter((l) => l.includes('flujo.mjs')).slice(0, 4).join('\n')}`);
+    console.log(`FALLA  ${name}: ${error.message.slice(0, 700)}\n       pantalla: ${await user?.page.locator('main').innerText().catch(() => '?')}\n${error.stack.split('\n').filter((l) => l.includes('flujo.mjs')).slice(0, 4).join('\n')}`);
     if (SHOTS) await user?.page.screenshot({ path: `${SHOTS}/falla-${name}.png` });
     return false;
   }
