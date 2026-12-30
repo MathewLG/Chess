@@ -16,3 +16,9 @@ export interface TrainingPosition {
 
 export type Pool = 'practica' | 'examen' | 'repaso';
 export type PositionSet = Record<Pool, TrainingPosition[]>;
+
+/** Posición de la práctica guiada: tres piezas rivales que se clasifican y una captura gratis. */
+export interface GuidedPosition {
+  fen: string;
+  mejor: string;
+}
