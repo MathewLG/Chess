@@ -4,3 +4,5 @@ dist/
 .dev.vars
 *.zst
 data/raw/
+public/motor/
+public/licencias/

@@ -1,0 +1,47 @@
+import 'fake-indexeddb/auto';
+import { describe, expect, it } from 'vitest';
+import { closeBlock, emptyProgress, isReviewDue, openBlock, record } from '../src/mastery/mastery.ts';
+import { exportState, importState, initialState, isState, type AppState } from '../src/storage/state.ts';
+import { loadState, saveState } from '../src/storage/db.ts';
+
+function approvedState(): AppState {
+  const ids = Array.from({ length: 8 }, (_, i) => `p${i}`);
+  let p = openBlock({ ...emptyProgress(), paso: 'examen' }, 'examen', ids, new Set());
+  for (const id of ids) p = record(p, { id, correcta: true, ayuda: false, engano: true });
+  return { ...initialState(), habilidades: { 'capturar-gratis': closeBlock(p, new Date(2027, 0, 1)) }, vistas: ids };
+}
+
+describe('copia en JSON', () => {
+  it('conserva el progreso y el repaso programado', () => {
+    const state = approvedState();
+    const copy = importState(exportState(state, new Date(2027, 0, 1)));
+    expect(JSON.parse(JSON.stringify(state))).toEqual(copy);
+    expect(isReviewDue(copy.habilidades['capturar-gratis']!, new Date(2027, 1, 1))).toBe(true);
+  });
+
+  it.each([
+    ['texto suelto', 'hola', 'no es JSON'],
+    ['otro archivo', '{"a":1}', 'no es una copia de Maestro'],
+    ['versión nueva', '{"formato":"maestro-progreso","estado":{"version":2}}', 'versión más nueva'],
+    ['copia sin datos', '{"formato":"maestro-progreso","estado":{"version":1}}', 'dañada'],
+  ])('rechaza %s', (_name, text, message) => {
+    expect(() => importState(text)).toThrow(message);
+  });
+
+  it('rechaza un progreso con fechas o pasos inválidos', () => {
+    const state = JSON.parse(JSON.stringify(approvedState()));
+    state.habilidades['capturar-gratis'].tarjeta.due = 'ayer';
+    expect(isState(state)).toBe(false);
+    expect(isState({ ...initialState(), habilidades: { x: { paso: 'otro', repasos: [] } } })).toBe(false);
+  });
+});
+
+describe('IndexedDB', () => {
+  it('empieza vacío y guarda en orden', async () => {
+    expect(await loadState()).toEqual(initialState());
+    const state = approvedState();
+    void saveState(initialState());
+    await saveState(state);
+    expect(await loadState()).toEqual(state);
+  });
+});

@@ -8,6 +8,9 @@
     "node": ">=22.19"
   },
   "scripts": {
+    "dev": "node scripts/copy-assets.ts && vite",
+    "build": "npm run typecheck && node scripts/copy-assets.ts && vite build",
+    "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "curriculum:render": "node scripts/render-curriculum.ts"
