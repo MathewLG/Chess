@@ -136,7 +136,7 @@ export function describePiece(pos: Chess, square: string, notation: Notation): s
   const attackers = pointingAt(pos, square, pos.turn);
   const defenders = pointingAt(pos, square, rivalOf(pos));
   const pronoun = pronounAt(pos, square);
-  const attack = attackers.length === 0 ? 'Nadie la ataca' : `${capitalize(pronoun)} ${attackers.length > 1 ? 'atacan' : 'ataca'} ${piecesAt(pos, attackers, notation)}`;
+  const attack = attackers.length === 0 ? `Nadie ${pronoun} ataca` : `${capitalize(pronoun)} ${attackers.length > 1 ? 'atacan' : 'ataca'} ${piecesAt(pos, attackers, notation)}`;
   const defense = defenders.length === 0 ? 'nadie la defiende' : `${pronoun} ${defenders.length > 1 ? 'defienden' : 'defiende'} ${piecesAt(pos, defenders, notation)}`;
   const fix = (text: string) => (pronoun === 'lo' ? text.replace(' la ', ' lo ') : text);
   return `${fix(attack)}; ${fix(defense)}.`;

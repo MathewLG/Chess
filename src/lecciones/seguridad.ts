@@ -148,7 +148,11 @@ const flechasDe = (pos: Chess, square: string) => {
   ];
 };
 
-const ESTADO = { 'sin-ataque': 'Nadie la ataca', defendida: 'Atacada y defendida', colgada: 'Colgada' };
+const ESTADO: Record<string, (pos: Chess, square: string) => string> = {
+  'sin-ataque': (pos, square) => `Nadie ${pronounAt(pos, square)} ataca`,
+  defendida: (pos, square) => `${participio(pos, square, 'Atacad')} y ${participio(pos, square, 'defendid')}`,
+  colgada: (pos, square) => participio(pos, square, 'Colgad'),
+};
 /** `estado|fen|casilla` */
 const estado: Constructor = ([fen, square], id, notacion) => {
   const pos = load(fen!);
@@ -158,9 +162,9 @@ const estado: Constructor = ([fen, square], id, notacion) => {
     titulo: `¿Cómo está ${pieceAt(pos, square!, notacion)}?`,
     texto: 'Primero busca quién ataca esa casilla. Después, quién captura de vuelta ahí.',
     vista: { fen: fen!, foco: square! },
-    accion: { tipo: 'opcion', opciones: Object.entries(ESTADO).map(([key, texto]) => ({ id: key, texto })) },
+    accion: { tipo: 'opcion', opciones: Object.entries(ESTADO).map(([key, texto]) => ({ id: key, texto: texto(pos, square!) })) },
     revisa: ([r]) => (r === right ? { bien: true, texto: quienes(pos, square!, notacion), vista: { flechas: flechasDe(pos, square!) } }
-      : { bien: false, clase: 'amenaza-no-vista', repasar: 'captura', texto: r === 'sin-ataque' ? 'Hay una pieza rival que llega a esa casilla, quizá desde lejos.' : right === 'sin-ataque' ? 'Ninguna pieza rival llega a esa casilla.' : right === 'colgada' ? 'La atacan, pero ninguna compañera captura de vuelta ahí.' : 'La atacan, pero una compañera captura de vuelta ahí.' }),
+      : { bien: false, clase: 'amenaza-no-vista', repasar: 'captura', texto: r === 'sin-ataque' ? 'Hay una pieza rival que llega a esa casilla, quizá desde lejos.' : right === 'sin-ataque' ? 'Ninguna pieza rival llega a esa casilla.' : right === 'colgada' ? `${capitalize(pronounAt(pos, square!))} atacan, pero ninguna compañera captura de vuelta ahí.` : `${capitalize(pronounAt(pos, square!))} atacan, pero una compañera captura de vuelta ahí.` }),
     correcta: [right],
     solucion: { texto: quienes(pos, square!, notacion), vista: { flechas: flechasDe(pos, square!) } },
     pista: 'Sigue las líneas de torres, alfiles y damas hasta el otro lado del tablero. Los peones protegen en diagonal.',
