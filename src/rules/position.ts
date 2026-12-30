@@ -2,7 +2,7 @@ import { Castles, Chess } from 'chessops/chess';
 import { makeFen, parseFen } from 'chessops/fen';
 import { SquareSet } from 'chessops/squareSet';
 import type { Role } from 'chessops/types';
-import { makeUci, parseUci } from 'chessops/util';
+import { makeUci, parseSquare, parseUci } from 'chessops/util';
 
 export const PIECE_VALUE: Record<Role, number> = { pawn: 1, knight: 3, bishop: 3, rook: 5, queen: 9, king: 0 };
 const SPANISH: Record<string, string> = { K: 'R', Q: 'D', R: 'T', B: 'A', N: 'C' };
@@ -64,13 +64,20 @@ export const passTurn = (pos: Chess): Chess => {
   return Chess.fromSetup(setup).unwrap();
 };
 
+/** El enroque puede escribirse como rey sobre torre (`e1h1`). Aquí siempre se escribe como lo hace Stockfish: `e1g1`. */
+export const conEnroque = (pos: Chess, uci: string): string => {
+  const own = (s: string) => { const piece = pos.board.get(parseSquare(s)!); return piece?.color === pos.turn ? piece.role : undefined; };
+  const [from, to] = [uci.slice(0, 2), uci.slice(2, 4)];
+  return own(from) === 'king' && own(to) === 'rook' ? `${from}${to[0]! > from[0]! ? 'g' : 'c'}${from[1]}` : uci;
+};
+
 export const legalMoves = (pos: Chess): string[] =>
   [...pos.allDests()].flatMap(([from, dests]) =>
     [...dests].flatMap((to) => {
       const isPromotion = pos.board.pawn.has(from) && SquareSet.backranks().has(to);
       return isPromotion
         ? (['queen', 'rook', 'bishop', 'knight'] as const).map((promotion) => makeUci({ from, to, promotion }))
-        : [makeUci({ from, to })];
+        : [conEnroque(pos, makeUci({ from, to }))];
     }),
   );
 

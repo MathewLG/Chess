@@ -9,7 +9,7 @@ import { makeSquare, parseSquare } from 'chessops/util';
 import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Arrow } from '../analysis/diagnosis.ts';
 import { colorName, roleName } from '../rules/names.ts';
-import { loadLoose, quietDests } from '../rules/position.ts';
+import { conEnroque, loadLoose, quietDests } from '../rules/position.ts';
 import { useStore } from './store.ts';
 
 interface Props {
@@ -115,10 +115,11 @@ export function Board(props: Props) {
         events: {
           after: (from, to) => {
             const { onMove, fen: current } = latest.current;
-            const promotes = loadLoose(current).board.pawn.has(parseSquare(from)!) && /[18]/.test(to);
+            const now = loadLoose(current);
+            const promotes = now.board.pawn.has(parseSquare(from)!) && /[18]/.test(to);
             setSelected(undefined);
             if (promotes) return setCrowning(`${from}${to}`);
-            onMove?.(`${from}${to}`);
+            onMove?.(conEnroque(now, `${from}${to}`));
             setMoves((n) => n + 1);
           },
         },

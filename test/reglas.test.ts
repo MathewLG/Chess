@@ -1,7 +1,7 @@
 /** Reglas especiales, incluidas las de fin de partida que usa la app al jugar. */
 import { describe, expect, it } from 'vitest';
 import { finalDe } from '../src/analysis/meta.ts';
-import { fenOf, isLegal, legalMoves, load, play } from '../src/rules/position.ts';
+import { conEnroque, fenOf, isLegal, legalMoves, load, play } from '../src/rules/position.ts';
 
 const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const board = (fen: string, moves: string[]) => fenOf(moves.reduce(play, load(fen))).split(' ')[0];
@@ -12,6 +12,12 @@ describe('enroque', () => {
     expect(board(free, ['e1g1'])).toBe('r3k2r/8/8/8/8/8/8/R4RK1');
     expect(board(free, ['e1c1'])).toBe('r3k2r/8/8/8/8/8/8/2KR3R');
     expect(board(free, ['e1g1', 'e8c8'])).toBe('2kr3r/8/8/8/8/8/8/R4RK1');
+  });
+  it('se escribe igual que en Stockfish, aunque el rey se lleve sobre la torre', () => {
+    const castles = (fen: string, king: string) => legalMoves(load(fen)).filter((u) => u.startsWith(king) && 'cgah'.includes(u[2]!)).sort();
+    expect(castles(free, 'e1')).toEqual(['e1c1', 'e1g1']);
+    expect(castles(free.replace(' w ', ' b '), 'e8')).toEqual(['e8c8', 'e8g8']);
+    expect([conEnroque(load(free), 'e1h1'), conEnroque(load(free), 'e1a1'), conEnroque(load(free), 'h1h8')]).toEqual(['e1g1', 'e1c1', 'h1h8']);
   });
   it('no se permite si el rey o la torre ya se movieron, aunque regresen', () => {
     const later = ['h1h2', 'a8b8', 'h2h1', 'b8a8'].reduce(play, load(free));
