@@ -93,9 +93,9 @@ describe('por qué falló el razonamiento', () => {
 
 describe('evidencia', () => {
   it('describe atacantes y defensores con el género correcto', () => {
-    expect(describePiece(load(captura.fen), 'd5')).toBe('Lo ataca el caballo de c3; lo defienden el caballo de b6 y el peón de c6.');
-    expect(describePiece(load(captura.fen), 'g4')).toBe('Lo ataca el alfil de e2; nadie lo defiende.');
-    expect(describePiece(load(captura.fen), 'a8')).toBe('Nadie la ataca; la defienden el caballo de b6 y la torre de f8.');
+    expect(describePiece(load(captura.fen), 'd5', 'es')).toBe('Lo ataca el caballo de c3; lo defienden el caballo de b6 y el peón de c6.');
+    expect(describePiece(load(captura.fen), 'g4', 'es')).toBe('Lo ataca el alfil de e2; nadie lo defiende.');
+    expect(describePiece(load(captura.fen), 'a8', 'es')).toBe('Nadie la ataca; la defienden el caballo de b6 y la torre de f8.');
   });
 
   it('dibuja una flecha por pieza', () => {

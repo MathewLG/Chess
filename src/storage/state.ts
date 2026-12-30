@@ -20,7 +20,7 @@ export const initialState = (): AppState => ({
   version: 1,
   habilidades: {},
   vistas: [],
-  ajustes: { notacion: 'es', tema: 'sistema' },
+  ajustes: { notacion: 'palabras', tema: 'sistema' },
   diasAdelantados: 0,
 });
 
@@ -58,7 +58,7 @@ export function isState(v: unknown): v is AppState {
   return isObject(v) && v.version === 1
     && isObject(v.habilidades) && Object.values(v.habilidades).every(isProgress)
     && isStrings(v.vistas)
-    && isObject(v.ajustes) && ['es', 'en'].includes(v.ajustes.notacion as string) && ['sistema', 'claro', 'oscuro'].includes(v.ajustes.tema as string)
+    && isObject(v.ajustes) && ['palabras', 'es', 'en'].includes(v.ajustes.notacion as string) && ['sistema', 'claro', 'oscuro'].includes(v.ajustes.tema as string)
     && Number.isInteger(v.diasAdelantados) && (v.diasAdelantados as number) >= 0;
 }
 

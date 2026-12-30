@@ -3,7 +3,7 @@ import { parseSquare } from 'chessops/util';
 import type { TrainingPosition } from '../content/types.ts';
 import type { ErrorClass } from '../curriculum/types.ts';
 import { captures, pointingAt, simpleBalance, statusOf, type Capture } from '../rules/captures.ts';
-import { capitalize, list, pieceAt, pronounAt, san, type Notation } from '../rules/names.ts';
+import { capitalize, markedPiece, pieceAt, piecesAt, pronounAt, quoted, thatPiece, type Notation } from '../rules/names.ts';
 import { isLegal, load, PIECE_VALUE, play } from '../rules/position.ts';
 import { BIG_LOSS, SMALL_LOSS, winLoss } from './score.ts';
 
@@ -25,6 +25,8 @@ export interface Arrow {
   desde: string;
   hasta: string;
   papel: 'ataca' | 'defiende';
+  /** Número que se dibuja sobre la flecha, para distinguir capturas que se dicen igual. */
+  numero?: number;
 }
 
 /** Lo que pasó en el tablero. No supone nada sobre lo que pensó el usuario. */
@@ -43,6 +45,8 @@ export interface Diagnosis {
   titulo: string;
   texto: string;
   flechas: Arrow[];
+  /** Pieza de la que habla el texto. El tablero la señala. */
+  foco?: string;
   repasar?: string;
 }
 
@@ -69,7 +73,7 @@ export function solutionText(p: TrainingPosition, notation: Notation): string {
   const pos = load(p.fen);
   if (p.tipo === 'nada') return 'Aquí ninguna captura conviene: todo lo que puedes capturar está defendido.';
   const square = p.mejor.slice(2, 4);
-  return `La captura era ${san(pos, p.mejor, notation)}. ${capitalize(pieceAt(pos, square))} no tiene defensa.`;
+  return `La captura era ${quoted(pos, p.mejor, notation)}. ${capitalize(thatPiece(pos, square, notation))} no tiene defensa.`;
 }
 
 export function outcome(p: TrainingPosition, answer: Answer, notation: Notation): Outcome {
@@ -80,7 +84,7 @@ export function outcome(p: TrainingPosition, answer: Answer, notation: Notation)
   if (isCorrect(p, answer)) {
     if (answer === null) return { correcta: true, gravedad: 'ninguna', efecto: 'Bien visto. Todo lo que puedes capturar está defendido.', solucion };
     const square = answer.slice(2, 4);
-    return { correcta: true, gravedad: 'ninguna', efecto: `${san(pos, answer, notation)} gana ${points(valueAt(pos, square))}. Nadie puede recapturar en ${square}.`, solucion };
+    return { correcta: true, gravedad: 'ninguna', efecto: `${quoted(pos, answer, notation)} gana ${points(valueAt(pos, square))}. Nadie puede recapturar${notation === 'palabras' ? '' : ` en ${square}`}.`, solucion };
   }
   if (answer === null) {
     return { correcta: false, gravedad: 'grave', efecto: 'Hay material gratis en esta posición. Revisa otra vez cada pieza del rival: ¿quién la defiende?', solucion };
@@ -100,9 +104,9 @@ export function outcome(p: TrainingPosition, answer: Answer, notation: Notation)
 }
 
 function effectOf(p: TrainingPosition, pos: Chess, chosen: Capture, reply: string | undefined, notation: Notation): string {
-  const move = san(pos, chosen.uci, notation);
+  const move = quoted(pos, chosen.uci, notation);
   const after = play(pos, chosen.uci);
-  const answerSan = reply ? san(after, reply, notation) : undefined;
+  const answerSan = reply ? quoted(after, reply, notation) : undefined;
   if (chosen.recapturas.length === 0) {
     if (p.tipo === 'captura' && chosen.casilla === p.mejor.slice(2, 4)) {
       return `Esa pieza sí está colgada, pero conviene capturarla con otra.${answerSan ? ` Después de ${move}, el rival responde ${answerSan}.` : ''}`;
@@ -113,9 +117,9 @@ function effectOf(p: TrainingPosition, pos: Chess, chosen: Capture, reply: strin
   if (reply && chosen.recapturas.includes(reply)) {
     const given = valueAt(pos, chosen.desde);
     const end = balance < 0 ? 'Pierdes material.' : balance === 0 ? 'Es un cambio parejo, no material gratis.' : 'La cuenta te favorece, pero había algo mejor.';
-    return `El rival recaptura con ${answerSan}. Recibes ${points(chosen.gana)} y entregas ${given}. ${end}`;
+    return `El rival recaptura con ${notation === 'palabras' ? pieceAt(after, reply.slice(0, 2), notation) : answerSan}. Recibes ${points(chosen.gana)} y entregas ${given}. ${end}`;
   }
-  const defended = `${capitalize(pieceAt(pos, chosen.casilla))} está ${pronounAt(pos, chosen.casilla) === 'la' ? 'defendida' : 'defendido'}.`;
+  const defended = `${capitalize(thatPiece(pos, chosen.casilla, notation))} está ${pronounAt(pos, chosen.casilla) === 'la' ? 'defendida' : 'defendido'}.`;
   return answerSan ? `${defended} Después de ${move}, la mejor respuesta del rival es ${answerSan}.` : defended;
 }
 
@@ -128,12 +132,12 @@ export function arrowsFor(pos: Chess, square: string): Arrow[] {
 }
 
 /** Descripción de una pieza rival con las dos preguntas de la lección. */
-export function describePiece(pos: Chess, square: string): string {
+export function describePiece(pos: Chess, square: string, notation: Notation): string {
   const attackers = pointingAt(pos, square, pos.turn);
   const defenders = pointingAt(pos, square, rivalOf(pos));
   const pronoun = pronounAt(pos, square);
-  const attack = attackers.length === 0 ? 'Nadie la ataca' : `${capitalize(pronoun)} ${attackers.length > 1 ? 'atacan' : 'ataca'} ${list(attackers.map((s) => pieceAt(pos, s)))}`;
-  const defense = defenders.length === 0 ? 'nadie la defiende' : `${pronoun} ${defenders.length > 1 ? 'defienden' : 'defiende'} ${list(defenders.map((s) => pieceAt(pos, s)))}`;
+  const attack = attackers.length === 0 ? 'Nadie la ataca' : `${capitalize(pronoun)} ${attackers.length > 1 ? 'atacan' : 'ataca'} ${piecesAt(pos, attackers, notation)}`;
+  const defense = defenders.length === 0 ? 'nadie la defiende' : `${pronoun} ${defenders.length > 1 ? 'defienden' : 'defiende'} ${piecesAt(pos, defenders, notation)}`;
   const fix = (text: string) => (pronoun === 'lo' ? text.replace(' la ', ' lo ') : text);
   return `${fix(attack)}; ${fix(defense)}.`;
 }
@@ -155,7 +159,7 @@ export function diagnose(p: TrainingPosition, answer: Answer, r: Reasoning, nota
   const all = captures(pos);
   const bestSquare = p.mejor.slice(2, 4);
 
-  if (isCorrect(p, answer)) return checkReason(pos, answer, r);
+  if (isCorrect(p, answer)) return checkReason(pos, answer, r, notation);
 
   if (answer !== null) {
     const threat = existingThreat(p, answer);
@@ -163,7 +167,7 @@ export function diagnose(p: TrainingPosition, answer: Answer, r: Reasoning, nota
       return {
         clase: 'amenaza-no-vista',
         titulo: 'No viste una amenaza',
-        texto: `${san(play(pos, answer), threat, notation)} ya era posible antes de tu jugada, y tu captura no lo evita. Antes de capturar, pregunta también qué quiere hacer el rival.`,
+        texto: `${quoted(play(pos, answer), threat, notation)} ya era posible antes de tu jugada, y tu captura no lo evita. Antes de capturar, pregunta también qué quiere hacer el rival.`,
         flechas: [{ desde: threat.slice(0, 2), hasta: threat.slice(2, 4), papel: 'defiende' }],
       };
     }
@@ -172,9 +176,10 @@ export function diagnose(p: TrainingPosition, answer: Answer, r: Reasoning, nota
   if (p.tipo === 'captura' && !r.candidatas.some((uci) => uci.slice(2, 4) === bestSquare)) {
     return {
       clase: 'candidata-omitida',
-      titulo: 'Te faltó una candidata',
-      texto: `${san(pos, p.mejor, notation)} no estaba en tu lista. ${capitalize(pieceAt(pos, bestSquare))}: ${lowerFirst(describePiece(pos, bestSquare))} Recorre todas las piezas del rival antes de elegir.`,
+      titulo: 'Te faltó considerar una captura',
+      texto: `${quoted(pos, p.mejor, notation)} no estaba entre las que consideraste. ${capitalize(markedPiece(pos, bestSquare, notation))}: ${lowerFirst(describePiece(pos, bestSquare, notation))} Recorre todas las piezas del rival antes de elegir.`,
       flechas: arrowsFor(pos, bestSquare),
+      foco: bestSquare,
       repasar: 'defendida',
     };
   }
@@ -184,8 +189,9 @@ export function diagnose(p: TrainingPosition, answer: Answer, r: Reasoning, nota
       return {
         clase: 'concepto-faltante',
         titulo: 'Contaste una defensa que no existe',
-        texto: `Dijiste que todo está defendido. ${capitalize(pieceAt(pos, bestSquare))} no lo está: ${lowerFirst(describePiece(pos, bestSquare))}`,
+        texto: `Dijiste que todo está defendido. ${capitalize(markedPiece(pos, bestSquare, notation))} no lo está: ${lowerFirst(describePiece(pos, bestSquare, notation))}`,
         flechas: arrowsFor(pos, bestSquare),
+        foco: bestSquare,
         repasar: 'defendida',
       };
     }
@@ -202,11 +208,11 @@ export function diagnose(p: TrainingPosition, answer: Answer, r: Reasoning, nota
       const after = play(pos, answer);
       const expected = r.respuesta === null
         ? 'Esperabas que el rival no pudiera recapturar.'
-        : isLegal(after, r.respuesta) ? `Esperabas ${san(after, r.respuesta, notation)}.` : '';
+        : isLegal(after, r.respuesta) ? `Esperabas ${quoted(after, r.respuesta, notation)}.` : '';
       return {
         clase: 'calculo-incompleto',
         titulo: 'Te detuviste una jugada antes',
-        texto: `${expected} La respuesta que duele es ${san(after, reply, notation)}.`.trim(),
+        texto: `${expected} La respuesta que duele es ${quoted(after, reply, notation)}.`.trim(),
         flechas: [{ desde: reply.slice(0, 2), hasta: reply.slice(2, 4), papel: 'defiende' }],
         ...(isRecapture ? { repasar: 'defendida' } : {}),
       };
@@ -220,14 +226,16 @@ export function diagnose(p: TrainingPosition, answer: Answer, r: Reasoning, nota
       titulo: 'Viste la respuesta, pero la cuenta no sale',
       texto: `Recibes ${points(chosen.gana)} y entregas ${points(valueAt(pos, chosen.desde))}. Antes de capturar algo defendido, compara los dos valores.`,
       flechas: arrowsFor(pos, chosen.casilla),
+      foco: chosen.casilla,
     };
   }
   if (r.razon === 'sin-defensa' && statusOf(pos, chosen.casilla, all) === 'defendida') {
     return {
       clase: 'concepto-faltante',
       titulo: 'Esa pieza sí tenía defensa',
-      texto: `${capitalize(pieceAt(pos, chosen.casilla))}: ${lowerFirst(describePiece(pos, chosen.casilla))}`,
+      texto: `${capitalize(markedPiece(pos, chosen.casilla, notation))}: ${lowerFirst(describePiece(pos, chosen.casilla, notation))}`,
       flechas: arrowsFor(pos, chosen.casilla),
+      foco: chosen.casilla,
       repasar: 'defendida',
     };
   }
@@ -235,13 +243,13 @@ export function diagnose(p: TrainingPosition, answer: Answer, r: Reasoning, nota
 }
 
 /** Con la jugada correcta, revisa que la razón también lo sea. */
-function checkReason(pos: Chess, answer: Answer, r: Reasoning): Diagnosis | undefined {
+function checkReason(pos: Chess, answer: Answer, r: Reasoning, notation: Notation): Diagnosis | undefined {
   if (answer === null || r.razon === 'sin-defensa' || r.razon === 'no-se') return undefined;
   const square = answer.slice(2, 4);
   return {
     clase: 'concepto-faltante',
     titulo: 'Acertaste la jugada, pero no la razón',
-    texto: `${capitalize(pieceAt(pos, square))} no estaba ${pronounAt(pos, square) === 'la' ? 'defendida' : 'defendido'}: ${lowerFirst(describePiece(pos, square))} Por eso la captura es gratis.`,
+    texto: `${capitalize(thatPiece(pos, square, notation))} no estaba ${pronounAt(pos, square) === 'la' ? 'defendida' : 'defendido'}: ${lowerFirst(describePiece(pos, square, notation))} Por eso la captura es gratis.`,
     flechas: arrowsFor(pos, square),
     repasar: 'defendida',
   };
@@ -249,7 +257,7 @@ function checkReason(pos: Chess, answer: Answer, r: Reasoning): Diagnosis | unde
 
 function unclassified(p: TrainingPosition, pos: Chess, answer: Answer, notation: Notation): Diagnosis {
   const reply = answer === null ? undefined : p.jugadas[answer]![1];
-  const line = answer === null ? '' : ` La línea fue ${[san(pos, answer, notation), ...(reply ? [san(play(pos, answer), reply, notation)] : [])].join(', ')}.`;
+  const line = answer === null ? '' : ` La línea fue ${[quoted(pos, answer, notation), ...(reply ? [quoted(play(pos, answer), reply, notation)] : [])].join(', ')}.`;
   return {
     clase: 'sin-clasificar',
     titulo: 'No puedo saber qué falló en tu razonamiento',
