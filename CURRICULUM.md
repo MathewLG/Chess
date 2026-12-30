@@ -3539,7 +3539,7 @@ graph TD
   defensa_dificil["Defender posiciones difíciles"]
   calculo_maestro["Cálculo de nivel maestro"]
   repertorio_propio["Repertorio y preparación propia"]
-  plan_entrenamiento["Diseñar su propio entrenamiento"]
+  plan_entrenamiento["Diseñar tu propio entrenamiento"]
   partidas_modelo --> decidir_incierto
   comparar --> decidir_incierto
   decidir_incierto --> tiempo_reloj
@@ -3831,7 +3831,7 @@ graph TD
 
 <a id="plan-entrenamiento"></a>
 
-### Diseñar su propio entrenamiento
+### Diseñar tu propio entrenamiento
 
 **Objetivo:** Mantiene un ciclo de juego, análisis y corrección con metas medibles.
 

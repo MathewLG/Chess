@@ -1,6 +1,6 @@
 import { curriculum } from '../curriculum/index.ts';
 import { dayOf, stateOf } from '../mastery/mastery.ts';
-import { isApproved, isSessionDone, nextActivity, sessionOf, type Activity } from '../mastery/plan.ts';
+import { isApproved, isSessionDone, MEZCLA, nextActivity, sessionOf, type Activity } from '../mastery/plan.ts';
 import { Sheet, type Line } from './parts.tsx';
 import { course, screensOf, skillOf } from './skills.ts';
 import { pendingBlock } from './result.tsx';
@@ -14,7 +14,7 @@ function describe(activity: Activity, state: AppState, now: Date): Line {
   if (activity.tipo === 'nada') return { rotulo: 'Al día', texto: 'No queda ninguna lección pendiente' };
   if (activity.tipo === 'partida') return { rotulo: 'Partida', texto: 'Una partida completa con revisión' };
   const { titulo } = skillOf(activity.skill);
-  if (activity.tipo === 'practica') return { rotulo: 'Práctica', texto: titulo };
+  if (activity.tipo === 'practica') return { rotulo: 'Práctica', texto: activity.skill === MEZCLA ? 'Posiciones mezcladas de todo el curso' : titulo };
   if (activity.tipo === 'repaso') return { rotulo: 'Repaso', texto: titulo };
   const p = state.habilidades[activity.skill];
   if (p?.paso === undefined) return { rotulo: 'Lección nueva', texto: titulo };

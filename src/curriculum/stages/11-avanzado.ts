@@ -163,7 +163,7 @@ export const avanzado: DetailedSkill[] = [
     dominio: '7 de 9 al primer intento.',
   },
   {
-    ...base, id: 'plan-entrenamiento', titulo: 'Diseñar su propio entrenamiento', objetivo: 'Mantiene un ciclo de juego, análisis y corrección con metas medibles.', prerequisitos: ['patrones-error', 'tiempo-reloj', 'repertorio-propio', 'calculo-maestro'], piensa: ['revisar'],
+    ...base, id: 'plan-entrenamiento', titulo: 'Diseñar tu propio entrenamiento', objetivo: 'Mantiene un ciclo de juego, análisis y corrección con metas medibles.', prerequisitos: ['patrones-error', 'tiempo-reloj', 'repertorio-propio', 'calculo-maestro'], piensa: ['revisar'],
     ensena: [{ id: 'ciclo', termino: 'ciclo de entrenamiento', patron: 'ciclos? de entrenamiento', definicion: 'Jugar, analizar, elegir un error, practicarlo y volver a jugar para ver si cambió.' }],
     explicacion: [
       'El curso termina, pero el entrenamiento no. Desde aquí lo diriges tú con un ciclo de entrenamiento: jugar, analizar, practicar y comprobar.',

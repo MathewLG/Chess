@@ -1,6 +1,7 @@
-import { useMemo } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import { construye } from '../lecciones/index.ts';
 import type { Idea, Leccion } from '../lecciones/types.ts';
+import { Message } from './block.tsx';
 import { Board } from './board.tsx';
 import { Stage } from './parts.tsx';
 import { useStore } from './store.ts';
@@ -24,7 +25,23 @@ export function CourseLesson({ leccion, step, onStep, final }: Props) {
   const next = () => onStep(last ? undefined : index + 1);
   const back = index > 0 ? () => onStep(index - 1) : undefined;
   const avance = `${paso.rotulo}, ${index + 1} de ${leccion.pasos.length}`;
-  const task = useMemo(() => (paso.tipo === 'haz' ? construye(leccion, paso.tarea, notation) : undefined), [paso, notation]);
+  const [ready, setReady] = useState(!leccion.datos);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    if (!leccion.datos) return;
+    setFailed(false);
+    leccion.datos().then(() => setReady(true), () => setFailed(true));
+  }, [leccion, attempt]);
+  const task = useMemo(() => (paso.tipo === 'haz' && ready ? construye(leccion, paso.tarea, notation) : undefined), [paso, notation, ready]);
+  if (paso.tipo === 'haz' && !ready) {
+    return failed ? (
+      <Message titulo="No se cargó el ejercicio">
+        <p>Tu progreso está guardado. Revisa la conexión y vuelve a cargarlo.</p>
+        <button type="button" class="principal" onClick={() => setAttempt(attempt + 1)}>Cargar el ejercicio otra vez</button>
+      </Message>
+    ) : <Message titulo={paso.rotulo}><p role="status">Cargando el ejercicio.</p></Message>;
+  }
   if (task) {
     return <TaskScreen key={index} tarea={task} tipo="leccion" avance={avance} onNext={next} textoSiguiente={last ? final : 'Seguir'} onBack={back} />;
   }

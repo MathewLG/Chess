@@ -253,6 +253,20 @@ for (const skill of lecciones.keys()) {
   };
 }
 
+/** Quien ya aprobó todo sigue con un entrenamiento que mezcla el curso. */
+scenarios.terminado = async (open) => {
+  const user = await open({ ...devices['iPhone 15'], colorScheme: 'dark' }, 'tocar', CourseUser);
+  user.notation = true;
+  await user.seed({ ...approvedState(curriculum.map((s) => s.id)), partidas: [] });
+  await user.sees('Terminaste las lecciones');
+  await user.sees('90 de 90 habilidades aprobadas');
+  await user.shot('inicio');
+  await user.goTo('mapa');
+  await user.sees('Etapa 11');
+  await user.shot('mapa');
+  return user;
+};
+
 /** Partida completa con revisión: se guarda, se retoma, termina y manda a practicar. */
 scenarios.partida = async (open) => {
   const user = await open({ ...devices['iPhone 15'], colorScheme: 'light' }, 'tocar', CourseUser);

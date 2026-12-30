@@ -10,7 +10,7 @@ export const META_MINUTOS = 15;
 const REPASOS_POR_DIA = 3;
 const DIAS_ENTRE_PARTIDAS = 3;
 /** Habilidad cuya práctica junta posiciones de todo el curso sin anunciar el tema. */
-const MEZCLA = 'plan-entrenamiento';
+export const MEZCLA = 'plan-entrenamiento';
 
 export const isApproved = (state: AppState, skill: string) => state.habilidades[skill]?.aprobadaEl !== undefined;
 export const isOpen = (state: AppState, skill: Skill) => skill.prerequisitos.every((id) => isApproved(state, id));
