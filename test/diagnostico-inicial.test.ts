@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { curriculum } from '../src/curriculum/index.ts';
 import { lecciones } from '../src/lecciones/index.ts';
 import { acreditadas, aplica, siguienteTramo, TRAMOS, type Resultados } from '../src/mastery/diagnostico.ts';
-import { isOpen, nextActivity } from '../src/mastery/plan.ts';
+import { dayOf } from '../src/mastery/mastery.ts';
+import { isOpen, logActivity, nextActivity } from '../src/mastery/plan.ts';
 import { initialState, isState } from '../src/storage/state.ts';
 import { course } from '../src/ui/skills.ts';
 
@@ -48,5 +49,17 @@ describe('diagnóstico inicial', () => {
   it('no cambia lo que ya estaba aprobado', () => {
     const first = aplica(initialState(), ['tablero'], now);
     expect(aplica(first, ['tablero'], new Date(2027, 5, 1)).habilidades.tablero).toBe(first.habilidades.tablero);
+  });
+});
+
+describe('después del curso', () => {
+  const finished = aplica(initialState(), course.map((s) => s.id), now);
+  const played = { ...finished, partidas: [{ dia: dayOf(now) }] } as unknown as typeof finished;
+  it('mezcla todo el curso y luego refuerza una habilidad; al terminar no queda nada', () => {
+    expect(nextActivity(played, course, now)).toEqual({ tipo: 'practica', skill: 'plan-entrenamiento' });
+    const once = logActivity(played, 'propia', 'plan-entrenamiento', now);
+    const second = nextActivity(once, course, now);
+    expect(second.tipo).toBe('practica');
+    expect(second).not.toEqual({ tipo: 'practica', skill: 'plan-entrenamiento' });
   });
 });

@@ -146,7 +146,8 @@ if (['finalpeon', 'carrera', 'zugzwang'].some(toca)) {
 if (toca('torre')) {
   // --- Torre y peón contra torre
   const krpkr = casos('KRPKR', 120_000, () => [[sq('abcdefgh', '34567'), 'P'], [sq(), 'K'], [sq(), 'R'], [sq(), 'k'], [sq(), 'r']]).filter((c) => quieta(c) && near(king(c.pos, 'white'), pawn(c.pos), 2) && near(king(c.pos, 'black'), pawn(c.pos), 3));
-  const torre = krpkr.filter(sinCaptura);
+  // Sin coronación inmediata: la tabla no guarda qué pasa con cada pieza nueva.
+  const torre = krpkr.filter((c) => sinCaptura(c) && !legalMoves(c.pos).some((u) => u.length > 4));
   guarda('torre', 'KRPKR', 'gana', 60, torre.filter((c) => white(c) && mio(c, 1)));
   guarda('torre', 'KRPKR', 'empata', 60, torre.filter((c) => !white(c) && mio(c, 0)));
   guarda('torre', 'KRPKR', 'juicio-g', 40, torre.filter(gana));

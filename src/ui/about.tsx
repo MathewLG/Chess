@@ -6,6 +6,7 @@ const PARTS: { nombre: string; uso: string; licencia: string; archivo?: string; 
   { nombre: 'chessground', uso: 'Tablero.', licencia: 'GPL-3.0-or-later', archivo: 'chessground', fuente: 'https://github.com/lichess-org/chessground' },
   { nombre: 'Piezas de Colin M. L. Burnett', uso: 'Juego «cburnett», incluido en chessground.', licencia: 'GPL-2.0-or-later, usada como GPL-3.0', archivo: 'chessground', fuente: 'https://github.com/lichess-org/lila/blob/master/COPYING.md' },
   { nombre: 'Ejercicios de Lichess', uso: 'Posiciones de práctica, examen y repaso.', licencia: 'CC0', fuente: 'https://database.lichess.org/#puzzles' },
+  { nombre: 'Partidas de torneo difundidas por Lichess', uso: 'Posiciones de estrategia, planes y análisis. Cada una dice de qué partida sale; se tomó la posición y se analizó de nuevo.', licencia: 'CC BY-SA 4.0', archivo: 'cc-by-sa-4.0', fuente: 'https://database.lichess.org/#broadcasts' },
   { nombre: 'Atkinson Hyperlegible Next', uso: 'Tipografía del Braille Institute.', licencia: 'OFL-1.1', archivo: 'atkinson-hyperlegible-next', fuente: 'https://github.com/googlefonts/atkinson-hyperlegible-next' },
   { nombre: 'Preact', uso: 'Interfaz.', licencia: 'MIT', archivo: 'preact', fuente: 'https://github.com/preactjs/preact' },
   { nombre: 'ts-fsrs', uso: 'Calcula cuándo toca repasar.', licencia: 'MIT', archivo: 'ts-fsrs', fuente: 'https://github.com/open-spaced-repetition/ts-fsrs' },

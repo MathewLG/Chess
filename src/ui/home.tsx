@@ -14,6 +14,7 @@ function describe(activity: Activity, state: AppState, now: Date): Line {
   if (activity.tipo === 'nada') return { rotulo: 'Al día', texto: 'No queda ninguna lección pendiente' };
   if (activity.tipo === 'partida') return { rotulo: 'Partida', texto: 'Una partida completa con revisión' };
   const { titulo } = skillOf(activity.skill);
+  if (activity.tipo === 'practica') return { rotulo: 'Práctica', texto: titulo };
   if (activity.tipo === 'repaso') return { rotulo: 'Repaso', texto: titulo };
   const p = state.habilidades[activity.skill];
   if (p?.paso === undefined) return { rotulo: 'Lección nueva', texto: titulo };
@@ -31,6 +32,7 @@ export function Home() {
   const done = isSessionDone(state, today);
   const fresh = Object.keys(state.habilidades).length === 0;
   const approved = curriculum.filter((s) => state.habilidades[s.id]?.aprobadaEl).length;
+  const finished = approved === course.length;
   const weak = curriculum.filter((s) => { const p = state.habilidades[s.id]; return p && stateOf(p) === 'necesita-repaso'; }).length;
 
   const start = () => {
@@ -56,6 +58,7 @@ export function Home() {
         {fresh ? 'Empezar la primera lección' : done ? 'Seguir un poco más' : 'Continuar la sesión de hoy'}
       </button>
       {fresh && <a class="secundario" href="#/diagnostico">Ya sé algo de ajedrez</a>}
+      {finished && <p>Terminaste las lecciones. Desde aquí cada sesión mezcla todo el curso, refuerza lo que peor recuerdas y te pide partidas.</p>}
       {!fresh && <p>{approved} de {course.length} habilidades aprobadas{weak > 0 ? `. ${weak} ${weak === 1 ? 'necesita' : 'necesitan'} repaso` : ''}.</p>}
       {faltaCopia(state, dayOf(today)) && <p>Tu avance solo vive en este dispositivo{state.ultimaCopia ? ' y la última copia ya tiene dos semanas' : ''}. <a href="#/ajustes">Guardar una copia</a></p>}
       <nav aria-label="Más opciones">

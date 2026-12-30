@@ -12,6 +12,7 @@ const copies = {
   'node_modules/preact/LICENSE': 'licencias/preact.txt',
   'node_modules/ts-fsrs/LICENSE': 'licencias/ts-fsrs.txt',
   'node_modules/idb/LICENSE': 'licencias/idb.txt',
+  'licencias/cc-by-sa-4.0.txt': 'licencias/cc-by-sa-4.0.txt',
   'node_modules/@fontsource-variable/atkinson-hyperlegible-next/LICENSE': 'licencias/atkinson-hyperlegible-next.txt',
 };
 for (const folder of ['motor', 'licencias']) mkdirSync(new URL(`public/${folder}/`, root), { recursive: true });

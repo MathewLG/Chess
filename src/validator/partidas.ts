@@ -148,7 +148,7 @@ export const CRITERIOS: Record<Posicional, Criterio> = {
     },
   },
   estructura: {
-    cupos: { aislado: 45, doblados: 45, retrasado: 45, pasado: 45 },
+    cupos: { aislado: 45, doblados: 45, retrasado: 45 },
     mira(m) {
       if (m.ply < 24 || m.ply % 7 !== 0) return undefined;
       const c = m.ply % 2 ? 'white' : 'black';

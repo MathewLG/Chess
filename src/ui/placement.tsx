@@ -50,7 +50,7 @@ export function Placement() {
         <p>Si nunca has jugado, empieza desde cero: cada palabra se explica la primera vez que aparece.</p>
         <button type="button" class="principal" onClick={() => go('leccion/tablero')}>Empezar desde cero</button>
         <h2>Ya sé algo</h2>
-        <p>Resuelve unas posiciones. Son de 1 a 19 y se detiene pronto si algo te falta. Toma menos de diez minutos.</p>
+        <p>Resuelve unas posiciones. Son de 1 a {TRAMOS.reduce((n, t) => n + t.pregunta.length, 0)} y se detiene pronto si algo te falta. Las últimas piden calcular; tómate tu tiempo.</p>
         {used && <p>Lo que ya aprobaste no cambia: el diagnóstico solo puede agregar.</p>}
         <button type="button" class="secundario" onClick={() => setStarted(true)}>Hacer el diagnóstico</button>
       </Message>

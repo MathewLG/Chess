@@ -24,6 +24,10 @@ export const TRAMOS: Tramo[] = [
   { id: 'notacion', nombre: 'Leer jugadas escritas', pregunta: [['notacion', 0], ['notacion', 1]], acredita: ['notacion'], requiere: ['casillas', 'especiales'] },
   { id: 'seguridad', nombre: 'Piezas atacadas y defendidas', pregunta: [['valor', 0], ['defendida', 0], ['casilla-segura', 0]], acredita: ['primera-partida', 'valor', 'defendida', 'casilla-segura'], requiere: ['notacion'] },
   { id: 'cuentas', nombre: 'Intercambios y amenazas', pregunta: [['intercambios', 4], ['contar', 4], ['amenaza', 0]], acredita: ['capturar-gratis', 'salvar-pieza', 'intercambios', 'contar', 'amenaza'], requiere: ['seguridad'] },
+  { id: 'mates', nombre: 'Jaque mate en una y en dos jugadas', pregunta: [['mate-en-uno', 0], ['mate-pasillo', 0], ['defender-mate', 0], ['mate-en-dos', 0]], acredita: ['rutina', 'mates-tempranos', 'mate-en-dos', 'mate-torre'], requiere: ['cuentas'] },
+  { id: 'tactica', nombre: 'Combinaciones para ganar material', pregunta: [['horquilla', 0], ['clavada', 1], ['defensor', 1], ['combinacion', 0]], acredita: ['combinacion'], requiere: ['mates'] },
+  { id: 'calculo', nombre: 'Calcular varias jugadas sin mover', pregunta: [['arbol', 0], ['mejor-respuesta', 0], ['comparar', 0]], acredita: ['comparar', 'jugada-intermedia'], requiere: ['tactica'] },
+  { id: 'finales', nombre: 'Finales de peones y de torre', pregunta: [['final-rey-peon', 0], ['regla-cuadrado', 0], ['finales-torre', 3]], acredita: ['convertir'], requiere: ['calculo'] },
 ];
 
 /** Resultado de los tramos preguntados. */

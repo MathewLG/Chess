@@ -131,7 +131,7 @@ function porLado(pos: Chess, u: string): keyof typeof POR_LADO | undefined {
 }
 const enrocaTarea = encuentra({
   titulo: 'Pon a salvo a tu rey', texto: '¿Hacia dónde?', pista: () => 'Mira en qué lado están completos tus peones y hacia dónde apuntan las piezas rivales.',
-  explica: (_p, r) => `${LADOS[r.t as 'corto' | 'largo']}.${partidaDe(r)}`, razon: (pos, _r, _n, u) => { const w = roleAt(pos, origen(u)) === 'king' ? porLado(pos, u) : undefined; return w && razonDe('¿Qué apoya ese lado?', POR_LADO, w); },
+  explica: (_p, r) => `${LADOS[(r.t || 'corto') as 'corto' | 'largo']}.${partidaDe(r)}`, razon: (pos, _r, _n, u) => { const w = roleAt(pos, origen(u)) === 'king' ? porLado(pos, u) : undefined; return w && razonDe('¿Qué apoya ese lado?', POR_LADO, w); },
 });
 const comparaReyes: Constructor = ([key], id) => {
   const r = trae(key!);
@@ -299,9 +299,10 @@ export const evaluarCompleto: Leccion = {
 
 // --- 8. Peor pieza
 
+const peor = (r: Real) => r.s ?? origen(r.l![0]!);
 const menosHace = marca({
-  titulo: '¿Cuál es tu peor pieza?', texto: (pos) => `${turnoDe(pos)} Toca la pieza propia que menos hace.`, casillas: (_p, r) => [r.s!], pista: 'Cuenta casillas útiles de cada pieza. No cuentes las que controla un peón rival.', clase: 'mala-evaluacion',
-  explica: (pos, r) => `Era ${roleName(roleAt(pos, r.s!)!)} de ${r.s}: solo alcanza ${movilidad(pos, r.s!)} casilla${movilidad(pos, r.s!) === 1 ? '' : 's'} útil${movilidad(pos, r.s!) === 1 ? '' : 'es'}.`,
+  titulo: '¿Cuál es tu peor pieza?', texto: (pos) => `${turnoDe(pos)} Toca la pieza propia que menos hace.`, casillas: (_p, r) => [peor(r)], pista: 'Cuenta casillas útiles de cada pieza. No cuentes las que controla un peón rival.', clase: 'mala-evaluacion',
+  explica: (pos, r) => `Era ${roleName(roleAt(pos, peor(r))!)} de ${r.s}: solo alcanza ${movilidad(pos, peor(r))} casilla${movilidad(pos, peor(r)) === 1 ? '' : 's'} útil${movilidad(pos, peor(r)) === 1 ? '' : 'es'}.`,
 });
 const MEJORA = { ataca: 'Desde ahí ataca algo del rival', abre: 'Alcanza muchas más casillas', paso: 'Es una escala hacia un lugar mejor' };
 const mejoraDe = (pos: Chess, u: string): keyof typeof MEJORA => {
@@ -311,7 +312,7 @@ const mejoraDe = (pos: Chess, u: string): keyof typeof MEJORA => {
   return movilidad(after, to) - movilidad(pos, origen(u)) >= 4 ? 'abre' : 'paso';
 };
 const mejoraPieza = encuentra({
-  titulo: 'Mejora tu peor pieza', texto: 'No hay nada urgente. Encuentra a la que menos hace y dale trabajo.', pista: (pos, r) => `Tu peor pieza es ${roleName(roleAt(pos, r.s!)!)} de ${r.s}.`,
+  titulo: 'Mejora tu peor pieza', texto: 'No hay nada urgente. Encuentra a la que menos hace y dale trabajo.', pista: (pos, r) => `Tu peor pieza es ${roleName(roleAt(pos, peor(r))!)} de ${r.s}.`,
   explica: (pos, r) => { const u = r.l![0]!; return `Pasa de ${movilidad(pos, origen(u))} a ${movilidad(play(pos, u), destino(u))} casillas útiles.${partidaDe(r)}`; },
   razon: (pos, _r, _n, u) => razonDe('¿Qué gana en su nueva casilla?', MEJORA, mejoraDe(pos, u)),
 });
@@ -349,7 +350,7 @@ const queColumnas: Constructor = ([key], id) => {
 const DONDE = { abierta: 'Ocupa una columna abierta', semi: 'Presiona un peón por una columna semiabierta', septima: 'Entra en la séptima fila' };
 const torreActiva = encuentra({
   titulo: 'Activa tu torre', texto: 'La mejor jugada es de torre.', pista: () => 'Mira columnas abiertas, columnas donde solo quedan peones rivales y la segunda fila del rival.',
-  explica: (_p, r) => `${DONDE[r.t as keyof typeof DONDE]}.${partidaDe(r)}`, razon: (pos, _r, _n, u) => { const to = destino(u); const w = filaDe(to, pos.turn) === 7 ? 'septima' : columnaAbierta(pos, to) ? 'abierta' : semiabierta(pos, to, pos.turn) ? 'semi' : undefined; return w && roleAt(pos, origen(u)) === 'rook' ? razonDe('¿Qué consigue la torre?', DONDE, w) : undefined; },
+  explica: (_p, r) => `${DONDE[(r.t || 'septima') as keyof typeof DONDE]}.${partidaDe(r)}`, razon: (pos, _r, _n, u) => { const to = destino(u); const w = filaDe(to, pos.turn) === 7 ? 'septima' : columnaAbierta(pos, to) ? 'abierta' : semiabierta(pos, to, pos.turn) ? 'semi' : undefined; return w && roleAt(pos, origen(u)) === 'rook' ? razonDe('¿Qué consigue la torre?', DONDE, w) : undefined; },
 });
 const TODO_T = ['abierta', 'semi', 'septima'];
 const dT = (kind: string, tipos: string[], parte: [number, number]) => de(kind, 'columnas', tipos, parte);
@@ -386,10 +387,11 @@ const esDebilTarea: Constructor = ([key, square], id) => {
     razon: razonDe('¿Por qué?', POR, weak ? 'nadie' : 'alguno'),
   });
 };
+const puesto = (r: Real) => r.s ?? destino(r.l![0]!);
 const ocupaPuesto = encuentra({
-  titulo: 'Ocupa el puesto', texto: 'Hay una casilla que ningún peón rival puede defender.', pista: () => 'Busca una casilla avanzada apoyada por un peón tuyo.', explica: (_p, r) => `La pieza llega a ${r.s}, apoyada por un peón, y ningún peón rival la puede echar.${partidaDe(r)}`,
+  titulo: 'Ocupa el puesto', texto: 'Hay una casilla que ningún peón rival puede defender.', pista: () => 'Busca una casilla avanzada apoyada por un peón tuyo.', explica: (_p, r) => `La pieza llega a ${puesto(r)}, apoyada por un peón, y ningún peón rival la puede echar.${partidaDe(r)}`,
 });
-const marcaPuesto = marca({ titulo: 'Señala el puesto avanzado', texto: (pos) => `${turnoDe(pos)} Toca la casilla donde una pieza tuya quedaría apoyada por un peón y a salvo de peones rivales.`, casillas: (pos, r) => [r.s!, ...legalMoves(pos).map(destino).filter((s) => s !== r.s && esPuesto(pos, s, pos.turn))], explica: (_p, r) => `Una buena es ${r.s}.`, pista: 'Parte de tus peones avanzados: mira las casillas que defienden.' });
+const marcaPuesto = marca({ titulo: 'Señala el puesto avanzado', texto: (pos) => `${turnoDe(pos)} Toca la casilla donde una pieza tuya quedaría apoyada por un peón y a salvo de peones rivales.`, casillas: (pos, r) => [puesto(r), ...legalMoves(pos).map(destino).filter((s) => s !== puesto(r) && esPuesto(pos, s, pos.turn))], explica: (_p, r) => `Una buena es ${puesto(r)}.`, pista: 'Parte de tus peones avanzados: mira las casillas que defienden.' });
 const conDebil = (weak: boolean) => (r: Real) => { const pos = posicionDe(r); return candidataDebil(pos, pos.turn, weak).length > 0; };
 const dQ = (weak: boolean, parte: [number, number]) => de('debil', 'debiles', ['ocupa'], parte, (r) => { const pos = posicionDe(r); const l = candidataDebil(pos, pos.turn, weak); return `|${l[r.id.charCodeAt(1) % l.length]}`; }, conDebil(weak));
 const dQo = (kind: string, parte: [number, number]) => de(kind, 'debiles', ['ocupa'], parte);
