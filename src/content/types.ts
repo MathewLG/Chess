@@ -22,3 +22,23 @@ export interface GuidedPosition {
   fen: string;
   mejor: string;
 }
+
+export type Lote = 'salvar' | 'amenaza' | 'responde' | 'evaluar' | 'rutina' | 'mate1' | 'apoyo' | 'pasillo' | 'mate2' | 'defender' | 'temprano';
+
+/** Posición real de Lichess para las lecciones de seguridad y de mates. La genera `scripts/importa-reales.ts`. */
+export interface Real {
+  id: string;
+  /** Posición antes de `previa`, si existe; si no, la que se pregunta. */
+  fen: string;
+  previa?: string;
+  /** Grupo dentro de la lección: tipo de respuesta, pieza que da mate, etcétera. */
+  t: string;
+  /** Pieza o casilla de la que habla la pregunta. */
+  s?: string;
+  /** Por cada jugada legal: valor para quien mueve, en centipeones, y mejor respuesta. */
+  j?: Record<string, [valor: number, respuesta: string | null]>;
+  /** Respuestas del rival casi igual de buenas que la mejor, solo para las jugadas aceptadas. */
+  r?: Record<string, string[]>;
+  /** Lo que haría el rival si le tocara otra vez: jugadas casi iguales, y su valor para él. */
+  a?: [jugadas: string[], valor: number];
+}
