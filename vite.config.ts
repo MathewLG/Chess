@@ -1,6 +1,36 @@
-import { defineConfig } from 'vite';
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { defineConfig, type Plugin } from 'vite';
+
+const filesIn = (dir: string): string[] =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? filesIn(join(dir, e.name)) : [join(dir, e.name)]));
+
+/** Escribe `sw.js` con la lista exacta de archivos de esta versión, para que todo funcione sin conexión. */
+function offline(): Plugin {
+  let out = 'dist';
+  return {
+    name: 'maestro-sin-conexion',
+    apply: 'build',
+    configResolved: (config) => { out = config.build.outDir; },
+    writeBundle(_options, bundle) {
+      const publicFiles = filesIn('public').filter((f) => !f.endsWith('_headers'));
+      const version = createHash('sha256');
+      for (const f of publicFiles) version.update(f).update(readFileSync(f));
+      const built = Object.keys(bundle).sort();
+      for (const f of built) {
+        const file = bundle[f]!;
+        version.update(f).update(file.type === 'chunk' ? file.code : file.source);
+      }
+      const files = [...built.filter((f) => f !== 'index.html').map((f) => `/${f}`), ...publicFiles.map((f) => `/${relative('public', f)}`), '/'];
+      const template = readFileSync('src/ui/sw.template.js', 'utf8');
+      writeFileSync(join(out, 'sw.js'), template.replace('__VERSION__', JSON.stringify(version.digest('hex').slice(0, 12))).replace('__ARCHIVOS__', JSON.stringify(files)));
+    },
+  };
+}
 
 export default defineConfig({
   oxc: { jsx: { runtime: 'automatic', importSource: 'preact' } },
   build: { target: 'es2022' },
+  plugins: [offline()],
 });
