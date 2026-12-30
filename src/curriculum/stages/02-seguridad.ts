@@ -80,6 +80,8 @@ export const seguridad: DetailedSkill[] = [
       { texto: 'Capturar una pieza que sí tenía defensa.', clase: 'calculo-incompleto', repasar: 'defendida' },
     ],
     ejercicios: [
+      { texto: 'Recorrer las piezas del rival y marcar cada una: colgada o defendida.', fuente: 'generador' },
+      { texto: 'Comparar dos capturas parecidas y explicar cuál es una trampa.', fuente: 'propio', porque: true },
       { texto: 'Encontrar la captura que gana material (posiciones reales con el tema hangingPiece).', fuente: 'lichess', porque: true },
     ],
     dominio: '7 de 8 posiciones nuevas, al menos dos con una captura engañosa.',
@@ -188,6 +190,7 @@ export const seguridad: DetailedSkill[] = [
     ejercicios: [
       { texto: 'Contar atacantes y defensores de una casilla.', fuente: 'generador' },
       { texto: 'Decidir: capturar o no, y mostrar la secuencia.', fuente: 'generador', porque: true },
+      { texto: 'Caballos y peones: gana quien logre 3 puntos de ventaja.', fuente: 'mini-partida' },
     ],
     dominio: '7 de 8 posiciones nuevas, la mitad en las que no conviene capturar.',
   },
@@ -240,6 +243,7 @@ export const seguridad: DetailedSkill[] = [
       { texto: 'Evaluar sin fijarse a quién le toca.', clase: 'mala-evaluacion', repasar: 'bandos' },
     ],
     ejercicios: [
+      { texto: 'Ordenar tres posiciones, de la mejor a la peor para las blancas.', fuente: 'propio' },
       { texto: 'Dar un veredicto en cinco grados y elegir la razón principal. Se compara con Stockfish.', fuente: 'lichess', porque: true },
     ],
     dominio: '7 de 8 veredictos nuevos a un grado o menos de Stockfish y con la razón correcta.',

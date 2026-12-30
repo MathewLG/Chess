@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import { checkGraph } from '../src/curriculum/graph.ts';
+import { ancestors, checkGraph } from '../src/curriculum/graph.ts';
 import { curriculum } from '../src/curriculum/index.ts';
 import type { DetailedSkill, MapSkill, Skill, ThinkingStep } from '../src/curriculum/types.ts';
 import { checkExample } from '../src/validator/claims.ts';
@@ -36,6 +36,26 @@ describe('grafo del currículo', () => {
     expect(steps.filter((s) => !trained.has(s))).toEqual([]);
     for (let etapa = 4; etapa <= 11; etapa++) {
       expect(curriculum.some((s) => s.etapa === etapa && s.piensa?.length), `etapa ${etapa}`).toBe(true);
+    }
+  });
+});
+
+describe('forma de enseñar', () => {
+  const detailed = curriculum.filter((s): s is DetailedSkill => s.nivel === 'detalle');
+
+  it('cada habilidad tiene lección, ejemplo y al menos una práctica dirigida', () => {
+    const isGame = (fuente: string) => fuente === 'partida' || fuente === 'mini-partida';
+    const incomplete = detailed.filter((s) =>
+      s.explicacion.length === 0 || s.ejemplos.length === 0 || s.ejercicios.length < 2 || s.ejercicios.every((e) => isGame(e.fuente)));
+    expect(incomplete.map((s) => s.id)).toEqual([]);
+  });
+
+  it('no propone partidas antes de enseñar todas las reglas', () => {
+    const rules = detailed.filter((s) => s.etapa === 1 && s.id !== 'primera-partida').map((s) => s.id);
+    const byId = new Map(curriculum.map((s) => [s.id, s]));
+    for (const skill of detailed.filter((s) => s.ejercicios.some((e) => e.fuente.endsWith('partida')))) {
+      const known = ancestors(skill.id, byId);
+      expect(rules.filter((id) => !known.has(id)), skill.id).toEqual([]);
     }
   });
 });

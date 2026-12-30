@@ -23,7 +23,10 @@ export const mates: DetailedSkill[] = [
       { texto: 'Dar jaque sin revisar los escapes.', clase: 'calculo-incompleto', repasar: 'jaque-mate' },
       { texto: 'Conformarse con ganar material cuando había mate.', clase: 'candidata-omitida' },
     ],
-    ejercicios: [{ texto: 'Encontrar el mate (tema mateIn1). Se acepta cualquier jugada que dé mate.', fuente: 'lichess' }],
+    ejercicios: [
+      { texto: 'Marcar las casillas de escape del rey antes de buscar el mate.', fuente: 'generador' },
+      { texto: 'Encontrar el mate (tema mateIn1). Se acepta cualquier jugada que dé mate.', fuente: 'lichess' },
+    ],
     dominio: '9 de 10 posiciones nuevas con al menos cuatro tipos de pieza que dan mate.',
   },
   {
@@ -46,7 +49,10 @@ export const mates: DetailedSkill[] = [
       { texto: 'Acercar la dama sin apoyo.', clase: 'calculo-incompleto', repasar: 'casilla-segura' },
       { texto: 'No ver que un alfil o un peón lejano ya da apoyo.', clase: 'candidata-omitida', repasar: 'defendida' },
     ],
-    ejercicios: [{ texto: 'Mate en una con dama apoyada.', fuente: 'lichess' }],
+    ejercicios: [
+      { texto: 'Señalar qué pieza da apoyo a la dama, o decir que ninguna.', fuente: 'generador' },
+      { texto: 'Mate en una con dama apoyada.', fuente: 'lichess' },
+    ],
     dominio: '7 de 8 posiciones nuevas con tres tipos de apoyo.',
   },
   {
@@ -69,7 +75,10 @@ export const mates: DetailedSkill[] = [
       { texto: 'No revisar qué pieza defiende la última fila.', clase: 'calculo-incompleto', repasar: 'contar' },
       { texto: 'Olvidar que tu propio rey también puede estar en un pasillo.', clase: 'amenaza-no-vista', repasar: 'amenaza' },
     ],
-    ejercicios: [{ texto: 'Mates en una y en dos con el tema backRankMate.', fuente: 'lichess' }],
+    ejercicios: [
+      { texto: 'Decidir si el pasillo funciona y explicar qué lo impide.', fuente: 'propio', porque: true },
+      { texto: 'Mates en una y en dos con el tema backRankMate.', fuente: 'lichess' },
+    ],
     dominio: '7 de 8 posiciones nuevas, dos en las que el pasillo está defendido y no funciona.',
   },
   {
@@ -95,7 +104,7 @@ export const mates: DetailedSkill[] = [
     ],
     ejercicios: [
       { texto: 'Completar los últimos dos escalones.', fuente: 'generador' },
-      { texto: 'Dar mate completo contra Stockfish.', fuente: 'generador' },
+      { texto: 'Dar mate completo contra Stockfish.', fuente: 'mini-partida' },
     ],
     dominio: '3 mates completos desde posiciones nuevas, en 15 jugadas o menos y sin perder piezas.',
   },
@@ -126,7 +135,7 @@ export const mates: DetailedSkill[] = [
     ],
     ejercicios: [
       { texto: 'Elegir la jugada que reduce la caja sin ahogar.', fuente: 'generador' },
-      { texto: 'Dar mate completo contra Stockfish.', fuente: 'generador' },
+      { texto: 'Dar mate completo contra Stockfish.', fuente: 'mini-partida' },
     ],
     dominio: '3 mates completos desde posiciones nuevas, en 20 jugadas o menos y sin ahogar.',
   },
@@ -158,7 +167,7 @@ export const mates: DetailedSkill[] = [
     ],
     ejercicios: [
       { texto: 'Decidir entre jaque, acercar el rey y jugada de espera.', fuente: 'generador', porque: true },
-      { texto: 'Dar mate completo contra Stockfish.', fuente: 'generador' },
+      { texto: 'Dar mate completo contra Stockfish.', fuente: 'mini-partida' },
     ],
     dominio: '3 mates completos desde posiciones nuevas, en 30 jugadas o menos.',
   },
@@ -214,7 +223,10 @@ export const mates: DetailedSkill[] = [
       { texto: 'Seguir con el plan propio.', clase: 'amenaza-no-vista', repasar: 'amenaza' },
       { texto: 'Elegir una defensa que permite el mismo mate.', clase: 'calculo-incompleto', repasar: 'rutina' },
     ],
-    ejercicios: [{ texto: 'Señalar el mate amenazado y elegir la defensa.', fuente: 'lichess', porque: true }],
+    ejercicios: [
+      { texto: 'Señalar el mate amenazado y elegir la defensa.', fuente: 'lichess', porque: true },
+      { texto: 'Clasificar defensas: cubrir, capturar, interponer o abrir un escape.', fuente: 'propio' },
+    ],
     dominio: '7 de 8 posiciones nuevas con los cuatro tipos de defensa.',
   },
   {

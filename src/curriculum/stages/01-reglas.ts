@@ -59,7 +59,10 @@ export const reglas: DetailedSkill[] = [
       { texto: 'Intentar mover una pieza del rival.', clase: 'regla' },
       { texto: 'Querer jugar dos veces seguidas.', clase: 'regla' },
     ],
-    ejercicios: [{ texto: 'Tocar una pieza que sí puedes mover según el turno indicado.', fuente: 'generador' }],
+    ejercicios: [
+      { texto: 'Tocar una pieza que sí puedes mover según el turno indicado.', fuente: 'generador' },
+      { texto: 'Decir a quién le toca después de una secuencia de jugadas.', fuente: 'generador' },
+    ],
     dominio: '5 posiciones nuevas seguidas sin error.',
   },
   {
@@ -349,6 +352,7 @@ export const reglas: DetailedSkill[] = [
     ],
     ejercicios: [
       { texto: 'Clasificar: jaque, jaque mate o ninguno. Si hay salida, mostrarla.', fuente: 'generador' },
+      { texto: 'Comparar dos posiciones casi iguales y explicar por qué solo una es mate.', fuente: 'propio', porque: true },
     ],
     dominio: '8 de 9 posiciones nuevas, mitad mate y mitad jaque con una sola salida.',
   },
@@ -429,7 +433,10 @@ export const reglas: DetailedSkill[] = [
       { texto: 'Hacerlo cuando el peón avanzó una sola casilla.', clase: 'regla', repasar: 'peon' },
       { texto: 'Intentarlo con otra pieza que no es peón.', clase: 'regla' },
     ],
-    ejercicios: [{ texto: 'Ver la última jugada del rival y decidir si se puede capturar al paso.', fuente: 'generador' }],
+    ejercicios: [
+      { texto: 'Ver la última jugada del rival y decidir si se puede capturar al paso.', fuente: 'generador' },
+      { texto: 'Hacer la captura y señalar qué peón sale del tablero.', fuente: 'generador' },
+    ],
     dominio: '6 de 7 posiciones nuevas, la mitad con captura no permitida.',
   },
   {
@@ -514,6 +521,8 @@ export const reglas: DetailedSkill[] = [
       { texto: 'Creer que ganas por tener más piezas al final.', clase: 'regla', repasar: 'jaque-mate' },
     ],
     ejercicios: [
+      { texto: 'Guerra de peones: solo reyes y peones. Gana quien corone primero.', fuente: 'mini-partida' },
+      { texto: 'Dama contra peones: captura todos antes de que uno corone.', fuente: 'mini-partida' },
       { texto: 'Partida contra el nivel más bajo de Stockfish, con destinos legales visibles.', fuente: 'partida' },
       { texto: 'Decir cómo terminó una partida mostrada.', fuente: 'propio' },
     ],

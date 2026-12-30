@@ -1,12 +1,12 @@
 import { writeFileSync } from 'node:fs';
 import { curriculum, etapas } from '../src/curriculum/index.ts';
-import type { DetailedSkill, MapSkill, Skill } from '../src/curriculum/types.ts';
+import type { DetailedSkill, Exercise, MapSkill, Skill } from '../src/curriculum/types.ts';
 
 const byId = new Map(curriculum.map((s) => [s.id, s]));
 const link = (id: string) => `[${byId.get(id)!.titulo}](#${id})`;
 const nodeId = (id: string) => id.replaceAll('-', '_');
 const inStage = (etapa: number) => curriculum.filter((s) => s.etapa === etapa);
-const FUENTES = { generador: 'posiciones generadas', lichess: 'base de Lichess', propio: 'contenido propio', partida: 'partida' };
+const FUENTES = { generador: 'posiciones generadas', lichess: 'base de Lichess', propio: 'contenido propio', 'mini-partida': 'mini-partida', partida: 'partida completa' };
 const ERRORES = {
   regla: 'regla', 'amenaza-no-vista': 'amenaza no vista', 'candidata-omitida': 'candidata omitida',
   'calculo-incompleto': 'cálculo incompleto', 'mala-evaluacion': 'mala evaluación', 'concepto-faltante': 'concepto faltante',
@@ -57,6 +57,9 @@ const mapRow = (s: MapSkill) =>
   `| <a id="${s.id}"></a>${s.titulo} | ${s.objetivo} | ${prereqs(s)} | ${s.piensa?.join(', ') ?? ''} |`;
 
 const STEPS = ['observar', 'evaluar', 'candidatas', 'calcular', 'decidir', 'revisar'] as const;
+const detailed = curriculum.filter((s): s is DetailedSkill => s.nivel === 'detalle');
+const countOf = (etapa: number, ...fuentes: Exercise['fuente'][]) =>
+  detailed.filter((s) => s.etapa === etapa).flatMap((s) => s.ejercicios).filter((e) => fuentes.includes(e.fuente)).length;
 const stages = Object.entries(etapas).map(([n, title]) => ({ n: Number(n), title, skills: inStage(Number(n)) }));
 
 const doc = `<!-- Archivo generado con "npm run curriculum:render". No editar a mano: la fuente está en src/curriculum/stages. -->
@@ -88,9 +91,20 @@ Cuántas habilidades entrenan cada paso:
 | --- | ${STEPS.map(() => '---').join(' | ')} |
 ${stages.map(({ n, title, skills }) => `| ${n}. ${title} | ${STEPS.map((step) => skills.filter((s) => s.piensa?.includes(step)).length || '').join(' | ')} |`).join('\n')}
 
+## Cómo se enseña cada habilidad
+
+Primero hay lección y práctica dirigida; jugar es la forma de aplicar lo aprendido. Todas las habilidades detalladas siguen la secuencia descrita en [APRENDIZAJE.md](APRENDIZAJE.md): intento, concepto, ejemplo resuelto, práctica guiada, práctica propia, examen mezclado, aplicación y repaso.
+
+Tipos de actividad definidos hasta ahora, además de la lección:
+
+| Etapa | Lecciones | Prácticas dirigidas | Mini-partidas | Partidas completas |
+| --- | --- | --- | --- | --- |
+${[1, 2, 3].map((n) => `| ${n}. ${etapas[n]} | ${detailed.filter((s) => s.etapa === n).length} | ${countOf(n, 'generador', 'lichess', 'propio')} | ${countOf(n, 'mini-partida')} | ${countOf(n, 'partida')} |`).join('\n')}
+
 ## Regla común de dominio
 
 - Solo cuentan posiciones que el usuario no ha visto, resueltas al primer intento y sin ayuda.
+- El examen mezcla el tema nuevo con otros anteriores y no anuncia cuál toca.
 - Cumplir el criterio marca la habilidad como **aprobada** y desbloquea lo siguiente.
 - Resolver bien dos repasos en días distintos la marca como **consolidada**.
 - Fallar un repaso la regresa a **necesita repaso**. No bloquea lo ya desbloqueado, pero se atiende primero.

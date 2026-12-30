@@ -37,9 +37,22 @@ Cuántas habilidades entrenan cada paso:
 | 10. Análisis de partidas |  | 2 | 1 |  |  | 3 |
 | 11. Preparación avanzada |  | 2 | 1 |  | 4 | 2 |
 
+## Cómo se enseña cada habilidad
+
+Primero hay lección y práctica dirigida; jugar es la forma de aplicar lo aprendido. Todas las habilidades detalladas siguen la secuencia descrita en [APRENDIZAJE.md](APRENDIZAJE.md): intento, concepto, ejemplo resuelto, práctica guiada, práctica propia, examen mezclado, aplicación y repaso.
+
+Tipos de actividad definidos hasta ahora, además de la lección:
+
+| Etapa | Lecciones | Prácticas dirigidas | Mini-partidas | Partidas completas |
+| --- | --- | --- | --- | --- |
+| 1. Reglas y movimiento | 19 | 37 | 2 | 1 |
+| 2. Seguridad de piezas | 10 | 20 | 1 | 1 |
+| 3. Mates básicos | 9 | 14 | 3 | 1 |
+
 ## Regla común de dominio
 
 - Solo cuentan posiciones que el usuario no ha visto, resueltas al primer intento y sin ayuda.
+- El examen mezcla el tema nuevo con otros anteriores y no anuncia cuál toca.
 - Cumplir el criterio marca la habilidad como **aprobada** y desbloquea lo siguiente.
 - Resolver bien dos repasos en días distintos la marca como **consolidada**.
 - Fallar un repaso la regresa a **necesita repaso**. No bloquea lo ya desbloqueado, pero se atiende primero.
@@ -169,6 +182,7 @@ graph TD
 **Ejercicios:**
 
 - Tocar una pieza que sí puedes mover según el turno indicado. (posiciones generadas)
+- Decir a quién le toca después de una secuencia de jugadas. (posiciones generadas)
 
 **Criterio de dominio:** 5 posiciones nuevas seguidas sin error.
 
@@ -571,6 +585,7 @@ graph TD
 **Ejercicios:**
 
 - Clasificar: jaque, jaque mate o ninguno. Si hay salida, mostrarla. (posiciones generadas)
+- Comparar dos posiciones casi iguales y explicar por qué solo una es mate. (contenido propio; con «¿Por qué jugaste eso?»)
 
 **Criterio de dominio:** 8 de 9 posiciones nuevas, mitad mate y mitad jaque con una sola salida.
 
@@ -683,6 +698,7 @@ graph TD
 **Ejercicios:**
 
 - Ver la última jugada del rival y decidir si se puede capturar al paso. (posiciones generadas)
+- Hacer la captura y señalar qué peón sale del tablero. (posiciones generadas)
 
 **Criterio de dominio:** 6 de 7 posiciones nuevas, la mitad con captura no permitida.
 
@@ -799,7 +815,9 @@ graph TD
 
 **Ejercicios:**
 
-- Partida contra el nivel más bajo de Stockfish, con destinos legales visibles. (partida)
+- Guerra de peones: solo reyes y peones. Gana quien corone primero. (mini-partida)
+- Dama contra peones: captura todos antes de que uno corone. (mini-partida)
+- Partida contra el nivel más bajo de Stockfish, con destinos legales visibles. (partida completa)
 - Decir cómo terminó una partida mostrada. (contenido propio)
 
 **Criterio de dominio:** Una partida terminada, con cualquier resultado, y su final identificado correctamente.
@@ -940,6 +958,8 @@ graph TD
 
 **Ejercicios:**
 
+- Recorrer las piezas del rival y marcar cada una: colgada o defendida. (posiciones generadas)
+- Comparar dos capturas parecidas y explicar cuál es una trampa. (contenido propio; con «¿Por qué jugaste eso?»)
 - Encontrar la captura que gana material (posiciones reales con el tema hangingPiece). (base de Lichess; con «¿Por qué jugaste eso?»)
 
 **Criterio de dominio:** 7 de 8 posiciones nuevas, al menos dos con una captura engañosa.
@@ -1086,6 +1106,7 @@ graph TD
 
 - Contar atacantes y defensores de una casilla. (posiciones generadas)
 - Decidir: capturar o no, y mostrar la secuencia. (posiciones generadas; con «¿Por qué jugaste eso?»)
+- Caballos y peones: gana quien logre 3 puntos de ventaja. (mini-partida)
 
 **Criterio de dominio:** 7 de 8 posiciones nuevas, la mitad en las que no conviene capturar.
 
@@ -1161,6 +1182,7 @@ graph TD
 
 **Ejercicios:**
 
+- Ordenar tres posiciones, de la mejor a la peor para las blancas. (contenido propio)
 - Dar un veredicto en cinco grados y elegir la razón principal. Se compara con Stockfish. (base de Lichess; con «¿Por qué jugaste eso?»)
 
 **Criterio de dominio:** 7 de 8 veredictos nuevos a un grado o menos de Stockfish y con la razón correcta.
@@ -1203,7 +1225,7 @@ graph TD
 **Ejercicios:**
 
 - Registrar candidatas, respuesta esperada y razón. La aplicación compara cada paso con el análisis. (base de Lichess; con «¿Por qué jugaste eso?»)
-- Partida corta con una pausa de revisión en tres momentos. (partida; con «¿Por qué jugaste eso?»)
+- Partida corta con una pausa de revisión en tres momentos. (partida completa; con «¿Por qué jugaste eso?»)
 
 **Criterio de dominio:** 7 de 9 posiciones nuevas con jugada correcta, y la respuesta principal del rival prevista en al menos seis.
 
@@ -1267,6 +1289,7 @@ graph TD
 
 **Ejercicios:**
 
+- Marcar las casillas de escape del rey antes de buscar el mate. (posiciones generadas)
 - Encontrar el mate (tema mateIn1). Se acepta cualquier jugada que dé mate. (base de Lichess)
 
 **Criterio de dominio:** 9 de 10 posiciones nuevas con al menos cuatro tipos de pieza que dan mate.
@@ -1303,6 +1326,7 @@ graph TD
 
 **Ejercicios:**
 
+- Señalar qué pieza da apoyo a la dama, o decir que ninguna. (posiciones generadas)
 - Mate en una con dama apoyada. (base de Lichess)
 
 **Criterio de dominio:** 7 de 8 posiciones nuevas con tres tipos de apoyo.
@@ -1339,6 +1363,7 @@ graph TD
 
 **Ejercicios:**
 
+- Decidir si el pasillo funciona y explicar qué lo impide. (contenido propio; con «¿Por qué jugaste eso?»)
 - Mates en una y en dos con el tema backRankMate. (base de Lichess)
 
 **Criterio de dominio:** 7 de 8 posiciones nuevas, dos en las que el pasillo está defendido y no funciona.
@@ -1378,7 +1403,7 @@ graph TD
 **Ejercicios:**
 
 - Completar los últimos dos escalones. (posiciones generadas)
-- Dar mate completo contra Stockfish. (posiciones generadas)
+- Dar mate completo contra Stockfish. (mini-partida)
 
 **Criterio de dominio:** 3 mates completos desde posiciones nuevas, en 15 jugadas o menos y sin perder piezas.
 
@@ -1422,7 +1447,7 @@ graph TD
 **Ejercicios:**
 
 - Elegir la jugada que reduce la caja sin ahogar. (posiciones generadas)
-- Dar mate completo contra Stockfish. (posiciones generadas)
+- Dar mate completo contra Stockfish. (mini-partida)
 
 **Criterio de dominio:** 3 mates completos desde posiciones nuevas, en 20 jugadas o menos y sin ahogar.
 
@@ -1464,7 +1489,7 @@ graph TD
 **Ejercicios:**
 
 - Decidir entre jaque, acercar el rey y jugada de espera. (posiciones generadas; con «¿Por qué jugaste eso?»)
-- Dar mate completo contra Stockfish. (posiciones generadas)
+- Dar mate completo contra Stockfish. (mini-partida)
 
 **Criterio de dominio:** 3 mates completos desde posiciones nuevas, en 30 jugadas o menos.
 
@@ -1538,6 +1563,7 @@ graph TD
 **Ejercicios:**
 
 - Señalar el mate amenazado y elegir la defensa. (base de Lichess; con «¿Por qué jugaste eso?»)
+- Clasificar defensas: cubrir, capturar, interponer o abrir un escape. (contenido propio)
 
 **Criterio de dominio:** 7 de 8 posiciones nuevas con los cuatro tipos de defensa.
 
@@ -1580,7 +1606,7 @@ graph TD
 **Ejercicios:**
 
 - Elegir una defensa contra el mate del pastor. (contenido propio; con «¿Por qué jugaste eso?»)
-- Partida en la que la computadora intenta el mate del pastor. (partida)
+- Partida en la que la computadora intenta el mate del pastor. (partida completa)
 
 **Criterio de dominio:** 5 de 6 posiciones nuevas, con ambos colores, y una partida sin caer en el mate.
 
