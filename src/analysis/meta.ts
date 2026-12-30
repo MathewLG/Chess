@@ -44,11 +44,18 @@ export function estadoDe(start: string, meta: Meta, moves: string[]): EstadoMeta
     return lastBy === mine ? gana('Jaque mate.') : pierde('El rival dio jaque mate.');
   }
   if (meta.gana === 'corona' && crowned) return lastBy === mine ? gana('Coronaste primero.') : pierde('El rival coronó primero.');
+  if (meta.gana === 'resiste') {
+    // La coronación cuenta cuando ya no se pudo capturar la pieza nueva.
+    const queens = (p: Chess) => p.board.pieces(rival, 'queen').size() + p.board.pieces(rival, 'rook').size();
+    if (lastBy === mine && queens(pos) > queens(positions[0]!)) return pierde('El rival coronó.');
+    if (final !== 'sigue') return gana('Empate. Era lo mejor que se podía lograr.');
+  }
   if (meta.gana === 'captura-peones') {
     if (crowned) return pierde('Un peón coronó.');
     if (pos.board.pieces(rival, 'pawn').isEmpty()) return gana('Capturaste todos los peones.');
     if (pos.board.pieces(mine, 'queen').isEmpty()) return pierde('Perdiste la dama.');
   }
+  if (meta.gana === 'decisiva' && lastBy === rival && final === 'sigue' && material(pos, mine) - material(pos, rival) >= 5) return gana('Tu ventaja ya es decisiva: desde aquí solo falta el mate que ya sabes dar.');
   if (meta.gana === 'ventaja-3') {
     const lead = (p: Chess) => material(p, mine) - material(p, rival);
     // Se mide cuando ya contestó el rival, para que una captura con recaptura no cuente antes de tiempo.
@@ -61,6 +68,7 @@ export function estadoDe(start: string, meta: Meta, moves: string[]): EstadoMeta
     return nadie(final === 'ahogado' ? (meta.gana === 'corona' ? 'Nadie puede avanzar. Termina sin ganador.' : 'El rey se quedó sin jugadas y sin jaque: empate.') : 'La partida terminó en empate.');
   }
   if (meta.maximo !== undefined && ownMoves >= meta.maximo) {
+    if (meta.gana === 'resiste') return gana(`Resististe ${meta.maximo} jugadas y el rival no pudo progresar.`);
     return meta.gana === 'sin-mate' ? gana(`Pasaron ${meta.maximo} jugadas y tu rey sigue a salvo.`) : nadie(`Se acabaron las ${meta.maximo} jugadas.`);
   }
   return sigue;

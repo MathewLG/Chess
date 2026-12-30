@@ -40,12 +40,12 @@ export type Accion =
   /** Partida o mini-partida contra Stockfish. */
   | { tipo: 'partida'; meta: Meta };
 
-/** Condiciones de una mini-partida. La respuesta guardada es `['ganada']` o `['no-ganada']`. */
+/** Condiciones de una mini-partida. `resiste`: empatar, o llegar a `maximo` jugadas sin mate ni coronación del rival. `decisiva`: 5 puntos de ventaja después de la respuesta rival. La respuesta guardada es `['ganada']` o `['no-ganada']`. */
 export interface Meta {
   bando: 'white' | 'black';
   /** Jugadas propias permitidas. */
   maximo?: number;
-  gana: 'mate' | 'corona' | 'captura-peones' | 'ventaja-3' | 'terminar' | 'sin-mate';
+  gana: 'mate' | 'corona' | 'captura-peones' | 'ventaja-3' | 'terminar' | 'sin-mate' | 'resiste' | 'decisiva';
   nivel: number;
   /** Se pierde si el rival captura una pieza. */
   conserva?: true;
