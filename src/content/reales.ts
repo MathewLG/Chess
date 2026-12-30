@@ -17,6 +17,51 @@ const FILES: Record<Lote, () => Promise<{ default: unknown }>> = {
   mate2: () => import('./reales/mate2.json', { with: { type: 'json' } }),
   defender: () => import('./reales/defender.json', { with: { type: 'json' } }),
   temprano: () => import('./reales/temprano.json', { with: { type: 'json' } }),
+  horquilla: () => import('./reales/horquilla.json', { with: { type: 'json' } }),
+  clavada: () => import('./reales/clavada.json', { with: { type: 'json' } }),
+  enfilada: () => import('./reales/enfilada.json', { with: { type: 'json' } }),
+  descubierto: () => import('./reales/descubierto.json', { with: { type: 'json' } }),
+  defensor: () => import('./reales/defensor.json', { with: { type: 'json' } }),
+  atrapada: () => import('./reales/atrapada.json', { with: { type: 'json' } }),
+  sacrificio: () => import('./reales/sacrificio.json', { with: { type: 'json' } }),
+  combinacion: () => import('./reales/combinacion.json', { with: { type: 'json' } }),
+  refuta: () => import('./reales/refuta.json', { with: { type: 'json' } }),
+  quieta: () => import('./reales/quieta.json', { with: { type: 'json' } }),
+  intermedia: () => import('./reales/intermedia.json', { with: { type: 'json' } }),
+  compara: () => import('./reales/compara.json', { with: { type: 'json' } }),
+  ramas: () => import('./reales/ramas.json', { with: { type: 'json' } }),
+  largo: () => import('./reales/largo.json', { with: { type: 'json' } }),
+  tranquila: () => import('./reales/tranquila.json', { with: { type: 'json' } }),
+  reyactivo: () => import('./reales/reyactivo.json', { with: { type: 'json' } }),
+  simplifica: () => import('./reales/simplifica.json', { with: { type: 'json' } }),
+  finalpeon: () => import('./reales/finalpeon.json', { with: { type: 'json' } }),
+  carrera: () => import('./reales/carrera.json', { with: { type: 'json' } }),
+  zugzwang: () => import('./reales/zugzwang.json', { with: { type: 'json' } }),
+  torre: () => import('./reales/torre.json', { with: { type: 'json' } }),
+  menores: () => import('./reales/menores.json', { with: { type: 'json' } }),
+  desarrollo: () => import('./reales/desarrollo.json', { with: { type: 'json' } }),
+  centro: () => import('./reales/centro.json', { with: { type: 'json' } }),
+  reyseguro: () => import('./reales/reyseguro.json', { with: { type: 'json' } }),
+  factores: () => import('./reales/factores.json', { with: { type: 'json' } }),
+  peorpieza: () => import('./reales/peorpieza.json', { with: { type: 'json' } }),
+  columnas: () => import('./reales/columnas.json', { with: { type: 'json' } }),
+  debiles: () => import('./reales/debiles.json', { with: { type: 'json' } }),
+  menor: () => import('./reales/menor.json', { with: { type: 'json' } }),
+  cambios: () => import('./reales/cambios.json', { with: { type: 'json' } }),
+  prevenir: () => import('./reales/prevenir.json', { with: { type: 'json' } }),
+  estructura: () => import('./reales/estructura.json', { with: { type: 'json' } }),
+  rupturas: () => import('./reales/rupturas.json', { with: { type: 'json' } }),
+  tipicas: () => import('./reales/tipicas.json', { with: { type: 'json' } }),
+  criticos: () => import('./reales/criticos.json', { with: { type: 'json' } }),
+  compensa: () => import('./reales/compensa.json', { with: { type: 'json' } }),
+  reloj: () => import('./reales/reloj.json', { with: { type: 'json' } }),
+  incierto: () => import('./reales/incierto.json', { with: { type: 'json' } }),
+  castiga: () => import('./reales/castiga.json', { with: { type: 'json' } }),
+  ataque: () => import('./reales/ataque.json', { with: { type: 'json' } }),
+  defensa: () => import('./reales/defensa.json', { with: { type: 'json' } }),
+  transforma: () => import('./reales/transforma.json', { with: { type: 'json' } }),
+  modelo: () => import('./reales/modelo.json', { with: { type: 'json' } }),
+  repertorio: () => import('./reales/repertorio.json', { with: { type: 'json' } }),
 };
 const loaded = new Map<Lote, Map<string, Real>>();
 
@@ -30,6 +75,12 @@ export function real(lote: Lote, id: string): Real {
   const found = loaded.get(lote)?.get(id);
   if (!found) throw new Error(`No existe la posición ${id} de ${lote}`);
   return found;
+}
+/** La posición número `n` de un tipo. */
+export function primera(lote: Lote, tipo: string, n = 0): Real {
+  const list = [...(loaded.get(lote)?.values() ?? [])].filter((r) => r.t === tipo);
+  if (!list[n]) throw new Error(`No hay posición ${n} de ${lote} ${tipo}`);
+  return list[n];
 }
 export const posicionDe = (r: Real): Chess => (r.previa ? play(load(r.fen), r.previa) : load(r.fen));
 

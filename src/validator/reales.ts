@@ -6,13 +6,13 @@ import type { Engine } from '../analysis/engine.ts';
 import { comoDefiende, comoSalva, matesDelRival } from '../analysis/respuestas.ts';
 import { SMALL_LOSS, winLoss } from '../analysis/score.ts';
 import { buenas, posicionDe } from '../content/reales.ts';
-import type { Lote, Real } from '../content/types.ts';
+import type { Avanzado, Final, Lote, Posicional, Real } from '../content/types.ts';
 import { enRiesgo, saldo } from '../rules/cambios.ts';
 import { pointingAt } from '../rules/captures.ts';
 import { fenOf, legalMoves, material, matesInOne, passTurn, play } from '../rules/position.ts';
 
-/** Los mates tempranos se generan aparte, con `scripts/genera-tempranos.ts`. */
-export type Importado = Exclude<Lote, 'temprano'>;
+/** Los mates tempranos y las etapas 4 a 11 se generan aparte. */
+export type Importado = Exclude<Lote, 'temprano' | Avanzado | Final | Posicional | 'repertorio'>;
 export interface Fila { id: string; fen: string; antes: Chess; despues: Chess; jugadas: string[]; temas: Set<string>; rating: number }
 
 export const CUPOS: Record<Importado, Record<string, number>> = {
@@ -166,7 +166,7 @@ const CERCA = SMALL_LOSS;
 
 /** El análisis no cubrió todas las jugadas legales. */
 export class Incompleta extends Error {}
-async function todas(pos: Chess, engine: Engine): Promise<NonNullable<Real['j']>> {
+export async function todas(pos: Chess, engine: Engine): Promise<NonNullable<Real['j']>> {
   const legal = legalMoves(pos);
   const lines = await engine.analyse(fenOf(pos), legal.length);
   const seen = new Set(lines.map((l) => l.move));
@@ -174,14 +174,14 @@ async function todas(pos: Chess, engine: Engine): Promise<NonNullable<Real['j']>
   if (!legal.every((u) => seen.has(u))) throw new Incompleta();
   return Object.fromEntries(lines.map((l) => [l.move, [l.score, l.reply ?? null] as [number, string | null]]));
 }
-async function amenazaDe(pos: Chess, engine: Engine): Promise<{ a: [string[], number]; segunda: number }> {
+export async function amenazaDe(pos: Chess, engine: Engine): Promise<{ a: [string[], number]; segunda: number }> {
   const lines = await engine.analyse(fenOf(passTurn(pos)), 5);
   const near = lines.filter((l) => winLoss(lines[0]!.score, l.score) < CERCA);
   const others = lines.find((l) => !near.includes(l));
   return { a: [near.map((l) => l.move), lines[0]!.score], segunda: others?.score ?? -100_000 };
 }
 /** Respuestas del rival casi iguales a la mejor, para cada jugada aceptada. */
-async function respuestas(pos: Chess, moves: string[], engine: Engine): Promise<Record<string, string[]>> {
+export async function respuestas(pos: Chess, moves: string[], engine: Engine): Promise<Record<string, string[]>> {
   const out: Record<string, string[]> = {};
   for (const u of moves) {
     const after = play(pos, u);

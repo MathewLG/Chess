@@ -23,7 +23,18 @@ export interface GuidedPosition {
   mejor: string;
 }
 
-export type Lote = 'salvar' | 'amenaza' | 'responde' | 'evaluar' | 'rutina' | 'mate1' | 'apoyo' | 'pasillo' | 'mate2' | 'defender' | 'temprano';
+export type Lote = 'salvar' | 'amenaza' | 'responde' | 'evaluar' | 'rutina' | 'mate1' | 'apoyo' | 'pasillo' | 'mate2' | 'defender' | 'temprano' | Avanzado | Final | Posicional | 'repertorio';
+/** Etapas 4 a 11. Los genera `scripts/importa-avanzadas.ts`. */
+export type Avanzado =
+  | 'horquilla' | 'clavada' | 'enfilada' | 'descubierto' | 'defensor' | 'atrapada' | 'sacrificio' | 'combinacion'
+  | 'refuta' | 'quieta' | 'intermedia' | 'compara' | 'ramas' | 'largo' | 'tranquila' | 'reyactivo' | 'simplifica' | 'castiga' | 'ataque' | 'defensa';
+/** Finales con resultado exacto. Los genera `scripts/genera-tablas.ts`. */
+export type Final = 'finalpeon' | 'carrera' | 'zugzwang' | 'torre' | 'menores';
+/** Repertorio propio comprobado con Stockfish. Lo genera `scripts/genera-repertorio.ts`. */
+
+/** Posiciones de partidas de torneo (CC BY-SA 4.0). Los genera `scripts/importa-partidas.ts`. */
+export type Posicional =
+  | 'desarrollo' | 'centro' | 'reyseguro' | 'factores' | 'peorpieza' | 'columnas' | 'debiles' | 'menor' | 'cambios' | 'prevenir' | 'estructura' | 'rupturas' | 'tipicas' | 'criticos' | 'compensa' | 'reloj' | 'incierto' | 'transforma' | 'modelo';
 
 /** Posición real de Lichess para las lecciones de seguridad y de mates. La genera `scripts/importa-reales.ts`. */
 export interface Real {
@@ -41,4 +52,10 @@ export interface Real {
   r?: Record<string, string[]>;
   /** Lo que haría el rival si le tocara otra vez: jugadas casi iguales, y su valor para él. */
   a?: [jugadas: string[], valor: number];
+  /** Solución completa: jugadas propias y respuestas del rival, alternadas. */
+  l?: string[];
+  /** De qué partida sale: blancas, negras, torneo y dirección. Sin nombres cuando la posición enseña un error. */
+  f?: [blancas: string, negras: string, torneo: string, url: string];
+  /** Datos propios de una lección, explicados junto a su constructor. */
+  q?: string[];
 }
