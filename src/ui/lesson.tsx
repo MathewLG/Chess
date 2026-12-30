@@ -2,9 +2,7 @@ import { useMemo, useState } from 'preact/hooks';
 import { arrowsFor, describePiece, REASONS } from '../analysis/diagnosis.ts';
 import guiadaJson from '../content/guiada.json' with { type: 'json' };
 import { leccion } from '../content/leccion.ts';
-import { nextStep, STEPS } from '../mastery/mastery.ts';
 import { shuffle } from '../mastery/pick.ts';
-import type { Step } from '../mastery/types.ts';
 import { rivalPieces, statusOf, type PieceStatus } from '../rules/captures.ts';
 import { capitalize, markedPiece, pieceAt, pronounAt, quoted, san } from '../rules/names.ts';
 import { load, play } from '../rules/position.ts';
@@ -14,11 +12,9 @@ import { Board } from './board.tsx';
 import { Sheet, Stage, type Line } from './parts.tsx';
 import { useStore } from './store.ts';
 
-const TITLES: Record<Step, string> = {
-  intento: 'Intento', concepto: 'Concepto', ejemplo: 'Ejemplo', contraste: 'Contraste', guiada: 'Práctica guiada', propia: 'Práctica', examen: 'Examen',
-};
-export const stepTitle = (step: Step) => TITLES[step];
-export const stepProgress = (step: Step) => `Paso ${STEPS.indexOf(step) + 1} de ${STEPS.length}`;
+/** Pantallas de esta lección, en orden. Se escribió antes que el formato común de `src/lecciones`. */
+export const SCREENS = ['Intento', 'Concepto', 'Ejemplo', 'Contraste', 'Práctica guiada'];
+const stepProgress = (step: number) => `Paso ${step + 1} de ${SCREENS.length}`;
 
 const isRival = (fen: string, square: string) => rivalPieces(load(fen)).includes(square);
 const after = (fen: string, ...moves: string[]) => makeFen(moves.reduce(play, load(fen)).toSetup());
@@ -26,14 +22,9 @@ const after = (fen: string, ...moves: string[]) => makeFen(moves.reduce(play, lo
 /** Captura que hizo el usuario en el intento. El concepto empieza por esa pieza. */
 let firstTry: string | undefined;
 
-export function LessonStep({ step }: { step: Exclude<Step, 'propia' | 'examen'> }) {
-  const { updateProgress } = useStore();
-  const next = () => updateProgress(nextStep);
-  if (step === 'intento') return <Try onDone={next} />;
-  if (step === 'concepto') return <Idea onDone={next} />;
-  if (step === 'ejemplo') return <Worked onDone={next} />;
-  if (step === 'contraste') return <Contrast onDone={next} />;
-  return <Guided onDone={next} />;
+export function HangingLesson({ step, onDone }: { step: number; onDone: () => void }) {
+  const Screen = [Try, Idea, Worked, Contrast, Guided][step] ?? Guided;
+  return <Screen key={step} onDone={onDone} />;
 }
 
 interface StepProps { onDone: () => void }
@@ -50,7 +41,7 @@ function Try({ onDone }: StepProps) {
   return (
     <Stage
       clave="intento"
-      avance={stepProgress('intento')}
+      avance={stepProgress(0)}
       titulo="¿Hay algo que puedas capturar gratis?"
       tablero={<Board fen={move ? after(fen, move) : fen} etiqueta="Juegan blancas" ultima={move ?? undefined} {...(done ? {} : { onMove: answer })} />}
       principal={done && { texto: 'Comprobar mi idea', accion: onDone }}
@@ -82,7 +73,7 @@ function Idea({ onDone }: StepProps) {
   return (
     <Stage
       clave="concepto"
-      avance={stepProgress('concepto')}
+      avance={stepProgress(1)}
       titulo="¿Quién la ataca? ¿Quién la defiende?"
       tablero={<Board fen={fen} etiqueta="Toca una pieza negra para revisarla" onPick={pick} foco={current} flechas={arrowsFor(pos, current)} />}
       principal={compared && { texto: 'Ver cómo se usa', accion: onDone }}
@@ -114,7 +105,7 @@ function Worked({ onDone }: StepProps) {
   return (
     <Stage
       clave={`ejemplo-${stop}`}
-      avance={stepProgress('ejemplo')}
+      avance={stepProgress(2)}
       titulo={{ primera: 'Recorro las piezas negras', jugada: `Sigue ${markedPiece(pos, 'd5', notation)}. ¿Qué jugarías?`, razon: '¿Por qué esa jugada?', respuesta: 'El alfil era gratis' }[stop]}
       tablero={(
         <Board
@@ -156,7 +147,7 @@ function Contrast({ onDone }: StepProps) {
     return (
       <Stage
         clave="contraste-elegir"
-        avance={stepProgress('contraste')}
+        avance={stepProgress(3)}
         titulo="¿En cuál es una trampa capturar el caballo?"
         tablero={(
           <div class="pareja">
@@ -173,7 +164,7 @@ function Contrast({ onDone }: StepProps) {
   return (
     <Stage
       clave={found ? 'contraste-fin' : 'contraste-tocar'}
-      avance={stepProgress('contraste')}
+      avance={stepProgress(3)}
       titulo={found ? 'Un solo peón cambia la respuesta' : '¿Qué pieza la convierte en trampa?'}
       tablero={found
         ? <Board fen={after(trap, capture, 'd6e5')} etiqueta="Posición 1 después de la recaptura" ultima="d6e5" />
@@ -246,7 +237,7 @@ function Guided({ onDone }: StepProps) {
   return (
     <Stage
       clave={`guiada-${index}-${answers.length}-${reviewing}-${solved}`}
-      avance={`${stepProgress('guiada')}, posición ${index + 1} de ${positions.length}`}
+      avance={`${stepProgress(4)}, posición ${index + 1} de ${positions.length}`}
       titulo={solved ? `${san(pos, mejor, notation)}, gratis` : capturing ? 'Ahora captura la que está colgada' : `¿Cómo está ${markedPiece(pos, square!, notation)}?`}
       tablero={(
         <Board

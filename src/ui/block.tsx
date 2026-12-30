@@ -1,20 +1,27 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import { loadPositions } from '../content/positions.ts';
 import type { PositionSet, TrainingPosition } from '../content/types.ts';
+import { eligeTareas } from '../lecciones/bloque.ts';
+import { construye, lecciones } from '../lecciones/index.ts';
+import type { Leccion } from '../lecciones/types.ts';
 import { closeBlock, currentId, dismissDiagnosis, isComplete, openBlock, record } from '../mastery/mastery.ts';
 import { pick, POOL } from '../mastery/pick.ts';
-import type { BlockKind } from '../mastery/types.ts';
-import { progressOf } from '../storage/state.ts';
+import { logActivity } from '../mastery/plan.ts';
+import type { Attempt, BlockKind } from '../mastery/types.ts';
 import { Exercise } from './exercise.tsx';
-import { go, SKILL, useStore } from './store.ts';
+import { rulesOf } from './skills.ts';
+import { go, useStore, withProgress } from './store.ts';
+import { TaskScreen } from './task.tsx';
 
 const NAME: Record<BlockKind, string> = { propia: 'Práctica', examen: 'Examen', repaso: 'Repaso' };
 /** Lugares del bloque que piden el porqué. Son fijos para no delatar qué posición es engañosa. */
 const ASKS_WHY: Record<BlockKind, number[]> = { propia: [2, 5], examen: [1, 4, 6], repaso: [1] };
 
 export function BlockScreen({ tipo }: { tipo: BlockKind }) {
-  const { state, progress, update, updateProgress, now } = useStore();
-  const [set, setSet] = useState<PositionSet>();
+  const { state, skill, progress, update, updateProgress, now } = useStore();
+  const leccion = lecciones.get(skill);
+  /** Posiciones de «Capturar lo que está colgado», o `listo` si la lección no carga nada aparte. */
+  const [set, setSet] = useState<PositionSet | 'listo'>();
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [shown, setShown] = useState<string>();
@@ -23,23 +30,26 @@ export function BlockScreen({ tipo }: { tipo: BlockKind }) {
 
   useEffect(() => {
     setFailed(false);
-    loadPositions().then(setSet, () => setFailed(true));
-  }, [attempt]);
+    const ready: Promise<PositionSet | 'listo'> = leccion ? Promise.resolve(leccion.datos?.()).then(() => 'listo') : loadPositions();
+    ready.then(setSet, () => setFailed(true));
+  }, [attempt, leccion]);
 
   useEffect(() => {
     if (!set || block) return;
-    const ids = pick(tipo, set[POOL[tipo]], new Set(state.vistas), Math.random);
+    const ids = leccion ? eligeTareas(leccion, tipo, state.vistas, Math.random)
+      : pick(tipo, (set as PositionSet)[POOL[tipo]], new Set(state.vistas), Math.random);
     if (!ids) return setEmpty(true);
+    const known = new Set(leccion?.finito ? [] : state.vistas);
     update((s) => ({
-      ...s,
-      vistas: [...new Set([...s.vistas, ...ids])],
-      habilidades: { ...s.habilidades, [SKILL]: openBlock(progressOf(s, SKILL), tipo, ids, new Set(s.vistas)) },
+      ...withProgress(s, skill, (p) => openBlock(p, tipo, ids, known)),
+      // Las más recientes quedan al final: así se sabe cuáles se vieron hace más tiempo.
+      vistas: [...s.vistas.filter((id) => !ids.includes(id)), ...ids],
     }));
   }, [set, block === undefined, tipo]);
 
   const finish = () => {
-    updateProgress((p) => closeBlock(p, now()));
-    go('resultado');
+    update((s) => logActivity(withProgress(s, skill, (p) => closeBlock(p, now(), rulesOf(skill))), tipo, skill, now()));
+    go(`resultado/${skill}`);
   };
 
   // Si la app se cerró después de la última respuesta, el bloque se cierra al volver.
@@ -68,28 +78,41 @@ export function BlockScreen({ tipo }: { tipo: BlockKind }) {
 
   const id = shown ?? currentId(block)!;
   const index = block.ids.indexOf(id);
-  const position: TrainingPosition | undefined = set[POOL[tipo]].find((p) => p.id === id);
-  if (!position) {
-    return (
-      <Message titulo="Este bloque ya no se puede continuar">
-        <p>Una de sus posiciones no existe en esta versión. Tus lecciones y repasos siguen guardados.</p>
-        <button type="button" class="principal" onClick={() => updateProgress(({ bloque: _lost, ...rest }) => rest)}>Empezar el bloque con otras posiciones</button>
-      </Message>
-    );
-  }
   const last = index === block.ids.length - 1;
+  const common = {
+    tipo,
+    avance: `${NAME[tipo]}, ${index + 1} de ${block.ids.length}`,
+    onAttempt: (a: Omit<Attempt, 'nueva'>) => { setShown(id); updateProgress((p) => record(p, a)); },
+    onNext: () => (last ? finish() : setShown(undefined)),
+    textoSiguiente: last ? 'Ver mi resultado' : 'Pasar a otra posición',
+  };
+  if (leccion) return <GeneratedTask key={id} leccion={leccion} id={id} {...common} onLost={() => updateProgress(({ bloque: _lost, ...rest }) => rest)} />;
+  const position: TrainingPosition | undefined = (set as PositionSet)[POOL[tipo]].find((p) => p.id === id);
+  if (!position) return <LostBlock onLost={() => updateProgress(({ bloque: _lost, ...rest }) => rest)} />;
+  return <Exercise key={id} posicion={position} {...common} porque={ASKS_WHY[tipo].includes(index)} onDismiss={() => updateProgress((p) => dismissDiagnosis(p, id))} />;
+}
+
+type TaskProps = Omit<Parameters<typeof TaskScreen>[0], 'tarea'> & { leccion: Leccion; id: string; onLost: () => void };
+
+function GeneratedTask({ leccion, id, onLost, ...props }: TaskProps) {
+  const { notation } = useStore();
+  const task = useMemo(() => {
+    try {
+      return construye(leccion, id, notation);
+    } catch {
+      return undefined;
+    }
+  }, [leccion, id, notation]);
+  if (!task) return <LostBlock onLost={onLost} />;
+  return <TaskScreen {...props} tarea={task} onReview={(skill) => go(`habilidad/${skill}`)} />;
+}
+
+function LostBlock({ onLost }: { onLost: () => void }) {
   return (
-    <Exercise
-      key={id}
-      posicion={position}
-      tipo={tipo}
-      avance={`${NAME[tipo]}, ${index + 1} de ${block.ids.length}`}
-      porque={ASKS_WHY[tipo].includes(index)}
-      onAttempt={(a) => { setShown(id); updateProgress((p) => record(p, a)); }}
-      onDismiss={() => updateProgress((p) => dismissDiagnosis(p, id))}
-      onNext={() => (last ? finish() : setShown(undefined))}
-      textoSiguiente={last ? 'Ver mi resultado' : 'Pasar a otra posición'}
-    />
+    <Message titulo="Este bloque ya no se puede continuar">
+      <p>Una de sus posiciones no existe en esta versión. Tus lecciones y repasos siguen guardados.</p>
+      <button type="button" class="principal" onClick={onLost}>Empezar el bloque con otras posiciones</button>
+    </Message>
   );
 }
 

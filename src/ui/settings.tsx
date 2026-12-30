@@ -1,12 +1,11 @@
 import { useRef, useState } from 'preact/hooks';
-import { exportState, importState, initialState, type AppState, type Theme } from '../storage/state.ts';
-import type { Notation } from '../rules/names.ts';
+import { exportState, importState, initialState, type AppState, type NotationSetting, type Theme } from '../storage/state.ts';
 import { Message } from './block.tsx';
 import { Dialog } from './parts.tsx';
 import { useStore } from './store.ts';
 
 export function Settings() {
-  const { state, update, now } = useStore();
+  const { state, update } = useStore();
   const [notice, setNotice] = useState('');
   const [incoming, setIncoming] = useState<{ state: AppState; motivo: 'importar' | 'borrar' }>();
   const file = useRef<HTMLInputElement>(null);
@@ -37,10 +36,10 @@ export function Settings() {
     <Message titulo="Ajustes">
       <fieldset>
         <legend>Cómo se escriben las jugadas</legend>
-        {([['palabras', 'Con palabras: «Caballo captura peón»'], ['es', 'Notación en español: R, D, T, A, C'], ['en', 'Notación en inglés: K, Q, R, B, N']] as [Notation, string][]).map(([value, text]) => (
+        {([['curso', 'Según lo que ya aprendí'], ['es', 'Siempre con notación en español: R, D, T, A, C'], ['en', 'Siempre con notación en inglés: K, Q, R, B, N']] as [NotationSetting, string][]).map(([value, text]) => (
           <label key={value}><input type="radio" name="notacion" checked={state.ajustes.notacion === value} onChange={() => set({ notacion: value })} /> {text}</label>
         ))}
-        <p>La notación usa letras y números para las casillas. Se enseña en dos lecciones que todavía no están en la app. Si no la conoces, quédate con palabras.</p>
+        <p>La notación es una forma corta de escribir jugadas. Se enseña al final de la primera etapa; mientras tanto, Maestro las dice con palabras.</p>
       </fieldset>
       <fieldset>
         <legend>Apariencia</legend>
@@ -58,20 +57,14 @@ export function Settings() {
       </div>
       <p class="aviso" role="status">{notice}</p>
 
-      <h2>Para probar esta versión</h2>
-      <p>
-        El repaso aparece en días posteriores. Para verlo hoy, adelanta el reloj de la app.
-        {' '}Fecha que usa Maestro: {new Intl.DateTimeFormat('es-MX', { dateStyle: 'full' }).format(now())}.
-      </p>
+      <h2>Empezar de nuevo</h2>
       <div class="acciones">
-        <button type="button" class="secundario" onClick={() => update((s) => ({ ...s, diasAdelantados: s.diasAdelantados + 1 }))}>Adelantar un día</button>
-        {state.diasAdelantados > 0 && <button type="button" class="secundario" onClick={() => update((s) => ({ ...s, diasAdelantados: 0 }))}>Volver a la fecha real</button>}
         <button type="button" class="secundario" onClick={() => setIncoming({ state: { ...initialState(), ajustes: state.ajustes }, motivo: 'borrar' })}>Borrar el progreso</button>
       </div>
 
       {incoming && (
         <Dialog titulo={incoming.motivo === 'importar' ? 'Reemplazar tu progreso' : 'Borrar tu progreso'} onClose={() => setIncoming(undefined)}>
-          <p>{incoming.motivo === 'importar' ? 'La copia sustituye todo lo que hay en este dispositivo.' : 'Se pierden la lección, los exámenes y los repasos de este dispositivo.'} No se puede deshacer. Si dudas, cierra y exporta una copia antes.</p>
+          <p>{incoming.motivo === 'importar' ? 'La copia sustituye todo lo que hay en este dispositivo.' : 'Se pierden las lecciones, los exámenes y los repasos de este dispositivo.'} No se puede deshacer. Si dudas, cierra y exporta una copia antes.</p>
           <button
             type="button"
             class="principal"

@@ -54,8 +54,8 @@ export function Explore({ fen: start, onClose }: { fen: string; onClose: () => v
     if (next.isEnd()) return;
     setStatus('pensando');
     try {
-      const reply = await engine.current!.best(makeFen(next.toSetup()));
-      setMoves([...moves, uci, reply.move]);
+      const [reply] = await engine.current!.analyse(makeFen(next.toSetup()));
+      setMoves([...moves, uci, reply!.move]);
       setStatus('lista');
     } catch (reason) {
       setMoves(moves);
@@ -71,7 +71,7 @@ export function Explore({ fen: start, onClose }: { fen: string; onClose: () => v
     : status === 'cargando' ? 'Cargando Stockfish. La primera vez descarga 1.8 MB.'
     : status === 'pensando' ? 'Stockfish está pensando su respuesta.'
     : status === 'error' ? `${error} Puedes cerrar y seguir con la lección, o volver a intentarlo.`
-    : 'Te toca. Stockfish, un programa de ajedrez, contesta. Juega lo que quieras comprobar; al coronar se pone una dama.';
+    : 'Te toca. Stockfish, un programa de ajedrez, contesta. Juega lo que quieras comprobar.';
 
   return (
     <Dialog titulo="Probar contra la computadora" onClose={onClose}>
@@ -84,7 +84,7 @@ export function Explore({ fen: start, onClose }: { fen: string; onClose: () => v
       />
       <div aria-live="polite">
         <p>{message}</p>
-        {notes.length > 0 && <p>Jugadas: {notes.join(notation === 'palabras' ? '; ' : ', ')}. Puntos ganados o perdidos: {change > 0 ? `+${change}` : change}.</p>}
+        {notes.length > 0 && <p>Jugadas: {notes.join(notation === 'palabras' || notation === 'casillas' ? '; ' : ', ')}. Puntos ganados o perdidos: {change > 0 ? `+${change}` : change}.</p>}
       </div>
       <div class="acciones">
         {status === 'error' && <button type="button" class="principal" onClick={() => setAttempt(attempt + 1)}>Cargar Stockfish otra vez</button>}

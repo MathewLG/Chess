@@ -2,17 +2,24 @@ import '@fontsource-variable/atkinson-hyperlegible-next';
 import './styles.css';
 import { render } from 'preact';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'preact/hooks';
+import { lecciones } from '../lecciones/index.ts';
+import { startLesson } from '../mastery/mastery.ts';
+import { isOpen, logActivity } from '../mastery/plan.ts';
 import { loadState, saveState } from '../storage/db.ts';
 import { initialState, type AppState } from '../storage/state.ts';
 import { About } from './about.tsx';
-import { Basics } from './basics.tsx';
 import { BlockScreen } from './block.tsx';
-import { Home, pendingBlock, Result } from './home.tsx';
-import { LessonStep } from './lesson.tsx';
+import { CourseLesson } from './course-lesson.tsx';
+import { CourseMap } from './course-map.tsx';
+import { Home } from './home.tsx';
+import { HangingLesson } from './lesson.tsx';
+import { pendingBlock, Result } from './result.tsx';
 import { Settings } from './settings.tsx';
-import { ROUTES, StoreContext, useStore, type Route } from './store.ts';
+import { SkillPage } from './skill-page.tsx';
+import { isInCourse, screensOf, skillOf } from './skills.ts';
+import { parseRoute, SkillContext, StoreContext, useStore, withProgress, type Route } from './store.ts';
 
-const readRoute = (): Route => ROUTES.find((r) => location.hash === `#/${r}`) ?? 'inicio';
+const readRoute = (): Route => parseRoute(location.hash, isInCourse);
 
 function App() {
   const [state, setState] = useState<AppState>();
@@ -40,11 +47,7 @@ function App() {
   const store = useMemo(() => state && ({
     state,
     update,
-    now: () => {
-      const date = new Date();
-      date.setDate(date.getDate() + state.diasAdelantados);
-      return date;
-    },
+    now: () => new Date(),
   }), [state]);
 
   if (!store) {
@@ -67,15 +70,38 @@ function App() {
 }
 
 function Screen({ route }: { route: Route }) {
-  const { progress, now } = useStore();
-  if (route === 'ajustes') return <Settings />;
-  if (route === 'acerca') return <About />;
-  if (route === 'bases') return <Basics />;
-  if (route === 'resultado') return <Result />;
-  if (route === 'inicio' || !progress.paso) return <Home />;
+  if (!('skill' in route)) {
+    if (route.page === 'mapa') return <CourseMap />;
+    if (route.page === 'ajustes') return <Settings />;
+    if (route.page === 'acerca') return <About />;
+    return <Home />;
+  }
+  return (
+    <SkillContext.Provider value={route.skill}>
+      {route.page === 'resultado' ? <Result /> : route.page === 'habilidad' ? <SkillPage key={route.skill} /> : <Learn key={route.skill} />}
+    </SkillContext.Provider>
+  );
+}
+
+/** Lección, práctica, examen o repaso: lo que toque en esta habilidad. */
+function Learn() {
+  const { state, skill, progress, updateProgress, update, now } = useStore();
+  const step = progress.paso;
+  const closed = step === undefined && !isOpen(state, skillOf(skill));
+  useLayoutEffect(() => {
+    if (step === undefined && !closed) updateProgress(startLesson);
+  }, [step, closed]);
+  if (closed) return <SkillPage />;
+  if (step === undefined) return null;
   const block = pendingBlock(progress, now());
   if (block) return <BlockScreen key={block} tipo={block} />;
-  return <LessonStep step={progress.paso as Exclude<typeof progress.paso, 'propia' | 'examen'>} />;
+  const screens = screensOf(skill);
+  const onStep = (next: number | undefined) => update((s) => (next === undefined
+    ? logActivity(withProgress(s, skill, (p) => ({ ...p, paso: 'propia' })), 'leccion', skill, now())
+    : withProgress(s, skill, (p) => ({ ...p, paso: next }))));
+  const leccion = lecciones.get(skill);
+  if (leccion) return <CourseLesson leccion={leccion} step={step as number} onStep={onStep} final="Practicar" />;
+  return <HangingLesson step={step as number} onDone={() => onStep((step as number) + 1 < screens ? (step as number) + 1 : undefined)} />;
 }
 
 render(<App />, document.getElementById('app')!);

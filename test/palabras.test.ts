@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { describePiece, diagnose, outcome, REASONS, type Reasoning } from '../src/analysis/diagnosis.ts';
-import { bases } from '../src/content/bases.ts';
 import json from '../src/content/capturar-gratis.json' with { type: 'json' };
 import type { PositionSet } from '../src/content/types.ts';
 import { captures, rivalPieces } from '../src/rules/captures.ts';
 import { pieceAt, piecesAt, san } from '../src/rules/names.ts';
 import { legalMoves, load } from '../src/rules/position.ts';
 import { initialState } from '../src/storage/state.ts';
+import { notationOf } from '../src/ui/store.ts';
 
 /** Casillas («e4») o jugadas («Axg4», «O-O») escritas con notación. */
 const NOTATION = /\b[a-h][1-8]\b|\b[RDTACKQBN]?[a-h]?[1-8]?x[a-h][1-8]|O-O/;
@@ -14,7 +14,7 @@ const all = Object.values(json as unknown as PositionSet).flat();
 
 describe('sin notación hasta que se enseñe', () => {
   it('una instalación nueva usa palabras', () => {
-    expect(initialState().ajustes.notacion).toBe('palabras');
+    expect(notationOf(initialState())).toBe('palabras');
   });
 
   it('ningún efecto, solución, descripción o diagnóstico de las posiciones publicadas trae notación', () => {
@@ -42,20 +42,6 @@ describe('sin notación hasta que se enseñe', () => {
     expect(texts.size).toBeGreaterThan(300);
     expect([...texts].filter((t) => NOTATION.test(t))).toEqual([]);
   });
-
-  it('el resumen de lo básico tampoco, y sus tableros muestran lo que dice', () => {
-    const text = bases.flatMap((b) => [b.titulo, ...b.parrafos, b.tablero?.texto ?? '']);
-    expect(text.filter((t) => NOTATION.test(t))).toEqual([]);
-    const board = (id: string) => bases.find((b) => b.id === id)!.tablero!;
-    const moves = (id: string) => legalMoves(load(board(id).fen)).filter((m) => m.startsWith(board(id).desde!));
-    expect(['rey', 'torre', 'alfil', 'dama', 'caballo'].map((id) => moves(id).length)).toEqual([8, 14, 13, 27, 8]);
-    expect(moves('peon')).toEqual(['e4d5']);
-    expect(moves('captura')).toContain('d1d5');
-    expect(moves('captura')).not.toContain('d1d6');
-    expect(load(board('jaque').fen).isCheck()).toBe(true);
-    expect(load(board('jaque').fen).isCheckmate()).toBe(false);
-    expect(load(board('jaque-mate').fen).isCheckmate()).toBe(true);
-  });
 });
 
 describe('nombrar con palabras', () => {
@@ -66,6 +52,12 @@ describe('nombrar con palabras', () => {
     expect(pieceAt(pos, 'a8', 'palabras')).toBe('una torre');
     expect(piecesAt(pos, ['a8', 'f8', 'b6'], 'palabras')).toBe('dos torres y el caballo');
     expect(describePiece(pos, 'd5', 'palabras')).toBe('Lo ataca el caballo; lo defienden el caballo y un peón.');
+  });
+
+  it('con casillas enseñadas las nombra, pero sin notación', () => {
+    expect(san(pos, 'e2g4', 'casillas')).toBe('Alfil de e2 captura alfil en g4');
+    expect(san(pos, 'g1h1', 'casillas')).toBe('Rey de g1 a h1');
+    expect(pieceAt(pos, 'g4', 'casillas')).toBe('el alfil de g4');
   });
 
   it('dice capturas y jugadas especiales', () => {

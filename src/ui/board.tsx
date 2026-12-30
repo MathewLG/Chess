@@ -5,11 +5,11 @@ import type { Api } from '@lichess-org/chessground/api';
 import type { Config } from '@lichess-org/chessground/config';
 import type { Key } from '@lichess-org/chessground/types';
 import { chessgroundDests } from 'chessops/compat';
-import { parseSquare } from 'chessops/util';
+import { makeSquare, parseSquare } from 'chessops/util';
 import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Arrow } from '../analysis/diagnosis.ts';
 import { colorName, roleName } from '../rules/names.ts';
-import { load } from '../rules/position.ts';
+import { loadLoose, quietDests } from '../rules/position.ts';
 import { useStore } from './store.ts';
 
 interface Props {
@@ -26,8 +26,17 @@ interface Props {
   foco?: string | undefined;
   ultima?: string | undefined;
   /** Casillas señaladas con un punto: a dónde puede ir una pieza. */
-  destinos?: string[];
+  destinos?: string[] | undefined;
+  /** Casillas que el usuario marcó, y las que marcó de más. */
+  marcas?: string[];
+  sobran?: string[] | undefined;
+  /** Sin valor, las letras y números aparecen cuando ya se enseñaron. */
+  coordenadas?: boolean | undefined;
+  /** El rival no juega: el turno no cambia y no se revisa si la posición es alcanzable. */
+  quieto?: boolean;
 }
+
+const CROWNS = [['q', 'Dama'], ['r', 'Torre'], ['b', 'Alfil'], ['n', 'Caballo']] as const;
 
 const FILES = 'abcdefgh';
 const BRUSHES = {
@@ -37,9 +46,9 @@ const BRUSHES = {
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function Board(props: Props) {
-  const { fen, etiqueta, orientacion = 'white', flechas = [], foco, ultima, destinos = [] } = props;
+  const { fen, etiqueta, orientacion = 'white', flechas = [], foco, ultima, destinos = [], marcas = [], sobran = [], quieto = false } = props;
   const { notation } = useStore();
-  const letters = notation !== 'palabras';
+  const letters = props.coordenadas ?? notation !== 'palabras';
   const host = useRef<HTMLDivElement>(null);
   const grid = useRef<HTMLDivElement>(null);
   const api = useRef<Api | undefined>(undefined);
@@ -49,9 +58,23 @@ export function Board(props: Props) {
   const [moves, setMoves] = useState(0);
   const [cursor, setCursor] = useState('e4');
   const [selected, setSelected] = useState<string>();
-  const pos = useMemo(() => load(fen), [fen]);
+  const [crowning, setCrowning] = useState<string>();
+  const pos = useMemo(() => loadLoose(fen), [fen]);
+  const dests = useMemo(() => (quieto ? new Map([...pos.board[pos.turn]].map((from) => [makeSquare(from) as Key, [...quietDests(pos, from)].map(makeSquare) as Key[]] as const).filter(([, to]) => to.length > 0)) : chessgroundDests(pos)), [pos, quieto]);
   const canMove = props.onMove !== undefined;
   const canPick = props.onPick !== undefined;
+
+  const classes = () => {
+    const map = new Map<Key, string>();
+    const add = (list: (string | undefined)[], name: (s: string) => string) => {
+      for (const s of list) if (s) map.set(s as Key, [map.get(s as Key), name(s)].filter(Boolean).join(' '));
+    };
+    add(destinos, (s) => (pos.board.get(parseSquare(s)!) ? 'move-dest oc' : 'move-dest'));
+    add(marcas, () => 'marca');
+    add(sobran, () => 'sobra');
+    add([foco], () => 'foco');
+    return map;
+  };
 
   const config = (): Config => ({
     fen,
@@ -61,10 +84,10 @@ export function Board(props: Props) {
     lastMove: ultima ? [ultima.slice(0, 2) as Key, ultima.slice(2, 4) as Key] : [],
     coordinates: letters,
     animation: { enabled: !reducedMotion(), duration: 250 },
-    highlight: { lastMove: true, check: true, custom: new Map([...(foco ? [[foco as Key, 'foco'] as const] : []), ...destinos.map((s) => [s as Key, pos.board.get(parseSquare(s)!) ? 'move-dest oc' : 'move-dest'] as const)]) },
+    highlight: { lastMove: true, check: true, custom: classes() },
     selectable: { enabled: canMove },
     draggable: { enabled: canMove },
-    movable: { free: false, showDests: true, ...(canMove ? { color: pos.turn, dests: chessgroundDests(pos) } : { dests: new Map() }) },
+    movable: { free: false, showDests: true, ...(canMove ? { color: pos.turn, dests } : { dests: new Map() }) },
     premovable: { enabled: false },
     drawable: {
       enabled: false,
@@ -89,10 +112,10 @@ export function Board(props: Props) {
         events: {
           after: (from, to) => {
             const { onMove, fen: current } = latest.current;
-            const position = load(current);
-            const promotes = position.board.pawn.has(parseSquare(from)!) && /[18]/.test(to);
-            onMove?.(`${from}${to}${promotes ? 'q' : ''}`);
+            const promotes = loadLoose(current).board.pawn.has(parseSquare(from)!) && /[18]/.test(to);
             setSelected(undefined);
+            if (promotes) return setCrowning(`${from}${to}`);
+            onMove?.(`${from}${to}`);
             setMoves((n) => n + 1);
           },
         },
@@ -113,14 +136,14 @@ export function Board(props: Props) {
     api.current!.cancelMove();
     api.current!.set(config());
     setSelected(undefined);
-  }, [fen, orientacion, canMove, canPick, foco, ultima, JSON.stringify(flechas), moves]);
+  }, [fen, orientacion, canMove, canPick, foco, ultima, letters, quieto, JSON.stringify([flechas, destinos, marcas, sobran]), moves]);
 
   const files = orientacion === 'white' ? [...FILES] : [...FILES].reverse();
   const ranks = orientacion === 'white' ? [8, 7, 6, 5, 4, 3, 2, 1] : [1, 2, 3, 4, 5, 6, 7, 8];
   const describe = (square: string) => {
     const piece = pos.board.get(parseSquare(square)!);
     const place = letters ? square : `fila ${square[1]}, columna ${FILES.indexOf(square[0]!) + 1}`;
-    return `${place}, ${piece ? `${roleName(piece.role)} ${colorName(piece.color, piece.role)}` : 'vacía'}`;
+    return `${place}, ${piece ? `${roleName(piece.role)} ${colorName(piece.color, piece.role)}` : 'vacía'}${marcas.includes(square) ? ', marcada' : ''}${sobran.includes(square) ? ', marcada de más' : ''}${foco === square ? ', señalada' : ''}${destinos.includes(square) ? ', con círculo' : ''}`;
   };
 
   const onKeyDown = (event: KeyboardEvent) => {
@@ -168,6 +191,25 @@ export function Board(props: Props) {
           </div>
         ))}
       </div>
+      {crowning && (
+        <div class="corona" role="group" aria-label="Elige en qué se convierte el peón">
+          {CROWNS.map(([letter, name], i) => (
+            <button
+              type="button"
+              class="secundario"
+              key={letter}
+              ref={(e) => { if (i === 0) e?.focus(); }}
+              onClick={() => {
+                setCrowning(undefined);
+                props.onMove?.(`${crowning}${letter}`);
+                setMoves((n) => n + 1);
+              }}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
