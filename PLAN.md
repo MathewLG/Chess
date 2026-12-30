@@ -23,8 +23,15 @@ La investigación y las decisiones que salen de ella están en [APRENDIZAJE.md](
 
 1. **Lección dirigida:** intento breve, un concepto, ejemplo resuelto paso a paso.
 2. **Práctica dirigida:** con ayudas que se retiran, luego sin ellas y al final mezclada con temas anteriores.
-3. **Aplicación:** mini-partidas con pocas piezas y una meta; partidas completas solo después de conocer todas las reglas.
-4. **Repaso espaciado** de todo lo aprobado.
+3. **Aplicación:** mini-partidas con pocas piezas y una meta desde que conoces el jaque; partidas completas al conocer todas las reglas.
+4. **Repaso espaciado** de todo lo aprobado. La app decide qué toca, porque quien empieza juzga mal su propio avance.
+
+Reglas para cada ejercicio:
+
+- El porqué se pregunta junto con la jugada y antes de mostrar la explicación. Es una sola pregunta corta.
+- Si fallas, primero ves qué tan buena fue tu jugada y puedes corregir. Después aparece la solución. Solo el primer intento cuenta para aprobar.
+- La práctica mezclada junta temas que se confunden. La app avisa que ahí es normal fallar más.
+- No se pide que califiques tu confianza ni se premia la velocidad.
 
 Una sesión de 15 a 20 minutos se compone así. Las proporciones son mi punto de partida, no un dato de la investigación:
 
@@ -35,7 +42,7 @@ Una sesión de 15 a 20 minutos se compone así. Las proporciones son mi punto de
 | Práctica | 5 a 7 | Guiada, propia y mezclada |
 | Aplicación | 2 a 3 | Mini-partida o posición para explicar el porqué |
 
-La partida completa con revisión ocupa una sesión propia, cada cuatro sesiones aproximadamente y solo a partir del final de la etapa 1. Siempre puedes jugar más por tu cuenta.
+La partida completa con revisión ocupa una sesión propia, cada tres sesiones aproximadamente y solo a partir del final de la etapa 1. Siempre puedes jugar más por tu cuenta.
 
 ## Aprender a pensar
 
