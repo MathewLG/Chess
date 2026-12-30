@@ -14,6 +14,8 @@ export interface Vista {
   destinos?: string[];
   flechas?: Arrow[];
   ultima?: string | undefined;
+  /** No resalta al rey en jaque: es justo lo que se pregunta. */
+  ocultaJaque?: boolean;
 }
 
 /** La respuesta es siempre una lista de textos: casillas, jugadas o el id de una opción. */
@@ -48,6 +50,8 @@ export interface Meta {
 /** Resultado de una respuesta. El texto no revela la solución: puede verse antes de otro intento. */
 export interface Juicio {
   bien: boolean;
+  /** Título propio, en lugar de «Bien» o «La solución». */
+  titulo?: string;
   texto: string;
   vista?: Partial<Vista>;
   /** Casillas que se marcaron de más y casillas que faltaron. */

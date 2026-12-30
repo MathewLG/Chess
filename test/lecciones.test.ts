@@ -1,3 +1,4 @@
+import { makeSquare, parseSquare } from 'chessops/util';
 import { describe, expect, it } from 'vitest';
 import { ancestors } from '../src/curriculum/graph.ts';
 import { curriculum } from '../src/curriculum/index.ts';
@@ -5,7 +6,7 @@ import { eligeTareas } from '../src/lecciones/bloque.ts';
 import { construye, lecciones } from '../src/lecciones/index.ts';
 import type { Leccion } from '../src/lecciones/types.ts';
 import type { BlockKind } from '../src/mastery/types.ts';
-import { loadLoose, play } from '../src/rules/position.ts';
+import { fenOf, loadLoose, play } from '../src/rules/position.ts';
 import type { Notation } from '../src/rules/names.ts';
 import { semilla } from '../src/tareas/azar.ts';
 import type { Tarea, Vista } from '../src/tareas/types.ts';
@@ -88,6 +89,16 @@ describe.each([...lecciones.values()].map((l) => [l.id, l] as const))('lección 
     expect([...new Set(problems)]).toEqual([]);
     expect(texts.filter((t) => t.includes('—'))).toEqual([]);
     if (level !== 'es' && id !== 'notacion') expect(texts.filter((t) => MOVE.test(t))).toEqual([]);
+  });
+
+  it('los círculos de cada idea son los destinos reales de la pieza señalada', () => {
+    for (const p of leccion.pasos) {
+      if (p.tipo !== 'idea' || !p.tablero.foco || !p.tablero.destinos || p.tablero.flechas) continue;
+      const pos = loadLoose((p.tablero.previa ?? []).reduce((f, uci) => fenOf(play(loadLoose(f), uci)), p.tablero.fen));
+      const from = parseSquare(p.tablero.foco)!;
+      if (!pos.board.get(from)) continue;
+      expect([...pos.dests(from)].map(makeSquare).sort(), p.titulo).toEqual([...p.tablero.destinos].sort());
+    }
   });
 
   it('genera bloques válidos, distintos y con textos permitidos', async () => {
