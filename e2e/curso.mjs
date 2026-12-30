@@ -73,7 +73,10 @@ export class CourseUser extends User {
     for (let turn = 0; turn < 150 && estadoDe(vista.fen, meta, list).resultado === 'sigue'; turn++) {
       const pos = list.reduce(play, load(vista.fen));
       if (pos.turn === meta.bando) {
-        const [best] = await engine.analyse(fenOf(pos), 1);
+        // El motor entrega piezas si aun así gana; hay metas que lo prohíben.
+        const keeps = ({ move }) => { const after = play(pos, move); return !legalMoves(after).some((u) => after.board.get(parseSquare(u.slice(2, 4)))); };
+        const lines = await engine.analyse(fenOf(pos), meta.conserva ? legalMoves(pos).length : 1);
+        const best = (meta.conserva && lines.find(keeps)) || lines[0];
         await this.sees('Te toca');
         await this.play(best.move);
       }
