@@ -66,7 +66,7 @@ export const seguridad: DetailedSkill[] = [
     objetivo: 'Encuentra y captura material gratis en una posición de partida.',
     prerequisitos: ['defendida'],
     piensa: ['observar', 'candidatas'],
-    ensena: [],
+    ensena: [{ id: 'recaptura', termino: 'recapturar', patron: 'recaptur\\w*', definicion: 'Capturar de vuelta en la misma casilla, justo después de una captura del rival.' }],
     explicacion: [
       'En cada turno, recorre las piezas del rival y pregunta: ¿quién la ataca?, ¿quién la defiende?',
       'Si algo está colgado, comprueba qué puede hacer el rival después de tu captura.',
@@ -144,9 +144,9 @@ export const seguridad: DetailedSkill[] = [
     id: 'intercambios',
     titulo: 'Intercambios',
     objetivo: 'Calcula si una captura con recaptura gana, pierde o iguala material.',
-    prerequisitos: ['defendida'],
+    prerequisitos: ['capturar-gratis'],
     piensa: ['calcular'],
-    ensena: [{ id: 'intercambio', termino: 'intercambio', patron: 'intercambi\\w*|recaptur\\w*', definicion: 'Captura seguida de recaptura. Se compara lo que gana cada bando.' }],
+    ensena: [{ id: 'intercambio', termino: 'intercambio', patron: 'intercambi\\w*', definicion: 'Captura seguida de recaptura. Se compara lo que gana cada bando.' }],
     explicacion: [
       'En un intercambio tú capturas y el rival recaptura. Resta: lo que ganas menos lo que pierdes.',
       'Capturar con la pieza menos valiosa suele costar menos.',
@@ -243,7 +243,7 @@ export const seguridad: DetailedSkill[] = [
       { texto: 'Evaluar sin fijarse a quién le toca.', clase: 'mala-evaluacion', repasar: 'bandos' },
     ],
     ejercicios: [
-      { texto: 'Ordenar tres posiciones, de la mejor a la peor para las blancas.', fuente: 'propio' },
+      { texto: 'Decir qué señal decide la posición: un rey en peligro, algo que se gana capturando o el material.', fuente: 'propio' },
       { texto: 'Dar un veredicto en cinco grados y elegir la razón principal. Se compara con Stockfish.', fuente: 'lichess', porque: true },
     ],
     dominio: '7 de 8 veredictos nuevos a un grado o menos de Stockfish y con la razón correcta.',
@@ -275,7 +275,7 @@ export const seguridad: DetailedSkill[] = [
     ],
     ejercicios: [
       { texto: 'Registrar candidatas, respuesta esperada y razón. La aplicación compara cada paso con el análisis.', fuente: 'lichess', porque: true },
-      { texto: 'Partida corta con una pausa de revisión en tres momentos.', fuente: 'partida', porque: true },
+      { texto: 'Partida completa con una pausa en tres momentos, en la que se anota la respuesta esperada del rival.', fuente: 'partida', porque: true },
     ],
     dominio: '7 de 9 posiciones nuevas con jugada correcta, y la respuesta principal del rival prevista en al menos seis.',
   },

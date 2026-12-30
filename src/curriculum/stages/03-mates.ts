@@ -200,7 +200,7 @@ export const mates: DetailedSkill[] = [
       { texto: 'Mate en dos (tema mateIn2) registrando la respuesta esperada antes de mover.', fuente: 'lichess', porque: true },
       { texto: 'Enumerar todas las respuestas legales a un jaque.', fuente: 'generador' },
     ],
-    dominio: '7 de 9 posiciones nuevas al primer intento y con la respuesta principal prevista.',
+    dominio: '7 de 9 posiciones nuevas al primer intento: dos de contar respuestas y siete mates en dos, con la respuesta del rival prevista en al menos cinco.',
   },
   {
     ...base,
@@ -259,6 +259,6 @@ export const mates: DetailedSkill[] = [
       { texto: 'Elegir una defensa contra el mate del pastor.', fuente: 'propio', porque: true },
       { texto: 'Partida en la que la computadora intenta el mate del pastor.', fuente: 'partida' },
     ],
-    dominio: '5 de 6 posiciones nuevas, con ambos colores, y una partida sin caer en el mate.',
+    dominio: '6 de 7: seis posiciones nuevas, con ambos colores, y una partida en la que la computadora intenta el mate.',
   },
 ];

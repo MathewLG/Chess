@@ -845,7 +845,7 @@ graph TD
   defendida --> casilla_segura
   capturar_gratis --> salvar_pieza
   casilla_segura --> salvar_pieza
-  defendida --> intercambios
+  capturar_gratis --> intercambios
   intercambios --> contar
   capturar_gratis --> amenaza
   intercambios --> amenaza
@@ -941,6 +941,10 @@ graph TD
 **Prerrequisitos:** [Piezas atacadas, defendidas y colgadas](#defendida)
 
 **Pasos del método que entrena:** observar, candidatas
+
+**Términos nuevos:**
+
+- **recapturar**: Capturar de vuelta en la misma casilla, justo después de una captura del rival.
 
 **Explicación:**
 
@@ -1043,7 +1047,7 @@ graph TD
 
 **Objetivo:** Calcula si una captura con recaptura gana, pierde o iguala material.
 
-**Prerrequisitos:** [Piezas atacadas, defendidas y colgadas](#defendida)
+**Prerrequisitos:** [Capturar lo que está colgado](#capturar-gratis)
 
 **Pasos del método que entrena:** calcular
 
@@ -1184,7 +1188,7 @@ graph TD
 
 **Ejercicios:**
 
-- Ordenar tres posiciones, de la mejor a la peor para las blancas. (contenido propio)
+- Decir qué señal decide la posición: un rey en peligro, algo que se gana capturando o el material. (contenido propio)
 - Dar un veredicto en cinco grados y elegir la razón principal. Se compara con Stockfish. (base de Lichess; con «¿Por qué jugaste eso?»)
 
 **Criterio de dominio:** 7 de 8 veredictos nuevos a un grado o menos de Stockfish y con la razón correcta.
@@ -1227,7 +1231,7 @@ graph TD
 **Ejercicios:**
 
 - Registrar candidatas, respuesta esperada y razón. La aplicación compara cada paso con el análisis. (base de Lichess; con «¿Por qué jugaste eso?»)
-- Partida corta con una pausa de revisión en tres momentos. (partida completa; con «¿Por qué jugaste eso?»)
+- Partida completa con una pausa en tres momentos, en la que se anota la respuesta esperada del rival. (partida completa; con «¿Por qué jugaste eso?»)
 
 **Criterio de dominio:** 7 de 9 posiciones nuevas con jugada correcta, y la respuesta principal del rival prevista en al menos seis.
 
@@ -1533,7 +1537,7 @@ graph TD
 - Mate en dos (tema mateIn2) registrando la respuesta esperada antes de mover. (base de Lichess; con «¿Por qué jugaste eso?»)
 - Enumerar todas las respuestas legales a un jaque. (posiciones generadas)
 
-**Criterio de dominio:** 7 de 9 posiciones nuevas al primer intento y con la respuesta principal prevista.
+**Criterio de dominio:** 7 de 9 posiciones nuevas al primer intento: dos de contar respuestas y siete mates en dos, con la respuesta del rival prevista en al menos cinco.
 
 <a id="defender-mate"></a>
 
@@ -1610,7 +1614,7 @@ graph TD
 - Elegir una defensa contra el mate del pastor. (contenido propio; con «¿Por qué jugaste eso?»)
 - Partida en la que la computadora intenta el mate del pastor. (partida completa)
 
-**Criterio de dominio:** 5 de 6 posiciones nuevas, con ambos colores, y una partida sin caer en el mate.
+**Criterio de dominio:** 6 de 7: seis posiciones nuevas, con ambos colores, y una partida en la que la computadora intenta el mate.
 
 ## Etapa 4. Táctica
 

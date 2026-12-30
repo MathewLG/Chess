@@ -5,6 +5,7 @@ import { curriculum } from '../src/curriculum/index.ts';
 import { eligeTareas } from '../src/lecciones/bloque.ts';
 import { construye, lecciones } from '../src/lecciones/index.ts';
 import type { Leccion } from '../src/lecciones/types.ts';
+import type { DetailedSkill } from '../src/curriculum/types.ts';
 import type { BlockKind } from '../src/mastery/types.ts';
 import { fenOf, loadLoose, play } from '../src/rules/position.ts';
 import type { Notation } from '../src/rules/names.ts';
@@ -26,14 +27,16 @@ const levelOf = (id: string): Notation => {
   const known = ancestors(id, byId);
   return known.has('notacion') ? 'es' : known.has('tablero') ? 'casillas' : 'palabras';
 };
+const razonDe = (t: Tarea) => (typeof t.razon === 'function' ? t.razon(t.correcta) : t.razon);
 const textsOf = (t: Tarea): string[] => {
   const judged = t.revisa(t.correcta);
   const foresight = t.prevision?.(t.correcta);
+  const why = razonDe(t);
   return [
     t.titulo, t.texto, t.pista ?? '', t.solucion.texto, judged.texto,
     ...(t.accion.tipo === 'opcion' ? t.accion.opciones.map((o) => o.texto) : []),
     ...('ninguna' in t.accion && t.accion.ninguna ? [t.accion.ninguna] : []),
-    ...(t.razon ? [t.razon.pregunta, t.razon.explica, ...t.razon.opciones.map((o) => o.texto)] : []),
+    ...(why ? [why.pregunta, why.explica, ...why.opciones.map((o) => o.texto)] : []),
     ...(foresight ? [foresight.explica] : []),
     // Un juicio por cada opción equivocada que se puede tocar.
     ...(t.accion.tipo === 'opcion' ? t.accion.opciones.map((o) => t.revisa([o.id]).texto) : []),
@@ -107,8 +110,15 @@ describe.each([...lecciones.values()].map((l) => [l.id, l] as const))('lección 
     expect(exams).toBeGreaterThanOrEqual(3);
     const ids = new Set(blocks.flatMap((b) => b.ids ?? []));
     const problems: string[] = [];
-    for (const task of ids) {
+    // Las habilidades que prometen «¿Por qué jugaste eso?» lo piden también con posiciones nuevas.
+    const asks = leccion.pasos.flatMap((p) => (p.tipo === 'haz' ? [p.tarea] : [])).concat([...ids]).map((task) => construye(leccion, task, level)).some((t) => razonDe(t) || t.prevision || t.candidatas);
+    if (byId.get(id)?.nivel === 'detalle' && (byId.get(id) as DetailedSkill).ejercicios.some((e) => e.porque)) expect(asks, 'pide el porqué').toBe(true);
+    const own = leccion.pasos.flatMap((p) => (p.tipo === 'haz' ? [p.tarea] : []));
+    for (const task of [...own, ...ids]) {
       const t = construye(leccion, task, level);
+      if (t.correcta.length === 0) problems.push(`${task}: no hay nada que responder`);
+      const why = razonDe(t);
+      if (why && (new Set(why.opciones.map((o) => o.texto)).size < why.opciones.length || why.opciones.filter((o) => o.id === why.correcta).length !== 1)) problems.push(`${task}: razones repetidas o sin la correcta`);
       if (!t.revisa(t.correcta).bien) problems.push(`${task}: rechaza su propia solución`);
       draws(t.vista);
       draws({ fen: t.vista.fen, ...t.solucion.vista });
