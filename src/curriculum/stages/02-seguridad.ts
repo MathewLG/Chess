@@ -25,7 +25,7 @@ export const seguridad: DetailedSkill[] = [
     ],
     ejercicios: [
       { texto: 'Decir qué bando tiene más material y por cuánto.', fuente: 'generador' },
-      { texto: 'Elegir la captura que gana más.', fuente: 'generador' },
+      { texto: 'Elegir la captura que gana más.', fuente: 'generador', porque: true },
     ],
     dominio: '7 de 8 posiciones nuevas.',
   },
@@ -55,7 +55,7 @@ export const seguridad: DetailedSkill[] = [
     ],
     ejercicios: [
       { texto: 'Tocar todas las piezas colgadas de ambos bandos.', fuente: 'generador' },
-      { texto: 'Defender una pieza con la jugada correcta.', fuente: 'generador' },
+      { texto: 'Defender una pieza con la jugada correcta.', fuente: 'generador', porque: true },
     ],
     dominio: '7 de 8 posiciones nuevas con al menos seis piezas en el tablero.',
   },
@@ -107,7 +107,7 @@ export const seguridad: DetailedSkill[] = [
       { texto: 'Olvidar los peones rivales.', clase: 'amenaza-no-vista', repasar: 'peon' },
     ],
     ejercicios: [
-      { texto: 'Marcar las casillas seguras para una pieza.', fuente: 'generador' },
+      { texto: 'Marcar las casillas seguras para una pieza.', fuente: 'generador', porque: true },
       { texto: 'Llevar una pieza a su destino sin pisar casillas peligrosas.', fuente: 'generador' },
     ],
     dominio: '7 de 8 posiciones nuevas con cinco tipos de pieza distintos.',
@@ -162,7 +162,7 @@ export const seguridad: DetailedSkill[] = [
     ],
     ejercicios: [
       { texto: 'Decir el resultado en puntos de un intercambio.', fuente: 'generador' },
-      { texto: 'Elegir con cuál de dos piezas capturar.', fuente: 'generador' },
+      { texto: 'Elegir con cuál de dos piezas capturar.', fuente: 'generador', porque: true },
     ],
     dominio: '7 de 8 posiciones nuevas.',
   },

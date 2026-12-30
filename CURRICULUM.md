@@ -39,13 +39,13 @@ Cuántas habilidades entrenan cada paso:
 
 ## Cómo se enseña cada habilidad
 
-Primero hay lección y práctica dirigida; jugar es la forma de aplicar lo aprendido. Todas las habilidades detalladas siguen la secuencia descrita en [APRENDIZAJE.md](APRENDIZAJE.md): intento, concepto, ejemplo resuelto, práctica guiada, práctica propia, examen mezclado, aplicación y repaso.
+Primero hay lección y práctica dirigida; jugar es la forma de aplicar lo aprendido. La secuencia está en [APRENDIZAJE.md](APRENDIZAJE.md): intento, concepto, ejemplo resuelto, contraste, práctica guiada, práctica propia, examen mezclado, aplicación y repaso. Las reglas de movimiento empiezan directo en el concepto, porque no se pueden deducir.
 
 Tipos de actividad definidos hasta ahora, además de la lección:
 
 | Etapa | Lecciones | Prácticas dirigidas | Mini-partidas | Partidas completas |
 | --- | --- | --- | --- | --- |
-| 1. Reglas y movimiento | 19 | 37 | 2 | 1 |
+| 1. Reglas y movimiento | 19 | 38 | 2 | 1 |
 | 2. Seguridad de piezas | 10 | 20 | 1 | 1 |
 | 3. Mates básicos | 9 | 14 | 3 | 1 |
 
@@ -55,6 +55,7 @@ Tipos de actividad definidos hasta ahora, además de la lección:
 - El examen mezcla el tema nuevo con otros anteriores y no anuncia cuál toca.
 - Cumplir el criterio marca la habilidad como **aprobada** y desbloquea lo siguiente.
 - Resolver bien dos repasos en días distintos la marca como **consolidada**.
+- La app decide qué se repasa y cuándo. No depende de que el usuario crea que ya lo sabe.
 - Fallar un repaso la regresa a **necesita repaso**. No bloquea lo ya desbloqueado, pero se atiende primero.
 
 ## Etapa 1. Reglas y movimiento
@@ -92,7 +93,7 @@ graph TD
   captura --> peon
   peon --> posicion_inicial
   peon --> coronacion
-  peon --> jaque
+  coronacion --> jaque
   jaque --> jaque_mate
   jaque_mate --> ahogado
   jaque --> enroque
@@ -398,6 +399,7 @@ graph TD
 
 - Hacer la única captura disponible. (posiciones generadas)
 - Marcar todas las piezas rivales atacadas. (posiciones generadas)
+- Capturar varias piezas quietas en el menor número de jugadas. (posiciones generadas)
 
 **Criterio de dominio:** 6 de 7 posiciones nuevas con piezas mezcladas.
 
@@ -519,7 +521,7 @@ graph TD
 
 **Objetivo:** Reconoce un jaque y encuentra todas las formas de salir de él.
 
-**Prerrequisitos:** [El peón](#peon)
+**Prerrequisitos:** [La coronación](#coronacion)
 
 **Términos nuevos:**
 
@@ -549,6 +551,7 @@ graph TD
 
 - Decir si hay jaque y tocar la pieza que ataca. (posiciones generadas)
 - Encontrar todas las salidas y clasificarlas: mover, capturar o interponer. (posiciones generadas)
+- Guerra de peones: solo reyes y peones, desde las filas 3 y 6. Gana quien corone primero. (mini-partida)
 
 **Criterio de dominio:** 7 de 8 posiciones nuevas con las tres formas de salir representadas.
 
@@ -815,7 +818,6 @@ graph TD
 
 **Ejercicios:**
 
-- Guerra de peones: solo reyes y peones. Gana quien corone primero. (mini-partida)
 - Dama contra peones: captura todos antes de que uno corone. (mini-partida)
 - Partida contra el nivel más bajo de Stockfish, con destinos legales visibles. (partida completa)
 - Decir cómo terminó una partida mostrada. (contenido propio)
@@ -886,7 +888,7 @@ graph TD
 **Ejercicios:**
 
 - Decir qué bando tiene más material y por cuánto. (posiciones generadas)
-- Elegir la captura que gana más. (posiciones generadas)
+- Elegir la captura que gana más. (posiciones generadas; con «¿Por qué jugaste eso?»)
 
 **Criterio de dominio:** 7 de 8 posiciones nuevas.
 
@@ -926,7 +928,7 @@ graph TD
 **Ejercicios:**
 
 - Tocar todas las piezas colgadas de ambos bandos. (posiciones generadas)
-- Defender una pieza con la jugada correcta. (posiciones generadas)
+- Defender una pieza con la jugada correcta. (posiciones generadas; con «¿Por qué jugaste eso?»)
 
 **Criterio de dominio:** 7 de 8 posiciones nuevas con al menos seis piezas en el tablero.
 
@@ -996,7 +998,7 @@ graph TD
 
 **Ejercicios:**
 
-- Marcar las casillas seguras para una pieza. (posiciones generadas)
+- Marcar las casillas seguras para una pieza. (posiciones generadas; con «¿Por qué jugaste eso?»)
 - Llevar una pieza a su destino sin pisar casillas peligrosas. (posiciones generadas)
 
 **Criterio de dominio:** 7 de 8 posiciones nuevas con cinco tipos de pieza distintos.
@@ -1070,7 +1072,7 @@ graph TD
 **Ejercicios:**
 
 - Decir el resultado en puntos de un intercambio. (posiciones generadas)
-- Elegir con cuál de dos piezas capturar. (posiciones generadas)
+- Elegir con cuál de dos piezas capturar. (posiciones generadas; con «¿Por qué jugaste eso?»)
 
 **Criterio de dominio:** 7 de 8 posiciones nuevas.
 
@@ -1290,7 +1292,7 @@ graph TD
 **Ejercicios:**
 
 - Marcar las casillas de escape del rey antes de buscar el mate. (posiciones generadas)
-- Encontrar el mate (tema mateIn1). Se acepta cualquier jugada que dé mate. (base de Lichess)
+- Encontrar el mate (tema mateIn1). Se acepta cualquier jugada que dé mate. (base de Lichess; con «¿Por qué jugaste eso?»)
 
 **Criterio de dominio:** 9 de 10 posiciones nuevas con al menos cuatro tipos de pieza que dan mate.
 
@@ -1327,7 +1329,7 @@ graph TD
 **Ejercicios:**
 
 - Señalar qué pieza da apoyo a la dama, o decir que ninguna. (posiciones generadas)
-- Mate en una con dama apoyada. (base de Lichess)
+- Mate en una con dama apoyada. (base de Lichess; con «¿Por qué jugaste eso?»)
 
 **Criterio de dominio:** 7 de 8 posiciones nuevas con tres tipos de apoyo.
 
@@ -1402,7 +1404,7 @@ graph TD
 
 **Ejercicios:**
 
-- Completar los últimos dos escalones. (posiciones generadas)
+- Completar los últimos dos escalones. (posiciones generadas; con «¿Por qué jugaste eso?»)
 - Dar mate completo contra Stockfish. (mini-partida)
 
 **Criterio de dominio:** 3 mates completos desde posiciones nuevas, en 15 jugadas o menos y sin perder piezas.
@@ -1446,7 +1448,7 @@ graph TD
 
 **Ejercicios:**
 
-- Elegir la jugada que reduce la caja sin ahogar. (posiciones generadas)
+- Elegir la jugada que reduce la caja sin ahogar. (posiciones generadas; con «¿Por qué jugaste eso?»)
 - Dar mate completo contra Stockfish. (mini-partida)
 
 **Criterio de dominio:** 3 mates completos desde posiciones nuevas, en 20 jugadas o menos y sin ahogar.

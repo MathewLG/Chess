@@ -50,12 +50,21 @@ describe('forma de enseñar', () => {
     expect(incomplete.map((s) => s.id)).toEqual([]);
   });
 
-  it('no propone partidas antes de enseñar todas las reglas', () => {
-    const rules = detailed.filter((s) => s.etapa === 1 && s.id !== 'primera-partida').map((s) => s.id);
+  it('pide el porqué al menos una vez en cada habilidad de las etapas 2 y 3', () => {
+    const missing = detailed.filter((s) => s.etapa >= 2 && !s.ejercicios.some((e) => e.porque));
+    expect(missing.map((s) => s.id)).toEqual([]);
+  });
+
+  it('propone mini-partidas desde el jaque y partidas completas solo con todas las reglas', () => {
     const byId = new Map(curriculum.map((s) => [s.id, s]));
-    for (const skill of detailed.filter((s) => s.ejercicios.some((e) => e.fuente.endsWith('partida')))) {
-      const known = ancestors(skill.id, byId);
-      expect(rules.filter((id) => !known.has(id)), skill.id).toEqual([]);
+    const allRules = detailed.filter((s) => s.etapa === 1 && s.id !== 'primera-partida').map((s) => s.id);
+    const required = { 'mini-partida': [...ancestors('jaque', byId), 'jaque'], partida: allRules };
+    for (const skill of detailed) {
+      const known = ancestors(skill.id, byId).add(skill.id);
+      for (const { fuente } of skill.ejercicios) {
+        if (fuente !== 'partida' && fuente !== 'mini-partida') continue;
+        expect(required[fuente].filter((id) => !known.has(id)), `${skill.id}: ${fuente}`).toEqual([]);
+      }
     }
   });
 });

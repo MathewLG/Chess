@@ -93,7 +93,7 @@ ${stages.map(({ n, title, skills }) => `| ${n}. ${title} | ${STEPS.map((step) =>
 
 ## Cómo se enseña cada habilidad
 
-Primero hay lección y práctica dirigida; jugar es la forma de aplicar lo aprendido. Todas las habilidades detalladas siguen la secuencia descrita en [APRENDIZAJE.md](APRENDIZAJE.md): intento, concepto, ejemplo resuelto, práctica guiada, práctica propia, examen mezclado, aplicación y repaso.
+Primero hay lección y práctica dirigida; jugar es la forma de aplicar lo aprendido. La secuencia está en [APRENDIZAJE.md](APRENDIZAJE.md): intento, concepto, ejemplo resuelto, contraste, práctica guiada, práctica propia, examen mezclado, aplicación y repaso. Las reglas de movimiento empiezan directo en el concepto, porque no se pueden deducir.
 
 Tipos de actividad definidos hasta ahora, además de la lección:
 
@@ -107,6 +107,7 @@ ${[1, 2, 3].map((n) => `| ${n}. ${etapas[n]} | ${detailed.filter((s) => s.etapa 
 - El examen mezcla el tema nuevo con otros anteriores y no anuncia cuál toca.
 - Cumplir el criterio marca la habilidad como **aprobada** y desbloquea lo siguiente.
 - Resolver bien dos repasos en días distintos la marca como **consolidada**.
+- La app decide qué se repasa y cuándo. No depende de que el usuario crea que ya lo sabe.
 - Fallar un repaso la regresa a **necesita repaso**. No bloquea lo ya desbloqueado, pero se atiende primero.
 
 ${stages.map(({ n, title, skills }) => `## Etapa ${n}. ${title}

@@ -25,7 +25,7 @@ export const mates: DetailedSkill[] = [
     ],
     ejercicios: [
       { texto: 'Marcar las casillas de escape del rey antes de buscar el mate.', fuente: 'generador' },
-      { texto: 'Encontrar el mate (tema mateIn1). Se acepta cualquier jugada que dé mate.', fuente: 'lichess' },
+      { texto: 'Encontrar el mate (tema mateIn1). Se acepta cualquier jugada que dé mate.', fuente: 'lichess', porque: true },
     ],
     dominio: '9 de 10 posiciones nuevas con al menos cuatro tipos de pieza que dan mate.',
   },
@@ -51,7 +51,7 @@ export const mates: DetailedSkill[] = [
     ],
     ejercicios: [
       { texto: 'Señalar qué pieza da apoyo a la dama, o decir que ninguna.', fuente: 'generador' },
-      { texto: 'Mate en una con dama apoyada.', fuente: 'lichess' },
+      { texto: 'Mate en una con dama apoyada.', fuente: 'lichess', porque: true },
     ],
     dominio: '7 de 8 posiciones nuevas con tres tipos de apoyo.',
   },
@@ -103,7 +103,7 @@ export const mates: DetailedSkill[] = [
       { texto: 'Dejar que el rey capture una torre.', clase: 'amenaza-no-vista', repasar: 'casilla-segura' },
     ],
     ejercicios: [
-      { texto: 'Completar los últimos dos escalones.', fuente: 'generador' },
+      { texto: 'Completar los últimos dos escalones.', fuente: 'generador', porque: true },
       { texto: 'Dar mate completo contra Stockfish.', fuente: 'mini-partida' },
     ],
     dominio: '3 mates completos desde posiciones nuevas, en 15 jugadas o menos y sin perder piezas.',
@@ -134,7 +134,7 @@ export const mates: DetailedSkill[] = [
       { texto: 'Olvidar acercar el rey.', clase: 'concepto-faltante', repasar: 'mate-apoyado' },
     ],
     ejercicios: [
-      { texto: 'Elegir la jugada que reduce la caja sin ahogar.', fuente: 'generador' },
+      { texto: 'Elegir la jugada que reduce la caja sin ahogar.', fuente: 'generador', porque: true },
       { texto: 'Dar mate completo contra Stockfish.', fuente: 'mini-partida' },
     ],
     dominio: '3 mates completos desde posiciones nuevas, en 20 jugadas o menos y sin ahogar.',

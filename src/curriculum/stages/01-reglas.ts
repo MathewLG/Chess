@@ -216,6 +216,7 @@ export const reglas: DetailedSkill[] = [
     ejercicios: [
       { texto: 'Hacer la única captura disponible.', fuente: 'generador' },
       { texto: 'Marcar todas las piezas rivales atacadas.', fuente: 'generador' },
+      { texto: 'Capturar varias piezas quietas en el menor número de jugadas.', fuente: 'generador' },
     ],
     dominio: '6 de 7 posiciones nuevas con piezas mezcladas.',
   },
@@ -304,7 +305,7 @@ export const reglas: DetailedSkill[] = [
     id: 'jaque',
     titulo: 'El jaque',
     objetivo: 'Reconoce un jaque y encuentra todas las formas de salir de él.',
-    prerequisitos: ['peon'],
+    prerequisitos: ['coronacion'],
     ensena: [
       { id: 'jaque', termino: 'jaque', patron: 'jaques?(?! mate)', definicion: 'El rey está atacado y hay que resolverlo de inmediato.' },
       { id: 'legal', termino: 'jugada legal', patron: 'i?legal(es)?', definicion: 'Jugada permitida por las reglas. Dejar a tu propio rey atacado es ilegal.' },
@@ -327,6 +328,7 @@ export const reglas: DetailedSkill[] = [
     ejercicios: [
       { texto: 'Decir si hay jaque y tocar la pieza que ataca.', fuente: 'generador' },
       { texto: 'Encontrar todas las salidas y clasificarlas: mover, capturar o interponer.', fuente: 'generador' },
+      { texto: 'Guerra de peones: solo reyes y peones, desde las filas 3 y 6. Gana quien corone primero.', fuente: 'mini-partida' },
     ],
     dominio: '7 de 8 posiciones nuevas con las tres formas de salir representadas.',
   },
@@ -521,7 +523,6 @@ export const reglas: DetailedSkill[] = [
       { texto: 'Creer que ganas por tener más piezas al final.', clase: 'regla', repasar: 'jaque-mate' },
     ],
     ejercicios: [
-      { texto: 'Guerra de peones: solo reyes y peones. Gana quien corone primero.', fuente: 'mini-partida' },
       { texto: 'Dama contra peones: captura todos antes de que uno corone.', fuente: 'mini-partida' },
       { texto: 'Partida contra el nivel más bajo de Stockfish, con destinos legales visibles.', fuente: 'partida' },
       { texto: 'Decir cómo terminó una partida mostrada.', fuente: 'propio' },
