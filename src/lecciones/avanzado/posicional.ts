@@ -302,7 +302,7 @@ export const evaluarCompleto: Leccion = {
 const peor = (r: Real) => r.s ?? origen(r.l![0]!);
 const menosHace = marca({
   titulo: '¿Cuál es tu peor pieza?', texto: (pos) => `${turnoDe(pos)} Toca la pieza propia que menos hace.`, casillas: (_p, r) => [peor(r)], pista: 'Cuenta casillas útiles de cada pieza. No cuentes las que controla un peón rival.', clase: 'mala-evaluacion',
-  explica: (pos, r) => `Era ${roleName(roleAt(pos, peor(r))!)} de ${r.s}: solo alcanza ${movilidad(pos, peor(r))} casilla${movilidad(pos, peor(r)) === 1 ? '' : 's'} útil${movilidad(pos, peor(r)) === 1 ? '' : 'es'}.`,
+  explica: (pos, r) => `Era ${roleName(roleAt(pos, peor(r))!)} de ${peor(r)}: solo alcanza ${movilidad(pos, peor(r))} casilla${movilidad(pos, peor(r)) === 1 ? '' : 's'} útil${movilidad(pos, peor(r)) === 1 ? '' : 'es'}.`,
 });
 const MEJORA = { ataca: 'Desde ahí ataca algo del rival', abre: 'Alcanza muchas más casillas', paso: 'Es una escala hacia un lugar mejor' };
 const mejoraDe = (pos: Chess, u: string): keyof typeof MEJORA => {
@@ -312,7 +312,7 @@ const mejoraDe = (pos: Chess, u: string): keyof typeof MEJORA => {
   return movilidad(after, to) - movilidad(pos, origen(u)) >= 4 ? 'abre' : 'paso';
 };
 const mejoraPieza = encuentra({
-  titulo: 'Mejora tu peor pieza', texto: 'No hay nada urgente. Encuentra a la que menos hace y dale trabajo.', pista: (pos, r) => `Tu peor pieza es ${roleName(roleAt(pos, peor(r))!)} de ${r.s}.`,
+  titulo: 'Mejora tu peor pieza', texto: 'No hay nada urgente. Encuentra a la que menos hace y dale trabajo.', pista: (pos, r) => `Tu peor pieza es ${roleName(roleAt(pos, peor(r))!)} de ${peor(r)}.`,
   explica: (pos, r) => { const u = r.l![0]!; return `Pasa de ${movilidad(pos, origen(u))} a ${movilidad(play(pos, u), destino(u))} casillas útiles.${partidaDe(r)}`; },
   razon: (pos, _r, _n, u) => razonDe('¿Qué gana en su nueva casilla?', MEJORA, mejoraDe(pos, u)),
 });
