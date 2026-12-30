@@ -1,0 +1,9 @@
+// Opcional: la misma app más el servidor que interpreta texto libre.
+// Antes de desplegar: `npx wrangler secret put ANTHROPIC_API_KEY -c wrangler.ia.jsonc` y lo mismo con CODIGO_ACCESO.
+{
+  "name": "maestro",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./dist", "run_worker_first": ["/api/*"] }
+}
