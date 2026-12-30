@@ -1,6 +1,6 @@
 # Plan y arquitectura
 
-Estado: **fase 1, en espera de aprobación.** Todavía no hay aplicación. Existe el currículo como datos, su prueba automática y un primer validador de ejemplos.
+Estado: **fase 2, en espera de tu prueba.** Hay una habilidad completa, «Capturar lo que está colgado». Cómo abrirla: [README.md](README.md).
 
 ## Qué se construye
 
@@ -15,7 +15,7 @@ Un curso dirigido de ajedrez en forma de app web personal. Enseña un concepto a
 | 3 | Etapas 1 a 3, diagnóstico inicial, partidas y revisión, mapa, sesión diaria, PWA | Tu revisión |
 | 4 | Pruebas completas, recorrido en navegador y revisión de accesibilidad | Tu confirmación para desplegar |
 
-Propongo esa habilidad para la fase 2 porque obliga a probar todo: posiciones reales, capturas engañosas, «¿Por qué jugaste eso?», un error que lleva a otra habilidad y repaso.
+Se eligió esa habilidad para la fase 2 porque obliga a probar todo: posiciones reales, capturas engañosas, «¿Por qué jugaste eso?», un error que lleva a otra habilidad y repaso.
 
 ## Cómo se aprende aquí
 
@@ -116,7 +116,7 @@ Un ejercicio se publica solo si pasa todo: posición legal, jugadas legales, lí
 
 Safari puede borrar los datos de un sitio que no se usa. Instalar la app en la pantalla de inicio reduce ese riesgo. La app pedirá almacenamiento persistente y recordará exportar una copia.
 
-## Dirección visual propuesta
+## Dirección visual
 
 Lectura: herramienta diaria de estudio para una persona, iPhone primero, tranquila y concentrada. ENERGÍA 1, RITMO 2, MOVIMIENTO 1.
 
@@ -124,7 +124,7 @@ Lectura: herramienta diaria de estudio para una persona, iPhone primero, tranqui
 - **Color:** verde de tablero, blanco neutro y tinta casi negra. Un solo acento, reservado para la acción principal. Modo claro y oscuro.
 - **Motivo propio:** la planilla. Tu razonamiento queda anotado en renglones junto a la jugada, y la corrección aparece en el mismo renglón.
 - **Movimiento:** solo el de las piezas y el que muestra evidencia. Respeta la opción de reducir movimiento.
-- **Logo:** ninguno; se usa el nombre en texto. Para el icono de iPhone propongo el caballo del mismo juego de piezas.
+- **Logo:** ninguno; se usa el nombre en texto. Para el icono de iPhone, el caballo del mismo juego de piezas.
 
 ## Riesgos
 

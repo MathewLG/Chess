@@ -29,3 +29,24 @@ Decisiones menores tomadas durante la construcción. Las que necesitan tu aproba
 23. **Corregir antes de ver la solución.** Un segundo intento sirve para aprender, pero no cuenta para aprobar.
 24. **El intento previo se omite en las reglas de movimiento.** No se pueden deducir y el beneficio encontrado es para comprensión, no para procedimientos.
 25. **La app elige los repasos** y no pide autocalificar la confianza.
+
+## Fase 2
+
+26. **La respuesta es una captura o «ninguna captura conviene».** Una jugada que no captura se devuelve sin contar como error. Así el ejercicio mide esta habilidad y no la elección de jugadas en general.
+27. **Tres tipos de posición de Lichess:** captura gratis, captura gratis con otra engañosa, y ninguna captura buena. Las últimas salen de la posición previa a otros ejercicios. Se descartan las que tienen jaque, mate en una, coronación, clavadas que cambian quién defiende, o enroque disponible.
+28. **Una posición se publica si** la mejor jugada supera a la segunda por 100 centipeones y 10 puntos de probabilidad de ganar; si ninguna captura conviene, todas pierden al menos 10 puntos. Una captura es engañosa si pierde 20 puntos o más.
+29. **El análisis viaja con cada posición.** Todas las jugadas legales traen su valor y la mejor respuesta. El diagnóstico no espera al motor y es igual en cualquier teléfono.
+30. **Stockfish en el navegador** se usa para probar una posición libremente después de responder. No decide si aprobaste. También sirve para medirlo en tu iPhone.
+31. **Práctica de 6** (con 4 aciertos se abre el examen), **examen de 8** (7 para aprobar, según el currículo) y **repaso de 4** (3 para pasarlo).
+32. **El examen mezcla** 5 capturas, 2 de ellas con otra engañosa, y 3 posiciones donde no conviene capturar. El orden cambia.
+33. **El porqué se pregunta en lugares fijos,** no solo cuando hay trampa. Si no, la pregunta delataría la respuesta.
+34. **Pedir ayuda no cuenta como acierto propio** y solo existe en la práctica.
+35. **Orden del diagnóstico:** el de PLAN.md, con un matiz. Si anotaste otra recaptura distinta de la mejor, cuenta como prevista: viste que la pieza tenía defensa.
+36. **Fallar un repaso** reinicia la cuenta para consolidar. La app ofrece practicar ese día y vuelve a examinar en uno posterior.
+37. **Sin repasos el mismo día.** Se calcula por fecha local, no por horas.
+38. **El título va debajo del tablero.** Así el tablero no se mueve entre preguntas y ocupa todo el ancho del iPhone, con casillas de unos 49 px.
+39. **Tipografía Atkinson Hyperlegible Next,** porque aquí se leen coordenadas todo el tiempo.
+40. **«Adelantar un día» en Ajustes** existe solo para que pruebes el repaso. Se quita en la fase 3.
+41. **Sin instalación como app todavía.** El modo sin conexión requiere un sitio con HTTPS; llega en la fase 3, igual que el evaluador opcional de texto libre.
+42. **La práctica guiada se genera antes,** con semilla fija, y se valida con Stockfish. Son 12 posiciones y cada lección usa 3.
+43. **Segunda validación con el Stockfish completo.** `npm run validar` repite la revisión con una red distinta de la que eligió las posiciones.

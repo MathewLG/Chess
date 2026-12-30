@@ -136,7 +136,7 @@ export function Exercise({ posicion: p, tipo, avance, porque, onAttempt, onDismi
     respuesta: '¿Qué responderá el rival?',
     razon: answer === null ? '¿Por qué ninguna?' : '¿Por qué esa captura?',
     corregir: answer === null ? 'Sí hay algo gratis' : current?.gravedad === 'grave' ? 'Esa captura te cuesta mucho' : 'Hay algo mejor',
-    resultado: failed ? 'La solución' : diagnosis && !dismissed ? diagnosis.titulo : 'Bien',
+    resultado: diagnosis && !dismissed ? diagnosis.titulo : failed ? 'La solución' : 'Bien',
   };
 
   return (
@@ -178,21 +178,20 @@ export function Exercise({ posicion: p, tipo, avance, porque, onAttempt, onDismi
     if (phase === 'razon') return <p>Elige la razón que pensaste, aunque ahora dudes.</p>;
     if (phase === 'corregir') return <p>{current!.efecto}</p>;
     const result = outcome(p, first!.answer, notation);
+    // En la práctica, el efecto ya se vio antes del segundo intento.
+    const effect = !failed || tipo !== 'propia' ? result.efecto : '';
     return (
       <>
-        <p>{failed ? `${first!.answer === null ? '' : `${result.efecto} `}${result.solucion}` : result.efecto}</p>
+        {diagnosis && !dismissed && <p>{diagnosis.texto}</p>}
+        <p>{[effect, failed ? result.solucion : ''].filter(Boolean).join(' ')}</p>
         {failed && isCorrect(p, answer!) && <p>Lo encontraste en otro intento. Solo el primero cuenta para aprobar.</p>}
-        {diagnosis && !dismissed && (
-          <div class="diagnostico">
-            {failed && <h2>{diagnosis.titulo}</h2>}
-            <p>{diagnosis.texto}</p>
-            <div class="enlaces">
-              {diagnosis.repasar === 'defendida' && <button type="button" class="enlace" onClick={() => setDialog('repaso')}>Repasar piezas atacadas y defendidas</button>}
-              {diagnosis.clase !== 'sin-clasificar' && <button type="button" class="enlace" onClick={() => { setDismissed(true); onDismiss(); }}>No fue eso</button>}
-            </div>
+        {dismissed && <p>Quité el diagnóstico. La jugada se sigue contando igual.</p>}
+        {diagnosis && !dismissed && diagnosis.clase !== 'sin-clasificar' && (
+          <div class="enlaces">
+            {diagnosis.repasar === 'defendida' && <button type="button" class="enlace" onClick={() => setDialog('repaso')}>Repasar piezas atacadas y defendidas</button>}
+            <button type="button" class="enlace" onClick={() => { setDismissed(true); onDismiss(); }}>No fue eso</button>
           </div>
         )}
-        {dismissed && <p>Quité ese diagnóstico. La jugada se sigue contando igual.</p>}
       </>
     );
   }

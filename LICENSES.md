@@ -4,7 +4,7 @@ Revisado el 30 de diciembre de 2026. Es una lectura técnica de las licencias, n
 
 ## Conclusión
 
-Propongo publicar todo el código de la app bajo **GPL-3.0-or-later**. Tres piezas centrales usan GPL (Stockfish, chessops y chessground), y chessops y chessground se integran en el mismo programa. Una licencia cerrada o solo MIT para la app no sería compatible.
+Todo el código de la app se publica bajo **GPL-3.0-or-later**. El texto está en [LICENSE](LICENSE). Tres piezas centrales usan GPL (Stockfish, chessops y chessground), y chessops y chessground se integran en el mismo programa. Una licencia cerrada o solo MIT para la app no sería compatible.
 
 En la práctica:
 
@@ -22,21 +22,20 @@ En la práctica:
 | chessops | 0.15.2 | GPL-3.0-or-later | Sí | Licencia y código fuente |
 | @lichess-org/chessground | 10.1.1 | GPL-3.0-or-later | Sí | Licencia y código fuente |
 | Piezas cburnett, de Colin M. L. Burnett | incluidas en chessground | GPL-2.0-or-later | Sí, usando la opción «o posterior» | Atribución y licencia |
-| Preact | 11.x | MIT | Sí | Conservar el aviso |
+| Preact | 11.3.0 | MIT | Sí | Conservar el aviso |
 | ts-fsrs (repaso espaciado) | 5.4.2 | MIT | Sí | Conservar el aviso |
 | idb | 8.0.4 | ISC | Sí | Conservar el aviso |
+| Atkinson Hyperlegible Next, del Braille Institute | 6.0.0 (paquete de Fontsource) | OFL-1.1 | Sí, se distribuye junto a la app | Conservar la licencia; no venderla por separado |
 | Ejercicios de Lichess | exportación mensual | CC0 | Sí | Ninguna; se dará crédito |
-
-Preact, ts-fsrs, idb y chessground todavía no están instalados. Se agregan en la fase 2.
 
 ## Solo desarrollo
 
-No se entregan al usuario: TypeScript (Apache-2.0), Vite y Vitest (MIT), vite-plugin-pwa (MIT; el código que genere para el service worker se revisará), Playwright (Apache-2.0), Wrangler (MIT o Apache-2.0) y chess.js (BSD-2-Clause, para contrastar reglas en pruebas).
+No se entregan al usuario: TypeScript (Apache-2.0), Vite y Vitest (MIT), fake-indexeddb (Apache-2.0), vite-plugin-pwa (MIT; el código que genere para el service worker se revisará), Playwright (Apache-2.0), Wrangler (MIT o Apache-2.0) y chess.js (BSD-2-Clause, para contrastar reglas en pruebas).
 
 ## Cómo se cumple la GPL
 
-1. Archivo `LICENSE` con el texto completo de GPLv3. Se agrega cuando apruebes la licencia.
-2. Pantalla **Acerca de** con licencias, autores y enlace al código fuente de la versión desplegada.
+1. Archivo `LICENSE` con el texto completo de GPLv3.
+2. Pantalla **Acerca de** con licencias, autores y enlace al código fuente. Antes de desplegar, el enlace debe apuntar a la versión exacta y el repositorio debe ser accesible para quien use la app.
 3. Los textos de licencia viajan con la app y se pueden leer sin conexión.
 4. Se usa el binario de Stockfish sin modificar. Fuente correspondiente: `github.com/nmrugg/stockfish.js`, etiqueta `v19.0.2`, commit `6ab3d63f7fe06d609b113f1caff2eac039542843`.
 5. Antes de compartir la app con otras personas, conviene guardar una copia propia de esa fuente. Si el repositorio original desaparece, la obligación sigue siendo tuya.

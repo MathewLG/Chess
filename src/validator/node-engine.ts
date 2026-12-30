@@ -10,10 +10,10 @@ type Load = (flavor: string, onMessage: (line: string) => void) => Stockfish;
 const NODES = 1_000_000;
 
 /** Stockfish en Node, solo para validar contenido durante el desarrollo. */
-export function createNodeEngine(): Engine {
+export function createNodeEngine(flavor: 'lite-single' | 'single' = 'lite-single'): Engine {
   const load = createRequire(import.meta.url)('stockfish') as Load;
   let onLine: (line: string) => void = () => {};
-  const engine = load('lite-single', (line) => onLine(line));
+  const engine = load(flavor, (line) => onLine(line));
   let queue: Promise<unknown> = Promise.resolve();
 
   const run = (fen: string, lines: number, mateIn?: number) =>
