@@ -92,8 +92,10 @@ export const buenas = (j: NonNullable<Real['j']>): string[] => {
 
 /** Ranura que toma una posición real de los grupos pedidos. `parte` evita que dos ejercicios compartan posición. */
 export const deReales = (lote: Lote, kind: string, tipos: string[], parte: [resto: number, de: number] = [0, 1], sufijo: (r: Real) => string = () => '', filtra: (r: Real) => boolean = () => true): Ranura => (azar) => {
-  const list = tipos.flatMap((t) => [...loaded.get(lote)!.values()].filter((r) => r.t === t).filter((_, i) => i % parte[1] === parte[0])).filter(filtra);
-  if (list.length === 0) return undefined;
-  const r = elige(azar, list);
+  const list = tipos.flatMap((t) => [...loaded.get(lote)!.values()].filter((r) => r.t === t).filter((_, i) => i % parte[1] === parte[0]));
+  // Elige al azar y comprueba después: revisar toda la lista se siente en un teléfono.
+  let r: Real | undefined;
+  while (list.length > 0 && !r) { const c = elige(azar, list); if (filtra(c)) r = c; else list.splice(list.indexOf(c), 1); }
+  if (!r) return undefined;
   return `${kind}${kind.includes('|') ? '' : '|'}${r.id}${sufijo(r)}`;
 };

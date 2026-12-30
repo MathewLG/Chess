@@ -251,8 +251,10 @@ export const cuandoParar: Leccion = {
 // --- Mejor respuesta
 
 /** `refuta|clave`: la jugada ya se hizo; ahora eres el rival. */
+/** Las posiciones propias escriben la jugada dudosa en los datos. */
+const dudosa = (key: string): Real => { const r = trae(key); return r.s || !r.q ? r : { ...r, s: r.q[0]!, t: r.t || 'falla' }; };
 const refuta: Constructor = ([key], id, notacion) => {
-  const r = trae(key!);
+  const r = dudosa(key!);
   const pos = posicionDe(r);
   const after = play(pos, r.s!);
   const ok = r.r?.[r.s!] ?? [r.l![0]!];
@@ -267,7 +269,7 @@ const refuta: Constructor = ([key], id, notacion) => {
 };
 /** `sostiene|clave`: decidir si una jugada propuesta aguanta. */
 const sostiene: Constructor = ([key], id, notacion) => {
-  const r = trae(key!);
+  const r = dudosa(key!);
   const pos = posicionDe(r);
   const fails = r.t === 'falla';
   const after = play(pos, r.s!);
@@ -285,9 +287,9 @@ export const mejorRespuesta: Leccion = {
   id: 'mejor-respuesta', finito: true, datos: carga('refuta'), tareas: { refuta, sostiene },
   pasos: [
     idea('Método', 'Cambia de bando', ['Elegiste una jugada. Antes de hacerla, siéntate del otro lado e intenta refutarla: demostrar que es mala.', 'La torre blanca capturó un peón que parecía gratis. Mira la posición nueva desde el lado negro.'], { fen: '3r2k1/5ppp/8/8/3p4/8/5PPP/3R2K1 w - - 0 1', previa: ['d1d4'], orientacion: 'black' }),
-    haz('refuta|=3r2k1/5ppp/8/8/8/p7/5PPP/R5K1 w - - 0 1=d8d1=x|x'),
+    haz('refuta|=3r2k1/5ppp/8/8/8/p7/5PPP/R5K1 w - - 0 1=d8d1=a1a3'),
     idea('Método', '¿Qué dejé atrás?', ['Casi siempre el problema está en la casilla que abandonaste: algo que cuidabas o una línea que se abrió.', 'Pregunta tres cosas: qué dejé de defender, qué línea abrí y qué jaques tiene ahora el rival.'], { fen: '6k1/5ppp/3b4/7q/3p4/5N2/5PPP/5RK1 w - - 0 1', previa: ['f3d4'], flechas: [{ desde: 'h5', hasta: 'h2', papel: 'defiende' }] }),
-    haz('sostiene|=6k1/5ppp/3b4/7q/3p4/5N2/5PPP/5RK1 w - - 0 1=h5h2=x|x'),
+    haz('sostiene|=6k1/5ppp/3b4/7q/3p4/5N2/5PPP/5RK1 w - - 0 1=h5h2=f3d4'),
   ],
   bloques: {
     propia: [de('refuta', 'refuta', ['falla'], [0, 4]), de('sostiene', 'refuta', ['sirve'], [0, 2]), de('refuta', 'refuta', ['falla'], [0, 4]), de('sostiene', 'refuta', ['falla'], [1, 4]), de('refuta', 'refuta', ['falla'], [0, 4]), de('sostiene', 'refuta', ['sirve'], [0, 2])],
