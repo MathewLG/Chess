@@ -47,7 +47,7 @@ async function destaca(r: Real, e: Engine, max = 3, limite = 260): Promise<Real 
   if (ok.length > max || mejorDe(j) !== r.l![0] || Math.abs(j[r.l![0]!]![0]) > limite) return undefined;
   return { ...r, j };
 }
-const jugada = (cupos: Record<string, number>, mira: Criterio['mira'], max = 3): Criterio => ({ cupos, mira, analiza: (r, e) => destaca(r, e, max) });
+const jugada = (cupos: Record<string, number>, mira: Criterio['mira'], max = 3, margen = 10): Criterio => ({ margen, cupos, mira, analiza: (r, e) => destaca(r, e, max) });
 
 const CENTRO = ['d4', 'e4', 'd5', 'e5'];
 /** Peones rivales que ataca un peón desde `s`. */
@@ -62,14 +62,14 @@ export const CRITERIOS: Record<Posicional, Criterio> = {
     if (enroca(m.pos, m.uci)) return { t: 'enroque' };
     const r = role(m.pos, origen(m.uci));
     return inicial(origen(m.uci), m.pos.turn) && (r === 'knight' || r === 'bishop') ? { t: r === 'knight' ? 'caballo' : 'alfil' } : undefined;
-  }),
+  }, 3, 60),
   centro: jugada({ ocupa: 70, disputa: 70 }, (m) => {
     if (!sana(m) || m.ply < 5 || m.ply > 34 || role(m.pos, origen(m.uci)) !== 'pawn' || captura(m.pos, m.uci)) return undefined;
     const to = destino(m.uci);
     const hit = tocaPeones(m.pos, to, m.pos.turn).filter((s) => CENTRO.includes(s));
     return hit.length > 0 ? { t: 'disputa', q: hit } : CENTRO.includes(to) ? { t: 'ocupa' } : undefined;
   }),
-  reyseguro: jugada({ corto: 60, largo: 45 }, (m) => (sana(m) && enroca(m.pos, m.uci) ? { t: 'abcd'.includes(destino(m.uci)[0]!) ? 'largo' : 'corto' } : undefined)),
+  reyseguro: jugada({ corto: 60, largo: 45 }, (m) => (sana(m) && enroca(m.pos, m.uci) ? { t: 'abcd'.includes(destino(m.uci)[0]!) ? 'largo' : 'corto' } : undefined), 3, 60),
   factores: {
     cupos: { rey: 34, material: 34, actividad: 34, peones: 34, espacio: 34 },
     mira(m) {

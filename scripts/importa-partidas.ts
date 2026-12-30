@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { Chess } from 'chessops/chess';
 import { parseSan } from 'chessops/san';
 import { makeUci } from 'chessops/util';
+import { posicionDe } from '../src/content/reales.ts';
 import type { Posicional, Real } from '../src/content/types.ts';
 import { conEnroque, fenOf } from '../src/rules/position.ts';
 import { motorNativo } from '../src/validator/nativo.ts';
@@ -55,6 +56,8 @@ if (process.send) {
 function guarda(lote: Posicional, list: Real[]) {
   writeFileSync(new URL(`${lote}.json`, DIR), `[\n${[...list].sort((a, b) => a.t.localeCompare(b.t) || a.id.localeCompare(b.id)).map((r) => JSON.stringify(r)).join(',\n')}\n]\n`);
 }
+/** Piezas y turno: dos partidas pueden llegar a lo mismo con otra cuenta de jugadas. */
+const clave = (pos: Chess) => fenOf(pos).split(' ').slice(0, 2).join(' ');
 function cuenta(list: Real[]) {
   const n: Record<string, number> = {};
   for (const r of list) n[r.t] = (n[r.t] ?? 0) + 1;
@@ -99,7 +102,7 @@ async function filtra(folder: string, lotes: Posicional[]): Promise<Map<Posicion
   const deadline = Date.now() + Number(process.env.MINUTOS ?? 8) * 60_000;
   let tags: Record<string, string> = {};
   // Las otras lecciones ya usan estas partidas: así una posición no se repite entre lotes.
-  for (const f of readdirSync(DIR)) if (!lotes.includes(f.replace('.json', '') as Posicional)) for (const r of JSON.parse(readFileSync(new URL(f, DIR), 'utf8')) as Real[]) seen.add(r.fen);
+  for (const f of readdirSync(DIR)) if (!lotes.includes(f.replace('.json', '') as Posicional)) for (const r of JSON.parse(readFileSync(new URL(f, DIR), 'utf8')) as Real[]) seen.add(clave(posicionDe(r)));
   for (const file of readdirSync(folder).filter((f) => f.endsWith('.pgn.zst')).sort().reverse()) {
     for await (const line of pzstdLines(join(folder, file))) {
       if (line.startsWith('[Event ')) tags = {};
@@ -119,8 +122,8 @@ async function filtra(folder: string, lotes: Posicional[]): Promise<Map<Posicion
           const hit = CRITERIOS[l].mira(m);
           if (!hit || !(hit.t in CRITERIOS[l].cupos) || (counts.get(`${l}|${hit.t}`) ?? 0) >= need(l, hit.t)) continue;
           const fen = fenOf(m.pos);
-          if (seen.has(fen)) continue;
-          seen.add(fen);
+          if (seen.has(clave(m.pos))) continue;
+          seen.add(clave(m.pos));
           taken.set(l, (taken.get(l) ?? 0) + 1);
           counts.set(`${l}|${hit.t}`, (counts.get(`${l}|${hit.t}`) ?? 0) + 1);
           found.get(l)!.push({ id: `${url.split('/').at(-1)}-${m.ply}`, fen, l: [m.uci], f: CRITERIOS[l].libre ? ['', '', tags.BroadcastName ?? tags.Event ?? '', url] : [tags.White ?? '', tags.Black ?? '', tags.BroadcastName ?? tags.Event ?? '', url], ...hit });
