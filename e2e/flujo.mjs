@@ -12,10 +12,12 @@ import { createRequire } from 'node:module';
 import { preview } from 'vite';
 import { ancestors } from '../src/curriculum/graph.ts';
 import { curriculum } from '../src/curriculum/index.ts';
+import { TRAMOS } from '../src/mastery/diagnostico.ts';
 import { approve, emptyProgress } from '../src/mastery/mastery.ts';
 import { initialState } from '../src/storage/state.ts';
 import { describe, HangingUser, positions } from './colgadas.mjs';
 import { lecciones } from '../src/lecciones/index.ts';
+import { construye } from '../src/lecciones/index.ts';
 import { CourseUser } from './curso.mjs';
 import { SHOTS } from './usuario.mjs';
 
@@ -167,7 +169,8 @@ const scenarios = {
 
   /** Diagnóstico, ayuda, repaso del concepto, Stockfish y los errores de carga. */
   async apoyo(open) {
-    const user = await open({ ...devices['iPhone 15'], colorScheme: 'dark' }, 'tocar');
+    // Sin service worker: con él, las posiciones ya están guardadas y la falla de red no se nota.
+    const user = await open({ ...devices['iPhone 15'], colorScheme: 'dark', serviceWorkers: 'block' }, 'tocar');
     const { page } = user;
     await user.seed(beginner);
     await page.route('**/capturar-gratis*.js', (r) => r.abort());
@@ -250,17 +253,147 @@ for (const skill of lecciones.keys()) {
   };
 }
 
+/** Partida completa con revisión: se guarda, se retoma, termina y manda a practicar. */
+scenarios.partida = async (open) => {
+  const user = await open({ ...devices['iPhone 15'], colorScheme: 'light' }, 'tocar', CourseUser);
+  await user.seed(approvedState([...before('primera-partida'), 'primera-partida']));
+  user.notation = true;
+  await user.goTo('partida');
+  await user.sees('Partida contra la computadora');
+  await user.shot('preparar');
+  await user.press('Jugar');
+  // Jugadas malas a propósito: la dama sale y se regala.
+  for (const uci of ['e2e4', 'd1h5']) await user.turn(uci);
+  const saved = (await user.state()).partidaAbierta.jugadas;
+  assert.equal(saved.length, 4);
+  await user.page.reload();
+  await user.sees('Partida, jugada 3');
+  assert.deepEqual((await user.state()).partidaAbierta.jugadas, saved);
+  for (let i = 0; i < 4; i++) await user.turn(await user.blunder());
+  await user.shot('jugando');
+  await user.press('Abandonar la partida');
+  await user.press('Abandonar y revisar');
+  await user.page.getByText(/Revisión, momento 1 de/).waitFor({ timeout: 60_000 });
+  await user.shot('momento');
+  const [game] = (await user.state()).partidas;
+  assert.ok(game.momentos.length >= 1 && game.momentos.length <= 3);
+  for (const m of game.momentos) {
+    await user.play(Object.keys(m.j)[0]);
+    await user.sees('Bien');
+    await user.shot('momento-resuelto');
+    await user.press(/Ver el siguiente momento|Ver qué practicar/);
+  }
+  await user.sees(/Lo que más conviene practicar|Lo que falló se aprende/);
+  await user.shot('que-practicar');
+  await user.press(/Abrir esa lección|Practicar ahora|Seguir con esa lección/);
+  await user.sees(/, 1 de/);
+  await user.goTo('partida');
+  await user.sees('Tus últimas partidas');
+  return user;
+};
+
+/** Diagnóstico: quien no sabe empieza de cero; quien sabe llega más adelante. */
+scenarios.diagnostico = async (open) => {
+  const user = await open({ ...devices['iPhone 15'], colorScheme: 'light' }, 'tocar', CourseUser);
+  await user.press('Ya sé algo de ajedrez');
+  await user.shot('diagnostico');
+  await user.press('Hacer el diagnóstico');
+  await user.sees('Diagnóstico, 1');
+  await user.shot('pregunta');
+  await user.press('No lo sé');
+  await user.sees('Empiezas desde el principio');
+  await user.shot('desde-cero');
+  await user.goTo('inicio');
+  const questions = TRAMOS.flatMap((t) => t.pregunta);
+  await user.goTo('diagnostico');
+  await user.press('Hacer el diagnóstico');
+  user.notation = true;
+  for (let i = 1; ; i++) {
+    await user.sees(new RegExp(`Diagnóstico, ${i}$|Ya sé dónde empiezas`));
+    if (/Ya sé/.test(await user.heading())) break;
+    const id = await user.lastSeen(i + 1);
+    const [skill] = questions[i - 1];
+    await user.solve(construye(lecciones.get(skill), id, 'es'));
+    await user.press(/^Seguir$/);
+  }
+  await user.shot('resultado');
+  await user.sees('Doy por sabidas');
+  await user.press('Empezar ahí');
+  await user.page.waitForURL(/leccion/);
+  assert.ok((await user.state()).habilidades.amenaza.aprobadaEl);
+  return user;
+};
+
+/** Después de la primera visita todo abre sin conexión, incluidos Stockfish y las posiciones. */
+scenarios['sin-conexion'] = async (open) => {
+  const user = await open({ ...devices['iPhone 15'], colorScheme: 'light' }, 'tocar', CourseUser);
+  await user.page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await user.page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await user.seed(approvedState([...before('mate-en-uno'), 'mate-en-uno']));
+  user.notation = true;
+  await user.page.context().setOffline(true);
+  await user.page.reload();
+  await user.sees('Continuar la sesión de hoy');
+  await user.goTo('partida');
+  await user.press('Jugar');
+  await user.turn('e2e4');
+  await user.goTo('leccion/mate-pasillo');
+  await user.page.locator('cg-board').waitFor();
+  return user;
+};
+
+/**
+ * Texto libre opcional, con el servidor simulado. Solo corre si se pide y con la app construida así:
+ * `VITE_TEXTO_LIBRE=si npx vite build --outDir dist-ia && DIST=dist-ia node e2e/flujo.mjs texto-libre`.
+ */
+scenarios['texto-libre'] = async (open) => {
+  const user = await open({ ...devices['iPhone 15'], colorScheme: 'light' }, 'tocar', CourseUser);
+  const sent = [];
+  let status = 200;
+  await user.page.context().route('**/api/razon', async (route) => {
+    sent.push({ code: route.request().headers().authorization, ...route.request().postDataJSON() });
+    await route.fulfill({ status, json: status === 200 ? { opcion: sent.at(-1).opciones[1].id } : { error: 'no' } });
+  });
+  const known = before('casilla-segura');
+  user.notation = true;
+  user.notacion = 'es';
+  await user.seed(approvedState(known));
+  await user.goTo('ajustes');
+  await user.page.getByLabel('Código de acceso').fill('prueba');
+  await user.page.getByLabel('Código de acceso').blur();
+  await user.sees('Código guardado');
+  await user.shot('codigo');
+  user.onReason = async () => {
+    user.onReason = undefined;
+    const compare = user.page.getByRole('button', { name: 'Comparar con las opciones' });
+    assert.ok(await compare.isDisabled());
+    await user.page.getByLabel('O escríbela con tus palabras').fill('vi que un peón la podía capturar');
+    await compare.tap();
+    await user.sees('Lo que escribiste se parece a');
+    await user.shot('interpretado');
+    assert.equal(sent[0].code, 'Bearer prueba');
+    assert.deepEqual(Object.keys(sent[0]).sort(), ['code', 'opciones', 'pregunta', 'texto']);
+    status = 401;
+    await compare.tap();
+    await user.sees('El código de acceso no es correcto');
+    user.problems.length = 0;
+  };
+  await user.course('casilla-segura');
+  assert.equal(sent.length, 2, 'no apareció la pregunta por la razón');
+  return user;
+};
+
 /** Una jugada legal que no captura, tomada del análisis guardado. */
 function quietMove(p) {
   const occupied = new Set(describe(p.fen).split('|').filter((d) => !d.endsWith('vacía')).map((d) => d.slice(0, 2)));
   return Object.keys(p.jugadas).find((uci) => !occupied.has(uci.slice(2, 4)));
 }
 
-const server = await preview({ preview: { port: 0 }, logLevel: 'error' });
+const server = await preview({ build: { outDir: process.env.DIST ?? 'dist' }, preview: { port: 0 }, logLevel: 'error' });
 const url = server.resolvedUrls.local[0];
 const browser = await chromium.launch();
 const wanted = process.argv.slice(2);
-const results = await Promise.all(Object.entries(scenarios).filter(([name]) => (wanted.length === 0 ? !name.startsWith('curso:') : wanted.includes(name))).map(async ([name, run]) => {
+const results = await Promise.all(Object.entries(scenarios).filter(([name]) => (wanted.length === 0 ? !name.startsWith('curso:') && name !== 'texto-libre' : wanted.includes(name))).map(async ([name, run]) => {
   const started = Date.now();
   let user;
   const open = async (options, input, Kind = HangingUser) => {

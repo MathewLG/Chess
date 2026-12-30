@@ -2,12 +2,15 @@
 import assert from 'node:assert/strict';
 import { construye, lecciones } from '../src/lecciones/index.ts';
 import { estadoDe, finalDe } from '../src/analysis/meta.ts';
-import { fenOf, load, play } from '../src/rules/position.ts';
+import { fenOf, legalMoves, load, play } from '../src/rules/position.ts';
+import { parseSquare } from 'chessops/util';
+import { saldo } from '../src/rules/cambios.ts';
 import { createNodeEngine } from '../src/validator/node-engine.ts';
 import { User } from './usuario.mjs';
 
 /** Un solo Stockfish para todos los recorridos: el paquete no admite dos a la vez. */
 let engine;
+const INICIO = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const KIND = { propia: 'Práctica', examen: 'Examen', repaso: 'Repaso' };
 
 export class CourseUser extends User {
@@ -15,7 +18,8 @@ export class CourseUser extends User {
   async solve(t) {
     const { accion, correcta } = t;
     if (t.vista.previa) await this.page.waitForTimeout(900 * t.vista.previa.length);
-    if (correcta[0] === 'ninguna') await this.press(exact(accion.ninguna));
+    if (t.candidatas && correcta[0] !== 'ninguna') await this.candidates(t);
+    else if (correcta[0] === 'ninguna') await this.press(exact(accion.ninguna));
     else if (accion.tipo === 'casillas') {
       for (const square of correcta) await this.pick(square);
       if (accion.varias) await this.press('Comprobar');
@@ -24,19 +28,38 @@ export class CourseUser extends User {
       await this.press(exact(correcta[0][0]));
       await this.press(exact(correcta[0][1]));
     } else if (accion.tipo === 'linea') {
-      for (const [i, uci] of correcta.entries()) if (i % 2 === 0) { await this.play(uci); await this.page.waitForTimeout(400); }
+      for (const [i, uci] of correcta.entries()) if (i % 2 === 0) {
+        await this.play(uci);
+        if (i === 0) await this.foresee(t);
+        await this.page.waitForTimeout(400);
+      }
     } else if (accion.tipo === 'partida') return this.game(t);
     else {
       for (const uci of correcta) { await this.play(uci); await this.page.waitForTimeout(80); }
       if (accion.tipo === 'todas') await this.press(exact(accion.ninguna));
     }
-    const foresight = t.prevision?.(correcta);
-    if (foresight) {
-      await this.sees('¿Qué responderá el rival?');
-      await this.play(foresight.correctas[0]);
-    }
-    if (t.razon) await this.press(exact(t.razon.opciones.find((o) => o.id === t.razon.correcta).texto));
+    if (accion.tipo !== 'linea') await this.foresee(t);
+    const razon = typeof t.razon === 'function' ? t.razon(correcta) : t.razon;
+    if (razon) await this.onReason?.();
+    if (razon) await this.press(exact(razon.opciones.find((o) => o.id === razon.correcta).texto));
     return true;
+  }
+  async foresee({ prevision, correcta, accion }) {
+    const foresight = prevision?.(accion.tipo === 'linea' ? correcta.slice(0, 1) : correcta);
+    if (!foresight) return;
+    await this.sees('¿Qué responderá el rival?');
+    await this.play(foresight.correctas[0]);
+  }
+  /** Anota dos candidatas y elige la buena. */
+  async candidates({ vista, correcta }) {
+    const other = legalMoves(load(vista.fen)).find((uci) => uci !== correcta[0] && uci.length === 4);
+    await this.play(correcta[0]);
+    await this.sees('Llevas 1');
+    await this.play(other);
+    await this.sees('Llevas 2');
+    await this.shot('candidatas');
+    await this.press('Decidir entre estas');
+    await this.press(/^1\. /);
   }
   async play(uci) {
     await this.move(uci.slice(0, 4));
@@ -69,6 +92,31 @@ export class CourseUser extends User {
     await this.press('Continuar');
     return true;
   }
+  /** Una jugada que deja capturar algo, sin repetir la misma casilla. */
+  async blunder() {
+    const { jugadas } = (await this.state()).partidaAbierta;
+    const pos = jugadas.reduce(play, load(INICIO));
+    const cost = (uci) => {
+      const after = play(pos, uci);
+      return after.isEnd() ? -99 : Math.max(0, ...legalMoves(after).map((r) => (after.board.get(parseSquare(r.slice(2, 4))) ? saldo(after, r) : 0)));
+    };
+    return legalMoves(pos).filter((u) => u.length === 4).sort((a, b) => cost(b) - cost(a))[0];
+  }
+  /** Última tarea que la app guardó como vista. */
+  async lastSeen(count) {
+    let seen = [];
+    for (let i = 0; i < 100 && seen.length < count; i++) { seen = (await this.state()).vistas; await this.page.waitForTimeout(50); }
+    return seen.at(-1);
+  }
+  /** En la partida completa: espera el turno, juega y espera la respuesta. */
+  async turn(uci) {
+    await this.sees(/Te toca|Pausa para pensar/);
+    const count = async () => (await this.state()).partidaAbierta.jugadas.length;
+    const before = await count();
+    await this.play(uci);
+    for (let i = 0; i < 40 && (await count()) < before + 2; i++);
+    assert.equal(await count(), before + 2, `el rival no contestó ${uci}`);
+  }
   level() { return this.notacion ?? 'palabras'; }
 
   /** Lección completa, con capturas de cada pantalla. */
@@ -84,7 +132,7 @@ export class CourseUser extends User {
       if (paso.tipo === 'haz') {
         await this.solve(construye(lesson, paso.tarea, this.level()));
         await this.page.getByRole('button', { name: /^(Seguir|Practicar|Intentar otra vez)$/ }).waitFor();
-        assert.match(await this.heading(), /^(Bien|Ahora sí|Ganaste la guerra de peones)$/, `${skill} ${paso.tarea}`);
+        assert.match(await this.heading(), /^(Bien|Ahora sí|Ganaste la guerra de peones|Lograste la ventaja|Jaque mate)$/, `${skill} ${paso.tarea}`);
       }
       await this.press(/^(Seguir|Practicar)$/);
     }
@@ -104,7 +152,7 @@ export class CourseUser extends User {
       await this.solve(construye(lesson, id, this.level()));
       const button = this.page.getByRole('button', { name: /Ver mi resultado|Pasar a otra posición/ });
       await button.waitFor();
-      assert.equal(await this.heading(), 'Bien', id);
+      assert.match(await this.heading(), /^(Bien|Jaque mate)$/, id);
       await this.press(/Ver mi resultado|Pasar a otra posición/);
     }
     await this.page.waitForURL(/resultado/);
