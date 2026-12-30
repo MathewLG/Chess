@@ -5,8 +5,8 @@ const START_TIMEOUT = 30_000;
 const THINK_MS = 400;
 
 export interface BrowserEngine {
-  /** Mejor jugada para quien tiene el turno. Una llamada a la vez. */
-  best(fen: string): Promise<EngineLine>;
+  /** Las mejores jugadas para quien tiene el turno, de mejor a peor. Una llamada a la vez. */
+  analyse(fen: string, lines?: number, ms?: number): Promise<EngineLine[]>;
   close(): void;
 }
 
@@ -29,22 +29,23 @@ export function startEngine(): Promise<BrowserEngine> {
       if (line !== 'readyok') return;
       clearTimeout(timer);
       resolve({
-        best: (fen) => new Promise((done, failed) => {
-          let last: EngineLine | undefined;
+        analyse: (fen, lines = 1, ms = THINK_MS) => new Promise((done, failed) => {
+          const found = new Map<number, EngineLine>();
           onFail = failed;
           onLine = (text) => {
-            last = parseInfo(text)?.result ?? last;
+            const info = parseInfo(text);
+            if (info) found.set(info.rank, info.result);
             if (!text.startsWith('bestmove')) return;
-            if (last) done(last);
+            if (found.size > 0) done([...found.entries()].sort((a, b) => a[0] - b[0]).map(([, line]) => line));
             else failed(new Error('Stockfish no encontró jugadas.'));
           };
+          worker.postMessage(`setoption name MultiPV value ${lines}`);
           worker.postMessage(`position fen ${fen}`);
-          worker.postMessage(`go movetime ${THINK_MS}`);
+          worker.postMessage(`go movetime ${ms}`);
         }),
         close: () => worker.terminate(),
       });
     };
     worker.postMessage('uci');
-    worker.postMessage('setoption name MultiPV value 1');
   });
 }
