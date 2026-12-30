@@ -344,7 +344,7 @@ const queColumnas: Constructor = ([key], id) => {
   return {
     id, titulo: 'Marca las columnas abiertas', texto: 'Toca la casilla de abajo de cada columna sin peones de ningún bando.', vista: { ...vistaDe(r), orientacion: 'white' }, accion: { tipo: 'casillas', varias: true, ninguna: 'No hay columnas abiertas' },
     revisa: (x) => { const picked = [...new Set(x.filter((s) => /^[a-h][1-8]$/.test(s)).map((s) => `${s[0]}1`))]; const extra = picked.filter((s) => !right.includes(s)); const n = right.filter((s) => !picked.includes(s)).length; return extra.length + n === 0 ? { bien: true, texto: said } : { bien: false, clase: 'concepto-faltante', sobran: extra, texto: n > 0 ? `Te falta${n > 1 ? 'n' : ''} ${n}.` : 'Alguna todavía tiene un peón.' }; },
-    correcta: right, solucion: { texto: said, vista: { destinos: right.flatMap((s) => Array.from({ length: 8 }, (_, i) => `${s[0]}${i + 1}`)) } }, pista: 'Recorre las ocho columnas de izquierda a derecha.',
+    correcta: right.length > 0 ? right : ['ninguna'], solucion: { texto: said, vista: { destinos: right.flatMap((s) => Array.from({ length: 8 }, (_, i) => `${s[0]}${i + 1}`)) } }, pista: 'Recorre las ocho columnas de izquierda a derecha.',
   };
 };
 const DONDE = { abierta: 'Ocupa una columna abierta', semi: 'Presiona un peón por una columna semiabierta', septima: 'Entra en la séptima fila' };
