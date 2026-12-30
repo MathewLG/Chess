@@ -52,7 +52,7 @@ export class CourseUser extends User {
   }
   /** Anota dos candidatas y elige la buena. */
   async candidates({ vista, correcta }) {
-    const other = legalMoves(load(vista.fen)).find((uci) => uci !== correcta[0] && uci.length === 4);
+    const other = legalMoves((vista.previa ?? []).reduce(play, load(vista.fen))).find((uci) => uci !== correcta[0] && uci.length === 4);
     await this.play(correcta[0]);
     await this.sees('Llevas 1');
     await this.play(other);

@@ -343,6 +343,72 @@ scenarios['sin-conexion'] = async (open) => {
   return user;
 };
 
+/** Cada pantalla, en claro y oscuro, del teléfono más angosto al escritorio y con la letra al doble. */
+scenarios.pantallas = async (open) => {
+  const pages = ['inicio', 'mapa', 'ajustes', 'acerca', 'diagnostico', 'partida', 'habilidad/valor', 'leccion/salvar-pieza', 'leccion/evaluar-basico', 'leccion/rutina'];
+  const user = await open({ viewport: { width: 390, height: 844 }, hasTouch: true }, 'tocar', CourseUser);
+  const { page } = user;
+  user.notation = true;
+  await user.seed(approvedState([...before('rutina')]));
+  const found = [];
+  for (const [width, height, size] of [[320, 568, 100], [390, 844, 100], [390, 844, 200], [1280, 800, 100]]) {
+    await page.setViewportSize({ width, height });
+    for (const theme of ['light', 'dark']) {
+      await page.emulateMedia({ colorScheme: theme });
+      for (const path of pages) {
+        await user.goTo(path);
+        await page.locator('h1, h2').first().waitFor();
+        if (path.startsWith('leccion')) await page.locator('cg-board').waitFor();
+        await page.evaluate((n) => { document.documentElement.style.fontSize = n === 100 ? '' : `${n}%`; }, size);
+        await page.waitForTimeout(120);
+        const problems = await page.evaluate(inspect);
+        found.push(...problems.map((text) => `${width} px, letra ${size} %, ${theme}, ${path}: ${text}`));
+        await user.shot(`${width}-${size}-${theme}-${path.replace('/', '-')}`);
+      }
+    }
+  }
+  assert.equal(found.length, 0, [...new Set(found)].join('\n'));
+  return user;
+};
+
+/** Corre dentro de la página: desbordes, botones chicos, contraste y contenido tapado por la barra de abajo. */
+function inspect() {
+  const problems = [];
+  const root = document.documentElement;
+  if (root.scrollWidth > root.clientWidth) problems.push(`se desborda ${root.scrollWidth - root.clientWidth} px`);
+  const channels = (c) => (c.match(/[\d.]+/g) ?? []).map(Number);
+  const light = (c) => { const [r, g, b] = channels(c).map((v) => { const x = v / 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const background = (el) => { for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (channels(c)[3] !== 0) return c; } return 'rgb(255, 255, 255)'; };
+  const name = (el) => `«${(el.innerText || el.getAttribute('aria-label') || el.tagName).trim().slice(0, 40)}»`;
+  const visible = (el) => { const r = el.getBoundingClientRect(); return r.width > 1 && r.height > 1 && getComputedStyle(el).visibility !== 'hidden'; };
+  for (const el of document.querySelectorAll('main button, main a, main label')) {
+    if (el.closest('.cg-wrap, [role=grid]') || !visible(el) || getComputedStyle(el).display === 'inline') continue;
+    const { height } = el.getBoundingClientRect();
+    if (height < 44) problems.push(`${name(el)} mide ${Math.round(height)} px de alto`);
+  }
+  const walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const el = walker.currentNode.parentElement;
+    if (!walker.currentNode.data.trim() || !visible(el) || el.closest('.cg-wrap') || el.matches(':disabled')) continue;
+    const [a, b] = [light(getComputedStyle(el).color), light(background(el))].sort((x, y) => y - x);
+    if ((a + 0.05) / (b + 0.05) < 4.5) problems.push(`${name(el)} tiene contraste ${((a + 0.05) / (b + 0.05)).toFixed(2)}`);
+    const box = el.getBoundingClientRect();
+    if (box.right > root.clientWidth + 1 || box.left < -1) problems.push(`${name(el)} se sale del ancho`);
+  }
+  // Con la página hasta abajo, la barra fija no debe tapar lo último.
+  window.scrollTo(0, root.scrollHeight);
+  const fixed = [...document.querySelectorAll('main *')].filter((e) => ['fixed', 'sticky'].includes(getComputedStyle(e).position) && visible(e));
+  for (const bar of fixed) {
+    const top = bar.getBoundingClientRect();
+    for (const el of document.querySelectorAll('main p, main button, main a')) {
+      const r = el.getBoundingClientRect();
+      if (!bar.contains(el) && !el.contains(bar) && visible(el) && r.bottom > top.top + 1 && r.top < top.bottom - 1 && r.left < top.right && r.right > top.left) problems.push(`${name(el)} queda tapado`);
+    }
+  }
+  window.scrollTo(0, 0);
+  return problems;
+}
+
 /**
  * Texto libre opcional, con el servidor simulado. Solo corre si se pide y con la app construida así:
  * `VITE_TEXTO_LIBRE=si npx vite build --outDir dist-ia && DIST=dist-ia node e2e/flujo.mjs texto-libre`.
