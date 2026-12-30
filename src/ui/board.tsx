@@ -1,0 +1,166 @@
+import '@lichess-org/chessground/assets/chessground.base.css';
+import '@lichess-org/chessground/assets/chessground.cburnett.css';
+import { Chessground } from '@lichess-org/chessground';
+import type { Api } from '@lichess-org/chessground/api';
+import type { Config } from '@lichess-org/chessground/config';
+import type { Key } from '@lichess-org/chessground/types';
+import { chessgroundDests } from 'chessops/compat';
+import { parseSquare } from 'chessops/util';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import type { Arrow } from '../analysis/diagnosis.ts';
+import { colorName, roleName } from '../rules/names.ts';
+import { load } from '../rules/position.ts';
+
+interface Props {
+  fen: string;
+  /** Nombre del tablero para lectores de pantalla. */
+  etiqueta: string;
+  /** Permite mover las piezas de quien tiene el turno. */
+  onMove?: (uci: string) => void;
+  /** Permite tocar una casilla, sin mover. */
+  onPick?: (square: string) => void;
+  orientacion?: 'white' | 'black';
+  flechas?: Arrow[];
+  /** Casilla que se está preguntando o revisando. */
+  foco?: string | undefined;
+  ultima?: string | undefined;
+}
+
+const FILES = 'abcdefgh';
+const BRUSHES = {
+  ataca: { key: 'ataca', color: '#1a3590', opacity: 1, lineWidth: 11 },
+  defiende: { key: 'defiende', color: '#14181a', opacity: 1, lineWidth: 6 },
+};
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+export function Board(props: Props) {
+  const { fen, etiqueta, orientacion = 'white', flechas = [], foco, ultima } = props;
+  const host = useRef<HTMLDivElement>(null);
+  const grid = useRef<HTMLDivElement>(null);
+  const api = useRef<Api | undefined>(undefined);
+  const latest = useRef(props);
+  latest.current = props;
+  /** Cambia después de cada jugada para que el tablero vuelva a lo que indica `fen`. */
+  const [moves, setMoves] = useState(0);
+  const [cursor, setCursor] = useState('e4');
+  const [selected, setSelected] = useState<string>();
+  const pos = useMemo(() => load(fen), [fen]);
+  const canMove = props.onMove !== undefined;
+  const canPick = props.onPick !== undefined;
+
+  const config = (): Config => ({
+    fen,
+    orientation: orientacion,
+    turnColor: pos.turn,
+    check: pos.isCheck(),
+    lastMove: ultima ? [ultima.slice(0, 2) as Key, ultima.slice(2, 4) as Key] : [],
+    coordinates: true,
+    animation: { enabled: !reducedMotion(), duration: 250 },
+    highlight: { lastMove: true, check: true, custom: new Map(foco ? [[foco as Key, 'foco']] : []) },
+    selectable: { enabled: canMove },
+    draggable: { enabled: canMove },
+    movable: { free: false, showDests: true, ...(canMove ? { color: pos.turn, dests: chessgroundDests(pos) } : { dests: new Map() }) },
+    premovable: { enabled: false },
+    drawable: {
+      enabled: false,
+      visible: true,
+      brushes: BRUSHES as never,
+      autoShapes: flechas.map((f) => ({ orig: f.desde as Key, dest: f.hasta as Key, brush: f.papel })),
+    },
+    events: {
+      select: (key) => {
+        setCursor(key);
+        latest.current.onPick?.(key);
+        queueMicrotask(() => setSelected(api.current?.state.selected));
+      },
+    },
+  });
+
+  useEffect(() => {
+    const board = Chessground(host.current!, {
+      ...config(),
+      movable: {
+        ...config().movable,
+        events: {
+          after: (from, to) => {
+            const { onMove, fen: current } = latest.current;
+            const position = load(current);
+            const promotes = position.board.pawn.has(parseSquare(from)!) && /[18]/.test(to);
+            onMove?.(`${from}${to}${promotes ? 'q' : ''}`);
+            setSelected(undefined);
+            setMoves((n) => n + 1);
+          },
+        },
+      },
+    });
+    api.current = board;
+    // chessground recuerda dónde está el tablero; si la página se acomodó, el toque caería en otra casilla.
+    const refresh = () => board.state.dom.bounds.clear();
+    const element = host.current!;
+    for (const type of ['touchstart', 'mousedown']) element.addEventListener(type, refresh, { capture: true, passive: true });
+    return () => {
+      for (const type of ['touchstart', 'mousedown']) element.removeEventListener(type, refresh, { capture: true });
+      board.destroy();
+    };
+  }, []);
+
+  useEffect(() => {
+    api.current!.cancelMove();
+    api.current!.set(config());
+    setSelected(undefined);
+  }, [fen, orientacion, canMove, canPick, foco, ultima, JSON.stringify(flechas), moves]);
+
+  const files = orientacion === 'white' ? [...FILES] : [...FILES].reverse();
+  const ranks = orientacion === 'white' ? [8, 7, 6, 5, 4, 3, 2, 1] : [1, 2, 3, 4, 5, 6, 7, 8];
+  const describe = (square: string) => {
+    const piece = pos.board.get(parseSquare(square)!);
+    return piece ? `${square}, ${roleName(piece.role)} ${colorName(piece.color, piece.role)}` : `${square}, vacía`;
+  };
+
+  const onKeyDown = (event: KeyboardEvent) => {
+    const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+    if (event.key === 'Escape' && selected) {
+      event.preventDefault();
+      event.stopPropagation();
+      api.current!.cancelMove();
+      setSelected(undefined);
+      return;
+    }
+    if (!step) return;
+    event.preventDefault();
+    const column = files.indexOf(cursor[0]!) + step[0]!;
+    const row = ranks.indexOf(Number(cursor[1])) + step[1]!;
+    const next = files[column] && ranks[row] ? `${files[column]}${ranks[row]}` : cursor;
+    setCursor(next);
+    grid.current!.querySelector<HTMLElement>(`[data-casilla="${next}"]`)!.focus();
+  };
+
+  const interactive = canMove || canPick;
+  return (
+    <div class="tablero">
+      <div class="tablero-piezas" ref={host} aria-hidden="true" />
+      <div class="tablero-teclado" role="grid" aria-label={etiqueta} aria-readonly={!interactive} ref={grid} onKeyDown={onKeyDown}>
+        {ranks.map((rank) => (
+          <div role="row" key={rank}>
+            {files.map((file) => {
+              const square = `${file}${rank}`;
+              return (
+                <button
+                  type="button"
+                  role="gridcell"
+                  key={square}
+                  data-casilla={square}
+                  tabIndex={square === cursor ? 0 : -1}
+                  aria-label={describe(square)}
+                  aria-selected={square === selected}
+                  aria-disabled={!interactive}
+                  onClick={() => interactive && api.current!.selectSquare(square as Key)}
+                />
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

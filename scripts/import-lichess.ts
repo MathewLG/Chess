@@ -16,15 +16,16 @@ import { createNodeEngine } from '../src/validator/node-engine.ts';
 import { pzstdLines } from './pzstd.ts';
 
 interface Candidate { id: string; fen: string; tipo: TrainingPosition['tipo']; rating: number }
-interface Quota { captura: number; trampa: number; nada: number }
+/** `directa`: captura gratis sin distractores. `trampa`: además hay una captura engañosa. `nada`: ninguna conviene. */
+interface Quota { directa: number; trampa: number; nada: number }
 
 const OUT = new URL('../src/content/capturar-gratis.json', import.meta.url);
-/** `trampa` cuenta dentro de `captura`: posiciones con una captura buena y otra engañosa. */
 const QUOTAS: Record<Pool, Quota> = {
-  practica: { captura: 60, trampa: 24, nada: 30 },
-  examen: { captura: 80, trampa: 32, nada: 40 },
-  repaso: { captura: 60, trampa: 24, nada: 30 },
+  practica: { directa: 24, trampa: 36, nada: 30 },
+  examen: { directa: 32, trampa: 48, nada: 40 },
+  repaso: { directa: 24, trampa: 36, nada: 30 },
 };
+const quotaOf = (p: TrainingPosition): keyof Quota => (p.tipo === 'nada' ? 'nada' : p.trampas.length > 0 ? 'trampa' : 'directa');
 const total = (key: keyof Quota) => Object.values(QUOTAS).reduce((sum, q) => sum + q[key], 0);
 const MAX_RATING = 1300;
 const CANDIDATES = { captura: 1600, nada: 2400 };
@@ -72,10 +73,9 @@ async function filter(path: string): Promise<Candidate[]> {
 function analyse(candidates: Candidate[]): Promise<TrainingPosition[]> {
   const queues = { captura: candidates.filter((c) => c.tipo === 'captura'), nada: candidates.filter((c) => c.tipo === 'nada') };
   const accepted: TrainingPosition[] = [];
-  const have = (key: keyof Quota) =>
-    accepted.filter((p) => (key === 'trampa' ? p.tipo === 'captura' && p.trampas.length > 0 : p.tipo === key)).length;
+  const have = (key: keyof Quota) => accepted.filter((p) => quotaOf(p) === key).length;
   const next = () => {
-    const wantCapture = have('captura') < total('captura') || have('trampa') < total('trampa');
+    const wantCapture = have('directa') < total('directa') || have('trampa') < total('trampa');
     const wantNothing = have('nada') < total('nada');
     return (wantNothing ? queues.nada.shift() : undefined) ?? (wantCapture ? queues.captura.shift() : undefined);
   };
@@ -91,7 +91,7 @@ function analyse(candidates: Candidate[]): Promise<TrainingPosition[]> {
       };
       child.on('message', ({ result }: { result?: TrainingPosition }) => {
         if (result) accepted.push(result);
-        if (result && accepted.length % 25 === 0) console.log(`captura ${have('captura')}, con trampa ${have('trampa')}, nada ${have('nada')}`);
+        if (result && accepted.length % 25 === 0) console.log(`directa ${have('directa')}, trampa ${have('trampa')}, nada ${have('nada')}`);
         feed();
       });
       feed();
@@ -114,8 +114,6 @@ function split(accepted: TrainingPosition[], ratings: Map<string, number>): Posi
     }
   };
   const byId = [...accepted].sort((a, b) => a.id.localeCompare(b.id));
-  deal(byId.filter((p) => p.tipo === 'captura' && p.trampas.length > 0), (q) => q.trampa);
-  deal(byId.filter((p) => p.tipo === 'captura' && p.trampas.length === 0), (q) => q.captura - q.trampa);
-  deal(byId.filter((p) => p.tipo === 'nada'), (q) => q.nada);
+  for (const key of ['directa', 'trampa', 'nada'] as const) deal(byId.filter((p) => quotaOf(p) === key), (q) => q[key]);
   return set;
 }
