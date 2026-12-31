@@ -2,7 +2,8 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { defineConfig, type Plugin } from 'vite';
+import type { Plugin } from 'vite';
+import { defineConfig } from 'vitest/config';
 
 const filesIn = (dir: string): string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? filesIn(join(dir, e.name)) : [join(dir, e.name)]));
@@ -40,6 +41,8 @@ function commit(): string {
 }
 
 export default defineConfig({
+  // Las pruebas comprueban respuestas, no velocidad: la máquina que publica es varias veces más lenta.
+  test: { testTimeout: 60_000 },
   define: { 'import.meta.env.VITE_COMMIT': JSON.stringify(commit()) },
   oxc: { jsx: { runtime: 'automatic', importSource: 'preact' } },
   build: { target: 'es2022' },
