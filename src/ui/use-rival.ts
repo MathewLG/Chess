@@ -67,6 +67,7 @@ export function useRival(start: string, side: 'white' | 'black', nivel: number, 
     moves, positions, pos, status, error, over, mine,
     canMove: status === 'lista' && mine && !over,
     move: (uci: string) => setMoves((list) => [...list, uci]),
+    undo: (n: number) => setMoves((list) => list.slice(0, -n)),
     reset: () => setMoves(initial),
     retry: () => setAttempt((n) => n + 1),
   };

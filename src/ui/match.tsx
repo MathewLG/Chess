@@ -3,7 +3,7 @@ import { estadoDe, finalDe, type Final } from '../analysis/meta.ts';
 import { fenOf } from '../rules/position.ts';
 import type { Meta } from '../tareas/types.ts';
 import { Board } from './board.tsx';
-import { Stage } from './parts.tsx';
+import { Auxiliar, Opciones, Stage } from './parts.tsx';
 import { useStore } from './store.ts';
 import { useRival } from './use-rival.ts';
 
@@ -58,11 +58,12 @@ export function Match({ clave, fen, meta, titulo, texto, avance, onEnd }: Props)
       clave={`partida-${game.over}-${said ?? ''}`}
       avance={avance}
       titulo={heading}
+      tono={!game.over || full ? undefined : state.resultado === 'ganada' ? 'bien' : 'mal'}
       tablero={<Board fen={fenOf(game.pos)} etiqueta={titulo} orientacion={meta.bando} ultima={game.moves.at(-1)} {...(game.canMove ? { onMove: game.move } : {})} />}
       principal={asking ? false : game.over ? { texto: 'Continuar', accion: () => leave(full ? said === right : state.resultado === 'ganada') } : game.status === 'error' && { texto: 'Cargar al rival otra vez', accion: game.retry }}
       acciones={asking
-        ? FINALES.map(([key, text]) => <button type="button" class="secundario" key={key} onClick={() => setSaid(key)}>{text}</button>)
-        : !game.over && game.moves.length > 0 && <button type="button" class="enlace" onClick={() => leave(false)}>{full ? 'Abandonar (tendrías que jugar otra)' : 'Dejarla aquí (cuenta como no lograda)'}</button>}
+        ? <Opciones lista={FINALES.map(([id, text]) => ({ id, texto: text }))} onElige={setSaid} />
+        : !game.over && game.moves.length > 0 && <div class="auxiliares"><Auxiliar icono="abandonar" onClick={() => leave(false)}>{full ? 'Abandonar (tendrías que jugar otra)' : 'Dejarla aquí (cuenta como no lograda)'}</Auxiliar></div>}
     >
       {!game.over && <p>{texto}</p>}
       <p>{message}{meta.maximo && !game.over ? ` Jugadas usadas: ${own} de ${meta.maximo}.` : ''}</p>

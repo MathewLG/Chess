@@ -39,7 +39,7 @@ interface Props {
   ocultaDestinos?: boolean;
 }
 
-const CROWNS = [['q', 'Dama'], ['r', 'Torre'], ['b', 'Alfil'], ['n', 'Caballo']] as const;
+const CROWNS = [['q', 'Dama', 'queen'], ['r', 'Torre', 'rook'], ['b', 'Alfil', 'bishop'], ['n', 'Caballo', 'knight']] as const;
 
 const FILES = 'abcdefgh';
 const BRUSHES = {
@@ -47,6 +47,11 @@ const BRUSHES = {
   defiende: { key: 'defiende', color: '#14181a', opacity: 1, lineWidth: 6 },
 };
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Una pieza suelta, fuera del tablero. Decorativa. */
+export function Pieza({ rol, color }: { rol: string; color: 'white' | 'black' }) {
+  return <span class="pieza cg-wrap" aria-hidden="true" dangerouslySetInnerHTML={{ __html: `<piece class="${rol} ${color}"></piece>` }} />;
+}
 
 export function Board(props: Props) {
   const { fen, etiqueta, orientacion = 'white', flechas = [], foco, ultima, destinos = [], marcas = [], sobran = [], quieto = false, ocultaJaque = false, ocultaDestinos = false } = props;
@@ -196,8 +201,8 @@ export function Board(props: Props) {
         ))}
       </div>
       {crowning && (
-        <div class="corona" role="group" aria-label="Elige en qué se convierte el peón">
-          {CROWNS.map(([letter, name], i) => (
+        <div class="corona" data-color={pos.turn} role="group" aria-label="Elige en qué se convierte el peón">
+          {CROWNS.map(([letter, name, role], i) => (
             <button
               type="button"
               class="secundario"
@@ -209,7 +214,7 @@ export function Board(props: Props) {
                 setMoves((n) => n + 1);
               }}
             >
-              {name}
+              <Pieza rol={role} color={pos.turn} />{name}
             </button>
           ))}
         </div>

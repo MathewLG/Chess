@@ -3,8 +3,10 @@ import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { arrowsFor, describePiece } from '../analysis/diagnosis.ts';
 import { load } from '../rules/position.ts';
 import { stage as seguridad } from './refresher-data.ts';
-import { useStore } from './store.ts';
 import { Board } from './board.tsx';
+import type { NombreIcono } from './iconos.ts';
+import { Icono } from './shell.tsx';
+import { useStore } from './store.ts';
 
 export interface Line {
   rotulo: string;
@@ -46,35 +48,90 @@ interface StageProps {
   acciones?: ComponentChildren;
   /** Acción principal: queda a la vista sin desplazarse. */
   principal?: { texto: string; accion: () => void } | false | undefined;
+  /** Repite las jugadas que llevaron a la posición. */
+  onReplay?: (() => void) | undefined;
+  /** Pantalla anterior de la lección. */
+  onBack?: (() => void) | undefined;
   /** Al cambiar, el foco va al título para que el lector de pantalla anuncie la pantalla nueva. */
   clave: string;
-  /** Deja más espacio al texto en pantallas chicas. */
-  idea?: boolean;
+  /** Franjas de cada jugador, junto al tablero. */
+  arriba?: ComponentChildren;
+  abajo?: ComponentChildren;
+  /** Cada quien ve sus piezas derechas, sentados frente a frente. */
+  frente?: boolean;
+  /** Resultado de lo que se acaba de contestar. El título siempre lo dice con palabras. */
+  tono?: 'bien' | 'mal' | undefined;
 }
 
-/** Pantalla de trabajo: tablero y, junto a él, la pregunta, la planilla y las acciones. */
-export function Stage({ avance, titulo, tablero, children, acciones, principal, clave, idea }: StageProps) {
+/** Barra de arriba mientras se trabaja: salir y cuánto falta. */
+export function BarraDeTrabajo({ avance }: { avance: string }) {
+  const [, done, total] = /(\d+) de (\d+)/.exec(avance) ?? [];
+  return (
+    <header class="barra">
+      <a class="redondo" href="#/inicio" aria-label="Salir al inicio"><Icono nombre="cerrar" /></a>
+      <div>
+        <span>{avance}</span>
+        {total && <span class="avance" aria-hidden="true"><span style={{ width: `${(Number(done) / Number(total)) * 100}%` }} /></span>}
+      </div>
+    </header>
+  );
+}
+
+/**
+ * Pantalla de trabajo. El tablero mide lo mismo en todas: su tamaño sale solo de la pantalla.
+ * Lo que no cabe se desplaza dentro del panel, sin mover el tablero ni la acción principal.
+ */
+export function Stage({ avance, titulo, tablero, children, acciones, principal, onReplay, onBack, clave, tono, arriba, abajo, frente }: StageProps) {
   const heading = useRef<HTMLHeadingElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   const first = useRef(true);
+  const [more, setMore] = useState(false);
+  const measure = () => {
+    const p = panel.current;
+    if (p) setMore(p.scrollHeight - p.scrollTop - p.clientHeight > 8);
+  };
   useLayoutEffect(() => {
     if (!first.current) heading.current?.focus({ preventScroll: true });
     first.current = false;
+    panel.current!.scrollTop = 0;
     scrollTo({ top: 0 });
   }, [clave]);
+  useLayoutEffect(measure);
+  useLayoutEffect(() => {
+    const observer = new ResizeObserver(measure);
+    observer.observe(panel.current!);
+    return () => observer.disconnect();
+  }, []);
   return (
-    <main class={idea ? 'mesa mesa-idea' : 'mesa'}>
-      <header class="encabezado">
-        <a href="#/inicio">Inicio</a>
-        <span>{avance}</span>
-      </header>
+    <main class={`mesa${arriba ? ' con-jugadores' : ''}${frente ? ' frente' : ''}`}>
+      <BarraDeTrabajo avance={avance} />
+      {arriba}
       <div class="mesa-tablero">{tablero}</div>
-      <h1 ref={heading} tabIndex={-1}>{titulo}</h1>
-      <div class="mesa-panel">
-        <div aria-live="polite">{children}</div>
-        {acciones && <div class="acciones">{acciones}</div>}
-        {principal && <div class="acciones fija"><button type="button" class="principal" onClick={principal.accion}>{principal.texto}</button></div>}
+      {abajo}
+      <div class="mesa-lado" data-tono={tono}>
+        <div class="mesa-panel" ref={panel} onScroll={measure} data-mas={more}>
+          <h1 ref={heading} tabIndex={-1}>{tono && <Icono nombre={tono} />}{titulo}</h1>
+          <div class="mesa-texto" aria-live="polite">{children}</div>
+          {acciones && <div class="acciones">{acciones}</div>}
+        </div>
+        {principal && <div class="mesa-accion">{onBack && <button type="button" class="secundario regresar" aria-label="Regresar" onClick={onBack}><Icono nombre="atras" /></button>}{onReplay && <button type="button" class="secundario regresar" aria-label="Ver otra vez las jugadas" onClick={onReplay}><Icono nombre="repetir" /></button>}<button type="button" class="principal" onClick={principal.accion}>{principal.texto}</button></div>}
       </div>
     </main>
+  );
+}
+
+/** Acción de apoyo, con menos peso que una respuesta. */
+export function Auxiliar({ icono, onClick, children }: { icono: NombreIcono; onClick: () => void; children: ComponentChildren }) {
+  return <button type="button" class="auxiliar" onClick={onClick}><Icono nombre={icono} />{children}</button>;
+}
+
+/** Respuestas posibles. Las cortas van de dos en dos para que quepan sin desplazarse. */
+export function Opciones({ lista, onElige }: { lista: { id: string; texto: string }[]; onElige: (id: string) => void }) {
+  const short = lista.length > 1 && lista.every((o) => o.texto.length <= 25);
+  return (
+    <div class={short ? 'opciones cortas' : 'opciones'}>
+      {lista.map((o) => <button type="button" class="opcion" key={o.id} onClick={() => onElige(o.id)}>{o.texto}</button>)}
+    </div>
   );
 }
 
@@ -89,12 +146,14 @@ export function Dialog({ titulo, onClose, children }: { titulo: string; onClose:
     return () => opener?.focus();
   }, []);
   return (
-    <dialog ref={ref} aria-labelledby="titulo-dialogo" onClose={onClose}>
-      <header class="encabezado">
-        <h2 id="titulo-dialogo">{titulo}</h2>
-        <button type="button" class="secundario" onClick={() => ref.current!.close()}>Cerrar</button>
-      </header>
-      {open && children}
+    <dialog ref={ref} aria-labelledby="titulo-dialogo" onClose={onClose} onClick={(e) => { if (e.target === ref.current) ref.current!.close(); }}>
+      <div class="dialogo">
+        <header>
+          <h2 id="titulo-dialogo">{titulo}</h2>
+          <button type="button" class="redondo" aria-label="Cerrar" onClick={() => ref.current!.close()}><Icono nombre="cerrar" /></button>
+        </header>
+        {open && children}
+      </div>
     </dialog>
   );
 }

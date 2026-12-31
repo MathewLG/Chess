@@ -3,11 +3,11 @@ import type { DetailedSkill } from '../curriculum/types.ts';
 import { lecciones } from '../lecciones/index.ts';
 import { isReviewDue, stateOf } from '../mastery/mastery.ts';
 import { isOpen } from '../mastery/plan.ts';
-import { Message } from './block.tsx';
 import { CourseLesson } from './course-lesson.tsx';
 import { HangingLesson } from './lesson.tsx';
 import { Sheet } from './parts.tsx';
 import { longDate, pendingBlock } from './result.tsx';
+import { Icono, Page } from './shell.tsx';
 import { rulesOf, screensOf, skillOf } from './skills.ts';
 import { useStore } from './store.ts';
 
@@ -26,10 +26,15 @@ export function SkillPage() {
   }
   if (status === 'nueva' && !isOpen(state, skill)) {
     return (
-      <Message titulo={skill.titulo}>
-        <p>Esta habilidad se abre cuando apruebes: {skill.prerequisitos.map((pre) => skillOf(pre).titulo).join(', ')}.</p>
-        <a class="principal" href="#/mapa">Volver al mapa</a>
-      </Message>
+      <Page titulo={skill.titulo} volver={{ href: '#/mapa', texto: 'Mapa del curso' }} seccion="curso">
+        <p>Esta habilidad se abre cuando apruebes:</p>
+        <ul class="grupo">
+          {skill.prerequisitos.map((pre) => {
+            const ok = state.habilidades[pre]?.aprobadaEl !== undefined;
+            return <li key={pre}><a class="renglon-lista" href={`#/habilidad/${pre}`}><span class="estado" data-estado={ok ? 'Aprobada' : 'Cerrada'}><Icono nombre={ok ? 'bien' : 'disponible'} /></span><span class="crece">{skillOf(pre).titulo}</span><span class="dato">{ok ? 'Aprobada' : 'Pendiente'}</span></a></li>;
+          })}
+        </ul>
+      </Page>
     );
   }
   const block = pendingBlock(p, now());
@@ -50,22 +55,21 @@ export function SkillPage() {
   const name = { 'nueva': 'Sin empezar', 'en-progreso': 'En progreso', 'aprobada': 'Aprobada', 'consolidada': 'Dominada', 'necesita-repaso': 'Necesita repaso' }[status];
   const taught = status !== 'nueva' && status !== 'en-progreso' || block !== undefined;
   return (
-    <Message titulo={skill.titulo}>
+    <Page titulo={skill.titulo} volver={{ href: '#/mapa', texto: 'Mapa del curso' }} seccion="curso">
       <Sheet titulo="Estado" renglones={[{ rotulo: name, texto: detail }, { rotulo: 'Se aprueba con', texto: skill.dominio }]} />
       <a class="principal" href={`#/leccion/${id}`}>{action}</a>
       {taught && (
         <>
           <button type="button" class="secundario" onClick={() => setReading(0)}>Ver la lección otra vez</button>
           <h2>Resumen</h2>
-          {skill.explicacion.map((text) => <p key={text}>{text}</p>)}
+          <div class="grupo prosa">{skill.explicacion.map((text) => <p key={text}>{text}</p>)}</div>
           {skill.ensena.length > 0 && (
-            <dl class="definiciones">
+            <dl class="grupo definiciones">
               {skill.ensena.map((c) => <div key={c.id}><dt>{c.termino.charAt(0).toUpperCase() + c.termino.slice(1)}</dt><dd>{c.definicion}</dd></div>)}
             </dl>
           )}
         </>
       )}
-      <nav aria-label="Volver"><a href="#/mapa">Mapa del curso</a></nav>
-    </Message>
+    </Page>
   );
 }

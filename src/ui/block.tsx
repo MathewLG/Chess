@@ -9,6 +9,7 @@ import { pick, POOL } from '../mastery/pick.ts';
 import { logActivity } from '../mastery/plan.ts';
 import type { Attempt, BlockKind } from '../mastery/types.ts';
 import { Exercise } from './exercise.tsx';
+import { BarraDeTrabajo } from './parts.tsx';
 import { rulesOf } from './skills.ts';
 import { go, useStore, withProgress } from './store.ts';
 import { TaskScreen } from './task.tsx';
@@ -117,12 +118,15 @@ function LostBlock({ onLost }: { onLost: () => void }) {
   );
 }
 
+/** Aviso a mitad de una actividad: sin navegación, con la salida a la vista. */
 export function Message({ titulo, children }: { titulo: string; children: preact.ComponentChildren }) {
   return (
-    <main class="hoja">
-      <header class="encabezado"><a href="#/inicio">Inicio</a></header>
-      <h1>{titulo}</h1>
-      {children}
+    <main class="aviso-pagina">
+      <BarraDeTrabajo avance="" />
+      <div>
+        <h1>{titulo}</h1>
+        {children}
+      </div>
     </main>
   );
 }

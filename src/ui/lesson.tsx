@@ -9,7 +9,7 @@ import { load, play } from '../rules/position.ts';
 import { makeFen } from 'chessops/fen';
 import { parseSquare } from 'chessops/util';
 import { Board } from './board.tsx';
-import { Sheet, Stage, type Line } from './parts.tsx';
+import { Opciones, Sheet, Stage, type Line } from './parts.tsx';
 import { useStore } from './store.ts';
 
 /** Pantallas de esta lección, en orden. Se escribió antes que el formato común de `src/lecciones`. */
@@ -120,9 +120,7 @@ function Worked({ onDone }: StepProps) {
         stop === 'primera' ? { texto: 'Revisar la siguiente pieza', accion: () => setStop('jugada') }
         : stop === 'respuesta' && { texto: 'Comparar dos capturas', accion: onDone }
       }
-      acciones={stop === 'razon' && REASONS.captura.map((r) => (
-        <button type="button" class="secundario" key={r.id} onClick={() => { setReason(r.texto); setStop('respuesta'); }}>{r.texto}</button>
-      ))}
+      acciones={stop === 'razon' && <Opciones lista={REASONS.captura} onElige={(id) => { setReason(REASONS.captura.find((r) => r.id === id)!.texto); setStop('respuesta'); }} />}
     >
       {stop === 'primera' && <p>Empiezo por {markedPiece(pos, 'c6', notation)} y hago las dos preguntas.</p>}
       {stop === 'jugada' && <p>Haz las dos preguntas y juega en el tablero.</p>}
@@ -155,7 +153,7 @@ function Contrast({ onDone }: StepProps) {
             <figure><Board fen={free} etiqueta="Posición 2" /><figcaption>Posición 2</figcaption></figure>
           </div>
         )}
-        acciones={([1, 2] as const).map((n) => <button type="button" class="secundario" key={n} onClick={() => setChoice(n)}>Posición {n}</button>)}
+        acciones={<Opciones lista={[{ id: '1', texto: 'Posición 1' }, { id: '2', texto: 'Posición 2' }]} onElige={(id) => setChoice(Number(id) as 1 | 2)} />}
       >
         <p>Juegan blancas. {capitalize(pieceAt(pos, 'e1', notation))} puede capturar {pieceAt(pos, 'e5', notation)} en las dos.</p>
       </Stage>

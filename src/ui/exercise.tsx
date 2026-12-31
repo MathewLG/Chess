@@ -8,7 +8,7 @@ import { san } from '../rules/names.ts';
 import { isLegal, load, play } from '../rules/position.ts';
 import { Board } from './board.tsx';
 import { Explore } from './explore.tsx';
-import { Refresher, Sheet, Stage, type Line } from './parts.tsx';
+import { Auxiliar, Opciones, Refresher, Sheet, Stage, type Line } from './parts.tsx';
 import { useStore } from './store.ts';
 
 interface Props {
@@ -151,6 +151,7 @@ export function Exercise({ posicion: p, tipo, avance, porque, onAttempt, onDismi
         clave={`${p.id}-${phase}`}
         avance={avance}
         titulo={titles[phase]}
+        tono={phase === 'corregir' ? 'mal' : phase !== 'resultado' ? undefined : failed ? 'mal' : 'bien'}
         tablero={(
           <Board
             {...board}
@@ -194,9 +195,9 @@ export function Exercise({ posicion: p, tipo, avance, porque, onAttempt, onDismi
         {failed && isCorrect(p, answer!) && <p>Lo encontraste en otro intento. Solo el primero cuenta para aprobar.</p>}
         {dismissed && <p>Quité el diagnóstico. La jugada se sigue contando igual.</p>}
         {diagnosis && !dismissed && diagnosis.clase !== 'sin-clasificar' && (
-          <div class="enlaces">
-            {diagnosis.repasar === 'defendida' && <button type="button" class="enlace" onClick={() => setDialog('repaso')}>Repasar piezas atacadas y defendidas</button>}
-            <button type="button" class="enlace" onClick={() => { setDismissed(true); onDismiss(); }}>No fue eso</button>
+          <div class="auxiliares">
+            <Auxiliar icono="cerrar" onClick={() => { setDismissed(true); onDismiss(); }}>No fue eso</Auxiliar>
+            {diagnosis.repasar === 'defendida' && <Auxiliar icono="leer" onClick={() => setDialog('repaso')}>Repasar piezas atacadas y defendidas</Auxiliar>}
           </div>
         )}
       </>
@@ -209,15 +210,15 @@ export function Exercise({ posicion: p, tipo, avance, porque, onAttempt, onDismi
         <>
           {asksWhy && candidates.map((uci, i) => <button type="button" class="secundario" key={uci} onClick={() => decide(uci)}>Jugar {candidate(uci, i)}</button>)}
           <button type="button" class="secundario" onClick={() => decide(null)}>{NONE}</button>
-          {tipo === 'propia' && !help && <button type="button" class="enlace" onClick={() => setHelp(true)}>Ver ataques y defensas (no contará como acierto propio)</button>}
+          {tipo === 'propia' && !help && <div class="auxiliares"><Auxiliar icono="pista" onClick={() => setHelp(true)}>Ver ataques y defensas (no contará como acierto propio)</Auxiliar></div>}
         </>
       );
     }
     if (phase === 'respuesta') return <button type="button" class="secundario" onClick={() => { setReply(null); setPhase('razon'); }}>No puede recapturar</button>;
     if (phase === 'razon') {
-      return REASONS[answer === null ? 'ninguna' : 'captura'].map((r) => <button type="button" class="secundario" key={r.id} onClick={() => giveReason(r.id)}>{r.texto}</button>);
+      return <Opciones lista={REASONS[answer === null ? 'ninguna' : 'captura']} onElige={(id) => giveReason(id as Reason)} />;
     }
-    if (phase === 'corregir') return <button type="button" class="secundario" onClick={() => setPhase('resultado')}>Ver la solución</button>;
-    return <button type="button" class="enlace" onClick={() => setDialog('stockfish')}>Probar esta posición contra la computadora</button>;
+    if (phase === 'corregir') return <div class="auxiliares"><Auxiliar icono="ver" onClick={() => setPhase('resultado')}>Ver la solución</Auxiliar></div>;
+    return <div class="auxiliares"><Auxiliar icono="partidas" onClick={() => setDialog('stockfish')}>Probar esta posición contra la computadora</Auxiliar></div>;
   }
 }

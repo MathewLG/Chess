@@ -3,8 +3,8 @@ import type { Diagnosis } from '../analysis/diagnosis.ts';
 import { hits, isReviewDue, passes, stateOf } from '../mastery/mastery.ts';
 import { isSessionDone } from '../mastery/plan.ts';
 import type { Block, Progress } from '../mastery/types.ts';
-import { Message } from './block.tsx';
-import { Refresher, Sheet, type Line } from './parts.tsx';
+import { Auxiliar, Refresher, Sheet, type Line } from './parts.tsx';
+import { Page } from './shell.tsx';
 import { HANGING, rulesOf, skillOf } from './skills.ts';
 import { useStore } from './store.ts';
 
@@ -39,7 +39,7 @@ export function Result() {
   const [refresher, setRefresher] = useState(false);
   const block = p.ultimo;
   if (!block) {
-    return <Message titulo="Todavía no hay resultados"><p>Aparecen al terminar una práctica, un examen o un repaso.</p><a class="principal" href="#/inicio">Volver al inicio</a></Message>;
+    return <Page titulo="Todavía no hay resultados" seccion="curso"><p>Aparecen al terminar una práctica, un examen o un repaso.</p><a class="principal" href="#/inicio">Volver al inicio</a></Page>;
   }
   const rules = rulesOf(skill);
   const ok = passes(block, rules);
@@ -63,17 +63,20 @@ export function Result() {
   }[block.tipo];
   const missedDefense = skill === HANGING && block.intentos.some((a) => !a.descartado && ['concepto-faltante', 'calculo-incompleto', 'candidata-omitida'].includes(a.clase ?? ''));
   return (
-    <main class="hoja">
-      <header class="encabezado"><a href="#/inicio">Inicio</a><a href={`#/habilidad/${skill}`}>{skillOf(skill).titulo}</a></header>
-      <h1>{view.titulo}</h1>
-      <p>{view.texto}</p>
+    <Page titulo={view.titulo} seccion="curso" volver={{ href: `#/habilidad/${skill}`, texto: skillOf(skill).titulo }}>
+      <section class="veredicto" data-tono={ok ? 'bien' : 'mal'}>
+        <p class="marcador"><strong>{hits(block)}</strong> de {block.ids.length}</p>
+        <div class="tramos" aria-hidden="true">{block.intentos.map((a, i) => <span key={i} data-hecho={a.correcta} />)}</div>
+        <p>{view.texto}</p>
+      </section>
       {view.accion
         ? <a class="principal" href={`#/leccion/${skill}`}>{view.accion}</a>
         : <a class="principal" href="#/inicio">{isSessionDone(state, now()) ? 'Cerrar la sesión de hoy' : 'Seguir con la sesión'}</a>}
+      <h2>Posición por posición</h2>
       <Sheet titulo="Resultado por posición" renglones={block.intentos.map((_, i) => attemptLine(block, i))} />
-      {missedDefense && <button type="button" class="enlace" onClick={() => setRefresher(true)}>Repasar piezas atacadas y defendidas</button>}
+      {missedDefense && <div class="auxiliares"><Auxiliar icono="leer" onClick={() => setRefresher(true)}>Repasar piezas atacadas y defendidas</Auxiliar></div>}
       {p.repasos.length > 0 && <p>Repasos: {p.repasos.map((r) => `${dayDate(r.dia)}, ${r.bien ? 'bien' : 'fallado'}`).join('; ')}.</p>}
       {refresher && <Refresher onClose={() => setRefresher(false)} />}
-    </main>
+    </Page>
   );
 }

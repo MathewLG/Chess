@@ -7,7 +7,7 @@ import { FILES } from '../tareas/azar.ts';
 import type { Diagnostico, Juicio, Razon, Respuesta, Tarea, Vista } from '../tareas/types.ts';
 import { Board } from './board.tsx';
 import { Match } from './match.tsx';
-import { Sheet, Stage, type Line } from './parts.tsx';
+import { Auxiliar, Opciones, Sheet, Stage, type Line } from './parts.tsx';
 import { useStore } from './store.ts';
 import { useReplay } from './use-replay.ts';
 
@@ -229,6 +229,7 @@ export function TaskScreen({ tarea: t, tipo, avance, onAttempt, onNext, textoSig
       clave={`${t.id}-${phase}`}
       avance={avance}
       titulo={titles[phase]}
+      tono={phase === 'corregir' ? 'mal' : phase !== 'resultado' ? undefined : failed && !recovered ? 'mal' : 'bien'}
       tablero={board}
       acciones={actions()}
       principal={
@@ -263,45 +264,46 @@ export function TaskScreen({ tarea: t, tipo, avance, onAttempt, onNext, textoSig
         {reply && !reply.bien && foresight && <p>{foresight.explica}</p>}
         {(wrongReason || (failed && why)) && <p>{why!.explica}</p>}
         {diagnosis && !dismissed && <section class="diagnostico"><h2>{diagnosis.titulo}</h2><p>{diagnosis.texto}</p></section>}
-        {diagnosis && !dismissed && <button type="button" class="enlace" onClick={() => { setDismissed(true); onDismiss?.(); }}>No fue eso</button>}
         {dismissed && <p>Quité el diagnóstico. La jugada se sigue contando igual.</p>}
-        {diagnosis?.repasar && !dismissed && onReview && <button type="button" class="enlace" onClick={() => onReview(diagnosis.repasar!)}>Repasar la lección que explica este error</button>}
-        {failed && !diagnosis && first.repasar && onReview && <button type="button" class="enlace" onClick={() => onReview(first.repasar!)}>Repasar la lección que explica este error</button>}
       </>
     );
   }
 
   function actions() {
-    const extras = [];
     if (playing) return null;
+    const answers = [];
+    const extras = [];
+    const hintText = tipo === 'propia' ? 'Ver una pista (no contará como acierto propio)' : 'Ver una pista';
     if (phase === 'elegir') {
-      extras.push(...notes.map((u, i) => <button type="button" class="secundario" key={u} onClick={() => submit([u])}>{i + 1}. {san(before, u, notation)}</button>));
-      extras.push(<button type="button" class="enlace" key="mas" onClick={() => setPhase('candidatas')}>Anotar otra candidata</button>);
+      answers.push(<Opciones key="candidatas" lista={notes.map((u, i) => ({ id: u, texto: `${i + 1}. ${san(before, u, notation)}` }))} onElige={(u) => submit([u])} />);
+      extras.push(<Auxiliar icono="regresar" key="mas" onClick={() => setPhase('candidatas')}>Anotar otra candidata</Auxiliar>);
     }
-    if (phase === 'candidatas' && t.vista.previa) extras.push(<button type="button" class="enlace" key="ver" onClick={replay}>Ver otra vez la última jugada</button>);
-    if (phase === 'candidatas' && practice && t.pista && !hint) extras.push(<button type="button" class="enlace" key="pista" onClick={() => setHint(true)}>{tipo === 'propia' ? 'Ver una pista (no contará como acierto propio)' : 'Ver una pista'}</button>);
+    if (phase === 'candidatas' && t.vista.previa) extras.push(<Auxiliar icono="repetir" key="ver" onClick={replay}>Ver otra vez la última jugada</Auxiliar>);
+    if (phase === 'candidatas' && practice && t.pista && !hint) extras.push(<Auxiliar icono="pista" key="pista" onClick={() => setHint(true)}>{hintText}</Auxiliar>);
     if (phase === 'responder') {
-      if (accion.tipo === 'opcion') {
-        extras.push(...accion.opciones.map((o) => <button type="button" class="secundario" key={o.id} onClick={() => submit([o.id])}>{o.texto}</button>));
-      }
-      if (accion.tipo === 'nombre') extras.push(<SquareName key="nombre" onAnswer={(s) => submit([s])} />);
+      if (accion.tipo === 'opcion') answers.push(<Opciones key="opciones" lista={accion.opciones} onElige={(id) => submit([id])} />);
+      if (accion.tipo === 'nombre') answers.push(<SquareName key="nombre" onAnswer={(s) => submit([s])} />);
       if ('ninguna' in accion && accion.ninguna && (accion.tipo === 'todas' ? draft.length > 0 : draft.length === 0)) {
-        extras.push(<button type="button" class="secundario" key="ninguna" onClick={() => submit(accion.tipo === 'todas' ? draft : [NONE])}>{accion.ninguna}</button>);
+        answers.push(<button type="button" class="secundario" key="ninguna" onClick={() => submit(accion.tipo === 'todas' ? draft : [NONE])}>{accion.ninguna}</button>);
       }
-      if (accion.tipo === 'ruta' && draft.length > 0) extras.push(<button type="button" class="secundario" key="otra" onClick={() => setDraft([])}>Regresar al principio</button>);
-      if (t.vista.previa) extras.push(<button type="button" class="enlace" key="ver" onClick={replay}>Ver otra vez las jugadas</button>);
-      if (practice && t.pista && !hint) extras.push(<button type="button" class="enlace" key="pista" onClick={() => setHint(true)}>{tipo === 'propia' ? 'Ver una pista (no contará como acierto propio)' : 'Ver una pista'}</button>);
-      if (onSkip) extras.push(<button type="button" class="enlace" key="no-se" onClick={onSkip}>No lo sé</button>);
-      if (onBack) extras.push(<button type="button" class="enlace" key="atras" onClick={onBack}>Ver otra vez la explicación</button>);
+      if (accion.tipo === 'ruta' && draft.length > 0) extras.push(<Auxiliar icono="regresar" key="otra" onClick={() => setDraft([])}>Regresar al principio</Auxiliar>);
+      if (t.vista.previa) extras.push(<Auxiliar icono="repetir" key="ver" onClick={replay}>Ver otra vez las jugadas</Auxiliar>);
+      if (practice && t.pista && !hint) extras.push(<Auxiliar icono="pista" key="pista" onClick={() => setHint(true)}>{hintText}</Auxiliar>);
+      if (onSkip) extras.push(<Auxiliar icono="duda" key="no-se" onClick={onSkip}>No lo sé</Auxiliar>);
+      if (onBack) extras.push(<Auxiliar icono="leer" key="atras" onClick={onBack}>Ver otra vez la explicación</Auxiliar>);
     }
     if (phase === 'razon') {
-      extras.push(...why!.opciones.map((o) => (
-        <button type="button" class="secundario" key={o.id} onClick={() => { setReason(o.id); settle(answer!, { reason: o.id, reply }); }}>{o.texto}</button>
-      )));
-      if (interpreta) extras.push(<OwnWords key="texto" razon={why!} />);
+      answers.push(<Opciones key="razones" lista={why!.opciones} onElige={(id) => { setReason(id); settle(answer!, { reason: id, reply }); }} />);
+      if (interpreta) answers.push(<OwnWords key="texto" razon={why!} />);
     }
-    if (phase === 'corregir') extras.push(<button type="button" class="secundario" key="solucion" onClick={() => { setAnswer(answer); setPhase('resultado'); }}>Ver la solución</button>);
-    return extras.length > 0 ? <>{extras}</> : null;
+    if (phase === 'corregir') extras.push(<Auxiliar icono="ver" key="solucion" onClick={() => { setAnswer(answer); setPhase('resultado'); }}>Ver la solución</Auxiliar>);
+    if (phase === 'resultado') {
+      if (diagnosis && !dismissed) extras.push(<Auxiliar icono="cerrar" key="no" onClick={() => { setDismissed(true); onDismiss?.(); }}>No fue eso</Auxiliar>);
+      const review = diagnosis ? (dismissed ? undefined : diagnosis.repasar) : failed ? first.repasar : undefined;
+      if (review && onReview) extras.push(<Auxiliar icono="leer" key="repasar" onClick={() => onReview(review)}>Repasar la lección que explica este error</Auxiliar>);
+    }
+    if (answers.length + extras.length === 0) return null;
+    return <>{answers}{extras.length > 0 && <div class="auxiliares">{extras}</div>}</>;
   }
 }
 

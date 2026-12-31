@@ -6,6 +6,7 @@ import type { Tarea } from '../tareas/types.ts';
 import type { Notation } from '../rules/names.ts';
 import { Message } from './block.tsx';
 import { Sheet } from './parts.tsx';
+import { Page } from './shell.tsx';
 import { go, useStore } from './store.ts';
 import { TaskScreen } from './task.tsx';
 
@@ -46,29 +47,29 @@ export function Placement() {
 
   if (!started) {
     return (
-      <Message titulo="¿Dónde empiezas?">
+      <Page titulo="¿Dónde empiezas?" volver={{ href: '#/inicio', texto: 'Inicio' }}>
         <p>Si nunca has jugado, empieza desde cero: cada palabra se explica la primera vez que aparece.</p>
         <button type="button" class="principal" onClick={() => go('leccion/tablero')}>Empezar desde cero</button>
         <h2>Ya sé algo</h2>
         <p>Resuelve unas posiciones. Son de 1 a {TRAMOS.reduce((n, t) => n + t.pregunta.length, 0)} y se detiene pronto si algo te falta. Las últimas piden calcular; tómate tu tiempo.</p>
         {used && <p>Lo que ya aprobaste no cambia: el diagnóstico solo puede agregar.</p>}
         <button type="button" class="secundario" onClick={() => setStarted(true)}>Hacer el diagnóstico</button>
-      </Message>
+      </Page>
     );
   }
   if (!stage) {
     const ids = acreditadas(done, skills);
     const next = curriculum.find((s) => s.nivel === 'detalle' && !ids.includes(s.id) && !state.habilidades[s.id]?.aprobadaEl && s.prerequisitos.every((p) => ids.includes(p) || state.habilidades[p]?.aprobadaEl));
     return (
-      <Message titulo={ids.length > 0 ? 'Ya sé dónde empiezas' : 'Empiezas desde el principio'}>
+      <Page titulo={ids.length > 0 ? 'Ya sé dónde empiezas' : 'Empiezas desde el principio'}>
         {ids.length > 0
           ? <p>Doy por sabidas {ids.length} habilidades. No me quedo solo con esto: aparecerán en tus repasos y, si alguna falla, volverá a practicarse.</p>
           : <p>Es lo mejor para no dejar huecos. La primera lección dura unos cinco minutos.</p>}
         <Sheet titulo="Resultado" renglones={TRAMOS.filter((t) => done[t.id] !== undefined).map((t) => ({ rotulo: t.nombre, texto: done[t.id] ? 'Lo sabes' : 'Por aprender' }))} />
         {next && <p>Tu primera lección: «{next.titulo}».</p>}
         <button type="button" class="principal" onClick={() => { update((s) => aplica(s, ids, now())); go(next ? `leccion/${next.id}` : 'inicio'); }}>{next ? 'Empezar ahí' : 'Ir al inicio'}</button>
-        {ids.length > 0 && <button type="button" class="enlace" onClick={() => go('leccion/tablero')}>Prefiero empezar desde cero</button>}
-      </Message>
+        {ids.length > 0 && <button type="button" class="secundario" onClick={() => go('leccion/tablero')}>Prefiero empezar desde cero</button>}
+      </Page>
     );
   }
   if (failure) return <Message titulo="No se cargó la pregunta"><p>Revisa tu conexión. Tus respuestas siguen aquí.</p><button type="button" class="principal" onClick={() => setAttempt(attempt + 1)}>Cargar otra vez</button></Message>;

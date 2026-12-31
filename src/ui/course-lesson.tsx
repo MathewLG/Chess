@@ -51,18 +51,11 @@ export function CourseLesson({ leccion, step, onStep, final }: Props) {
 function IdeaScreen({ idea, avance, onNext, onBack }: { idea: Idea; avance: string; onNext: () => void; onBack: (() => void) | undefined }) {
   const { tablero } = idea;
   const { fen, played, playing, replay } = useReplay(tablero);
-  const extras = (tablero.previa || onBack) && (
-    <div class="enlaces">
-      {tablero.previa && <button type="button" class="enlace" onClick={replay}>Ver otra vez las jugadas</button>}
-      {onBack && <button type="button" class="enlace" onClick={onBack}>Regresar</button>}
-    </div>
-  );
   // Las flechas y marcas describen la posición final; durante las jugadas estorban.
   const still = !playing;
   return (
     <Stage
       clave={idea.titulo}
-      idea
       avance={avance}
       titulo={idea.titulo}
       tablero={(
@@ -77,7 +70,8 @@ function IdeaScreen({ idea, avance, onNext, onBack }: { idea: Idea; avance: stri
           ultima={played ?? tablero.ultima}
         />
       )}
-      acciones={extras}
+      onReplay={tablero.previa && replay}
+      onBack={onBack}
       principal={{ texto: 'Seguir', accion: onNext }}
     >
       {idea.texto.map((text) => <p key={text}>{text}</p>)}

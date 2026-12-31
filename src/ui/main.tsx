@@ -23,6 +23,14 @@ import { parseRoute, SkillContext, StoreContext, useStore, withProgress, type Ro
 
 const readRoute = (): Route => parseRoute(location.hash, isInCourse);
 
+/** Safari pinta la zona del reloj con este color; debe seguir a la apariencia elegida, no solo a la del teléfono. */
+function pintaBarraDelSistema(tema: AppState['ajustes']['tema']) {
+  document.querySelectorAll<HTMLMetaElement>('meta[name=theme-color]').forEach((meta) => {
+    const dark = tema === 'sistema' ? meta.media.includes('dark') : tema === 'oscuro';
+    meta.content = dark ? '#121614' : '#edf1ec';
+  });
+}
+
 function App() {
   const [state, setState] = useState<AppState>();
   const [problem, setProblem] = useState<'leer' | 'guardar'>();
@@ -42,6 +50,7 @@ function App() {
   useLayoutEffect(() => {
     if (!state) return;
     document.documentElement.dataset.tema = state.ajustes.tema;
+    pintaBarraDelSistema(state.ajustes.tema);
     saveState(state).then(() => setProblem(undefined), () => setProblem('guardar'));
   }, [state]);
 
@@ -59,14 +68,14 @@ function App() {
   }), [state]);
 
   if (!store) {
-    if (problem !== 'leer') return <main class="hoja"><p role="status">Abriendo tu progreso.</p></main>;
+    if (problem !== 'leer') return <main class="aviso-pagina"><div><p role="status">Abriendo tu progreso.</p></div></main>;
     return (
-      <main class="hoja">
+      <main class="aviso-pagina"><div>
         <h1>No pude leer tu progreso</h1>
         <p>El navegador no permite guardar datos o el archivo guardado está dañado. No se borró nada. Si usas navegación privada, abre Maestro en una ventana normal.</p>
         <button type="button" class="principal" onClick={() => location.reload()}>Volver a leer el progreso</button>
         <button type="button" class="secundario" onClick={() => { setProblem(undefined); setState(initialState()); }}>Empezar de cero y reemplazar lo guardado</button>
-      </main>
+      </div></main>
     );
   }
   return (
