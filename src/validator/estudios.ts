@@ -4,7 +4,7 @@ import { parseSan } from 'chessops/san';
 import { makeUci } from 'chessops/util';
 import { SMALL_LOSS, winChance, winLoss } from '../analysis/score.ts';
 import { aIngles, type Capitulo, type CapituloListo, type Estudio, type Paso, type Valor } from '../estudios/formato.ts';
-import { fenOf, INICIO, load, passTurn, play } from '../rules/position.ts';
+import { conEnroque, fenOf, INICIO, load, passTurn, play } from '../rules/position.ts';
 
 export type Analisis = Record<string, [number, string | null]>;
 type Pide = (fen: string) => Analisis | undefined;
@@ -14,7 +14,7 @@ interface Prueba { fen: string; donde: string; revisa: (j: Analisis) => string |
 const mueve = (pos: Chess, san: string, donde: string): string => {
   const move = parseSan(pos, aIngles(san.replace(/[!?]+$/, '')));
   if (!move) throw new Error(`${donde}: «${san}» no se puede jugar en ${fenOf(pos)}`);
-  return makeUci(move);
+  return conEnroque(pos, makeUci(move));
 };
 /** Mejor valor para las blancas. */
 const parLasBlancas = (pos: Chess, j: Analisis) => Math.max(...Object.values(j).map(([v]) => v)) * (pos.turn === 'white' ? 1 : -1);

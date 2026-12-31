@@ -19,9 +19,10 @@ export default [
         cierre: ['Contra un centro de dos peones, el remedio casi siempre es romperlo con el peón de la dama.'],
       },
       {
-        titulo: 'El rival se distrae', vale: 'igual', acaba: 'gana-blancas',
-        texto: ['Un error muy frecuente en la italiana: tomar en e4 cuando el rey sigue en el centro.'],
-        linea: 'e4 e5 Cf3 Cc6 Ac4 Ac5 O-O Cf6 d3 d6 c3 Ag4 h3 h5? {Ofrece el alfil para abrir la columna h. Contra un rey enrocado puede asustar.} >Db3 {No hace falta tomar. Un ataque doble, a f7 y a b7, llega primero.} Axf3 >Axf7+ Rf8 >gxf3 {Dos peones menos del rival y su rey ya no puede enrocar.}',
+        titulo: 'La clavada que no clava', vale: 'igual', acaba: 'gana-blancas',
+        texto: ['El rival clava tu caballo contra la dama y se siente seguro. Pero si al moverlo das mate, la clavada no vale nada. Se conoce como mate de Légal, por un jugador francés del siglo XVIII.'],
+        linea: 'e4 e5 Cf3 Cc6 Ac4 d6 Cc3 Ag4 h3 Ah5? {Mantiene la clavada. Debía cambiar en f3.} {?El caballo de f3 está clavado contra la dama. ¿De verdad?} >Cxe5! {La dama queda en el aire a propósito.} Cxe5 (Axd1 Axf7+ Re7 Cd5# {Si toma la dama, tres piezas menores dan mate.}) >Dxh5 {La dama toma el alfil, que se quedó sin defensa.} Cxc4 >Db5+ {Jaque y ataque al caballo.} c6 >Dxc4 {Un peón de más y mejor desarrollo.}',
+        cierre: ['Antes de creer en una clavada, calcula qué pasa si la pieza se mueve de todos modos.'],
       },
     ],
   },

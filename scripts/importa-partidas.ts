@@ -16,7 +16,7 @@ import { parseSan } from 'chessops/san';
 import { makeUci } from 'chessops/util';
 import { BIG_LOSS, SMALL_LOSS, winChance, winLoss } from '../src/analysis/score.ts';
 import type { EstudioListo, Ficha, Paso } from '../src/estudios/formato.ts';
-import { fenOf, INICIO, legalMoves, load, play } from '../src/rules/position.ts';
+import { conEnroque, fenOf, INICIO, legalMoves, load, play } from '../src/rules/position.ts';
 import { motorNativo } from '../src/validator/nativo.ts';
 
 /** Nombre en los archivos y nombre para mostrar, en orden histórico. */
@@ -175,7 +175,7 @@ function jugadas(text: string): string[] | undefined {
   for (const s of text.replace(/\{[^}]*\}|\([^)]*\)/g, ' ').match(/O-O(?:-O)?|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](?:=?[QRBN])?/g) ?? []) {
     const move = parseSan(pos, s);
     if (!move) return undefined;
-    out.push(makeUci(move));
+    out.push(conEnroque(pos, makeUci(move)));
     pos.play(move);
   }
   return out.length >= 42 ? out : undefined;
