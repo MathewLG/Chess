@@ -190,6 +190,8 @@ function useClock(open: PartidaLibre, game: Juego, fin: Fin | undefined) {
     if (count === seen.current) return;
     const moved = count > seen.current;
     seen.current = count;
+    // La computadora pudo contestar cuando la partida ya había terminado por tiempo.
+    if (open.fin) return;
     const next = left && moved ? trasJugar(left, otro(turn), spent(), open.reloj!.incremento, count === 1) : left;
     since.current = undefined;
     setLeft(next);
