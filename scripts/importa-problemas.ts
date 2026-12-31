@@ -131,7 +131,9 @@ function check(list: Fila[], log: string): Promise<Map<string, boolean>> {
 }
 
 /** Deja solo los temas que se confirman en el tablero. */
-const ciertos = (f: Fila) => soloCiertos([...f.temas].map((c) => TEMAS[CODIGO.indexOf(c)]!.id), f.fen, f.moves.split(' ')).map((t) => CODIGO[TEMAS.findIndex((x) => x.id === t)]!).join('');
+function ciertos(f: Fila): string {
+  return soloCiertos([...f.temas].map((c) => TEMAS[CODIGO.indexOf(c)]!.id), f.fen, f.moves.split(' ')).map((t) => CODIGO[TEMAS.findIndex((x) => x.id === t)]!).join('');
+}
 
 function write(all: Fila[][]) {
   const levels = all.map((list) => list.map((f) => ({ ...f, temas: ciertos(f) })).filter((f) => f.temas !== ''));

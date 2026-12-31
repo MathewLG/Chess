@@ -1,0 +1,400 @@
+vW8zB,r4r2/pp2bpkB/2p5/4n2R/3q4/6Q1/PP4PP/5R1K b - -,e5g6 f1f7 f8f7 g3g6 g7h8 h7g8 f7h7 h5h7,1854,R3
+QiMYh,1Q6/5pkp/8/3Q4/5KP1/8/5q2/8 w - -,f4g5 f2f6 g5h5 f6h6,1800,1r
+6YHhg,4R3/pp3kp1/2p5/1q1r1pN1/8/1P4P1/P3R1KP/8 b - -,f7g6 e2e6 g6g5 h2h4 g5g4 e6g6 g4h5 g6g5 h5h6 e8h8,1811,4c
+7OZx0,2r1kb1r/p4ppp/2pp4/4n3/7q/PBN1PP1P/1P4P1/R1BQ2KR w k -,d1d4 h4e1 g1h2 e5f3 g2f3 e1f2,1869,Ek2c
+vOMjb,3Q4/8/5pk1/5bpp/8/3BP3/3r1KPP/8 w - -,f2g3 h5h4 g3f3 g5g4 f3f4 d2f2,1804,j2
+sWNve,2r5/5kr1/2p2n1p/1p6/p3Q3/4B3/Pq4PP/R4RK1 b - -,c8g8 f1f6 b2f6 a1f1 g7g2 e4g2 g8g2 g1g2 f6f1 g2f1,1811,ZPc
+5YkLY,r2R4/q4p1k/p3p1p1/1p1P2Qp/5PnP/1P4K1/PB4P1/8 w - -,d8a8 a7e3,1862,0
+UKxOA,2r5/5k2/6p1/p5P1/1pp4P/4RK2/1PP5/8 w - -,f3e4 c8e8 e4d4 e8e3 d4e3 a5a4,1809,io
+hd8u8,5r2/p2n2kp/6p1/1P1N4/P3q3/3R4/2Qp1rPP/6RK w - -,d3d2 e4c2 d2c2 f2c2,1865,a
+pm2Z5,8/8/3kb1pp/5p2/3P1K1P/4PB2/8/8 b - -,e6d5 f3d5 d6d5 h4h5 g6g5 f4f5,1878,p
+6tLiI,3r2k1/qp3ppp/p2ppn2/8/bPrNP3/1N3P2/P2Q2PP/2RR3K b - -,b7b5 d4c6 c4c6 c1c6,1867,Oa
+hBKYA,3r4/p1pkb3/8/3Q4/2P5/3P2P1/P1q2P2/KR6 b - -,d7c8 d5e6 d8d7 e6a6 c8d8 b1b8,1870,5O2
+zajXP,8/8/p1p1k1p1/P2pp1P1/1P1Pp1K1/2P4P/8/8 b - -,e4e3 g4f3 e5d4 c3d4 e3e2 f3e2 e6f5 h3h4,1814,int
+CugW7,r1b2k1r/ppp3pp/2np4/4n1qB/3N4/8/PPP2PPP/RN1QR1K1 w - -,d4f3 g5h5 f3e5 h5d1,1830,T
+2fy9k,8/3k1p2/1p2p1p1/p1p3P1/P1P1KP2/1PP5/8/8 w - -,e4e5 d7e7 e5e4 e7d6 e4d3 e6e5,1846,nt
+gpvh0,4rqk1/1b3p1p/5Bp1/4p3/p1prP1RQ/8/3PK2P/5R2 b - -,f8d6 h4h7 g8h7 g4h4 h7g8 h4h8,1873,X27c
+sj939,4R3/ppp2k1p/3p1N2/3P1pB1/1q1n4/5P1P/P5P1/6KR w - -,e8h8 b4e1 g1h2 d4f3 g2f3 e1f2,1820,E2c
+qjTeu,5rk1/Q4Rbp/1p2P1p1/2p5/4p3/2q4P/P5P1/7K b - -,e4e3 f7f8 g7f8 a7f7 g8h8 f7f8,1870,Z2
+dRP5i,8/8/8/5pk1/4pR1r/4P3/5PK1/8 w - -,f2f3 h4f4 e3f4 g5f4 f3e4 f4e4 g2f2 e4f4,1823,iot
+Mkbra,r1b2rk1/1p3pp1/p6p/2p5/4B3/PP2PQ2/2Pq2PP/3R1RK1 b - -,d2c3 f3f7 f8f7 d1d8 f7f8 f1f8,1870,k2c
+GoiXU,8/p7/1k2p1p1/p2pPpPp/3P1P2/1PK3P1/8/3B1b2 b - -,a7a6 d1h5 g6h5 g5g6,1808,pc
+18f4Y,4r1k1/pp6/3p2pn/3n1qN1/3QN3/8/P4PPP/4R1K1 w - -,d4d5 f5d5 e4f6 g8g7,1812,T
+kPN8i,2k2r2/ppp2rb1/4R1Q1/6B1/6nP/8/PPP3P1/7K w - -,g5e3 f7f1 e3g1 f1g1 h1g1 g7d4 e6e3 d4e3 g1h1 f8f1,1823,X4c
+FDnFk,rn1qk2r/ppp1ppbp/3p4/6Np/3P4/2PB4/P1P2PP1/R1BQK3 b Qkq -,g7f6 g5f7 e8f7 d1h5 f7f8 c1h6,1882,mX
+Di0vy,r6r/5p2/p1b2Nk1/8/2P2P2/8/PB2n1PP/R4R1K w - -,f1e1 h8h2 h1h2 a8h8 f6h5 h8h5,1800,9X2c
+M8AGJ,2rq2rk/1p3p1p/pbn1pPpB/3pn1N1/3P3Q/1PN4P/P5P1/R4RK1 b - -,c6d4 h6g7 g8g7 f6g7 h8g7 h4h7 g7f8 f1f7 e5f7 h7f7,1892,dk4
+tQr08,r1bqkb1r/ppppnp1p/6p1/4n1N1/2BQP3/2N5/PB3PPP/R3K2R b KQkq -,f8g7 c4f7 e8f8 g5e6 d7e6 d4d8,1873,m
+ZGUZA,8/p3rp1k/2pq2B1/3p1R2/4p3/2P1Q1R1/Pr4P1/6K1 b - -,f7g6 g3h3 h7g8 h3h8 g8h8 e3h6 e7h7 f5f8 d6f8 h6f8,1895,X4c
+zB2N1,r1bqr1k1/ppp2pp1/2pb1n1p/4P1B1/3Q4/2N2N2/PPP2PPP/R3K2R w KQ -,g5h4 d6e5 d4d8 e5c3 e1f1 e8d8,1881,Sbc
+zbO3b,4rr1k/pp4pp/2p5/4q3/3p4/7B/PPP3PP/RNBQ3K w - -,c1d2 e5e1 d1e1 e8e1 d2e1 f8f1,1829,52c
+xbHft,2r1r1k1/1b2qp1p/p2p1npQ/1p1P2P1/1P2PP2/P1NB4/8/R3K2R b KQ -,f6h5 h1h5 f7f5 g5f6,1847,g
+zYpVL,r1b1k2r/2q1bppp/p2p4/1p1Bn3/4PB2/6N1/PPP3PP/R2Q1RK1 b kq -,c8b7 f4e5 d6e5 d5f7,1849,m
+hAltg,6k1/p2qr1rp/1p1p1N2/2pP3p/2P5/P4P2/1PQ2P2/2K3R1 b - -,g8h8 c2h7 g7h7 g1g8,1826,Ak1c
+HcLYb,r1b3k1/pp1q1p1p/2np2pB/3B4/8/5Q2/Pb3PP1/4R2K b - -,b2g7 f3f7 d7f7 e1e8 g7f8 e8f8,1883,k27Pc
+hR4Tf,2r1k1Q1/8/p2p1p2/5p2/3NbP2/8/1PPq4/K7 b - -,e8d7 g8f7 d7d8 d4e6,1858,1
+RSv2B,r1b1kb1r/ppp1qppp/3pn3/6NQ/8/3B4/PPP2PPP/R1B2RK1 b kq -,h7h6 g5f7 e7f7 d3g6 f7g6 h5g6,1845,mPc
+WCcah,8/8/2pk2P1/1p5p/1P1Pq2P/2K1p3/4Q3/8 b - -,d6d5 e2h5 d5d6 h5e5 e4e5 d4e5,1800,r
+PR88y,8/8/7p/p1k1p3/1pB1Kp1P/1P6/8/8 w - -,e4e5 a5a4 c4d3 a4a3,1869,p
+VaEwN,r2qkb1r/ppp2ppp/5n2/4p1B1/2BnP3/2Q5/PPP2PPP/RN3RK1 b kq -,f6e4 c4f7 e8f7 c3c4 f7e8 g5d8,1867,mXc
+fZuZM,8/8/2p5/2P2p2/3NpPkp/4K3/8/8 w - -,d4e2 h4h3 e3f2 e4e3 f2f1 g4f3,1803,q
+KSXR1,8/8/1P4pp/2n1k3/B4p2/3K4/6PP/8 w - -,d3c4 c5a4 b6b7 a4b6 c4c3 b6d7,1815,iT
+BLUh6,6B1/1b4pp/1b6/pPk5/P3pPPB/3p4/3K4/8 b - -,h7h6 h4f2 c5d6 f2b6,1879,pQ
+sErSY,8/4Q1kp/4p1p1/8/4KP2/3P4/7P/6q1 b - -,g7h6 e7g5 g1g5 f4g5 h6g5 e4e5,1834,r
+VM3O8,8/4n3/1P1k4/1K2N2p/3P2p1/5p2/7P/8 w - -,b5a6 f3f2 e5c4 d6d5,1838,diq
+53BMV,8/1p6/p3K3/Pk1P4/1n6/8/2N5/8 w - -,d5d6 b4c2 d6d7 c2d4 e6d5 d4c6,1868,Tq
+iQmrM,5k2/8/4P3/p3K3/1pp5/8/PP6/8 w - -,e5d6 f8e8 d6c5 c4c3 b2c3 b4c3,1830,n
+KqAhb,r4rk1/pp3pbp/3p2p1/8/3BP1nq/2N5/PPPQ3P/R3KB1R w KQ -,d4f2 g4f2 d2f2 g7c3 b2c3 h4e4 e1d2 e4h1 f2g2 h1g2,1840,mjO
+Pt6EH,r2qr1k1/pp2ppbp/bn4p1/2p5/1n1P4/1PN1PNP1/P2Q1PBP/R1BR2K1 w - -,d4c5 g7c3 d2c3 d8d1,1899,V
+HwBQx,3r1k2/p4p2/2q4p/5R2/5P2/2P3P1/PPQ4P/1K4NR w - -,c2b3 c6e4 b1a1 e4e1 b3d1 d8d1,1897,5O2
+E7TTy,1k3r2/bpp3pp/p7/P2pP3/1q1P2Q1/5N2/6PP/RNB4K w - -,g4g7 b4e1 f3g1 e1g1 h1g1 a7d4 c1e3 d4e3 g1h1 f8f1,1897,X5O4c
+erDZW,r3k2r/p1q2pp1/2p1p1p1/3p4/N2P4/5Qn1/PPP3P1/R1B2RK1 w kq -,c1f4 c7f4 f3f4 g3e2 g1f2 e2f4,1844,XOc
+NHYhi,3q1kR1/2r2p2/b2p1n1r/p3p3/Pp1pP3/1B1P3P/NPP3Q1/2K3R1 b - -,f6g8 g2g8 f8e7 g8f7,1844,1G
+Fwr0s,3r1rk1/5p1p/4p1P1/p1p1B3/2B2P1q/PP6/3KN1b1/RQ6 w - -,d2c1 h4e1 c1b2 d8d2 b2c3 d2d1,1831,Rjl
+rSl2O,2r5/pp2q1k1/4p3/2r3P1/8/P1P5/1P4Q1/4R1RK w - -,g2f2 c8h8 h1g2 c5g5 g2f1 h8f8,1870,jP
+x9WbZ,8/1p2k3/1p2p2P/3pPp2/3P4/P3K3/1Pr2r2/1R5R w - -,h6h7 f5f4 e3d3 f2d2,1812,1o
+SMa6b,8/8/1p2kn2/p3pp1p/2P4P/1P2PKN1/6P1/8 b - -,e5e4 f3f4 f6d7 g3f5 d7c5 f5d4,1853,iq
+xCOey,8/1RR2pk1/6pp/8/P7/8/3q1KPP/8 w - -,f2g3 d2e3 g3h4 g6g5 h4h5 e3e2 g2g4 e2h2,1870,j3s
+Gxf8y,8/5p2/3K2pp/8/2k5/4p3/R6P/8 w - -,d6e7 f7f5 e7f6 f5f4,1877,iho
+VMm6T,r1b1kb1r/pp3pp1/1qn1p2p/3p2NQ/8/2PB3P/PP3PP1/R1B2RK1 b kq -,b6c7 g5f7 c7f7 d3g6 c6e5 g6f7,1843,mXPc
+7FlB9,r2qnbkr/3bp1pp/p1n5/1pp1P1N1/8/2N2Q2/PPPP2PP/R1B2RK1 b - -,c6e5 f3f8,1812,k0
+e6XL7,8/8/4k1P1/5p1K/1n3P2/8/8/8 b - -,b4a6 h5h6 a6c5 g6g7 e6f7 h6h7,1888,diq
+ASOdH,r3r1k1/pp1bP1p1/2pBn1B1/3p1R2/8/2N3Pp/PPP5/2K5 b - -,e6d4 g6f7 g8h8 f5h5,1871,O1
+0dKGz,8/4Q3/7k/5p1P/p1p5/8/PP1q1PPK/8 w - -,e7e3 d2e3 f2e3 a4a3,1867,r
+oWEsu,5r1k/1R4pp/6p1/Q7/6P1/3nr2P/P6N/6K1 w - -,b7b3 e3g3 g1h1 d3f2,1861,I1
+EcWii,8/1p3p2/p2kn1pp/5P2/4K1P1/1P1N2P1/1P6/8 b - -,e6c5 d3c5 d6c5 e4e5 g6f5 g4f5,1875,q
+DMwCM,8/6p1/8/5k1P/8/4K3/8/8 w - -,e3f3 f5g5 h5h6 g5h6 f3g4 h6g6,1831,int
+qqh1a,1k1r4/1prq1p2/p1p1p3/PP1pP3/2PQ1Pp1/4P1Pp/7P/R2R2K1 b - -,d5c4 b5b6 d7d4 b6c7,1884,dlc
+6DdSF,6k1/4Q3/p1p4p/1p1bp1n1/1P6/P1P5/3K1r2/6R1 w - -,d2d3 d5c4 d3e3 f2e2,1815,1
+eHHNc,1k2Q2r/1Bp2pp1/p2p2b1/N5p1/1P4n1/P6r/2P2P1q/R3RK2 b - -,h8e8 e1e8 b8a7 e8a8 a7b6 a8a6 b6b5 c2c4 b5a4 b7c6,1886,4l
+iahgD,5bk1/5ppp/p4B2/5N2/5P2/2P2QP1/q3r2P/3R2K1 b - -,g7f6 f3g4 g8h8 g4g7 f8g7 d1d8 e2e8 d8e8 g7f8 e8f8,1815,4c
+cOMFj,r3kb1r/ppp2ppp/2n1pn2/qB1N3b/8/P3BP2/1PP4P/2KRQ1NR b kq -,a5e1 d5c7 e8e7 e3c5,1872,O1
+8zogR,5k2/ppp2p2/5Kpp/6n1/2B5/N1P3bP/PP1r2P1/R6R w - -,c4f7 d2d6 f7e6 d6e6,1895,B1
+N9iWS,2r3k1/4b1p1/1p1p1q2/pPr1pPpB/2PpP1Q1/7P/P4RP1/2R4K b - -,c5c4 c1c4 c8c4 h5g6 d6d5 g4h5 c4c1 h1h2,1899,Zih
+kFkbM,r3kb1r/ppp1pppp/2n5/8/2Q5/1P3B2/q1PP1PPP/2B2RK1 b kq -,a2a6 c4a6 b7a6 f3c6 e8d8 c6a8,1814,VO
+7HmJ1,8/8/5pk1/p1N1p2P/Pn4P1/6K1/8/8 b - -,g6g5 c5e4 g5h6 e4f6,1846,q
+QOmfh,r1k5/pp3Q2/2pp4/2q5/4P3/2PB4/PP5r/3K1R2 b - -,c5h5 f7h5 h2h5 f1f8 c8c7 f8a8,1819,ZQ
+UmjJ8,1r5k/p6p/2Q5/3p3R/3Pp3/1K2P3/PPP5/4q3 w - -,b3a3 e1b4,1814,0
+NkYgc,3r2k1/p1QP1p2/1p3q2/2p4p/2P5/1P4P1/P2R4/3K4 w - -,c7c8 f6f1 d1c2 f1f5 d2d3 d8c8 d7c8q f5c8,1817,ja
+8p3xq,4k3/5RRP/p7/8/8/8/5K1q/8 w - -,g7g2 h2h4 f2e3 e8f7,1884,s
+WnWLu,7k/5Q2/2P3pp/8/8/5PKP/r5r1/8 w - -,g3h4 a2a4 f3f4 a4f4 f7f4 g6g5 h4h5 g5f4,1875,XOsc
+ji7o6,1r4k1/1r4pp/2Q5/2Pp4/1P1q4/2Nb4/1R3PPP/4R1K1 b - -,d4c3 e1e8 g8f7 c6e6,1802,1M
+S4vtm,6k1/1p3p1p/p1q3pb/2Pr4/1P1P3P/P3PRP1/Q7/6K1 b - -,d5d4 a2f7 g8h8 e3d4,1832,b
+cZrha,1rb4r/ppN1Nkpp/1n4q1/4p2n/4P3/4bP2/PPP3PP/R2Q1R1K w - -,e7g6 h5g3 h2g3 h7g6,1882,Rb1
+gdKoE,6k1/5p2/6pp/p1q5/3p4/3Q1P1P/P1P2KP1/8 w - -,d3e4 d4d3 e4e3 c5c2,1897,RYr
+MCoIi,3r2k1/p2qr1p1/1pR4p/8/2Q5/3p3P/PP3PP1/3R2K1 b - -,d7d5 d1d3 d5c4 d3d8 g8h7 c6c4,1802,bcQ
+aSBaH,8/R3P3/5k2/3K4/7p/P6r/1P4p1/8 b - -,g2g1q e7e8n f6f5 a7f7 f5g4 f7g7 g4f4 g7g1,1873,djeQf
+YvhuG,8/6k1/7p/p4p1K/1p3P1P/P7/8/8 w - -,a3b4 a5a4 b4b5 a4a3 b5b6 a3a2 b6b7 a2a1q b7b8q a1d1,1839,d4neh
+LFVer,8/2p5/8/8/p1k4P/2B3P1/1P3K2/2b5 w - -,g3g4 a4a3 b2a3 c4c3,1892,pW
+cAWlq,r5k1/3Q2bp/6p1/2N5/4P3/5P2/4KP2/2r5 w - -,c5e6 a8a2 e2e3 g7h6 f3f4 c1c3 e3d4 a2d2 d4c3 d2d7,1851,Q
+SW4OL,8/pp2Q3/5pk1/7q/3pP1K1/1P5P/P4rP1/R4R2 w - -,g4g3 h5g5 g3f2 g5e3,1825,F1c
+DNpSF,8/5pp1/7p/8/Q7/7P/1r3rP1/k5K1 b - -,b2a2 a4d1 a1b2 g1f2,1818,s
+FwSL5,rn3rk1/ppp3p1/7p/3pN1q1/3P1nb1/2P2N2/PPB2PP1/RQ2R1K1 b - -,g4f3 c2h7 g8h8 e5f7 f8f7 e1e8 f7f8 e8f8,1862,Zk3c
+TW4eZ,r4rk1/1p3p1p/p2p1pp1/4qb1P/2P4Q/1P1B4/P4PP1/2KR3R w - -,h5g6 e5c3 c1b1 f5d3 d1d3 c3d3,1840,jl
+Jofys,5rk1/pp4pp/2pP4/2P1p1q1/3n1r2/P7/2BQ1PPP/2R2R1K w - -,d2e3 f4f2 f1f2 g5e3,1806,VR
+S7Hwb,2kr4/p1p4p/1p5Q/2b1N3/5P1B/7q/PPP4P/2K1R3 w - -,h4g5 h3e3 e1e3 c5e3 c1b1 d8d1,1871,52c
+vKhFP,8/p7/1p3k2/7r/2PK4/P3R2p/7P/8 w - -,d4e4 h5e5 e4f3 e5e3 f3e3 f6e5 e3d3 e5f4,1862,iot
+VRgvQ,4rr1k/p5pp/1qp2b2/8/4Q3/2PP4/PP3PPP/1RB2RK1 w - -,e4c4 b6f2 f1f2 e8e1 f2f1 f6d4 g1h1 e1f1,1852,53Pc
+8FjRt,8/5pk1/3p2p1/1P1Pb2p/1QB4P/2r5/K1P1R1P1/q7 w - -,a2a1 c3a3 a1b1 a3a1,1881,S17
+0w4ej,2r3k1/5p2/3Qb1p1/8/8/4Pp2/PBr2Pq1/K2R1R2 b - -,c8a8 d6d8 a8d8 d1d8 g8h7 d8h8,1868,2c
+TVYF6,8/2p1kp2/8/2Q2p2/4p3/6qP/PPP1K3/8 b - -,e7f6 c5c3 g3c3 b2c3,1837,r
+2lf0f,r1b3r1/ppp5/2n1pk2/4Np1B/1Q1P2p1/4P3/PP2KPqP/6RR b - -,g2g1 e5c6 b7c6 h1g1,1865,b
+kWNAb,8/5ppk/7p/4P3/5r2/1R6/r2pK1PP/3R4 w - -,d1d2 a2d2 e2d2 f4f2 d2e1 f2g2,1820,jo
+JW0Dk,8/8/1pr1k3/p2RPpp1/P1PK2P1/4P3/8/8 w - -,d5d6 c6d6 e5d6 f5g4,1847,o
+SOob6,1r3r2/pb3pkp/4p1p1/3qP1P1/2p1N2Q/3p1P2/PP5P/3BR1K1 b - -,h7h5 g5h6 g7h7 e4f6 h7h8 f6d5,1824,gO
+jsc9Q,r3r3/2pp1p1R/b1p4R/p7/6k1/2N5/PPP3P1/2K5 b - -,a6c4 h6h4 g4g5 h4c4,1855,Q
+hkwk8,1r2nrk1/3bp1bp/p2p2p1/q1p5/3nPPP1/3PBNQ1/1PPRB3/3N1RK1 w - -,f4f5 a5d2 e3d2 d4e2 g1g2 e2g3,1804,VjOU
+LnfOQ,4r2k/pR2R3/2P2p1p/1P6/8/3p1qPP/3P1P2/6K1 b - -,e8e7 b7e7 f3e2 c6c7 e2e7 c7c8q,1847,des
+isot7,8/p5kp/6p1/4Q3/8/P6P/3p1rP1/2qR3K b - -,g7h6 e5e3 h6g7 d1c1 d2c1r e3c1,1827,Oa
+VB6JT,r1bqk2r/pp3ppp/2n2p2/2bP4/8/8/PP2PPPP/RN1QKBNR w KQkq -,d5c6 c5f2 e1f2 d8d1,1803,mW
+Twlwb,Q7/8/6pk/1B3p2/2KP4/1Pb5/P4P2/2rr4 w - -,d4d5 c3e1,1807,R0
+U3jMf,6k1/p4rp1/1n3b1p/2q5/P5Q1/1R2P1BP/5PPK/8 b - -,c5c4 b3b6 c4g4 b6b8 g8h7 h3g4,1824,bc
+Xshs6,2r2rk1/1bq1bppp/3np3/pp1p2P1/3P1P2/P1PBRQ2/1P1N1B1P/2K4R b - -,b5b4 d3h7 g8h7 f3h5 h7g8 e3h3 c7c3 b2c3,1883,XZhc
+cfesT,3r4/p4pkp/6p1/1P6/P7/7P/2Rp1PP1/1r1R1K2 w - -,f1e2 d8e8 e2d2 e8d8,1814,o
+myQbI,2k4r/1pp4p/p3p1p1/8/3r4/1QqP1P1P/P1P3P1/2KRR3 b - -,d4d3 b3e6 c8b8 d1d3,1887,b
+Y9tEk,8/8/2N5/8/P4k2/1p6/5KP1/8 w - -,c6b4 f4e4 f2e2 b3b2 e2d2 b2b1q,1880,dqe
+8fLX3,2rq1rk1/5pbp/Q3p1p1/7n/4P3/2N1BN1P/PP3PK1/3R4 b - -,d8f6 e3g5 c8c3 g5f6,1840,U
+3KG7X,r1bqr1k1/pp4bp/5np1/2p1pp2/2PnP3/1PNP1N1P/P3B1P1/R1BQ1RK1 w - -,c1g5 d4f3 e2f3 d8d4 g1h2 d4c3,1806,ZO
+9nv6O,r4rk1/6bp/3pb1p1/1ppNn3/8/qPN1B2P/P2Q2P1/1K1R1B1R w - -,c3b5 e6f5 f1d3 f5d3,1870,l
+jEziS,6k1/pp3pb1/6p1/3rPbNp/1Q3K1P/5PB1/PP3P2/7r w - -,b4b7 g7e5 f4e3 h1e1,1801,1
+rC0Vz,2R5/1P6/8/3p4/5q2/3k4/1R5P/7K w - -,c8g8 f4c1 g8g1 c1b2,1815,Os
+87bJI,rn1qkb1r/pp2pppp/2p1b3/3NN3/2B5/5Q2/PPPP1PPP/R1B1K2R b KQkq -,e6d5 f3f7 d5f7 c4f7,1831,m1ca
+KPIcK,r4bnk/2q2r2/2pppNQp/p3p3/Pp2P3/3PB2P/1PP2P2/R2K2R1 b - -,f7g7 g6h7 g7h7 g1g8,1896,AWRk1c
+FYEEO,r1b2rk1/ppp3p1/4p2p/2qpP3/5n2/2P5/PPQN1PPP/R3KB1R w KQ -,g2g3 f4g2 f1g2 c5f2 e1d1 f2g2,1830,mOc
+XZk3q,2r3k1/R5pp/4r3/8/1p6/4nN2/PbP3PP/4R1K1 b - -,c8c2 a7a8 g8f7 f3g5 f7f6 g5e6 f6e6 e1e3,1813,O
+Z0vJn,r4rk1/p2q2b1/2pp3p/P4Np1/2P1P3/2NnP1Pb/3BQn1P/1R2R1KB b - -,f2h1 e2d3 h3f5 e4f5 d7f5 d3f5,1826,T
+HZQSn,8/5p2/4p1p1/1p4P1/1P3P2/K4k1p/3B3P/8 w - -,a3b3 f3g2 f4f5 g2h2,1880,p
+0rvH9,3r2k1/bb4pp/p3p1r1/4N3/q2P1P1Q/8/3R2PP/3R3K b - -,d8d4 h4d8 d4d8 d2d8 a4e8 d8e8,1849,2ca
+hyqym,r2k1b1r/pp2pppp/2p5/4P3/1nPN4/N2b4/PP3PPP/2KR1B1R b - -,d3f1 d4e6 d8e8 e6c7,1874,S1
+cUri6,r4rk1/2q3pp/p1b1N3/1p1p4/1P6/2P1Q1nP/P2BB1Pb/R4R1K w - -,h1h2 g3f1 h2g1 c7h2,1897,SO1
+ywmKL,3Q4/2K1k1p1/6p1/1p4P1/8/8/8/q7 b - -,e7e6 d8d7 e6e5 d7g7 e5e4 g7a1,1896,jrQ
+h91TH,1R6/1P2pk2/3p1p2/3P2p1/4K1Pp/5P1P/1r6/8 w - -,e4f5 b2b4 b8f8 f7f8 b7b8q b4b8,1856,o
+z0axG,5rk1/2p2r1p/3p2p1/p1pP4/2P1b2q/1PB1Q3/P5PP/R3R1K1 w - -,e3e4 h4f2 g1h1 f2f1 e1f1 f7f1 a1f1 f8f1,1813,53c
+yGoti,r1bq1rk1/pppp1pbp/5np1/6B1/2P2Q2/2N5/PP2PPPP/R3KB1R w KQ -,c3d5 f6d5 c4d5 f7f6 g5h6 g6g5 f4d2 g7h6,1844,Y
+p4O04,5r2/1p3kp1/3b1p2/3p1B1p/Q2P4/4N1nP/PP3KP1/1b6 b - -,g3f5 a4d7 f7g6 e3f5 b1f5 d7d6,1888,b
+ytbRS,8/p2q4/1p1kp2p/1P3pp1/P2PpP2/2Q1P1P1/5K1P/8 b - -,d7c7 c3c7 d6c7 f4g5 h6g5 h2h4 g5h4 g3h4,1816,r
+QpnFg,6k1/5p2/QP6/6p1/5q2/7K/8/8 b - -,f7f5 a6c8 g8f7 c8c7 f7e6 c7f4 g5f4 b6b7,1848,djr
+eHbXp,r1b1k2r/1p3ppp/p3p3/q2n4/1b1B4/2N5/PPPQBPPP/2KR3R w kq -,d2g5 d5c3 g5g7 c3e2,1845,l
+qFAkS,6rN/p7/1qp5/3p1p2/5n1p/P2k4/6PP/2R1Q2K b - -,g8g2 c1c3 d3d4 e1e3,1850,1M
+2fguc,6k1/p4p1p/2bB2p1/7n/8/2N2N1P/Pr4P1/4R2K w - -,f3e5 h5g3 h1g1 b2g2,1837,1K
+A0F46,r3r1k1/pbp2p2/1p1q2p1/3pNpBn/3P4/2P4Q/PP3PPP/R4RK1 b - -,f7f6 e5g6 f6g5 h3h5 g8g7 g6e5,1858,Vi
+B0wUm,2r5/6R1/p3R3/1p6/5P1k/P2p3P/8/2r3K1 w - -,g1f2 c8c2 f2f3 c1f1 f3e3 c2e2 e3d3 e2e6 g7h7 h4g3,1869,joQ
+O4Gs3,8/1B2R1Q1/p2P1pp1/1qP2pkp/1P6/P5PP/5P2/3r2K1 w - -,g1g2 b5f1 g2f3 d1d3 e7e3 f1h1 f3e2 h1d1,1801,3M
+3aC2H,8/6pp/p3k3/P5PP/5K2/8/8/8 b - -,g7g6 h5g6 h7g6 f4e4,1840,int
+1WCMY,1rb1r1k1/5ppp/p1p5/2p3q1/P7/1PNP1Q2/2P2PPP/R4RK1 w - -,f3c6 c8b7 c3e4 e8e4 c6e4 b7e4,1863,a
+hj2bL,r4q1k/1pp3p1/p2p1r1p/3P1b1Q/2P4N/1P3P2/P4P1P/R3R1K1 w - -,e1e3 g7g6 h5f5 g6f5,1813,U
+LDTNQ,r2r3k/pb1R1pbp/5Np1/1Bp1p3/4P3/8/PPP2PPP/2K3nR w - -,d7b7 g7h6 f2f4 h6f4 c1b1 d8d1,1804,52
+naEok,rn1qk1r1/pbppb3/1p2pnN1/4B2p/2PP3P/4P3/PP1N1P2/R2QK1R1 b Qq -,e8f7 e5f6 e7f6 d1h5,1839,V
+627X8,6k1/Rbr1rp2/P5p1/2p1n1bp/1p1pP2P/1B1P4/1P2N1P1/5RK1 w - -,a6b7 g5e3 g1h1 c7b7 a7b7 e7b7,1881,b
+07rNN,8/1p5p/p7/2P2pqk/1P2p3/P7/4KP1Q/8 b - -,g5h4 h2h4 h5h4 a3a4 h4g5 b4b5,1803,rh
+e8UPo,rk3r2/1p3qpp/p7/3R4/2Q5/6B1/PPP3pP/6K1 b - -,b8a7 c4d4 b7b6 d5d7 f7d7 d4d7,1846,EO2
+LwAjh,1r4r1/5p1k/b2p1P2/4P2R/3P4/1pP5/1P1n2BP/q1B3RK b - -,h7g6 g2f3,1807,R0
+ZaqJU,8/8/1p6/2k2p1p/2P2Pp1/2K3P1/7P/8 b - -,c5c6 c3b4 c6d6 b4b5,1879,nt
+84WKs,r7/pbp1kr2/1p1p2Q1/3P1q2/2P5/5N2/PP3PPP/4R1K1 b - -,e7d7 g6e6 f5e6 d5e6 d7e8 e6f7,1883,dmSO
+OeIbe,3r1kr1/1p4p1/p1ppQpRp/4pP2/4q3/1P4RP/6PK/8 b - -,e4d5 g6f6 g7f6 g3g8,1815,RL1
+nhZgs,1r1qk2r/1p1bnppp/p1np4/3Np1N1/4P3/1Q6/PPP2PPP/R3KB1R b KQk -,c6d4 d5f6 g7f6 b3f7,1889,mR1c
+GEA7T,4r1k1/pp5p/2n1p1pB/2p1b2N/3pP1Q1/P2P4/1Pq3PP/5R1K b - -,c2d3 g4e6 e8e6 f1f8,1817,k17c
+EBzeO,8/pp4k1/4Q2p/5p2/4nNr1/P3Pn2/1P3P2/5R1K w - -,e6f5 e4f2 f1f2 g4g1,1845,A1c
+omtsD,r1bq1rk1/1pp2pp1/pbnp2Qp/3N2N1/2BPP3/4B2P/PP3PP1/R4RK1 b - -,f7g6 d5e7 g8h8 e7g6,1828,Sk1
+72awF,2rq1rk1/1b1n1pbp/2n1p1pB/ppp1P3/3p3P/3P1NP1/PPPQ1PBN/R3R1K1 b - -,f7f5 e5f6 g7h6 d2h6,1811,g
+or1YQ,r5k1/pb5r/1pnBQ2P/3pn1P1/3p4/2P1q3/P1P3P1/R4R1K b - -,g8h8 e6f6 h8g8 f6f8 a8f8 f1f8,1866,jk27c
+RyQRH,3Q4/p4p1k/1p3Ppp/4P1q1/8/1P3B2/P1r3PP/R5K1 w - -,d8f8 g5e3 g1h1 c2c1 a1c1 e3c1 f3d1 c1d1,1808,53
+tAqi2,5k2/p3bp1p/1p6/3pp1pP/4P1Q1/3BK3/Pq3PP1/7R w - -,h5h6 e7c5 e3f3 b2f2,1866,1G
+gXbj0,4rk1Q/4p1r1/p1p1Rp2/1q1p1P2/8/1P1R4/P1P3p1/2K5 b - -,g7g8 e6f6 e7f6 h8f6,1846,E1c
+xv6wd,r1bqk2r/1ppnppbp/p2p2pn/4P1N1/2BP4/2N5/PPP2PPP/R1BQK2R b KQkq -,d6e5 c4f7 h6f7 g5e6 d7b6 e6d8,1846,mOcU
+woT4O,r2qr1k1/pp3ppp/n7/2pn1b2/3P4/P1NB1N2/1P1Q1PPP/2KR3R b - -,c5d4 d3f5 d5c3 b2c3,1832,T
+HY5Vl,6k1/p5pp/1p2p3/1q2Qp2/4b3/B7/PPr3PP/4R2K b - -,c2g2 e5e6 g8h8 e6c8 b5e8 c8e8,1873,52
+UnjXE,r3r1k1/1p3ppp/2n2p2/pNp4b/P4b2/1P1P1N1P/2P1BPP1/R3R1K1 w - -,g2g3 e8e2 e1e2 h5f3 a1e1 f3e2,1873,XV
+7CXhD,8/1p1b4/1P6/P6k/5Kp1/4Bp2/8/8 b - -,h5g6 a5a6 g4g3 f4g3 b7a6 b6b7,1862,dp
+XPR5Y,2rq3r/4ppk1/p2p2P1/1p1Pn1Qp/2P4P/1P4N1/P5P1/5RK1 b - -,f7g6 g3f5 g7f7 f5d6 f7g8 d6c8,1826,SP
+TmUc0,8/8/2p1p1k1/2npP3/1p3Pp1/1P6/2PN1K1P/8 w - -,f2g3 g6f5 h2h3 g4h3,1819,q
+oABku,3rr1k1/pp3Npp/4P3/8/3Q1p2/1P2n1qP/PBP3P1/4R2K w - -,e1e3 d8d4 e3g3 d4d1 h1h2 f4g3,1880,bk
+tlwe0,3q1rk1/1pr1n2p/4p1p1/p2pQ1P1/P2P4/1PP5/1B6/1K4RR b - -,d8d7 h1h7 g8h7 g1h1 h7g8 h1h8 g8f7 e5f6 f7e8 f6f8,1880,Xk4c
+wIa2q,r3r1k1/1p3ppp/p1b5/2qp4/3Q4/2N2N2/PPP2nPP/1R2R1K1 b - -,f2e4 e1e4 d5e4 d4c5,1801,V
+5xa0X,rn1qk2r/pp3ppp/2p1p1P1/2b5/2B5/2NP3P/PPPB2PK/R4Q2 b kq -,d8c7 d2f4 c5d6 g6f7,1868,dmi
+R4qT5,r1q2rk1/ppp1bpp1/3p3p/4p2Q/2P1P3/2P2N1N/PP3P1P/R1B1K3 w Q -,c1h6 g7g6 h6f8 g6h5,1898,U
+cZL2Z,3r1r2/p3Q3/1p3pp1/q4k1p/4Np2/5P2/PP3PK1/3R4 b - -,d8d1 e7f8 a5e5 f8c8 e5e6 c8c2,1853,T
+yPcLt,1k4R1/1p1r1p2/pNb1p3/2q5/8/1B5P/P4PP1/3R2K1 b - -,b8c7 b6a8,1893,0
+OZQQU,r1b2rk1/p1q2ppp/2p5/3BB3/8/8/PP2QPPP/3R2K1 b - -,f8e8 e5c7 e8e2 d5c6 c8b7 c6b7,1855,V
+M6owI,r1r3k1/1p3p1p/4p1p1/n2pP3/3P3P/pq1B1Q2/PP1R1PP1/1K5R w - -,a2b3 a3a2 b1a2 a5c4 a2b1 c4d2,1891,dR2l
+8xbvJ,r2q1k1r/pp3ppp/5n2/2b5/2Qn4/2N5/PPb1BPPP/R1B2KNR b - -,d4e2 c4c5 f8g8 g1e2,1879,Tb
+Nfacd,3Q4/1Rp5/p1P1kp2/7N/7p/7P/r4bp1/3R2K1 w - -,g1h2 g2g1q d1g1 f2g3 h2h1 a2h2,1800,dS2e
+fI2A8,r1b5/p6Q/2pkp1p1/3p4/2qPp3/1N4P1/2PB3P/5RK1 w - -,h7h8 c4f1 g1f1 c8a6 f1e1 a8h8,1823,XRc
+QJZc9,8/6pk/p7/1p3P1p/1P5q/P3KP2/4Q3/8 w - -,f3f4 h4e7 e3f2 e7e2,1828,r
+62Wx0,7r/p1q1kp2/2nNp1b1/4P3/3P2Pr/2P1PQ2/P4RK1/8 b - -,c7d8 f3f7 g6f7 f2f7,1804,B1c
+efpg0,r1b2r2/pp3pk1/2p1pNpp/4Pn2/2p2PP1/5R1Q/PP1qP1BP/R5K1 b - -,f5d4 h3h6 g7h6 f3h3 h6g7 h3h7,1804,XB2c
+RIbk8,3r4/R4pkp/4r1p1/PP6/8/7P/3p1PP1/3R1K2 w - -,b5b6 d8e8 f1g1 e6e1 g1h2 e1d1,1813,ho
+6k2qI,6r1/p1p1rp2/2R5/1P1P1Pp1/P3P2p/5B1k/5K1P/8 b - -,g5g4 f3g2 h3h2 c6c1 g4g3 f2f3 h4h3 c1h1,1843,3
+FZgVW,7r/p7/1pp4p/5p1Q/3PnN2/5PP1/1qP1K2k/8 b - -,h2g3 h5h3 g3f4 h3h4,1804,1c
+XDymV,8/4p3/p7/6Q1/6PP/5k1K/8/1q6 w - -,g5f5 b1f5 g4f5 f3f4 f5f6 e7f6,1877,r
+6wi2n,8/8/5kp1/5q1p/3Q4/5PK1/8/8 b - -,f6g5 f3f4 f5f4 d4f4,1801,1r
+MTmeO,8/7k/3Pb2p/1K4p1/p5P1/6BP/8/8 b - -,a4a3 b5c6 a3a2 g3e5 a2a1q e5a1,1865,ph
+xT2fI,8/1p4k1/pP6/2BpK3/3P4/5P2/b7/8 b - -,g7f7 e5d6 a2c4 d6c7,1827,p
+6sBhz,3r1k1r/p4pp1/4p1p1/2n5/1Qq5/2NR4/PPP1KPP1/4R3 b - -,d8d4 b4c4 d4c4 d3d8 f8e7 d8h8,1809,Q
+x84wk,8/Q1bk1pp1/1p3q2/2p1pP1r/8/P1NP4/BPP5/R3K3 w Q -,c3d5 f6h4 e1d2 h4f2 d2c3 f2d4 c3b3 d4d5,1863,j
+cvWkw,2k5/8/KP6/8/7B/4bp2/8/8 b - -,f3f2 b6b7 c8c7 h4g3 c7c6 g3f2,1812,dpj
+5KUxu,8/8/8/7p/5pkP/6P1/1pB2K2/8 w - -,c2d1 g4h3 d1c2 f4g3,1832,pi
+6wAgF,8/8/5k1p/1pq2p2/5RPP/3K4/8/8 b - -,f6e5 f4f5 e5d6 f5c5 d6c5 g4g5 h6g5 h4h5 g5g4 h5h6,1882,shQ
+cqXXc,2r5/p5p1/3b2k1/p2PnpP1/2p2B2/P1N1K1PP/1PR5/8 w - -,e3d4 d6c5 d4e5 c8e8,1836,1c
+bWovj,8/5p2/8/1P1N4/6kP/1p6/1n1K1P2/8 b - -,g4h4 d2c3 b2a4 c3b3,1814,q
+Hdr01,6k1/p5pp/1p3q2/PP1p4/6PP/4P3/3Q2K1/8 b - -,f6h4 d2d5 g8f8 d5a8 f8e7 a8a7,1870,r
+8k4gY,r2r2k1/3bnp1p/B1q1p1p1/Q1ppP3/8/1P2PN2/2P2PPP/RR4K1 w - -,a5a4 c6a4 b3a4 a8a6,1806,V
+rxVQJ,3r1rk1/1p2Rppp/1pp5/nP6/2N5/2q2N2/P3QPPP/R5K1 w - -,c4a5 c3a1 f3e1 b6a5,1841,Tb
+12FgH,8/2k2p2/p3p1p1/2K4p/3P3P/P1n2PN1/5P2/8 w - -,g3e4 c3e4 f3e4 g6g5,1840,q
+P03Wf,8/2B2k2/1pp1p1p1/p1b1P1K1/P1P3P1/1P6/8/8 w - -,c7d6 c5d6 e5d6 e6e5 d6d7 f7e7,1887,ph
+k8OvH,5rk1/1p2bp1p/p7/6q1/4P3/PP1n1KBB/5P1P/6R1 b - -,g5c5 g3e5 e7g5 g1g5,1814,R18
+ZKMqo,5B2/4R3/5pp1/4pk2/2p4P/1n3P2/5KP1/2r5 b - -,b3d4 g2g4 f5f4 f8h6 g6g5 h6g5 f6g5 e7f7 d4f5 f7f5,1875,4c
+IGSCo,r2q1rk1/pb1p1ppp/1p1Ppn2/6B1/3N2nP/2P5/PP3PP1/R2QKB1R w KQ -,h4h5 g4f2 e1f2 f6e4,1833,mXc
+gRMEn,k1Qr4/p5b1/N4p1n/1P1qp1pp/3N4/P3P3/4KPPP/2R5 b - -,d8c8 c1c8 a8b7 c8b8,1811,B1l
+Pj4Us,rn1q4/pp6/2ppk1Q1/4p3/4Pb1r/2NP4/PPP5/1K4R1 b - -,d8f6 g6e8 f6e7 g1g6,1865,Z1
+xuUCq,r1b2r1k/1p1nbppB/1q2p2p/3pP1N1/p2P1N1P/Pn1Q4/1P3PP1/R1B2RK1 b - -,b6d4 g5f7 f8f7 f4g6 h8h7 g6f8 h7g8 d3h7 g8f8 h7h8,1894,Sk4c
+7bFaI,r5bk/pp1r4/5NR1/n3P1R1/8/2P4P/P2p2PK/8 b - -,d2d1q g6g8 a8g8 g5g8,1898,A1
+mREvd,8/p4p2/8/3k1Pp1/1p1P2P1/4K2P/2P5/8 w - -,f5f6 a7a5 e3d3 a5a4 c2c4 b4c3 d3c3 a4a3 c3b3 d5d4,1826,gnh
+AYwc3,r4qk1/p1pR3p/4Q1p1/8/8/4P3/P1P2r1P/2K3R1 b - -,g8h8 d7h7 h8h7 e6g6 h7h8 g6h5 f8h6 h5h6,1834,X3c
+m1cDg,2r3k1/p1p3b1/QpPpN3/3P4/1P2q1p1/4PRP1/P6P/6K1 b - -,e4f3 a6c8 g7f8 c8f8 f3f8 e6f8,1818,jT
+WgppE,8/Q2K4/8/4k3/2r5/1r6/1P6/8 b - -,b3b2 a7e3 e5d5 e3e6,1898,s
+4C6Nh,1QR5/2B2pbk/3p2pp/3P4/4pq2/5NnP/5KB1/1Q6 w - -,c7d6 g7d4 f2e1 f4e3 e1d1 e3e2 d1c1 d4e3 f3d2 e2d2,1826,jO4P
+09OT8,3r1rk1/ppp2ppp/2q1pn2/5P2/3P4/2PB4/PP2Q1PP/R4RK1 b - -,f8e8 d3b5 e6f5 e2e8 c6e8 b5e8,1841,ka
+PFZzc,8/2b5/8/1P5p/8/K4k2/5B2/8 w - -,b5b6 c7d6 a3a4 f3f2,1833,p
+tA5KL,1k1r4/p1p2ppp/1p6/2R5/2P1PqB1/Q1P5/P2r2PP/1R4K1 w - -,g4f3 f4e3 g1h1 d2d1 b1d1 d8d1 f3d1 e3e1,1833,53c
+D5VC0,2r3k1/Q3R1pp/p1q1P1r1/3p1p2/1p6/8/1P4PP/4R1K1 b - -,c6c2 e7e8 c8e8 a7f7 g8h8 f7e8,1852,X5ZO2c
+SFlx5,6k1/p1R2ppp/3P4/8/q4Pn1/1Q6/P1K1r3/5R2 w - -,c2d3 a4e4 d3c3 e2e3 c3b2 e3b3,1894,jQ
+abnJL,2rq1rk1/p4ppp/1pn1pb2/3pN3/3P2Q1/1P4R1/PBP2P1P/2K3R1 b - -,c6b4 g4g7 f6g7 g3g7 g8h8 g7g8 f8g8 e5f7,1897,IWk3c
+tBPTc,2k1r1r1/N4p2/1p1p2b1/pP1B3p/P1P2B2/6Q1/6K1/q7 b - -,c8b8 f4d6 b8a7 d6b8 e8b8 g3c7 b8b7 c7b7,1877,Zj3lc
+2NDZQ,k2r3r/6pp/1q6/5n2/n1P1N3/5P2/PbQ3PP/1R3R1K b - -,f5e3 c2a4 b6a7 a4c6,1857,Tl
+rWBYE,8/pp6/8/2p1kPpp/P1P3P1/5K2/1P6/8 b - -,h5g4 f3g4 e5f6 a4a5,1858,int
+RkwOX,1r2r1k1/1bp3pp/p2p4/3P1pq1/NRPQp3/1P5P/1P3PP1/4R1K1 b - -,c7c5 d5c6 b7c6 b4b8 e8b8 d4d6,1817,g
+o1MTW,3r1r2/1bp1qpk1/p1n1pNpp/b3P3/2R5/3BQN2/PP3PPP/5RK1 b - -,a5b6 e3h6 g7h6 c4h4 h6g7 h4h7,1831,XB2c
+67oiV,8/pp3p2/8/1P5k/2P3p1/3B4/6Kb/8 b - -,g4g3 c4c5 h5g5 c5c6 b7c6 b5c6,1824,ph
+V5dKK,3r1r2/1p4Q1/p3k1B1/P1P1p3/1P1q4/8/3BpP2/4K2R w K -,g7h6 d4f2,1828,m0
+qv1Zw,r3k3/2qb1ppr/p1ppp3/4R3/5Q2/2N5/PPP3PP/5RK1 b q -,d6e5 f4f7 e8d8 f7g8,1825,m
+HbU7h,8/p7/1p2k3/6p1/P3K3/1P5P/8/8 b - -,a7a6 b3b4 e6f6 e4d5 a6a5 b4b5,1848,inht
+GoBFU,2r1k2r/1b1n1pb1/pq3n1p/1p2p1p1/4P1P1/PNN2QB1/1PPR3P/2K2B1R w k -,h2h4 c8c3 b2c3 b7e4 f3e2 e4h1,1831,Q
+B1DjJ,3r3k/6pp/2Q5/p3p3/4p3/P4p2/2P4P/3r2RK w - -,c6e4 f3f2 g1d1 d8d1 h1g2 f2f1q,1847,des
+xbDE8,2r3k1/p3br2/bp2QqpR/8/8/4B3/PPP5/2K4R b - -,f6e6 h6h8 g8g7 e3d4 e6e5 d4e5 f7f6 h1h7,1808,j3
+rzz5w,rnbq1bnr/pp1k2pp/8/3pQ3/3N4/4P3/PPP2PPP/RN2KB1R b KQ -,g8f6 e5e6 d7c7 d4b5,1899,1
+Da7D9,2r3r1/4R1pp/p4p2/5R2/1k6/8/PK4P1/8 b - -,a6a5 e7e4 c8c4 a2a3 b4a4 e4c4,1833,2o
+EDBya,8/P1R5/8/5pk1/1P2p3/8/5K2/r7 b - -,f5f4 c7c5 g5g4 c5a5 e4e3 f2e2,1813,o
+f3JBx,2r5/4r2p/5kp1/1Q6/5p1P/2P5/PP4K1/8 b - -,c8d8 b5b6 f6f7 b6d8,1843,Os
+wz70z,3r2k1/pb3rp1/1pn1Q2p/3p3q/3Pp1P1/2P1PN1P/PPB2R2/R5K1 b - -,h5h3 e6f7 g8f7 f3g5 f7g8 g5h3,1847,XSkc
+5StYP,rn2kbnr/pp6/2p2q1p/3p1bpQ/3PpN2/1B6/PPP2PPP/RNB2RK1 b kq -,f6f7 h5f7 e8f7 f4d5 c6d5 b3d5,1818,m
+hFV2k,4r1k1/p5pp/1nQ4P/q1p2pP1/5P2/PPPP4/1BK1r3/R6R w - -,c2b1 e2b2 b1b2 e8e2 b2b1 a5c3,1839,Xjlc
+HXIKS,r1b1k1nr/pp3ppp/3bp3/2pp4/3q1P2/3P4/PPP1B1PP/RNBQRK2 b kq -,d6f4 c2c3 d4f6 d1a4 c8d7 a4f4,1831,Z
+lzfee,rnb1k2r/p1p3pp/1p1b4/3P1p2/3B3q/2NB1P2/P3N1PP/R2Q1RK1 w kq -,e2g3 h4d4 g1h1 d4c3,1896,OT
+X4VIO,3r3k/ppp3pp/8/4P2r/4bP2/2P4q/PP1BNRB1/R2Q3K w - -,h1g1 h3h1 g2h1 h5h1,1802,k17c
+ptC8f,r2q1bnr/ppp3p1/3P1k1p/5b2/2Bp2Pn/6Q1/PPP2P1P/RNB1K2R b KQ -,f8d6 g3h4 g7g5 c1g5 f6g7 g5d8,1813,jTQ
+jseKq,rnb1k2r/pp3Npp/1qp2n2/2b1p3/4p3/1B1P4/PPP2PPP/RNBQK2R w KQkq -,f7h8 c5f2 e1f1 c8g4 d1d2 e4e3 d2f2 e3f2,1877,dm
+OxkDQ,6k1/6pp/p1p2pb1/8/1BpP1QP1/P1P4P/5P1K/4q3 b - -,g6e4 f4b8 g8f7 b8f8 f7g6 f8e8 g6g5 e8h5 g5f4 b4d6 f4f3 g4g5 f3f2 d6g3 f2e3 g3e1,1819,RQ
+0NitZ,2kr3r/pp5p/5pn1/5b2/8/1B1p2B1/PP3PPP/3R1K1R b - -,h8e8 d1c1 c8d7 c1c7,1829,1
+KuJG7,4r3/1p1bpp1p/p2p2p1/3r2P1/3N3P/1P3Pk1/P1P1R3/2K3R1 b - -,g3f4 e2e4,1857,0
+psn54,r3n2k/2p3pp/p7/2qBN2P/8/bP6/2P2P2/1K1R3R b - -,e8d6 e5g6 h7g6 h5g6,1816,R1c
+srEjz,3rkb1r/1bq2ppp/p1n1p1n1/1p1P4/3N4/2PQ1N2/PPB2PPP/R1B1R1K1 b k -,d8d5 d4e6 d5d3 e6c7,1838,S
+sPKWJ,r1b1k2r/p1q5/2p3pp/n1b5/4pp2/5P1P/PPPPB1P1/RNBQ1RK1 w kq -,d2d4 e4d3 g1h1 d3e2,1863,dgk
+cfoB5,1k5r/1b4p1/p4p2/1p1N2p1/3QP3/P4qPr/1PR4P/2R3K1 w - -,c2c3 h3g3 h2g3 h8h1,1847,ZLk1c
+MKtXW,r2qrkQ1/pb5B/2p1p3/1p2P1b1/8/P1n1P3/1P3PP1/R3K2R b KQ -,f8e7 g8g7,1850,0
+4PhVE,r2k4/8/7p/3P3P/1pQ1B3/1Pp2P2/r7/1K2R3 w - -,c4b4 a2b2 b1c1 a8a1 e4b1 a1b1,1890,j2
+zwxp4,8/8/2P5/3K4/b3N1kp/8/6P1/8 b - -,a4c6 d5c6 g4f4 c6d5 f4e3 d5e5 e3e2 e5f4 e2f1 f4f3,1807,iT
+4zXIY,2knr3/1ppr1pp1/p4n1p/3qN3/8/1RB4P/P1P1QPP1/1R4K1 b - -,d7e7 e2a6 e7e5 a6a8 c8d7 c3e5 e8e5 b3d3 d5d3 c2d3,1895,ZbPc
+xapXo,8/1K5p/P1N1k1p1/3n4/5p1P/8/8/8 b - -,f4f3 c6d4 e6d6 d4f3 d5c7 a6a7,1855,dq
+B0kFQ,r4r1k/1bq1bpnp/p2ppn2/1p2P1Q1/3N1P2/2NB4/PPP3PP/2KRR3 b - -,f6h5 g5h6 f7f5 e5f6,1855,g
+X2Kn1,5kr1/ppp1rp2/8/2Q4p/P1p1P1b1/N1P5/1q1B1KPP/R6R w - -,c5d4 e7d7 h1b1 b2d2 d4d2 d7d2,1898,a
+A3GyT,r2q1rk1/1pp1nbpB/p4p2/3p4/3P3N/2P1P1P1/PP3PP1/R2QK2R b KQ -,g8h7 h4g6 h7g6 d1h5,1871,XRF1c
+MF6jI,8/6p1/7p/Nn1k1p2/3PpP1P/4P3/2K3P1/8 b - -,b5d4 e3d4 d5d4 c2d2,1858,iq
+gIJy6,3rr1k1/1p1qb1pp/1p3p2/pP2p3/P2n4/1b1P1NP1/1B1QPPBP/2R1R1K1 b - -,b3a4 b2d4 e5d4 d2a2 g8h8 a2a4,1896,ZO
+fpEvU,8/4k3/1b3p1p/1p1r4/p2B4/P2K4/1P1R2PP/8 w - -,d3c3 b6a5 b2b4 a4b3 c3b3 a5d2,1805,gjQ
+gQyih,q7/p4Pk1/1p2P3/7p/8/1P6/P6K/5R2 b - -,g7f8 f1g1 a8b8 h2h3 f8e7 g1g8,1891,ish
+PHNOe,8/8/8/pB2pKb1/P2p4/8/5k2/8 w - -,f5g5 e5e4 g5f5 d4d3 f5e4 d3d2,1841,dph
+QOvmp,8/8/5pk1/R4R2/3P3p/6q1/6PK/8 w - -,h2g1 h4h3 f5f2 h3h2 g1h1 g3f2,1828,ds
+FO9EA,1rb3r1/p1b5/2pk4/2NpRp2/1P1N4/P4P1K/2P5/4R3 b - -,f5f4 e5e6 c8e6 e1e6,1826,B1c
+jonZj,8/8/6pp/1p2p3/6kP/P6q/1P3Q2/6K1 b - -,h3h4 f2h4 g4h4 b2b3 h4g5 a3a4 g5f5 a4a5 f5e4 a5a6,1885,rh
+bX2UH,3R4/8/p1b4P/8/1k4p1/r3p3/3NK1P1/8 b - -,e3d2 h6h7 c6b5 e2d2,1834,db
+YxHH5,2r1kb1r/1p2nppp/pq2p3/3pP1B1/2NP4/1P2QN2/P1n2PPP/R1R3K1 b k -,c2e3 c4b6 c8c1 a1c1,1813,T
+dH2Zz,4k3/2p1rr2/4p3/3pR2Q/3P1qp1/8/P4PPP/4R1K1 w - -,e5e6 f4f2 g1h1 f2e1 e6e1 e7e1,1883,52a
+KIBtA,5rk1/8/1R6/6p1/3P1q2/r1p4P/1p2Q3/4R2K b - -,a3a1 b6g6 g8f7 e2e6,1899,1M
+yANwd,r4rk1/ppp3p1/2p2npp/8/1b1qP1P1/2NP2BP/PPPQ1P2/R3K2R w KQ -,a2a3 f6e4 d3e4 b4c3 d2c3 d4e4,1887,P
+OsP6y,4r3/p4k1R/1p6/8/3B1N2/2P5/r6P/2K4b b - -,f7f8 f4g6 f8g8 h7g7,1842,1K
+ZmFvM,r2q1b1r/1bp3p1/p1kp3p/1p2P3/1nPP2QN/1P6/P2N1PPP/R4RK1 b - -,d8g5 d4d5 c6b6 g4d4 c7c5 d5c6,1811,Rg
+qO8N4,3rr1k1/5pp1/pq1b3p/1p6/1Pb2P2/P2BP2P/3BQ1P1/2R2R1K b - -,d6f4 d3c4 b5c4 f1f4,1822,b
+2koy7,5k2/1b3p2/4pPp1/4P3/1PpPNr1r/5PRp/1P5P/4R2K w - -,e1a1 f4f3 h1g1 b7e4 g3f3 e4f3,1883,V
+3H3tr,r6r/p4Qp1/1p4q1/3pBp1k/4bP1p/2P4P/PP3RP1/3R2K1 w - -,g2g4 h4g3 f7g6 h5g6,1895,g
+ORbqF,3r3k/1p4pp/3b1p2/p2P1q2/1nP5/1P3N2/P2Q1PPP/B1R3K1 w - -,c4c5 d6f4 d2e1 f4c1,1873,Q
+3apTG,5kr1/3Qr1p1/p1pp3p/1pq2P2/5P1P/P7/1PP5/1K3RR1 w - -,d7c8 f8f7 c8a6 e7a7 a6a7 c5a7,1815,U
+N1DAm,8/1p5p/pPp3p1/P1k1p3/2P1P3/2K5/6PP/8 w - -,g2g4 g6g5 h2h3 h7h6 c3d3 c5b4,1895,nht
+hTpeu,4R3/2k5/8/2p3B1/Kr1np2P/4N3/8/8 w - -,a4a5 d4c6 a5a6 b4b6,1826,1K
+6eezV,5rk1/1pp1R1pp/p1bp2q1/8/3P3Q/2P2N1P/PP4P1/7K w - -,h4g5 f8f3 g5g6 f3f1 h1h2 h7g6,1858,bc
+3y6IL,8/8/1p1r1k2/3P1p1p/p4K1P/P1R2P2/8/8 w - -,c3c6 d6c6 d5c6 f6e6 c6c7 e6d7 c7c8q d7c8 f4f5 b6b5,1886,io
+ISFxr,rn2kr2/pb3p1Q/1pp1p3/4q3/4p3/1B2P3/PPP2PPP/R1B2RK1 w q -,c2c3 f8h8 f2f4 e4f3 h7h8 e5h8,1811,g
+cuD6s,r1b2r2/2q1np1Q/p1np1kp1/2p1PpN1/2p5/2NP4/PPP3PP/R4RK1 b - -,c6e5 c3e4,1802,0P
+WGRZ3,6k1/1pp2p1p/p1p1P3/3b1n2/3B3P/2P5/PP5r/R3RK2 w - -,e6e7 f5g3 f1g1 h2g2,1845,1K
+ssj3z,5rk1/R6p/3p2p1/2p2b2/4Nn2/2PP1B2/Pr5P/4R2K b - -,f4d3 e4f6 f8f6 e1e8 f6f8 f3d5 f5e6 d5e6 g8h8 e8f8,1801,Z4c
+Ozjop,r3k1nr/pbpq1ppp/1pnp4/4p1P1/P6P/BPN1P3/2PP1PB1/3QK1NR b Kkq -,e8c8 g2h3 f7f5 g5f6,1808,gP
+gyFrk,2r4k/1p5P/p2p1rp1/3P1q2/3n3R/8/PPPQ4/1K5R w - -,d2d4 f5c2 b1a1 c2c1 h1c1 c8c1,1851,52c
+DbaPR,8/1pQ1kp1p/pP2p2p/3qN1r1/P7/6P1/5P1P/6K1 b - -,e7f6 c7f7 f6e5 f7f4,1882,F1c
+dYVBM,3r1k2/3P1p2/n4Npp/r3P3/2R5/8/6PP/3R2K1 b - -,a5e5 c4c8 f8e7 f6g8 d8g8 c8g8 e5e1 d1e1,1804,a
+9yOxH,8/1p5p/1K1n4/P7/5k2/8/1P5P/8 b - -,f4g4 b6c7 d6c4 b2b4,1862,iq
+pJPwD,2kr4/2p2ppp/2p3b1/p7/P1R3P1/1P1r1P2/3pK3/3B3R b - -,d3b3 d1b3 g6d3 e2d1 d3c4 b3c4,1849,T
+qMY83,r7/6pk/p2q3p/1p1b1r2/2p1p3/4P2P/PPB1QP2/3R1RK1 w - -,c2e4 d6g6 e2g4 d5e4 g4g6 h7g6,1844,bP
+Yq5cG,8/1p6/p1p5/P1P4p/1P4k1/6P1/5K2/8 b - -,g4h3 f2f3 h3h2 g3g4 h5g4 f3g4,1872,nt
+7LGYX,4r3/pp3p1k/2p2np1/3p3p/6N1/P1P2B1P/1P3K2/4R3 b - -,e8e1 g4f6 h7g7 f6h5 g6h5 f2e1,1889,T
+Y9iK1,r1b2rk1/pp3pp1/4p2p/q7/2K2B2/b1n1PN2/2Q2PPP/R4B1R w - -,c2c3 a5d5,1892,0
+8JW00,4r1k1/p2q1ppp/1p3n2/2p3Q1/3P4/P1PB3P/5PP1/3R2K1 b - -,c5d4 d3b5 d7c7 b5e8,1879,Q
+9ldPv,k7/p1RQ4/3p4/4p2P/8/2PP1P2/1P6/q1NK2r1 w - -,d1e2 a1b2 e2e3 g1e1 c1e2 b2e2,1824,O2
+bN4SW,6k1/pp1n3p/2p1N1p1/6Q1/3Pp3/P6P/1P1B4/2RK1q2 w - -,d2e1 f1f3 d1c2 f3d3,1891,F1
+ycQsD,2kr3r/pp3ppp/4p3/3n4/2N5/P3P2K/1P5P/2RR4 b - -,b7b6 c4d6 c8b8 d6f7,1868,S
+moBCQ,r4rk1/3b4/p4q1p/1p1pNpp1/3P1b2/P1PB1P2/1R2Q1PP/1R4K1 b - -,a8e8 e5d7 f6d6 d7e5 f4e5 d4e5,1820,OTh
+7Ikh3,r4rk1/3bpp1p/3p1b1P/qp1Pn1p1/6P1/1PN2P2/1BPQB3/2KR3R w - -,c3e4 a5a1 b2a1 a8a1 c1b2 e5c4,1859,S2lc
+iSRCT,8/1p2r3/p1pkPK1p/3p4/1PPP2P1/1P6/7p/4R3 b - -,h2h1q c4c5 d6c7 e1h1,1850,s
+MgXJX,r2qk2r/1p2ppb1/pnp4p/4N1p1/P2PP1b1/2N3P1/BP4PP/R2Q1RK1 b kq -,g4d1 a2f7 e8f8 e5g6,1857,m1
+wDcOt,r1q4r/pbn1kpp1/1p2pN2/1B2Q2p/1P6/2N5/P1P2PPP/3R1RK1 b - -,g7f6 e5d6,1829,0
+B6f9X,1b3rk1/6pp/p7/3p4/1NnPn3/4P2P/6q1/1R1QB1K1 w - -,g1g2 c4e3 g2h1 f8f1,1876,j1
+Tz1cN,4r1k1/pp5p/5p2/6q1/2P5/1P2RpK1/P5B1/5QR1 w - -,g3f3 e8e3 f3f2 g5g3,1869,1M
+VHSf6,4k2r/q1b4p/p3pNpQ/1p6/5B1P/1P6/4bPP1/6K1 b k -,e8d8 h6g7 d8c8 g7h8,1810,U
+Ql82L,6k1/1p4p1/p3R2p/5N2/2P5/bP6/P2r1PPP/5K2 w - -,e6b6 a3c5 f1e1 d2f2 b6b7 f2f5,1827,m
+G86Ep,2r2qrk/p3bppp/4pn2/2ppB1R1/3P4/2P4Q/PP2NPPP/R5K1 b - -,f6e4 h3h7 h8h7 g5h5 h7g6 e2f4,1813,Xk2c
+kFFB4,6k1/6p1/p2p1RQ1/1p2q3/7P/P3p3/1PP5/3K4 b - -,e5f6 g6f6 g7f6 d1e2,1882,r
+gltMR,2q1r1k1/5pr1/p2Q4/3Pp3/2P5/6P1/4RP2/R5K1 w - -,c4c5 g7g6 d6g6 f7g6,1844,U
+Q5GrE,r6k/1bp2p2/3pp1pQ/pp5p/4P3/PB1P1P1P/1qP2P1K/6R1 b - -,h8g8 g1g6 f7g6 b3e6,1811,NWk1c
+5t8ig,7k/ppp3p1/3p3p/2b5/4P1Bq/1QB5/P2N1rPP/5RK1 w - -,b3e6 f2f1 g1f1 h4f2,1805,Sk1
+JSNZm,r2q1rk1/6p1/p3p1Bp/3pB1b1/p3n1QP/2P5/PP3PP1/2R3K1 b - -,g5c1 g6h7 g8f7 g4g7 f7e8 h7g6 f8f7 g7f7,1887,mRk3
+A7C6l,1k2r3/pnp2pb1/Bp1p3p/3P1qp1/QP2r1b1/2PN1NP1/P4PP1/2KRR3 b - -,g4f3 a4e8 e4e8 e1e8,1885,la
+beqxi,2k4r/ppp2pp1/2n5/2P4p/3r4/PQ2PBbP/4K1Pq/R1B2R2 w - -,f3c6 b7c6 e3d4 h2g2 e2d1 g2f1,1836,V
+uTpwv,8/3k4/5p1p/2K1p1p1/4P1P1/5P1P/8/8 b - -,d7e6 c5c6 e6e7 c6c7 h6h5 g4h5,1879,nt
+70cpz,8/8/p5p1/1p1k2P1/1P1Pb3/P3K3/4B3/8 w - -,e2f3 e4f3 e3f3 d5d4 f3f4 d4d5,1820,pi
+yAfXO,r2qkb1r/ppp1pppp/5n2/5b2/3P4/P1N1p1P1/1PQ2PBP/R1B1K1NR w KQkq -,c3e4 e3f2 c2f2 f5e4,1894,dm
+zGgMY,8/3k1p2/6p1/3KP1P1/8/8/8/8 w - -,d5e4 d7e6 e4f4 e6d5 e5e6 f7e6,1873,nt
+4xFE5,7r/pp4Q1/2pk4/3p4/3P2P1/2P2P2/PP3K1p/4r3 w - -,g7f6 d6c7 f6g7 c7b6 g7h8 h2h1q h8h1 e1h1,1873,dies
+djIhP,2k5/3R4/K4N1N/8/1r6/8/1p6/8 w - -,d7d1 b4a4 a6b5 a4a1 d1a1 b2a1q,1830,de
+hR2Sa,8/8/6p1/p6p/2B1p2P/1P1p2k1/3K2P1/8 w - -,c4f7 g3f2 f7g6 e4e3 d2d3 e3e2 g6h5 e2e1q,1843,dpjec
+rEXot,8/1pp4k/p2p3p/4pqr1/P6Q/1P1P2r1/R1P4K/2B4R w - -,h4e4 g3h3,1845,0
+2rn4U,4r1rk/pp3R1p/1np5/8/3P4/2P3qP/PP3RP1/3Q3K b - -,b6d5 f7h7 h8h7 d1h5 h7g7 f2f7,1829,XL2c
+u5fkV,r3r2k/1ppn2qP/pn1p4/6p1/2PP4/2NB4/PP1Q4/2K3RR w - -,d2g5 e8e1 c1c2 g7g5 g1g5 e1h1,1897,b
+31P80,8/4k1p1/1p2Pp1p/1P1p1P2/3P1K1P/8/8/8 b - -,e7e8 f4g4 e8e7 g4h5 g7g5 f5g6,1899,gn
+XXBxY,r7/3q1kpp/PQ3p2/1R1pp3/2p5/2P5/2P2PPP/6K1 b - -,d7a7 b6a7 a8a7 b5b7 a7b7 a6b7,1817,dZ
+yPhjr,r2Qkb1r/4p1pp/p1q1Npb1/1p2n3/8/P7/BP3PPP/R1BR2K1 b kq -,a8d8 d1d8 e8f7 e6g5,1812,S1
+3XntC,1k1r3b/p4R1p/1p2R1p1/3n4/8/1P1B2P1/P1K4P/8 w - -,d3e4 d5e3 c2b1 d8d1,1883,1
+v6w58,5r1k/4QPbp/2p1p3/6B1/8/1PPK4/q7/8 b - -,a2b3 e7f8 g7f8 g5f6 f8g7 f7f8q,1835,d2Pec
+d8YI9,2r2rk1/pQ2b2p/2p2qp1/4p1N1/6bP/BP1Pp3/P2P1P2/R3KR2 w Q -,b7e7 e3f2 f1f2 f6f2,1836,dm1
+go5yY,r5bk/1pb4p/p1n5/2p2PNQ/5p1P/3q4/4RP2/5KR1 b - -,c6d4 h5h7 g8h7 g5f7,1825,I1c
+UziRC,8/6N1/5p1p/5P1K/3nkP2/8/7P/8 b - -,e4f4 g7e6 f4f5 e6d4,1876,q
+7Vg9A,r6k/pp2r1pp/1q6/3Q4/6n1/2P2N2/PP2B1PP/R3KR2 w Q -,a1d1 e7e2 e1e2 b6e3,1817,X1cG
+WxgrI,r3r3/p1k2p2/1p1Rb3/2p2q2/Q1P5/P6p/KP3P2/3R4 b - -,a8c8 a4a7,1809,0
+DPNfs,r1bq2k1/pp2bp1p/4p2Q/4P1p1/1p6/1B3N2/P4PPP/R5K1 b - -,b7b6 b3c2 f7f5 e5f6,1887,g
+WeLKz,r1b1nrk1/pp3p1p/4p1p1/q3N1P1/2Bp1P2/4P2R/P4Q1P/R5K1 b - -,e8g7 f2h4 h7h5 g5h6,1819,g
+8JIJP,3r1rk1/6p1/2B3qp/p1RP1b2/Pp2p3/5P2/1P2Q1PP/3R2K1 w - -,f3e4 f5g4 e2d2 g4d1,1804,Q
+uewoE,8/p1pk4/1P2p1p1/6Bp/P2PK2P/1P1R3r/8/1r6 b - -,h3d3 b6a7 d3b3 a7a8q b1e1 e4f4,1807,de
+qWcco,8/8/p3p3/1p1p3p/1P1P2k1/1PP3P1/5K2/8 b - -,g4h3 f2f3 h3h2 g3g4 h5g4 f3g4,1819,nt
+vdaj8,6R1/p4p2/4p3/4Pkp1/5n1p/PPR2K1P/6P1/3r4 w - -,g2g4 h4g3 f3g3 f4e2 g3g2 e2c3,1850,gO
+EJFsr,1k2r3/p1p2ppp/1p6/1P2P3/2P1rP2/P1R3P1/5BKP/8 b - -,e8d8 g2f3 f7f5 e5f6 e4e8 f6g7,1873,dg
+DfFQn,2kr2r1/ppp2Q1p/3bp3/q7/8/P1N4P/1PP2PP1/R4RK1 b - -,g8g2 g1g2 a5g5 g2h1 g5h6 f7f3,1884,T
+1fOkI,r2qkb1r/2p2ppp/4pn2/pp2Nb2/2p5/P5P1/RPn1PPBP/1NBQ1RK1 b kq -,f5e4 g2e4 f6e4 d1c2,1837,V
+QWXNy,6k1/5p1p/p7/5PK1/1p4P1/8/PPP4q/R5R1 w - -,g1h1 h7h6 g5f6 h2d6,1804,1s
+FGrfE,7k/8/8/P1p5/5N2/6p1/1P3n2/1K6 b - -,f2d3 a5a6 d3f4 a6a7 h8g7 a7a8q,1870,dqec
+V1dgf,7r/k1p5/1p6/p7/7q/P1P2QN1/1P3RK1/8 w - -,g3f5 h4h1 g2g3 h8h3 g3g4 h3f3,1812,jQ
+aXvpa,1k6/1P6/1PP5/3K4/5b2/8/8/8 b - -,f4h2 d5e6 h2g1 c6c7 b8b7 e6d7,1827,dpij
+30Vye,r2qr1k1/1ppn1ppp/1p6/n3B2Q/8/1P1PR3/P1P2PPP/R5K1 b - -,g7g6 h5h7 g8h7 e3h3 d8h4 h3h4 h7g8 h4h8,1853,Xk37c
+Yw8W9,1rbk2nr/1pNp4/pqnQpP2/2p3B1/2B5/8/PPP2PPP/R3K2R b KQ -,b6c7 d6f8,1899,0
+cfxxc,8/6p1/7p/7k/5K2/6P1/7P/8 b - -,g7g6 h2h3 g6g5 f4f5 g5g4 h3g4,1861,i2nht
+fNbRm,8/1p6/p2p1kp1/P2P1p2/1P6/2PQ4/6PK/4q3 w - -,d3d4 e1e5 d4e5 f6e5,1859,r
+eWkDv,Q7/8/6pk/p4p2/2P5/1P5K/1r2r1P1/8 b - -,e2g2 a8h8 h6g5 h8h4,1895,1s
+1nF8F,8/p6r/p2kpp2/3p3p/3P3P/6P1/P4KP1/2R5 b - -,h7c7 c1c7 d6c7 g3g4 h5g4 h4h5,1868,io
+xjiyJ,8/1p6/2p5/2Pp1n2/1P1Pk1N1/4P3/4K3/8 b - -,f5d4 e3d4 e4d4 g4e3,1856,q
+TiI3f,8/1b2r1bk/6pp/1N4n1/P7/4B1NP/1pr2PP1/1R2R1K1 w - -,e3g5 e7e1 b1e1 h6g5,1816,b
+1GpdX,5rk1/1p3ppp/4q3/r5n1/2p5/P3P3/1B3PPP/2RQ1RK1 w - -,d1d4 g5f3 g2f3 a5g5 g1h1 e6h3 d4g4 g5g4,1809,Zkc
+xXKrh,r2q1r2/5pk1/p3pNpp/1p1nP3/P2R4/7Q/1PP4P/2K3R1 b - -,d8e7 h3h6 g7h6 d4h4 h6g7 h4h7,1820,XB2c
+Dw0uN,8/1p1k4/p2P1p2/P1B2r1p/1P2p1pP/3b2P1/2r2P2/R3R1K1 w - -,e1e3 f5f2 e3d3 f2g2 g1f1 e4d3,1850,bkc
+JWUkW,8/5k1p/p4pp1/1pKP4/2p5/P4N2/6PP/1n6 b - -,f7e7 c5c6 b1c3 d5d6,1819,q
+h3dYE,7k/1b4p1/pq3pBB/1p6/7Q/b6P/2P2PPK/3r4 b - -,a3d6 h6f4 h8g8 h4h7 g8f8 h7h8 f8e7 h8e8,1885,R3G
+Xz9TI,k7/6p1/pR1N1n1p/2p2P2/4PB2/P7/2q2PK1/8 b - -,a8a7 d6c8 a7a8 b6b8,1853,17K
+OgmsI,8/6kp/6p1/3p2P1/3P1K2/8/8/8 b - -,g7f7 f4e5 h7h5 g5h6 g6g5 e5f5,1897,gn
+f6mu3,4r3/2p5/1p3K2/3P4/p1P5/kP6/P4R2/8 w - -,b3a4 e8f8 f6e7 f8f2 e7d8 f2f7,1844,ioQ
+eCiiq,5rk1/2q2p1p/ppn3p1/2p5/2P4Q/4KPR1/PB1r3P/7R b - -,c7d6 h4h7 g8h7 g3h3 h7g8 h3h8,1810,Xk27c
+txUAy,3r4/1p3p1p/p1pPn3/2N1k3/1P6/8/1P4PP/3R2K1 b - -,d8d6 c5d7 d6d7 d1d7,1845,a
+IKJQl,1k6/pp4p1/2p1Qb2/8/8/P2B3P/KPP3P1/6q1 b - -,g1g2 e6d6 b8a8 d6f8 f6d8 f8d8,1864,52
+fj0QC,r2q1rk1/pp1n2pp/8/5b2/3bn3/P2B1N2/1PP2PPP/RN1QK2R w KQ -,f3d4 e4f2 d3c4 g8h8,1827,mi
+RfDAY,8/R1B2ppk/2r1b2p/8/8/K5P1/PP5P/8 w - -,b2b4 c6c2 b4b5 c2a2 a3b4 a2a7,1883,Q
+Isgrr,8/8/2kp4/1pq5/2pQ3P/4K3/8/8 b - -,c4c3 d4c5 d6c5 h4h5,1819,ir
+yHHxt,4R3/4Qp1p/5kp1/8/1r3n2/7P/1q3PP1/7K b - -,f6f5 g2g4,1830,0
+7MUg0,1r3r1k/4R1pp/p1qp4/1pb5/3p1P2/PQ1P2PP/1BP5/4R1K1 b - -,b8e8 b3f7 f8f7 e7e8 c6e8 e1e8 f7f8 e8f8,1870,5W3c
+9p5Bq,5rk1/2Bp2pp/3Pp3/4N1q1/1PP1Qn2/8/5PPP/5RK1 w - -,e5d7 f4h3 g1h1 h3f2 f1f2 g5c1 e4e1 c1e1 f2f1 e1f1,1859,O4Pc
+G8AXU,4R3/2p3kp/3b1pp1/7r/2p5/5b2/PP3P1P/2Q2K2 w - -,e8e3 h5h2 e3f3 h2h1 f1e2 h1c1,1862,cQ
+ABTVj,5k2/p2R3N/6Pb/8/1p2p3/1P3n1K/1r6/8 b - -,f8e8 h7f6 e8f8 d7f7,1807,1K
+Wryqz,8/7p/b1pPkB2/2P5/7P/1p4P1/5P2/4K3 w - -,e1d2 e6f6 d2c3 a6c4,1837,piT
+EewuK,2rqkb1r/pp3pp1/2n1p2p/3p4/1P1P1B2/P1QBPP2/5P1P/R1R3K1 b k -,f8d6 f4d6 d8d6 b4b5 c6e7 c3c8 e7c8 c1c8 e8e7 c8h8,1827,Q
+bK7Af,8/R5p1/6kp/1p6/3p1R2/P5P1/1q5P/7K w - -,a7d7 b2c1 h1g2 c1c6,1853,s
+r516y,r5k1/p2p2pp/1p3q2/5B2/3P1Q1n/4Pb2/PP3P1P/2RR2K1 w - -,f5e4 f6f4 e3f4 f3e4,1850,V
+Li1TK,8/2p5/8/p1kP4/2P5/r7/3K4/2R5 w - -,c1c3 a3c3 d2c3 a5a4,1896,io
+PIbmq,4r1k1/7p/p1p3p1/3q4/6Q1/7P/2P1p1P1/4R2K b - -,d5d1 e1d1 e2d1q g4d1,1864,a
+sxS8Q,r2qrk2/pp1nbppB/2p2n2/3p2N1/3P2b1/2P5/PPQ2PPP/R1B1R1K1 b - -,f6h7 c2h7 d7f6 h7h8 f6g8 g5h7,1823,26
+LHaT5,1k2R2r/ppq2Q2/2pr3p/2n5/7p/5B2/PP3PPK/3R4 b - -,d6d8 f7c7 b8c7 d1d8 h8e8 d8e8,1808,l
+0LK1p,8/2k3Q1/1p6/p6P/5p2/1P3q2/7K/8 b - -,c7c6 g7g2 f3d5 g2d5 c6d5 h5h6,1884,Pr
+WDx70,2k5/4p2p/1KP3p1/6P1/3N4/4n3/6P1/8 b - -,e3g2 d4b5 g2f4 b5a7 c8d8 c6c7,1899,djqh
+P7JS4,r4r1k/pp5B/1bp1pq2/8/4R3/5P2/P1Q3PP/5K2 b - -,h8h7 e4h4 h7g8 c2h7,1827,S1
+jFdPJ,8/2p3K1/p3k3/4P2P/1pP5/1N4p1/8/8 w - -,b3d2 g3g2 d2f3 b4b3 h5h6 b3b2,1885,dq
+ij1gX,8/8/8/2k2p1p/P1p4P/2K2NP1/8/5n2 w - -,f3d2 f1d2 c3d2 c5b4 a4a5 b4a5 d2c3 a5b5,1842,iq
+oEgDz,8/kP1p4/B2Qp3/1P3p1p/5n2/3P1P2/5PK1/2q5 w - -,g2g3 c1g1 g3f4 g1h2 f4g5 h2d6,1857,cQ
+lzF47,3r2k1/1PQ2pp1/4p3/7p/P4Pq1/6P1/3p2KP/3R4 b - -,g4d1 c7d8 g8h7 d8d3,1835,T
+t7r2E,8/6k1/6np/P6K/3P2P1/8/8/8 b - -,g6e7 a5a6 e7c8 d4d5 g7f6 h5h6,1866,qh
+q9MAN,7r/2pr1kb1/2pq2p1/p3ppBp/4p3/1QP4N/PP3PPP/R4K2 b - -,d6d5 a1d1 d5b3 d1d7 f7e6 d7e7 e6d6 a2b3,1866,OcQ
+NG7yL,r3r3/1p4kp/1qnp2p1/p4b2/2P1BP2/P1NQ2P1/1P2PK1P/R6R w - -,e2e3 b6b2 d3c2 b2c2 e4c2 f5c2,1817,a
+YgXpX,5rk1/1p3r1p/p2p1qp1/2pPbn2/P3R3/2NQB2P/1P3PP1/4R1K1 w - -,e3c5 e5c3 b2c3 d6c5,1889,b
+62nNv,8/4n1k1/2p1Pp2/1p1P2p1/pP1K2P1/P1n2P2/B7/8 b - -,c3a2 d5d6 e7g6 d6d7 g6f8 e6e7 f8d7 e7e8q,1880,dqe
