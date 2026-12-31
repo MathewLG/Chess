@@ -1,4 +1,5 @@
 import { emptyProgress } from '../mastery/mastery.ts';
+import { esAnalisis, type Analisis } from '../analysis/calidad.ts';
 import type { Momento } from '../analysis/revision.ts';
 import { isLegal, load, play } from '../rules/position.ts';
 import { esPartidaLibre, sonOpciones, type Opciones, type PartidaLibre } from '../partida/libre.ts';
@@ -34,6 +35,8 @@ export interface SavedGame extends OpenGame {
   resultado: 'ganada' | 'perdida' | 'tablas';
   /** Momentos importantes que encontró la revisión. Sin valor: falta revisarla. */
   momentos?: Momento[];
+  /** Valor de cada posición y calificación de cada jugada. */
+  analisis?: Analisis;
 }
 
 export interface AppState {
@@ -129,9 +132,11 @@ export function isState(v: unknown): v is AppState {
     && isObject(v.ajustes) && ['curso', 'es', 'en'].includes(v.ajustes.notacion as string) && ['sistema', 'claro', 'oscuro'].includes(v.ajustes.tema as string)
     && (v.ajustes.meta === undefined || (METAS as readonly unknown[]).includes(v.ajustes.meta))
     && (v.partidas === undefined || (Array.isArray(v.partidas) && v.partidas.every((g) => isGame(g) && isDay(g.dia) && ['ganada', 'perdida', 'tablas'].includes(g.resultado as string)
-      && (g.momentos === undefined || (Array.isArray(g.momentos) && g.momentos.every(isMoment))))))
+      && (g.momentos === undefined || (Array.isArray(g.momentos) && g.momentos.every(isMoment)))
+      && (g.analisis === undefined || esAnalisis(g.analisis, (g.jugadas as string[]).length)))))
     && (v.partidaAbierta === undefined || isGame(v.partidaAbierta))
-    && (v.libre === undefined || (esPartidaLibre(v.libre) && isObject(v.libre) && isStrings(v.libre.jugadas) && isPlayable(v.libre.jugadas)))
+    && (v.libre === undefined || (esPartidaLibre(v.libre) && isObject(v.libre) && isStrings(v.libre.jugadas) && isPlayable(v.libre.jugadas)
+      && (v.libre.analisis === undefined || esAnalisis(v.libre.analisis, v.libre.jugadas.length))))
     && (v.opcionesLibre === undefined || sonOpciones(v.opcionesLibre))
     && (v.enCurso === undefined || (isObject(v.enCurso) && typeof v.enCurso.clave === 'string' && isStrings(v.enCurso.jugadas)))
     && (v.problemas === undefined || esEstadoProblemas(v.problemas))

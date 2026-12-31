@@ -1,4 +1,5 @@
 import type { Chess } from 'chessops/chess';
+import type { Analisis } from '../analysis/calidad.ts';
 import { finalDe } from '../analysis/meta.ts';
 
 export type Bando = 'white' | 'black';
@@ -15,6 +16,8 @@ export interface Opciones {
   asiento: Asiento;
   /** Sin valor, la partida no tiene límite de tiempo. */
   reloj?: { minutos: number; incremento: number };
+  /** Muestra quién va mejor y califica cada jugada mientras se juega. */
+  evalua?: boolean;
 }
 
 export interface Fin {
@@ -31,13 +34,15 @@ export interface PartidaLibre extends Opciones {
   quedan?: Record<Bando, number>;
   /** Solo cuando no lo deciden las piezas: tiempo, rendición o acuerdo. */
   fin?: Fin;
+  /** Se calcula al terminar, si se pide. */
+  analisis?: Analisis;
 }
 
 export const OPCIONES: Opciones = { modo: 'pc', nivel: 1, bando: 'white', asiento: 'frente' };
 
 export function empieza(o: Opciones, id: number): PartidaLibre {
   const total = o.reloj && o.reloj.minutos * 60_000;
-  return { id, modo: o.modo, nivel: o.nivel, bando: o.bando, asiento: o.asiento, jugadas: [], ...(o.reloj && total ? { reloj: o.reloj, quedan: { white: total, black: total } } : {}) };
+  return { id, modo: o.modo, nivel: o.nivel, bando: o.bando, asiento: o.asiento, ...(o.evalua === undefined ? {} : { evalua: o.evalua }), jugadas: [], ...(o.reloj && total ? { reloj: o.reloj, quedan: { white: total, black: total } } : {}) };
 }
 
 /** Descuenta el tiempo de quien acaba de jugar y le suma el incremento. La primera jugada de la partida no gasta. */
@@ -71,7 +76,7 @@ const esBando = (v: unknown) => v === 'white' || v === 'black';
 const MOTIVOS = ['mate', 'ahogado', 'repeticion', 'insuficiente', 'cincuenta', 'tiempo', 'tiempo-tablas', 'rendicion', 'acuerdo'];
 
 export const sonOpciones = (v: unknown): boolean =>
-  isObject(v) && (v.modo === 'pc' || v.modo === 'dos') && Number.isInteger(v.nivel) && esBando(v.bando) && ['gira', 'frente', 'fijo'].includes(v.asiento as string)
+  isObject(v) && (v.modo === 'pc' || v.modo === 'dos') && Number.isInteger(v.nivel) && esBando(v.bando) && ['gira', 'frente', 'fijo'].includes(v.asiento as string) && (v.evalua === undefined || typeof v.evalua === 'boolean')
   && (v.reloj === undefined || (isObject(v.reloj) && Number(v.reloj.minutos) > 0 && Number(v.reloj.incremento) >= 0));
 
 /** La forma, sin las jugadas: esas las revisa quien conoce las reglas. */

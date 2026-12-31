@@ -7,6 +7,7 @@ import type { Key } from '@lichess-org/chessground/types';
 import { chessgroundDests } from 'chessops/compat';
 import { makeSquare, parseSquare } from 'chessops/util';
 import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { CALIDAD, type Calidad } from '../analysis/calidad.ts';
 import type { Arrow } from '../analysis/diagnosis.ts';
 import { colorName, roleName } from '../rules/names.ts';
 import { conEnroque, loadLoose, quietDests } from '../rules/position.ts';
@@ -37,6 +38,8 @@ interface Props {
   ocultaJaque?: boolean | undefined;
   /** No muestra a dónde puede ir la pieza elegida. */
   ocultaDestinos?: boolean;
+  /** Signo de la calificación, en la esquina de la casilla a la que se movió. */
+  signo?: { casilla: string; calidad: Calidad } | undefined;
 }
 
 const CROWNS = [['q', 'Dama', 'queen'], ['r', 'Torre', 'rook'], ['b', 'Alfil', 'bishop'], ['n', 'Caballo', 'knight']] as const;
@@ -175,6 +178,7 @@ export function Board(props: Props) {
   };
 
   const interactive = canMove || canPick;
+  const mark = props.signo && CALIDAD[props.signo.calidad];
   return (
     <div class="tablero">
       <div class="tablero-piezas" ref={host} aria-hidden="true" />
@@ -200,6 +204,9 @@ export function Board(props: Props) {
           </div>
         ))}
       </div>
+      {mark?.signo && (
+        <span class="signo" aria-hidden="true" data-tono={mark.tono} style={{ left: `${(files.indexOf(props.signo!.casilla[0]!) + 1) * 12.5}%`, top: `${ranks.indexOf(Number(props.signo!.casilla[1])) * 12.5}%` }}>{mark.signo}</span>
+      )}
       {crowning && (
         <div class="corona" data-color={pos.turn} role="group" aria-label="Elige en qué se convierte el peón">
           {CROWNS.map(([letter, name, role], i) => (

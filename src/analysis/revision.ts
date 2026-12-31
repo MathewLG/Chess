@@ -5,14 +5,12 @@ import type { ErrorClass } from '../curriculum/types.ts';
 import { cambio, saldo } from '../rules/cambios.ts';
 import { quoted, roleName, type Notation } from '../rules/names.ts';
 import { fenOf, isLegal, legalMoves, load, matesInOne, passTurn, play } from '../rules/position.ts';
-import type { EngineLine } from './engine.ts';
+import { analizaPartida, type Analisis, type Analiza, type DeApertura } from './calidad.ts';
 import { SMALL_LOSS, winLoss } from './score.ts';
 
 export const MAX_MOMENTOS = 3;
 /** Puntos de probabilidad de ganar que hacen importante un momento. */
 export const PERDIDA_MINIMA = 12;
-
-export type Analiza = (fen: string, lines: number, ms: number) => Promise<EngineLine[]>;
 
 export interface Momento {
   /** Lugar de la jugada dentro de la partida, desde 0. */
@@ -26,9 +24,6 @@ export interface Momento {
   clase: ErrorClass | 'sin-clasificar';
   practicar: string;
 }
-
-/** Valor de una posición terminada, para quien tiene el turno. */
-const terminal = (pos: Chess): number | undefined => (pos.isCheckmate() ? -100_000 : pos.isEnd() ? 0 : undefined);
 
 /** Las jugadas propias que más probabilidad de ganar costaron, en el orden en que se jugaron. */
 export function peores(inicio: string, jugadas: string[], bando: 'white' | 'black', valores: number[]): number[] {
@@ -68,15 +63,12 @@ const conPausa = (found: Pick<Momento, 'clase' | 'practicar'>, esperada: string 
   return esperada === respuesta ? { clase: 'mala-evaluacion', practicar: 'evaluar-basico' } : found.clase === 'sin-clasificar' ? { ...found, clase: 'calculo-incompleto' } : found;
 };
 
-/** Analiza la partida completa. `avance` va de 0 a 1. */
-export async function revisa(inicio: string, jugadas: string[], bando: 'white' | 'black', analiza: Analiza, avance: (x: number) => void = () => {}, previstas: Record<string, string> = {}): Promise<Momento[]> {
+/** Analiza la partida completa, si no se había hecho, y elige los momentos. `avance` va de 0 a 1. */
+export async function revisa(inicio: string, jugadas: string[], bando: 'white' | 'black', analiza: Analiza, avance: (x: number) => void = () => {}, previstas: Record<string, string> = {}, previo?: Analisis, deApertura?: DeApertura): Promise<{ momentos: Momento[]; analisis: Analisis }> {
   const positions = [load(inicio)];
   for (const uci of jugadas) positions.push(play(positions.at(-1)!, uci));
-  const values: number[] = [];
-  for (const [i, pos] of positions.entries()) {
-    values.push(terminal(pos) ?? (await analiza(fenOf(pos), 1, 120))[0]!.score);
-    avance((0.8 * (i + 1)) / positions.length);
-  }
+  const analisis = previo ?? (await analizaPartida(inicio, jugadas, analiza, (x) => avance(0.8 * x), deApertura));
+  const values = analisis.v.map((v, i) => (positions[i]!.turn === 'white' ? v : -v));
   const found: Momento[] = [];
   const picked = peores(inicio, jugadas, bando, values);
   for (const [n, i] of picked.entries()) {
@@ -95,7 +87,7 @@ export async function revisa(inicio: string, jugadas: string[], bando: 'white' |
       ...conPausa(clasifica(pos, jugadas[i]!, lines[0]!.move, reply, threat), previstas[i], reply),
     });
   }
-  return found;
+  return { momentos: found, analisis };
 }
 
 /** Habilidad que más conviene practicar: la que más se repite y, en empate, la del primer momento. Los errores sin causa clara pesan menos. */

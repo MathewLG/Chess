@@ -11,6 +11,7 @@ import type { OpenGame, SavedGame } from '../storage/state.ts';
 import type { Tarea } from '../tareas/types.ts';
 import { Message } from './block.tsx';
 import { empieza, OPCIONES, type Asiento, type Bando, type Opciones } from '../partida/libre.ts';
+import { Analizada, comienzos } from './analizada.tsx';
 import { Board, Pieza } from './board.tsx';
 import { Libre } from './libre.tsx';
 import { Auxiliar, Dialog, Sheet, Stage } from './parts.tsx';
@@ -71,11 +72,12 @@ function Setup({ onReview }: { onReview: (index: number) => void }) {
   const [clock, setClock] = useState(RELOJES.some((r) => r.id === saved) ? saved : 'otro');
   const [minutes, setMinutes] = useState(last.reloj?.minutos ?? 10);
   const [extra, setExtra] = useState(last.reloj?.incremento ?? 0);
+  const [live, setLive] = useState(last.evalua ?? true);
   const guided = mode === 'guiada';
   const start = () => {
     if (guided) return update(({ opcionesLibre: _free, ...s }) => ({ ...s, partidaAbierta: { nivel: level, bando: side, jugadas: [] } }));
     const [m, i] = clock === 'otro' ? [minutes, extra] : clock.split('+').map(Number);
-    const options: Opciones = { modo: mode, nivel: level, bando: side, asiento: seat, ...(clock === 'sin' ? {} : { reloj: { minutos: m!, incremento: i! } }) };
+    const options: Opciones = { modo: mode, nivel: level, bando: side, asiento: seat, evalua: live, ...(clock === 'sin' ? {} : { reloj: { minutos: m!, incremento: i! } }) };
     update((s) => ({ ...s, opcionesLibre: options, libre: empieza(options, now().getTime()) }));
   };
   return (
@@ -152,6 +154,17 @@ function Setup({ onReview }: { onReview: (index: number) => void }) {
                   </label>
                 ))}
               </div>
+            </fieldset>
+          )}
+          {!guided && (
+            <fieldset>
+              <legend>Quién va mejor</legend>
+              <div class="segmentos">
+                {([[true, 'Mostrar'], [false, 'Ocultar']] as const).map(([value, text]) => (
+                  <label key={text}><input type="radio" name="evalua" checked={live === value} onChange={() => setLive(value)} /><span>{text}</span></label>
+                ))}
+              </div>
+              <p class="nota">{live ? 'Una barra junto al tablero indica quién va mejor y cada jugada recibe una calificación. Es una ayuda: en un torneo no la tendrías.' : 'Juegas sin ayuda. Al terminar puedes analizar la partida completa.'}</p>
             </fieldset>
           )}
           <div class="jugar"><button type="button" class="principal" onClick={start}>Jugar</button></div>
@@ -264,7 +277,8 @@ function Review({ index, game, onClose }: { index: number; game: SavedGame; onCl
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);
   /** Momento que se está viendo. Al pasar del último se muestra el resumen. */
-  const [at, setAt] = useState(0);
+  const [at, setAt] = useState(game.momentos?.length ?? 0);
+  const [whole, setWhole] = useState(false);
   const moments = game.momentos;
   useEffect(() => {
     if (moments) return;
@@ -272,12 +286,12 @@ function Review({ index, game, onClose }: { index: number; game: SavedGame; onCl
     let close = () => {};
     setError('');
     (async () => {
-      const engine = await startEngine();
+      const [engine, known] = await Promise.all([startEngine(), comienzos()]);
       close = engine.close;
       if (!alive) return engine.close();
-      const found = await revisa(INICIO, game.jugadas, game.bando, engine.analyse, (x) => alive && setAdvance(x), game.previstas);
+      const { momentos, analisis } = await revisa(INICIO, game.jugadas, game.bando, engine.analyse, (x) => alive && setAdvance(x), game.previstas, game.analisis, known);
       engine.close();
-      if (alive) update((s) => ({ ...s, partidas: s.partidas!.map((g, i) => (i === index ? { ...g, momentos: found } : g)) }));
+      if (alive) update((s) => ({ ...s, partidas: s.partidas!.map((g, i) => (i === index ? { ...g, momentos, analisis } : g)) }));
     })().catch((reason: Error) => alive && setError(reason.message));
     return () => {
       alive = false;
@@ -293,6 +307,14 @@ function Review({ index, game, onClose }: { index: number; game: SavedGame; onCl
           : <><p>Stockfish mira cada posición y busca los momentos que más cambiaron el resultado.</p><progress max={1} value={advance} aria-label="Avance de la revisión" /></>}
         <button type="button" class="secundario" onClick={onClose}>Dejarlo para después</button>
       </Message>
+    );
+  }
+  if (whole) {
+    return (
+      <Analizada
+        jugadas={game.jugadas} abajo={game.bando} nombres={game.bando === 'white' ? { white: 'Tú', black: 'Rival' } : { white: 'Rival', black: 'Tú' }} analisis={game.analisis}
+        onAnalisis={(analisis) => update((s) => ({ ...s, partidas: s.partidas!.map((g, i) => (i === index ? { ...g, analisis } : g)) }))} onClose={() => setWhole(false)}
+      />
     );
   }
   const m = moments[at];
@@ -330,6 +352,7 @@ function Review({ index, game, onClose }: { index: number; game: SavedGame; onCl
       </div>
       {advice && <p>{advice.texto}</p>}
       {advice ? <a class="principal" href={`#/leccion/${advice.skill}`}>{advice.accion}</a> : <a class="principal" href="#/inicio">Volver al inicio</a>}
+      <button type="button" class="secundario" onClick={() => setWhole(true)}>Ver la partida jugada por jugada</button>
       {moments.length > 0 && <button type="button" class="secundario" onClick={() => setAt(0)}>Ver los momentos otra vez</button>}
       <button type="button" class="secundario" onClick={onClose}>Ir a partidas</button>
     </Page>

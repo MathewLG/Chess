@@ -41,7 +41,7 @@ export function Sheet({ titulo, renglones, children }: { titulo: string; renglon
 interface StageProps {
   /** Dónde va el usuario: «Práctica, 3 de 6». */
   avance: string;
-  titulo: string;
+  titulo: ComponentChildren;
   tablero: ComponentChildren;
   children: ComponentChildren;
   /** Respuestas y acciones secundarias. */
@@ -52,8 +52,11 @@ interface StageProps {
   onReplay?: (() => void) | undefined;
   /** Pantalla anterior de la lección. */
   onBack?: (() => void) | undefined;
+  etiquetaAtras?: string;
   /** Al cambiar, el foco va al título para que el lector de pantalla anuncie la pantalla nueva. */
   clave: string;
+  /** Al cambiar, el panel vuelve arriba sin mover el foco. */
+  subir?: string;
   /** Franjas de cada jugador, junto al tablero. */
   arriba?: ComponentChildren;
   abajo?: ComponentChildren;
@@ -81,7 +84,7 @@ export function BarraDeTrabajo({ avance }: { avance: string }) {
  * Pantalla de trabajo. El tablero mide lo mismo en todas: su tamaño sale solo de la pantalla.
  * Lo que no cabe se desplaza dentro del panel, sin mover el tablero ni la acción principal.
  */
-export function Stage({ avance, titulo, tablero, children, acciones, principal, onReplay, onBack, clave, tono, arriba, abajo, frente }: StageProps) {
+export function Stage({ avance, titulo, tablero, children, acciones, principal, onReplay, onBack, etiquetaAtras = 'Regresar', clave, subir, tono, arriba, abajo, frente }: StageProps) {
   const heading = useRef<HTMLHeadingElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const first = useRef(true);
@@ -96,6 +99,7 @@ export function Stage({ avance, titulo, tablero, children, acciones, principal, 
     panel.current!.scrollTop = 0;
     scrollTo({ top: 0 });
   }, [clave]);
+  useLayoutEffect(() => { panel.current!.scrollTop = 0; }, [subir]);
   useLayoutEffect(measure);
   useLayoutEffect(() => {
     const observer = new ResizeObserver(measure);
@@ -114,7 +118,7 @@ export function Stage({ avance, titulo, tablero, children, acciones, principal, 
           <div class="mesa-texto" aria-live="polite">{children}</div>
           {acciones && <div class="acciones">{acciones}</div>}
         </div>
-        {principal && <div class="mesa-accion">{onBack && <button type="button" class="secundario regresar" aria-label="Regresar" onClick={onBack}><Icono nombre="atras" /></button>}{onReplay && <button type="button" class="secundario regresar" aria-label="Ver otra vez las jugadas" onClick={onReplay}><Icono nombre="repetir" /></button>}<button type="button" class="principal" onClick={principal.accion}>{principal.texto}</button></div>}
+        {principal && <div class="mesa-accion">{onBack && <button type="button" class="secundario regresar" aria-label={etiquetaAtras} onClick={onBack}><Icono nombre="atras" /></button>}{onReplay && <button type="button" class="secundario regresar" aria-label="Ver otra vez las jugadas" onClick={onReplay}><Icono nombre="repetir" /></button>}<button type="button" class="principal" onClick={principal.accion}>{principal.texto}</button></div>}
       </div>
     </main>
   );

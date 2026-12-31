@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { NIVELES } from '../analysis/rival.ts';
+import { ventaja } from '../analysis/calidad.ts';
 import { dayOf } from '../mastery/mastery.ts';
 import { isApproved, logActivity } from '../mastery/plan.ts';
 import { empieza, finDe, muestra, otro, sinTiempo, trasJugar, type Bando, type Fin, type PartidaLibre } from '../partida/libre.ts';
 import { quoted, san } from '../rules/names.ts';
 import { INICIO, fenOf, load, play } from '../rules/position.ts';
 import type { SavedGame } from '../storage/state.ts';
+import { Analizada } from './analizada.tsx';
 import { Board, Pieza } from './board.tsx';
+import { BarraEvaluacion, Nota, useEvaluacion } from './evaluacion.tsx';
 import { REGLAS } from './game.tsx';
 import { Auxiliar, Dialog, Stage } from './parts.tsx';
 import { useStore } from './store.ts';
@@ -47,9 +50,13 @@ function Mesa({ open, game, onReview }: Props & { game: Juego }) {
   // Al terminar por tiempo, una respuesta que la computadora ya venía pensando no cuenta.
   const fin = finDe(INICIO, open, open.fin ? open.jugadas : game.moves, turn);
   const clock = useClock(open, game, fin);
+  const [analysing, setAnalysing] = useState(false);
   const [asking, setAsking] = useState<'abandonar' | 'tablas'>();
   const lastPos = open.fin && open.jugadas.length < game.positions.length ? game.positions[open.jugadas.length]! : game.pos;
   const last = open.fin ? open.jugadas.at(-1) : game.moves.at(-1);
+
+  const count = open.fin ? Math.min(open.jugadas.length, game.moves.length) : game.moves.length;
+  const live = useEvaluacion(game.positions.slice(0, count + 1), game.moves.slice(0, count), open.evalua === true && !analysing);
 
   const finish = (value: Fin) => {
     setAsking(undefined);
@@ -62,7 +69,7 @@ function Mesa({ open, game, onReview }: Props & { game: Juego }) {
     update((s) => {
       const { libre: _done, ...rest } = s;
       const resultado: SavedGame['resultado'] = !fin?.gana ? 'tablas' : fin.gana === open.bando ? 'ganada' : 'perdida';
-      const saved: SavedGame = { nivel: open.nivel, bando: open.bando, jugadas: open.fin ? open.jugadas : game.moves, dia: dayOf(now()), resultado };
+      const saved: SavedGame = { nivel: open.nivel, bando: open.bando, jugadas: open.fin ? open.jugadas : game.moves, dia: dayOf(now()), resultado, ...(open.analisis ? { analisis: open.analisis } : {}) };
       return logActivity({ ...rest, partidas: [...(s.partidas ?? []), saved].slice(-30) }, 'partida', 'completa', now());
     });
     onReview();
@@ -70,10 +77,16 @@ function Mesa({ open, game, onReview }: Props & { game: Juego }) {
 
   const below: Bando = pc ? open.bando : open.asiento === 'gira' && !fin ? turn : 'white';
   const name = (side: Bando) => (pc ? (side === open.bando ? 'Tú' : 'Computadora') : NOMBRE[side]);
+  /** Calificación de la última jugada de cada bando. */
+  const grade = (side: Bando) => {
+    const i = count - ((count % 2 === 0) === (side === 'black') ? 1 : 2);
+    return i >= 0 ? live.calidad(i) : undefined;
+  };
   const strip = (side: Bando) => (
-    <div class="jugador" data-lugar={side === below ? 'abajo' : 'arriba'} data-activo={!fin && turn === side}>
+    <div class="jugador" data-horas={clock.left && Math.max(clock.left.white, clock.left.black) >= 3_600_000} data-lugar={side === below ? 'abajo' : 'arriba'} data-activo={!fin && turn === side}>
       <Pieza rol="king" color={side} />
       <span class="crece">{name(side)}</span>
+      {grade(side) && <Nota calidad={grade(side)!} />}
       {clock.left && <span class="reloj" role="timer" aria-label={`Tiempo de ${name(side)}`} data-poco={clock.left[side] < 20_000}>{muestra(clock.left[side])}</span>}
     </div>
   );
@@ -96,6 +109,14 @@ function Mesa({ open, game, onReview }: Props & { game: Juego }) {
   // La lista de jugadas aparece cuando ya se aprendió a leerla.
   const list = notation === 'es' || notation === 'en' ? game.moves.slice(0, open.fin ? open.jugadas.length : undefined).map((uci, i) => san(game.positions[i]!, uci, notation)) : [];
 
+  if (analysing) {
+    return (
+      <Analizada
+        jugadas={game.moves.slice(0, count)} abajo={pc ? open.bando : 'white'} nombres={{ white: name('white'), black: name('black') }} analisis={open.analisis}
+        onAnalisis={(analisis) => update((s) => (s.libre ? { ...s, libre: { ...s.libre, analisis } } : s))} onClose={() => setAnalysing(false)}
+      />
+    );
+  }
   return (
     <>
       <Stage
@@ -105,14 +126,15 @@ function Mesa({ open, game, onReview }: Props & { game: Juego }) {
         frente={!pc && open.asiento === 'frente'}
         arriba={strip(otro(below))}
         abajo={strip(below)}
-        tablero={<Board fen={fenOf(lastPos)} etiqueta="Partida" orientacion={below} ultima={last} {...(game.canMove && !fin && !clock.paused ? { onMove: game.move } : {})} />}
+        tablero={<>{open.evalua && <BarraEvaluacion valor={live.valor} abajo={below} />}<Board fen={fenOf(lastPos)} etiqueta="Partida" orientacion={below} ultima={last} {...(game.canMove && !fin && !clock.paused ? { onMove: game.move } : {})} /></>}
         principal={fin ? { texto: 'Jugar otra vez', accion: again }
           : clock.paused ? { texto: 'Continuar la partida', accion: clock.resume }
           : failed && { texto: 'Cargar a la computadora otra vez', accion: game.retry }}
         acciones={(
           <>
             <div class="auxiliares">
-              {fin && canReview && <Auxiliar icono="leer" onClick={review}>Revisar la partida</Auxiliar>}
+              {fin && count > 1 && <Auxiliar icono="explorar" onClick={() => setAnalysing(true)}>Analizar la partida</Auxiliar>}
+              {fin && canReview && <Auxiliar icono="leer" onClick={review}>Repasar mis errores</Auxiliar>}
               {fin && <Auxiliar icono="ajustes" onClick={close}>Cambiar opciones</Auxiliar>}
               {undoable && <Auxiliar icono="regresar" onClick={() => game.undo(pc ? 2 : 1)}>Deshacer</Auxiliar>}
               {!fin && !clock.paused && clock.left && game.moves.length > 0 && <Auxiliar icono="pausa" onClick={clock.pause}>Pausa</Auxiliar>}
@@ -128,6 +150,7 @@ function Mesa({ open, game, onReview }: Props & { game: Juego }) {
         )}
       >
         {text && <p>{text}</p>}
+        {open.evalua && !fin && live.valor !== undefined && <p class="nota">{ventaja(live.valor)}.</p>}
       </Stage>
       {asking === 'abandonar' && (
         <Dialog titulo="Abandonar la partida" onClose={() => setAsking(undefined)}>

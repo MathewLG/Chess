@@ -25,8 +25,10 @@ describe('revisión de una partida', () => {
 
   it('señala el mate del pastor que no se vio', async () => {
     const moves = ['e2e4', 'e7e5', 'd1h5', 'b8c6', 'f1c4', 'g8f6', 'h5f7'];
-    const [m, ...rest] = await revisa(INICIO, moves, 'black', (fen, lines) => engine.analyse(fen, lines));
+    const { momentos: [m, ...rest], analisis } = await revisa(INICIO, moves, 'black', (fen, lines) => engine.analyse(fen, lines));
     expect(rest).toEqual([]);
+    expect(analisis.c[5]).toBe('grave');
+    expect(analisis.v.at(-1)).toBe(100_000);
     expect(m).toMatchObject({ indice: 5, jugada: 'g8f6', respuesta: 'h5f7', clase: 'amenaza-no-vista', practicar: 'defender-mate' });
     expect(queConviene([m!])).toBe('defender-mate');
   }, 30_000);

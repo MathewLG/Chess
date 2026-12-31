@@ -3,7 +3,9 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { startEngine, type BrowserEngine } from '../analysis/browser-engine.ts';
 import { san } from '../rules/names.ts';
 import { load, material, play } from '../rules/position.ts';
+import { ventaja } from '../analysis/calidad.ts';
 import { Board } from './board.tsx';
+import { BarraEvaluacion, Nota, useEvaluacion } from './evaluacion.tsx';
 import { Dialog } from './parts.tsx';
 import { useStore } from './store.ts';
 
@@ -64,6 +66,9 @@ export function Explore({ fen: start, onClose }: { fen: string; onClose: () => v
     }
   };
 
+  const live = useEvaluacion(positions, moves, true);
+  const own = moves.length - (mine ? 2 : 1);
+  const grade = own >= 0 ? live.calidad(own) : undefined;
   const balance = (position: typeof pos) => material(position, side) - material(position, side === 'white' ? 'black' : 'white');
   const change = balance(pos) - balance(positions[0]!);
   const ended = pos.isEnd();
@@ -75,6 +80,8 @@ export function Explore({ fen: start, onClose }: { fen: string; onClose: () => v
 
   return (
     <Dialog titulo="Probar contra la computadora" onClose={onClose}>
+      <div class="tablero-con-barra">
+      <BarraEvaluacion valor={live.valor} abajo={side} />
       <Board
         fen={makeFen(pos.toSetup())}
         etiqueta="Tablero libre contra Stockfish"
@@ -82,8 +89,10 @@ export function Explore({ fen: start, onClose }: { fen: string; onClose: () => v
         ultima={moves.at(-1)}
         {...(status === 'lista' && mine && !ended ? { onMove: move } : {})}
       />
+      </div>
       <div aria-live="polite">
         <p>{message}</p>
+        <p class="renglon-evaluacion">{live.valor === undefined ? 'Calculando quién va mejor.' : `${ventaja(live.valor)}.`}{grade && <span>Tu jugada: <Nota calidad={grade} /></span>}</p>
         {notes.length > 0 && <p>Jugadas: {notes.join(notation === 'palabras' || notation === 'casillas' ? '; ' : ', ')}. Puntos ganados o perdidos: {change > 0 ? `+${change}` : change}.</p>}
       </div>
       <div class="acciones">

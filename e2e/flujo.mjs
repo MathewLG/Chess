@@ -465,6 +465,73 @@ scenarios['sin-conexion'] = async (open) => {
   return user;
 };
 
+/** Quién va mejor y qué tan buena fue cada jugada: durante la partida, en la gráfica y en el recorrido. */
+scenarios.evaluacion = async (open) => {
+  const user = await open({ ...devices['iPhone 15'], colorScheme: 'light' }, 'tocar', CourseUser);
+  const { page } = user;
+  user.notation = true;
+  await user.goTo('partida');
+  await page.getByRole('radio', { name: 'Dos personas', exact: true }).check();
+  await page.getByRole('radio', { name: 'Sin girar' }).check();
+  assert.ok(await page.getByRole('radio', { name: 'Mostrar', exact: true }).isChecked());
+  await user.press('Jugar');
+  const bar = page.locator('.evaluacion');
+  await page.getByRole('img', { name: 'La partida está igualada' }).waitFor();
+  const size = await page.locator('.tablero').boundingBox();
+  for (const uci of ['e2e4', 'e7e5', 'd1h5', 'b8c6', 'f1c4', 'g8f6']) await user.move(uci);
+  // Permite el jaque mate en la jugada siguiente.
+  await page.locator('.jugador').getByText('Error grave').waitFor({ timeout: 20_000 });
+  await page.getByRole('img', { name: 'Van ganando las blancas' }).waitFor();
+  assert.ok((await bar.locator('span').evaluate((e) => parseFloat(e.style.height))) >= 97);
+  assert.deepEqual(await page.locator('.tablero').boundingBox(), size, 'la barra cambia el tamaño del tablero');
+  await user.shot('en-vivo');
+  await user.move('h5f7');
+  await user.sees('Ganan las blancas');
+  await user.press('Analizar la partida');
+  await page.getByRole('heading', { name: 'Así fue la partida' }).waitFor({ timeout: 40_000 });
+  // Sin las franjas de los jugadores el tablero sube: es otra pantalla. Desde aquí ya no se mueve.
+  user.boards.clear();
+  await user.shot('resumen');
+  const saved = (await user.state()).libre.analisis;
+  assert.equal(saved.c.length, 7);
+  assert.equal(saved.c[5], 'grave');
+  assert.equal((await page.locator('.tablero').boundingBox()).width, size.width, 'el tablero cambia de tamaño al analizar');
+  await user.press('Ir al primer fallo');
+  while (!(await page.getByRole('heading', { name: 'Negras: Error grave' }).count())) await user.press('Ir al siguiente fallo');
+  await user.shot('fallo');
+  await user.press('Ver qué era mejor');
+  await user.sees('Era mejor');
+  await user.shot('mejor');
+  await user.press('Siguiente jugada');
+  await user.sees('Jaque mate');
+  const graph = page.getByRole('slider', { name: 'Jugada de la partida' });
+  assert.equal(await graph.getAttribute('aria-valuenow'), '7');
+  await graph.press('Home');
+  assert.equal(await graph.getAttribute('aria-valuenow'), '0');
+  await graph.press('ArrowRight');
+  assert.match(await graph.getAttribute('aria-valuetext'), /^Jugada 1 de Blancas: /);
+  const box = await graph.boundingBox();
+  await page.touchscreen.tap(box.x + box.width * (6 / 7), box.y + 20);
+  assert.equal(await graph.getAttribute('aria-valuenow'), '6');
+  await user.press('Qué significa cada calificación');
+  await user.shot('significados');
+  await page.getByRole('button', { name: 'Cerrar', exact: true }).tap();
+  await user.press('Probar desde aquí');
+  await page.getByRole('dialog').getByText('Van ganando las blancas').waitFor({ timeout: 20_000 });
+  await user.shot('probar');
+  await page.getByRole('button', { name: 'Cerrar', exact: true }).tap();
+  await user.press('Salir del análisis');
+  user.boards.clear();
+  await user.sees('Ganan las blancas');
+  // Con la ayuda oculta no hay barra ni calificaciones.
+  await user.press('Cambiar opciones');
+  await page.getByRole('radio', { name: 'Ocultar', exact: true }).check();
+  await user.press('Jugar');
+  await user.move('e2e4');
+  assert.equal(await bar.count(), 0);
+  return user;
+};
+
 /** Cada pantalla, en claro y oscuro, del teléfono más angosto al escritorio y con la letra al doble. */
 scenarios.pantallas = async (open) => {
   const pages = ['inicio', 'mapa', 'ajustes', 'acerca', 'diagnostico', 'partida', 'habilidad/valor', 'leccion/salvar-pieza', 'leccion/evaluar-basico', 'leccion/rutina'];
@@ -480,6 +547,7 @@ const freeScreens = {
   'opciones-dos': { opcionesLibre: { modo: 'dos', nivel: 2, bando: 'white', asiento: 'frente' } },
   frente: { libre: { id: 1, modo: 'dos', nivel: 1, bando: 'white', asiento: 'frente', jugadas: ['e2e4', 'e7e5', 'g1f3'] } },
   pausa: { libre: { id: 2, modo: 'pc', nivel: 2, bando: 'white', asiento: 'frente', reloj: { minutos: 120, incremento: 5 }, quedan: { white: 7_000_000, black: 9_000 }, jugadas: ['e2e4', 'e7e5'] } },
+  'en-vivo': { libre: { id: 4, modo: 'pc', nivel: 2, bando: 'black', evalua: true, asiento: 'frente', reloj: { minutos: 120, incremento: 5 }, quedan: { white: 7_000_000, black: 9_000 }, jugadas: ['e2e4', 'e7e5', 'd1h5', 'g7g6'] } },
   final: { libre: { id: 3, modo: 'pc', nivel: 2, bando: 'white', asiento: 'frente', jugadas: ['e2e4', 'e7e5'], fin: { gana: 'black', motivo: 'rendicion' } } },
 };
 for (const [name, extra] of Object.entries(freeScreens)) {
