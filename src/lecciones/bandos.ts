@@ -1,6 +1,6 @@
 import { parseSquare } from 'chessops/util';
 import { colorName } from '../rules/names.ts';
-import { legalMoves, load, play } from '../rules/position.ts';
+import { legalMoves, load, play, reyLimita } from '../rules/position.ts';
 import { arma, elige, entre, intenta, reparte } from '../tareas/azar.ts';
 import type { Constructor, Ranura } from '../tareas/types.ts';
 import { haz, idea, reglas } from './comun.ts';
@@ -56,7 +56,7 @@ const tranquila = (azar: () => number, turn: 'w' | 'b', n: number) => {
   const fen = arma(reparte(azar, ['K', 'k', ...extra]), turn);
   if (!fen) return undefined;
   const pos = load(fen);
-  if (pos.isCheck() || [...pos.board[pos.turn]].some((s) => pos.dests(s).isEmpty())) return undefined;
+  if (reyLimita(pos) || [...pos.board[pos.turn]].some((s) => pos.dests(s).isEmpty())) return undefined;
   return fen;
 };
 const nuevaMueve = (turn: 'w' | 'b'): Ranura => intenta((azar) => {
@@ -69,7 +69,7 @@ const nuevaSigue = (moves: () => number[] = () => [2, 3, 4]): Ranura => intenta(
   let pos = load(fen);
   const list: string[] = [];
   for (let i = elige(azar, moves()); i > 0; i--) {
-    const legal = legalMoves(pos).filter((uci) => !pos.board.get(parseSquare(uci.slice(2, 4))!) && !play(pos, uci).isCheck());
+    const legal = legalMoves(pos).filter((uci) => !pos.board.get(parseSquare(uci.slice(2, 4))!) && !reyLimita(play(pos, uci)));
     if (legal.length === 0) return undefined;
     const uci = elige(azar, legal);
     list.push(uci);

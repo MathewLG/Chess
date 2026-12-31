@@ -79,7 +79,7 @@ export const destinos: Constructor = ([fen, square], id) => {
       return { bien: false, clase: forgotten ? 'candidata-omitida' : 'regla', texto: forgotten ? 'Falta una casilla: también puede ir a donde hay una pieza rival, si la captura.' : `Lo que marcaste está bien, pero ${missing.length === 1 ? 'falta una casilla' : `faltan ${missing.length} casillas`}.` };
     },
     correcta: right.length > 0 ? right : ['ninguna'],
-    solucion: { texto: `${cuantas} Son las que tienen círculo.`.replace('No puede ir a ninguna. Son las que tienen círculo.', 'No puede ir a ninguna: tiene una pieza enfrente y nada que capturar.'), vista: { destinos: right } },
+    solucion: { texto: right.length === 0 ? 'No puede ir a ninguna: tiene una pieza enfrente y nada que capturar.' : right.length === 1 ? 'Solo puede ir a una casilla: la que tiene círculo.' : `${cuantas} Son las que tienen círculo.`, vista: { destinos: right } },
     pista: PISTA[role],
   };
 };

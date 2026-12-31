@@ -1,6 +1,6 @@
 import type { Chess } from 'chessops/chess';
 import { makeSquare, parseSquare } from 'chessops/util';
-import { load, loadLoose } from '../rules/position.ts';
+import { load, reyLimita } from '../rules/position.ts';
 import { arma, distancia, elige, entre, FILES, intenta, reparte } from '../tareas/azar.ts';
 import { destinos, destinosDe } from '../tareas/generadores/mover.ts';
 import type { Constructor, Ranura } from '../tareas/types.ts';
@@ -52,12 +52,10 @@ const nuevoPeon = (caso: Caso, turn: 'w' | 'b'): Ranura => intenta((azar) => {
   const kings = Object.keys(full).filter((s) => full[s]!.toLowerCase() === 'k');
   if (distancia(kings[0]!, kings[1]!) < 3 || kings.some((k) => distancia(k, square) < 3)) return undefined;
   const fen = arma(full, turn);
-  if (!fen || load(fen).isCheck()) return undefined;
+  if (!fen || reyLimita(load(fen))) return undefined;
   const pos = load(fen);
-  const alone = loadLoose(fen).clone();
-  alone.board.take(parseSquare(square)!);
   const n = destinosDe(pos, square).length;
-  if (alone.isCheck() || (caso === 'bloqueado') !== (n === 0)) return undefined;
+  if ((caso === 'bloqueado') !== (n === 0)) return undefined;
   return `destinos|${fen}|${square}`;
 }, 3000);
 
@@ -75,7 +73,7 @@ const nuevoCaptor = (turn: 'w' | 'b'): Ranura => intenta((azar) => {
   if (!fen) return undefined;
   const pos = load(fen);
   const kings = [...pos.board.king].map(makeSquare);
-  if (pos.isCheck() || distancia(kings[0]!, kings[1]!) < 3 || pos.board.pieces(pos.turn, 'pawn').size() < 3) return undefined;
+  if (reyLimita(pos) || distancia(kings[0]!, kings[1]!) < 3 || pos.board.pieces(pos.turn, 'pawn').size() < 3) return undefined;
   return conCaptura(pos).length === 1 ? `captor|${fen}` : undefined;
 }, 4000);
 
@@ -88,7 +86,7 @@ export const peon: Leccion = {
     idea('Contraste', 'Las negras avanzan al revés', ['Cada bando avanza hacia el otro. En este tablero, los peones negros bajan y su fila de salida es la 7.', 'Este peón negro puede ir a d6 o a d5.'], { fen: '7k/3p4/8/8/8/8/8/K7 b - - 0 1', foco: 'd7', destinos: ['d6', 'd5'] }),
     haz('destinos|7k/6p1/8/8/8/8/8/K7 b - - 0 1|g7'),
     idea('Concepto', 'Captura en diagonal', ['El peón es la única pieza que captura distinto de como se mueve: una casilla en diagonal hacia adelante, y solo si ahí hay una pieza rival.', 'Lo que tiene enfrente lo frena. El peón de e4 no puede avanzar ni capturar en e5; su única jugada es capturar la torre de d5.'], { fen: '7k/8/8/3rp3/4P3/8/8/K7 w - - 0 1', foco: 'e4', destinos: ['d5'] }),
-    haz('destinos|7k/8/8/2n1b3/3P4/8/8/K7 w - - 0 1|d4'),
+    haz('destinos|7k/8/8/2n1b3/3P4/8/8/1K6 w - - 0 1|d4'),
     haz('captor|7k/8/8/1p2n3/1P3P2/7r/7P/K7 w - - 0 1'),
   ],
   bloques: {

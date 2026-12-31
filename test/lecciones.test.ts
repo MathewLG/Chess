@@ -2,12 +2,12 @@ import { makeSquare, parseSquare } from 'chessops/util';
 import { describe, expect, it } from 'vitest';
 import { ancestors } from '../src/curriculum/graph.ts';
 import { curriculum } from '../src/curriculum/index.ts';
-import { eligeTareas } from '../src/lecciones/bloque.ts';
+import { antesDelJaque, eligeTareas, sinInjustas } from '../src/lecciones/bloque.ts';
 import { construye, lecciones } from '../src/lecciones/index.ts';
 import type { Leccion } from '../src/lecciones/types.ts';
 import type { DetailedSkill } from '../src/curriculum/types.ts';
 import type { BlockKind } from '../src/mastery/types.ts';
-import { fenOf, loadLoose, play } from '../src/rules/position.ts';
+import { fenOf, loadLoose, play, playQuiet, reyLimita } from '../src/rules/position.ts';
 import type { Notation } from '../src/rules/names.ts';
 import { semilla } from '../src/tareas/azar.ts';
 import type { Tarea, Vista } from '../src/tareas/types.ts';
@@ -70,14 +70,25 @@ describe.each([...lecciones.values()].map((l) => [l.id, l] as const))('lección 
     expect(byId.get(id)?.nivel).toBe('detalle');
   });
 
-  it('antes de enseñar el jaque, ningún rey está atacado', async () => {
-    if (id === 'jaque' || ancestors(id, byId).has('jaque')) return;
-    const views = [
-      ...leccion.pasos.map((p) => (p.tipo === 'idea' ? p.tablero : construye(leccion, p.tarea, level).vista)),
-      ...(await generated(leccion)).flatMap(({ ids }) => ids ?? []).map((t) => construye(leccion, t, level).vista),
-    ];
-    const attacked = views.filter((v) => v.fen && !v.ocultaJaque).map((v) => (v.previa ?? []).reduce(play, loadLoose(v.fen))).filter((p) => p.isCheck()).map(fenOf);
-    expect([...new Set(attacked)]).toEqual([]);
+  it('antes de enseñar el jaque, el rey no le quita jugadas a nadie', async () => {
+    if (!antesDelJaque(id)) return;
+    const limited = new Set<string>();
+    const look = (view: Partial<Vista>, answer: string[] = []) => {
+      if (!view.fen || view.ocultaJaque) return;
+      let pos = (view.previa ?? []).reduce(play, loadLoose(view.fen));
+      const check = () => { if (reyLimita(pos)) limited.add(fenOf(pos)); };
+      check();
+      // En una ruta el rival no juega: tampoco debe pasar a medio camino.
+      for (const uci of answer.slice(0, -1)) { pos = playQuiet(pos, uci); check(); }
+    };
+    for (const p of leccion.pasos) if (p.tipo === 'idea') look(p.tablero);
+    const tasks = [...leccion.pasos.flatMap((p) => (p.tipo === 'haz' ? [p.tarea] : [])), ...(await generated(leccion)).flatMap(({ ids }) => ids ?? [])];
+    for (const task of tasks) {
+      const t = construye(leccion, task, level);
+      look(t.vista, t.accion.tipo === 'ruta' && t.correcta[0] !== 'ninguna' ? t.correcta : []);
+      look(t.solucion.vista ?? {});
+    }
+    expect([...limited]).toEqual([]);
   });
 
   it('nunca pone dos ideas seguidas sin algo que hacer', () => {
@@ -142,4 +153,28 @@ describe.each([...lecciones.values()].map((l) => [l.id, l] as const))('lección 
     }
     expect([...new Set(problems)].slice(0, 12)).toEqual([]);
   }, 60_000);
+});
+
+describe('ejercicios guardados por una versión anterior', () => {
+  const peon = lecciones.get('peon')!;
+  const unfair = 'destinos|7k/8/8/2n1b3/3P4/8/8/K7 w - - 0 1|d4';
+  const fair = 'destinos|7k/8/8/2n1b3/3P4/8/8/1K6 w - - 0 1|d4';
+  const attempt = { id: unfair, correcta: true, nueva: true, ayuda: false, engano: false };
+
+  it('reconoce la pieza que no puede apartarse de su rey, el jaque y la captura prohibida al rey', () => {
+    expect(reyLimita(loadLoose('7k/8/8/2n1b3/3P4/8/8/K7 w - - 0 1'))).toBe(true);
+    expect(reyLimita(loadLoose('7k/8/8/2n1b3/3P4/8/8/1K6 w - - 0 1'))).toBe(false);
+    expect(reyLimita(loadLoose('7k/8/8/8/4r3/8/8/4K3 w - - 0 1'))).toBe(true);
+    expect(reyLimita(loadLoose('7k/8/8/8/6b1/8/4n3/4K3 w - - 0 1'))).toBe(true);
+  });
+  it('cambia el que falta por otro del mismo tipo y conserva los demás', () => {
+    const ids = sinInjustas(peon, { tipo: 'propia', ids: [fair, unfair], repetidas: [], intentos: [] }, semilla(3))!;
+    expect(ids[0]).toBe(fair);
+    expect(ids[1]).toMatch(/^destinos\|/);
+    expect(ids[1]).not.toBe(unfair);
+  });
+  it('no toca los ya contestados ni los bloques sanos', () => {
+    expect(sinInjustas(peon, { tipo: 'propia', ids: [unfair, fair], repetidas: [], intentos: [attempt] }, semilla(3))).toBeUndefined();
+    expect(sinInjustas(peon, { tipo: 'propia', ids: [fair], repetidas: [], intentos: [] }, semilla(3))).toBeUndefined();
+  });
 });

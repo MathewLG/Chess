@@ -1,4 +1,7 @@
-import type { BlockKind } from '../mastery/types.ts';
+import { ancestors } from '../curriculum/graph.ts';
+import { curriculum } from '../curriculum/index.ts';
+import type { Block, BlockKind } from '../mastery/types.ts';
+import { loadLoose, play, reyLimita } from '../rules/position.ts';
 import { revuelve } from '../tareas/azar.ts';
 import type { Azar } from '../tareas/types.ts';
 import type { Leccion } from './types.ts';
@@ -29,4 +32,35 @@ export function eligeTareas(leccion: Leccion, kind: BlockKind, vistas: readonly 
     chosen.push(id);
   }
   return kind === 'propia' ? chosen : revuelve(azar, chosen);
+}
+
+const byId = new Map(curriculum.map((s) => [s.id, s]));
+/** La lección va antes de la del jaque: en ella, el rey no puede quitarle jugadas a nadie. */
+export const antesDelJaque = (id: string): boolean => id !== 'jaque' && !ancestors(id, byId).has('jaque');
+
+/** Una versión anterior dejó guardados ejercicios que dependían del jaque antes de enseñarlo. */
+const injusta = (leccion: Leccion, id: string): boolean => {
+  const { vista } = leccion.tareas[id.split('|')[0]!]!(id.split('|').slice(1), id, 'casillas');
+  if (vista.ocultaJaque) return false;
+  let pos = loadLoose(vista.fen);
+  return reyLimita(pos) || (vista.previa ?? []).some((uci) => reyLimita(pos = play(pos, uci)));
+};
+
+/** Cambia por otros del mismo tipo los ejercicios injustos que falta contestar. `undefined` si no hay ninguno. */
+export function sinInjustas(leccion: Leccion, block: Block, azar: Azar): string[] | undefined {
+  if (!antesDelJaque(leccion.id)) return undefined;
+  const ids = [...block.ids];
+  let changed = false;
+  for (let i = block.intentos.length; i < ids.length; i++) {
+    if (!injusta(leccion, ids[i]!)) continue;
+    const type = ids[i]!.split('|')[0];
+    for (let n = 0; n < TRIES; n++) {
+      const other = leccion.bloques[block.tipo][n % leccion.bloques[block.tipo].length]!(azar);
+      if (!other || other.split('|')[0] !== type || ids.includes(other)) continue;
+      ids[i] = other;
+      changed = true;
+      break;
+    }
+  }
+  return changed ? ids : undefined;
 }

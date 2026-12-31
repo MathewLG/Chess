@@ -254,6 +254,32 @@ for (const skill of lecciones.keys()) {
   };
 }
 
+/** Una práctica guardada con un ejercicio que dependía del jaque, antes de enseñarlo: se cambia al volver. */
+scenarios['practica-guardada'] = async (open) => {
+  const user = await open({ ...devices['iPhone 15'], colorScheme: 'dark' }, 'tocar', CourseUser);
+  user.notation = true;
+  user.notacion = 'casillas';
+  const unfair = 'destinos|7k/8/8/2n1b3/3P4/8/8/K7 w - - 0 1|d4';
+  const fair = 'destinos|7k/8/8/2n1b3/3P4/8/8/1K6 w - - 0 1|d4';
+  const state = approvedState(before('peon'));
+  state.habilidades.peon = { ...emptyProgress(), paso: 'propia', bloque: { tipo: 'propia', ids: [unfair, fair], repetidas: [], intentos: [] } };
+  await user.seed(state);
+  await user.press('Continuar la sesión de hoy');
+  await user.sees('Práctica, 1 de 2');
+  const { ids } = (await user.state()).habilidades.peon.bloque;
+  assert.notEqual(ids[0], unfair);
+  assert.equal(ids[1], fair);
+  await user.solve(construye(lecciones.get('peon'), ids[0], 'casillas'));
+  await user.sees('Bien');
+  await user.press('Pasar a otra posición');
+  for (const square of ['d5', 'c5', 'e5']) await user.pick(square);
+  await user.shot('marcadas');
+  await user.press('Comprobar');
+  await user.sees('Son 3 casillas');
+  await user.shot('resultado');
+  return user;
+};
+
 /** Quien ya aprobó todo sigue con un entrenamiento que mezcla el curso. */
 scenarios.terminado = async (open) => {
   const user = await open({ ...devices['iPhone 15'], colorScheme: 'dark' }, 'tocar', CourseUser);

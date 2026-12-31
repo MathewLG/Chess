@@ -1,6 +1,6 @@
 import { makeSquare, parseSquare } from 'chessops/util';
 import { capitalize, pieceAt } from '../rules/names.ts';
-import { load, playQuiet } from '../rules/position.ts';
+import { load, playQuiet, reyLimita } from '../rules/position.ts';
 import { arma, distancia, elige, entre, FILES, intenta, reparte } from '../tareas/azar.ts';
 import { camino } from '../tareas/generadores/mover.ts';
 import type { Constructor, Ranura } from '../tareas/types.ts';
@@ -64,7 +64,7 @@ const nueva = (jugadas: number, conCaptura: boolean): Ranura => intenta((azar) =
   const kings = Object.keys(full).filter((s) => full[s]!.toLowerCase() === 'k');
   if (distancia(kings[0]!, kings[1]!) < 3) return undefined;
   const fen = arma(full, turn);
-  if (!fen || load(fen).isCheck()) return undefined;
+  if (!fen || reyLimita(load(fen))) return undefined;
   const best = mejor(fen);
   if (best?.length !== jugadas) return undefined;
   if (best.some((u) => u[0] !== u[2]) !== conCaptura) return undefined;
@@ -74,7 +74,7 @@ const nueva = (jugadas: number, conCaptura: boolean): Ranura => intenta((azar) =
     pos = playQuiet(pos, uci);
     const view = pos.clone();
     view.turn = turn === 'w' ? 'black' : 'white';
-    if (view.isCheck() || pos.isCheck()) return undefined;
+    if (view.isCheck() || reyLimita(pos)) return undefined;
   }
   return pos.board.get(parseSquare(best.at(-1)!.slice(2, 4))!) ? `corona|${fen}` : undefined;
 }, 5000);

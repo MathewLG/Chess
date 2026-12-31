@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'preact/hooks';
 import { loadPositions } from '../content/positions.ts';
 import type { PositionSet, TrainingPosition } from '../content/types.ts';
-import { eligeTareas } from '../lecciones/bloque.ts';
+import { eligeTareas, sinInjustas } from '../lecciones/bloque.ts';
 import { construye, lecciones } from '../lecciones/index.ts';
 import type { Leccion } from '../lecciones/types.ts';
 import { closeBlock, currentId, dismissDiagnosis, isComplete, openBlock, record } from '../mastery/mastery.ts';
@@ -47,6 +47,11 @@ export function BlockScreen({ tipo }: { tipo: BlockKind }) {
       vistas: [...s.vistas.filter((id) => !ids.includes(id)), ...ids],
     }));
   }, [set, block === undefined, tipo]);
+
+  useLayoutEffect(() => {
+    const ids = leccion && block && sinInjustas(leccion, block, Math.random);
+    if (ids) update((s) => ({ ...withProgress(s, skill, (p) => ({ ...p, bloque: { ...block, ids } })), vistas: [...s.vistas, ...ids.filter((id) => !block.ids.includes(id))] }));
+  }, [skill, tipo]);
 
   const finish = () => {
     update((s) => logActivity(withProgress(s, skill, (p) => closeBlock(p, now(), rulesOf(skill))), tipo, skill, now()));

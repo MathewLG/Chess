@@ -37,6 +37,20 @@ export const fenOf = (pos: Chess) => makeFen(pos.toSetup());
 /** Destinos cuando el rival se queda quieto: nunca se captura al rey. */
 export const quietDests = (pos: Chess, square: number): SquareSet => pos.dests(square).diff(pos.board.king);
 
+/**
+ * Si el rey de quien juega le quita jugadas a alguna de sus piezas: porque está en jaque, porque una
+ * pieza lo tapa de un ataque o porque no puede capturar algo defendido. Antes de enseñar el jaque no
+ * debe pasar: la respuesta dependería de una regla que nadie ha explicado.
+ */
+export function reyLimita(pos: Chess): boolean {
+  if (pos.isCheck()) return true;
+  const free = { ...pos.ctx(), king: undefined, blockers: SquareSet.empty(), checkers: SquareSet.empty() };
+  return [...pos.board[pos.turn]].some((square) => {
+    const lost = pos.dests(square, free).diff(pos.dests(square));
+    return (pos.board.king.has(square) ? lost.intersect(pos.board.occupied) : lost).nonEmpty();
+  });
+}
+
 /** Hace la jugada y deja el turno en el mismo bando. */
 export const playQuiet = (pos: Chess, uci: string): Chess => {
   const next = pos.clone();
