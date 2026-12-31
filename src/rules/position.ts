@@ -4,6 +4,8 @@ import { SquareSet } from 'chessops/squareSet';
 import type { Role } from 'chessops/types';
 import { makeUci, parseSquare, parseUci } from 'chessops/util';
 
+export const INICIO = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+
 export const PIECE_VALUE: Record<Role, number> = { pawn: 1, knight: 3, bishop: 3, rook: 5, queen: 9, king: 0 };
 const SPANISH: Record<string, string> = { K: 'R', Q: 'D', R: 'T', B: 'A', N: 'C' };
 

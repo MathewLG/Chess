@@ -6,7 +6,7 @@ import { queConviene, relato, revisa, sirve, type Momento } from '../analysis/re
 import { dayOf } from '../mastery/mastery.ts';
 import { isApproved, isOpen, logActivity } from '../mastery/plan.ts';
 import { quoted, san } from '../rules/names.ts';
-import { fenOf, load, play } from '../rules/position.ts';
+import { fenOf, INICIO, load, play } from '../rules/position.ts';
 import type { OpenGame, SavedGame } from '../storage/state.ts';
 import type { Tarea } from '../tareas/types.ts';
 import { Message } from './block.tsx';
@@ -21,7 +21,6 @@ import { useStore } from './store.ts';
 import { TaskScreen } from './task.tsx';
 import { useRival } from './use-rival.ts';
 
-export const INICIO = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 export const REGLAS = 'primera-partida';
 const GUARDADAS = 30;
 /** Jugadas propias en las que se hace la pausa para pensar. */

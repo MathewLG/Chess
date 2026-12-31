@@ -26,13 +26,15 @@ interface Props {
   onBack?: (() => void) | undefined;
   /** Permite decir que no se sabe, sin adivinar. */
   onSkip?: () => void;
+  /** Acción de apoyo que se ofrece junto con el resultado. */
+  extra?: preact.ComponentChildren;
 }
 
 type Phase = 'candidatas' | 'elegir' | 'responder' | 'prevision' | 'razon' | 'corregir' | 'resultado';
 const NONE = 'ninguna';
 
 /** Presenta cualquier tarea: recoge la respuesta, la revisa y muestra por qué. */
-export function TaskScreen({ tarea: t, tipo, avance, onAttempt, onNext, textoSiguiente, onReview, onDismiss, onBack, onSkip }: Props) {
+export function TaskScreen({ tarea: t, tipo, avance, onAttempt, onNext, textoSiguiente, onReview, onDismiss, onBack, onSkip, extra }: Props) {
   const { notation } = useStore();
   const [phase, setPhase] = useState<Phase>(t.candidatas ? 'candidatas' : 'responder');
   /** Candidatas anotadas antes de decidir. */
@@ -298,6 +300,7 @@ export function TaskScreen({ tarea: t, tipo, avance, onAttempt, onNext, textoSig
     }
     if (phase === 'corregir') extras.push(<Auxiliar icono="ver" key="solucion" onClick={() => { setAnswer(answer); setPhase('resultado'); }}>Ver la solución</Auxiliar>);
     if (phase === 'resultado') {
+      if (extra) extras.push(extra);
       if (diagnosis && !dismissed) extras.push(<Auxiliar icono="cerrar" key="no" onClick={() => { setDismissed(true); onDismiss?.(); }}>No fue eso</Auxiliar>);
       const review = diagnosis ? (dismissed ? undefined : diagnosis.repasar) : failed ? first.repasar : undefined;
       if (review && onReview) extras.push(<Auxiliar icono="leer" key="repasar" onClick={() => onReview(review)}>Repasar la lección que explica este error</Auxiliar>);
