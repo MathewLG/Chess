@@ -21,7 +21,7 @@ export default [
       {
         titulo: 'El sacrificio en c3', bando: 'black', fen: '2rq1rk1/pp1bppb1/3p1np1/4n2p/3NP2P/1BN1BP2/PPPQ2P1/2KR3R b - - 0 1', acaba: 'igual',
         texto: ['Un recurso que toda persona que juegue la siciliana debe conocer: entregar la torre por el caballo de c3 para romper el enroque largo.', 'No siempre gana, pero cambia quién ataca.'],
-        linea: '{?El caballo de tu lado está bien colocado para saltar. ¿A dónde?} >Cc4 {Ataca la dama y el alfil.} Axc4 >Txc4 {La torre toma la columna y mira a c3.} Rb1 >b5 {Los peones también atacan.}',
+        linea: '{?El caballo de tu lado está bien colocado para saltar. ¿A dónde?} >Cc4 {Ataca la dama y el alfil.} Axc4 >Txc4 {La torre toma la columna y mira a c3.} Rb1 b5 {Los peones también atacan.}',
       },
     ],
   },

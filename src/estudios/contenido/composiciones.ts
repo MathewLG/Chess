@@ -9,13 +9,13 @@ export default [
       {
         titulo: 'Bajar la escalera', fen: '8/8/1KP5/3r4/8/8/8/k7 w - - 0 1', vale: 'gana-blancas', acaba: 'gana-blancas',
         texto: ['En 1895 un periódico de Glasgow publicó esta posición diciendo que era empate. Fernando Saavedra, un sacerdote español que casi no publicó nada más, encontró que se gana.', 'Tu rey solo tiene que huir de los jaques sin permitir que la torre llegue a la columna c.'],
-        linea: '{?El peón avanza. Después, cuidado con cada casilla del rey.} >c7 Td6+ >Rb5 {Ni a la columna c, porque la torre se pondría detrás del peón, ni a la a.} (Rc5 Td1 {La torre llega a c1 y detiene al peón.}) Td5+ >Rb4 Td4+ >Rb3 Td3+ >Rc2 {Ya no hay jaques y el peón va a coronar.} Td4 {El último recurso, y es brillante. Si coronas dama, la torre da jaque en c4, la tomas y las negras quedan ahogadas.} {?¿Qué pieza coronas?} >c8=T! {Torre. Ya no hay ahogado y amenazas mate en a8.} (c8=D? Tc4+ Dxc4 {Ahogado: empate.}) Ta4 {La única defensa.} >Rb3 {Ataca la torre y amenaza mate en c1. No puede cuidar las dos cosas.}',
+        linea: '{?El peón avanza. Después, cuidado con cada casilla del rey.} >c7 Td6+ >Rb5 {Ni a la columna c, porque la torre se pondría detrás del peón, ni a la a.} (Rc5 Td1 {La torre llega a c1 y detiene al peón.}) Td5+ >Rb4 Td4+ >Rb3 Td3+ >Rc2 {Ya no hay jaques y el peón va a coronar.} Td4 {El último recurso, y es brillante. Si coronas dama, la torre da jaque en c4, la tomas y las negras quedan ahogadas.} {?¿Qué pieza coronas?} >c8=T {Torre. Ya no hay ahogado y amenazas mate en a8.} (c8=D? Tc4+ Dxc4 {Ahogado: empate.}) Ta4 {La única defensa.} >Rb3 {Ataca la torre y amenaza mate en c1. No puede cuidar las dos cosas.}',
         cierre: ['Coronar otra pieza casi siempre es por esto: evitar el ahogado o dar un jaque de caballo.'],
       },
       {
-        titulo: 'La escalera de Lasker', fen: '1K6/2P5/k7/7R/8/8/p1r5/8 w - - 0 1', vale: 'gana-blancas', acaba: 'gana-blancas',
-        texto: ['Emanuel Lasker usó este mecanismo hacia 1890. Tu peón no puede coronar porque la torre negra lo vigila, y tu torre tiene que cuidar el peón de a2.', 'La solución es empujar al rey negro hacia abajo, un escalón a la vez, hasta que tape a su propio peón.'],
-        linea: '>Th6+ Ra5 >Rb7 {Amenaza coronar.} Tb2+ >Ra7 Tc2 {Primer escalón terminado. Ahora se repite.} >Th5+ Ra4 >Rb7 Tb2+ >Ra6 Tc2 >Th4+ Ra3 >Rb6 Tb2+ >Ra5 Tc2 {?El rey negro ya está en a3, y su peón está clavado a él.} >Th3+ {El rey negro tiene que bajar y suelta la protección de su torre o de su peón.}',
+        titulo: 'La escalera de Lasker', fen: '2K5/2P5/7R/k7/8/8/2r4p/8 w - - 0 1', vale: 'gana-blancas', acaba: 'gana-blancas',
+        texto: ['Emanuel Lasker usó este mecanismo hacia 1890. Tu peón no puede coronar porque la torre negra lo vigila, y tu torre tiene que cuidar el peón de h2.', 'La solución es empujar al rey negro hacia abajo, un escalón a la vez, hasta que quede en la misma fila que su torre y su peón.'],
+        linea: '>Rb7 {Amenaza coronar.} Tb2+ >Ra7 Tc2 {La torre regresa a vigilar el peón.} >Th5+ {Primer escalón: el rey negro tiene que bajar.} Ra4 >Rb7 Tb2+ >Ra6 Tc2 >Th4+ Ra3 >Rb6 Tb2+ >Ra5 Tc2 {?El rey negro ya casi está en la fila de su torre.} >Th3+ {Último escalón.} Rb2 >Txh2 {La torre negra está clavada contra su rey: si se queda, la tomas; si te captura, deja de vigilar tu peón.} Txh2 >c8=D',
         cierre: ['Una idea sencilla repetida tres veces. Muchos finales difíciles se resuelven encontrando el mecanismo, no calculando veinte jugadas.'],
       },
     ],
@@ -27,7 +27,7 @@ export default [
       {
         titulo: 'El problema de Morphy', fen: 'kbK5/pp6/1P6/8/8/8/8/R7 w - - 0 1', acaba: 'mate',
         texto: ['Se atribuye a Paul Morphy, que lo habría compuesto de niño. Das mate en dos jugadas.', 'El rey negro no puede moverse. Solo hay que abrir una puerta.'],
-        linea: '{?No hay jaque que sirva.} >Ta6! {Regala la torre en la casilla más incómoda. Si el alfil se mueve, tomas en a7.} bxa6 >b7#',
+        linea: '{?No hay jaque que sirva.} >Ta6 {Regala la torre en la casilla más incómoda. Si el alfil se mueve, tomas en a7.} bxa6 >b7#',
       },
       {
         titulo: 'La coz de Lucena', fen: '5r1k/5Npp/8/8/8/1Q6/8/6K1 b - - 0 1', bando: 'white', acaba: 'mate',

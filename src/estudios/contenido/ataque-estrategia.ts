@@ -37,7 +37,7 @@ export default [
     resumen: 'La casilla más débil del enroque sin hacer y cómo se aprovecha con cuatro piezas.',
     capitulos: [
       {
-        titulo: 'Alfil, caballo y dama', bando: 'white', vale: 'igual', acaba: 'gana-blancas',
+        titulo: 'Alfil, caballo y dama', bando: 'white', vale: 'igual', acaba: 'mejor-blancas',
         texto: ['Las negras se confían en la defensa de los dos caballos. Cuatro piezas blancas se suman contra un solo punto.'],
         linea: 'e4 e5 Cf3 Cc6 Ac4 Cf6 Cg5 Cxe4? {Ignora la amenaza y cuenta con un truco: si el caballo toma en f7, la dama negra da problemas desde h4.} {?¿Con qué pieza tomas en f7, o cuál quitas primero?} >Axf7+ {Con el alfil. El rey pierde el enroque.} Re7 >d3 {Echa al caballo sin apuro.} Cf6 >Ab3 {Un peón de más y el rey negro en el centro.}',
       },
@@ -112,7 +112,7 @@ export default [
     resumen: 'El sacrificio en c3 de la siciliana: medir lo que se gana cuando se entrega material.',
     capitulos: [
       {
-        titulo: 'Abrir el enroque largo', bando: 'black', fen: '2r2rk1/pp1bppbp/3p1np1/q7/3NP3/2N1BP2/PPPQ2PP/2KR3R b - - 0 1', acaba: 'igual',
+        titulo: 'Abrir el enroque largo', bando: 'black', fen: '2r2rk1/pp1bppbp/3p1np1/q7/3NP3/2N1BP2/PPPQ2PP/2KR3R b - - 0 1', acaba: 'mejor-negras',
         texto: ['Un caballo en c3 sostiene todo el enroque blanco. Hay varias maneras de quitarlo. Dos se pueden probar aquí: primero la más fuerte.'],
         linea: '{?Tu peón de b puede ganar un turno.} >b5 {Amenaza b4 y echar al caballo.} a3 {?El caballo sigue ahí. Suma piezas a la columna c.} >Tc4 {Prepara doblar torres y deja abierta la idea de entregar una en c3.} Ccxb5 >Da6 {Un peón a cambio de columnas abiertas contra el rey.} Cc3 >Tfc8',
         cierre: ['Antes de entregar la calidad, cuenta tres cosas: peones que recibes, piezas rivales que quedan sin juego y qué tan expuesto queda su rey.'],

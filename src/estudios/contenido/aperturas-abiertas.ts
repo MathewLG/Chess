@@ -19,7 +19,7 @@ export default [
         cierre: ['Contra un centro de dos peones, el remedio casi siempre es romperlo con el peón de la dama.'],
       },
       {
-        titulo: 'La clavada que no clava', vale: 'igual', acaba: 'gana-blancas',
+        titulo: 'La clavada que no clava', vale: 'igual', acaba: 'mejor-blancas',
         texto: ['El rival clava tu caballo contra la dama y se siente seguro. Pero si al moverlo das mate, la clavada no vale nada. Se conoce como mate de Légal, por un jugador francés del siglo XVIII.'],
         linea: 'e4 e5 Cf3 Cc6 Ac4 d6 Cc3 Ag4 h3 Ah5? {Mantiene la clavada. Debía cambiar en f3.} {?El caballo de f3 está clavado contra la dama. ¿De verdad?} >Cxe5! {La dama queda en el aire a propósito.} Cxe5 (Axd1 Axf7+ Re7 Cd5# {Si toma la dama, tres piezas menores dan mate.}) >Dxh5 {La dama toma el alfil, que se quedó sin defensa.} Cxc4 >Db5+ {Jaque y ataque al caballo.} c6 >Dxc4 {Un peón de más y mejor desarrollo.}',
         cierre: ['Antes de creer en una clavada, calcula qué pasa si la pieza se mueve de todos modos.'],

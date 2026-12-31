@@ -13,10 +13,10 @@ export default [
         cierre: ['Señales de que d5 funciona: tu torre en e1, tu alfil en b3 y el rey rival sin tiempo de colocar un bloqueador en d5.'],
       },
       {
-        titulo: 'Contra el peón: bloquear y cambiar', acaba: 'mejor-blancas',
+        titulo: 'Contra el peón: bloquear y cambiar', acaba: 'igual',
         fen: 'r1bqr1k1/pp2bpp1/2n2n1p/3p4/3N4/2N1B1P1/PP2PPBP/R2Q1RK1 w - - 0 12',
         texto: ['Ahora el peón aislado es de tu rival. La receta tiene tres pasos: bloquearlo con un caballo, cambiar piezas menores y al final atacarlo con torres y dama.'],
-        linea: '>Tc1 {Ocupa la columna abierta sin apuro.} Af8 {?El caballo de d4 ya bloquea. ¿Qué cambio te conviene?} >Cxc6 {Cambias una pieza que defendía. El peón deja de estar aislado, pero ahora hay dos blancos en columnas abiertas.} bxc6 >Ad4 {El alfil ocupa la casilla de bloqueo.} ',
+        linea: '>Tc1 {Ocupa la columna abierta sin apuro.} Af8 {?El caballo de d4 ya bloquea. ¿Qué cambio te conviene?} >Cxc6 {Cambias una pieza que defendía. El peón deja de estar aislado, pero ahora hay dos blancos en columnas abiertas.} bxc6 >Ad4 {El alfil ocupa la casilla de bloqueo. La posición sigue pareja: tienes algo claro que atacar, no una ventaja ganada.}',
         cierre: ['Cada pieza que se cambia acerca el final, y en el final un peón aislado es solo una debilidad.'],
       },
     ],

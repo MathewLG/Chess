@@ -110,7 +110,7 @@ export default [
       {
         titulo: 'Dos peones lejos entre sí', fen: '4k3/8/1P3P2/8/2BK4/8/3b4/8 w - - 0 1', vale: 'gana-blancas', acaba: 'gana-blancas',
         texto: ['Ahora los peones están separados por tres columnas. El rey negro no puede cuidar los dos y su alfil tampoco.'],
-        linea: '>Re5 {Amenaza ayudar al peón de f6.} Rd7 >f7 {El rey fue hacia un peón y el otro ya no tiene quién lo detenga.} Ab4 >Rf6 {Y el rey lo escolta hasta coronar.}',
+        linea: '>Re5 {Amenaza ayudar al peón de f6.} Rd7 >f7 {El rey fue hacia un peón y el otro avanza.} Ab4 {Cuida la casilla donde quiere coronar el peón de f7.} >b7 {El alfil solo podría cuidar los dos peones desde d6, y ahí lo captura tu rey. Uno de los dos corona.}',
       },
     ],
   },
