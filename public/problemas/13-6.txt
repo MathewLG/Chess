@@ -1,7 +1,3 @@
-eq08T,2k2b1r/ppp1pppp/4q3/3Nn3/7P/8/PPPB4/R2QKBR1 w Q -,d5f4 e5d3,1737,S0
-Hk11B,3r2k1/1p3ppp/1np3b1/p3r3/P1P2R2/1BN1n2P/1P4P1/R1B3K1 b - -,g6c2 c1e3 e5e3 b3c2,1740,V
-vIqG1,8/1p3p2/p1p5/3n1pR1/P4P1k/8/1P6/2K5 w - -,g5f5 f7f6 a4a5 h4g4 f5e5 f6e5,1738,hU
-wbxlp,r5r1/pp1n3k/2p1p3/3p4/P1PP3q/RP2PQN1/6B1/5RK1 b - -,h4g3 f3h5 h7g7 f1f7,1752,L1
 NiYJL,8/4rpk1/1R1N1P1p/p1pb4/P4K1P/8/1P6/8 b - -,g7f6 d6e8,1781,S0
 iavA3,r4rk1/pp3ppp/1q6/3P4/2P1np2/2N5/PP2Q1PP/R4RK1 w - -,g1h1 e4g3 h2g3 b6h6 h1g1 f4g3 e2h5 h6h5,1793,bkc
 x3lkL,r4rk1/pp3ppp/2n1p1q1/3pP3/3P4/2P2R1Q/P5BP/5RK1 b - -,f7f5 e5f6 f8f6 f3f6,1716,g
@@ -150,7 +146,6 @@ aNiNW,5rk1/2r2ppp/1q2p3/p2pP1QP/1p1P4/P1P5/1P3RP1/5R1K b - -,b4a3 h5h6 f7f5 e5f6
 F91b1,r2k1b1r/1p1bnQpp/pq2pp2/3pP3/1n1P1P2/3B1N2/PPN3PP/R1B2RK1 w - -,c2b4 d7e8 f7e8 d8e8,1745,U
 PircS,N2k1br1/p6p/1pbp2p1/Q4p2/3n3q/3B4/PPP2PPP/R4RK1 w - -,a5a7 d4f3 g2f3 h4g5 g1h1 c6f3,1753,bk2c
 KN3ul,6k1/R7/3p3q/4p1p1/2P1P1P1/1r1P1r2/5PK1/R3B3 w - -,g2f3 h6h3 f3e2 h3d3,1761,F1P
-2pPch,3Q4/2P2kpp/5p2/4q3/6P1/7K/6P1/8 b - -,e5e3 g2g3 e3e4 d8d7 f7g6 d7f5 e4f5 g4f5,1790,ir
 IwBnA,4Q3/5r2/4k2K/4pr2/6p1/8/2P5/8 b - -,f7e7 e8c6 e6f7 c6g6 f7f8 g6f5,1788,Os
 duNqA,2Q5/8/5pkp/1pp3p1/8/q6P/5PPK/8 b - -,a3d3 c8g8 g6f5 g8h7 f5e5 h7d3,1736,rQ
 qgwmd,8/2k2p1p/6p1/p1P1K3/1p6/1P3B2/P5PP/1b6 w - -,f3d5 b1a2 e5d4 a5a4 b3a4 a2d5,1780,p
@@ -398,3 +393,8 @@ O240u,4N2k/6R1/p1n3Kp/8/4P3/3P3P/1qb5/8 b - -,b2c1 g7h7 h8g8 e8f6 g8f8 h7f7,1720
 MZ4dK,8/8/5kp1/npp1p3/3pP1PK/PP1P1N2/8/8 w - -,b3b4 c5b4 a3b4 a5c6,1790,q
 nexgs,2r1qrkb/1p5p/p4p1P/2pNBQp1/4P1P1/P7/1P4P1/5RK1 b - -,f6e5 f5g5 e8g6 d5e7,1773,k1P
 RiaSl,5r1k/6p1/1p1q2Qp/p1p2P2/P2bp1R1/3P3R/1PP3PP/6K1 w - -,g1h1 d6g6 g4g6 f8f5 h3f3 e4f3,1763,V
+zvvgW,8/1p3k2/pP2pP2/P2pP1P1/2pPb3/K1P5/8/8 b - -,e4c2 a3b4 f7e8 b4c5 e8d7 f6f7,1738,dp
+tPm56,6r1/RPk5/8/3p1p2/2pP2p1/2P1P1P1/1P4Kb/8 b - -,g8h8 a7a8 h8b8 a8b8 c7b8 g2h2,1755,U
+OzhoH,3k3r/1Qn5/p2qp3/P6r/2p5/7P/5PP1/3RR1K1 b - -,h5d5 d1d5 d6d5 b7b8 d8d7 b8h8,1785,jPQ
+TPV7D,r4rk1/pp1b1ppp/2n1pn2/b7/B1NP1B2/P4N2/1P3PPP/R4RK1 b - -,a7a6 a4c6 d7c6 c4a5 c6f3 g2f3,1724,V
+Wt8mR,8/1p5p/p1p3p1/P2k1pP1/1P1r1P1P/5K2/4R3/8 b - -,d4e4 e2e4 f5e4 f3e3 c6c5 b4c5,1703,ot

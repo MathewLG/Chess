@@ -1,4 +1,3 @@
-1JXos,r2r4/n3k1pR/2p1p1Q1/8/8/1p4P1/1q2BPK1/8 b - -,b2e2 g6g7 e7d6 g7d4,1928,1
 2cOok,4K3/2k5/1p1p4/2p5/P1P5/1P6/8/8 b - -,c7c6 e8d8 d6d5 c4d5 c6d5 d8c7,1956,n
 5PxOd,3r2k1/R7/p3pN2/1p2n1n1/8/4r3/P1P3R1/1K6 b - -,g8h8 g2h2 e3h3 h2h3 g5h3 a7h7,1914,Aj2
 WGtkN,6k1/2pN1p2/1p2pPpP/n7/1KP5/4P2P/8/8 b - -,g8h7 d7e5 h7h6 e5f7,1919,q
@@ -398,3 +397,4 @@ Txr0R,2r5/3r1kpp/1npbRp2/1p6/p2PN1P1/P1P2B1P/1P6/4R1K1 b - -,f7e6 e4g5,1954,S0
 DjuTh,1k6/p7/1p5p/1P6/8/3pq2P/6P1/4RR1K b - -,e3d2 e1e7 d2c3 f1f8,1980,s
 sU9Pj,7r/p7/3p1k2/4pp1p/2P3PR/1P3P2/P5K1/8 b - -,f6g5 h4h5 h8h5 g4h5 g5h5 b3b4,1918,io
 kZbEV,8/8/5P2/7p/4P2P/5K2/1kpr2P1/2R5 w - -,c1e1 d2d1 e1e2 d1f1,1988,o
+cubWQ,7R/8/6p1/2pB2kp/8/7P/5RPK/3q4 b - -,d1d5 g2g3 d5e5 h3h4 g5g4 f2f4 e5f4 g3f4,1994,sh
