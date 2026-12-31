@@ -566,9 +566,10 @@ function conProblemas(user) {
   const known = [];
   const { page } = user;
   page.on('response', async (r) => {
-    if (r.url().includes('/problemas/')) known.push(...lee(await r.text()));
+    if (!r.url().includes('/problemas/')) return;
+    try { known.push(...lee(await r.text())); } catch (e) { known.fallo = `${r.url()}: ${e.message}`; }
   });
-  const grid = () => page.locator('main .tablero [role=gridcell]').evaluateAll((cells) => cells.map((c) => `${c.dataset.casilla}, ${c.getAttribute('aria-label').split(', ').at(-1)}`).sort().join('|'));
+  const grid = () => page.locator('main .tablero [role=gridcell]').evaluateAll((cells) => cells.map((c) => `${c.dataset.casilla}, ${c.getAttribute('aria-label').split(', ').filter((x) => x !== 'en jaque').at(-1)}`).sort().join('|'));
   const same = (fen) => describe(fen).split('|').sort().join('|');
   return async (antes) => {
     for (let i = 0; i < 100; i++) {
@@ -577,7 +578,7 @@ function conProblemas(user) {
       if (p) return p;
       await page.waitForTimeout(100);
     }
-    throw new Error('no reconozco el problema en pantalla');
+    throw new Error(`no reconozco el problema en pantalla (${known.length} leídos, ${known.fallo ?? 'sin fallos de lectura'}): ${await grid()}`);
   };
 }
 scenarios['resuelve-problemas'] = async (open) => {
@@ -644,7 +645,7 @@ scenarios['resuelve-estudio'] = async (open) => {
     if (n === 0) await user.shot('inicio');
     await user.press(/^(Empezar|Ver las jugadas)$/);
     const finds = chapter.pasos.map((p, i) => (p.b ? i : -1)).filter((i) => i >= 0);
-    const board = () => page.locator('main .tablero [role=gridcell]').evaluateAll((cells) => cells.map((c) => `${c.dataset.casilla}, ${c.getAttribute('aria-label').split(', ').at(-1)}`).sort().join('|'));
+    const board = () => page.locator('main .tablero [role=gridcell]').evaluateAll((cells) => cells.map((c) => `${c.dataset.casilla}, ${c.getAttribute('aria-label').split(', ').filter((x) => x !== 'en jaque').at(-1)}`).sort().join('|'));
     for (const i of finds) {
       const fen = fenOf(chapter.pasos.slice(0, i).reduce((p, s) => play(p, s.u), load(chapter.fen)));
       const goal = describe(fen).split('|').sort().join('|');
