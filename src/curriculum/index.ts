@@ -9,6 +9,7 @@ import { estrategia } from './stages/08-estrategia.ts';
 import { planes } from './stages/09-planes.ts';
 import { analisis } from './stages/10-analisis.ts';
 import { avanzado } from './stages/11-avanzado.ts';
+import { aperturaAmpliada, finalesAmpliados, planesAmpliados, tacticaAmpliada } from './stages/ampliacion.ts';
 import type { Skill } from './types.ts';
 
 export const etapas: Record<number, string> = {
@@ -25,4 +26,4 @@ export const etapas: Record<number, string> = {
   11: 'Preparación avanzada',
 };
 
-export const curriculum: Skill[] = [...reglas, ...seguridad, ...mates, ...tactica, ...calculo, ...finales, ...apertura, ...estrategia, ...planes, ...analisis, ...avanzado];
+export const curriculum: Skill[] = [...reglas, ...seguridad, ...mates, ...tactica, ...tacticaAmpliada, ...calculo, ...finales, ...finalesAmpliados, ...apertura, ...aperturaAmpliada, ...estrategia, ...planes, ...planesAmpliados, ...analisis, ...avanzado];

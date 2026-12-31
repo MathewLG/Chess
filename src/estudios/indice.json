@@ -1,1 +1,15 @@
-[]
+[
+{"id":"torre-y-peon-libre","area":"Finales","titulo":"Torre y peón libre","resumen":"La torre va detrás del peón, el rey corta el paso y un jaque a tiempo decide la coronación.","antes":"finales-torre","capitulos":4,"jugadas":10},
+{"id":"torre-contra-pieza","area":"Finales","titulo":"Torre contra alfil y contra caballo","resumen":"Dónde se salva el que tiene la pieza menor y dónde pierde.","antes":"finales-menores","capitulos":3,"jugadas":14},
+{"id":"dama-contra-peon","area":"Finales","titulo":"Dama contra peón","resumen":"Cómo detener un peón a punto de coronar y las dos columnas donde no se puede.","antes":"mate-dama","capitulos":3,"jugadas":17},
+{"id":"dama-contra-torre","area":"Finales","titulo":"Dama contra torre","resumen":"La posición de Philidor: pasar el turno para que la torre tenga que alejarse de su rey.","antes":"mate-dama","capitulos":2,"jugadas":8},
+{"id":"fortalezas","area":"Finales","titulo":"Fortalezas","resumen":"Posiciones donde el que tiene menos no pierde, porque el rival no puede entrar.","antes":"defensa-dificil","capitulos":2,"jugadas":8},
+{"id":"oposicion-a-fondo","area":"Finales","titulo":"Oposición y triangulación","resumen":"Perder un turno a propósito para que le toque mover al rival en el peor momento.","antes":"zugzwang","capitulos":4,"jugadas":24},
+{"id":"peones-libres","area":"Finales","titulo":"Fabricar un peón libre","resumen":"Rupturas, peones alejados y carreras: tres maneras de coronar cuando todo parece cerrado.","antes":"zugzwang","capitulos":3,"jugadas":13},
+{"id":"casillas-clave","area":"Finales","titulo":"Casillas clave","resumen":"Las casillas a las que debe llegar tu rey para que el peón corone, sin contar cada jugada.","antes":"final-rey-peon","capitulos":3,"jugadas":23},
+{"id":"carreras-de-peones","area":"Finales","titulo":"Carreras de peones","resumen":"Contar quién corona primero y mirar lo que pasa justo después.","antes":"regla-cuadrado","capitulos":4,"jugadas":20},
+{"id":"mates-de-alfiles","area":"Finales","titulo":"Mate con dos alfiles y con alfil y caballo","resumen":"Los dos mates básicos más difíciles: qué rincón sirve y cómo se cierra la red.","antes":"finales-menores","capitulos":4,"jugadas":24},
+{"id":"caballos-en-finales","area":"Finales","titulo":"Finales de caballos","resumen":"Se juegan casi como los finales de peones: el peón libre alejado manda y el rincón es peligroso.","antes":"finales-menores","capitulos":3,"jugadas":8},
+{"id":"lucena-philidor","area":"Finales","titulo":"Lucena y Philidor","resumen":"Las dos posiciones que deciden casi todos los finales de torre y peón: una gana y la otra empata.","antes":"finales-torre","capitulos":3,"jugadas":16},
+{"id":"torre-contra-peon","area":"Finales","titulo":"Torre contra peón","resumen":"Cortar al rey, acercarse a tiempo y evitar los ahogados del rincón.","antes":"finales-torre","capitulos":2,"jugadas":6}
+]

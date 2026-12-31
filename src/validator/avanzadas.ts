@@ -1,12 +1,13 @@
 /** Qué posición sirve para cada lección de las etapas 4 y 5, y qué debe confirmar Stockfish antes de publicarla. */
 import type { Chess } from 'chessops/chess';
-import { parseSquare } from 'chessops/util';
+import { makeSquare, parseSquare } from 'chessops/util';
 import type { Engine } from '../analysis/engine.ts';
 import { winLoss } from '../analysis/score.ts';
 import { buenas, posicionDe } from '../content/reales.ts';
 import type { Avanzado, Real } from '../content/types.ts';
 import { fenOf, legalMoves, material, matesInOne, play } from '../rules/position.ts';
-import { clavadas, descubiertos, destino, enfiladas, entrega, esAbsoluta, esJaqueDoble, horquilla, origen, piezasAtrapadas, sinDefensor, temasDe } from '../rules/temas.ts';
+import { patrones, type Patron } from '../rules/patrones.ts';
+import { atraida, clavadas, despejada, interferida, rayosX, descubiertos, destino, enfiladas, entrega, esAbsoluta, esJaqueDoble, horquilla, origen, piezasAtrapadas, sinDefensor, temasDe } from '../rules/temas.ts';
 import { mejorCuenta, respuestas, todas, type Fila } from './reales.ts';
 
 export interface Receta {
@@ -54,6 +55,59 @@ async function solucion(r: Real, e: Engine, exige = 15, minimo = 100): Promise<R
 const conRespuestas = async (r: Real | undefined, e: Engine): Promise<Real | undefined> => (r ? { ...r, r: await respuestas(posicionDe(r), [r.l![0]!], e) } : undefined);
 /** La línea completa sobrevivió: la lección necesita verla hasta el final. */
 const entera = async (r: Real, e: Engine) => { const s = await solucion(r, e, 12); return s && s.l!.length === r.l!.length ? s : undefined; };
+
+/** El final de la línea es un mate con una de las figuras pedidas. El tipo lleva la figura y si es en una jugada o en más. */
+const figura = (cuales: Partial<Record<Patron, [una: number, varias: number]>>, temas: string[]): Receta => ({
+  cupos: Object.fromEntries(Object.entries(cuales).flatMap(([k, [una, varias]]) => [[`${k}-una`, una], [`${k}-varias`, varias]])),
+  temas, dificultad: [800, 2100], votos: 80,
+  regla(f) {
+    const line = f.jugadas.slice(1);
+    if (line.length > 7 || line.some((u) => u.length > 4)) return undefined;
+    const seen = patrones(line.reduce(play, f.despues)).filter((p) => p in cuales);
+    return seen.length === 1 ? tras(f, `${seen[0]}-${line.length === 1 ? 'una' : 'varias'}`) : undefined;
+  },
+  analiza: entera,
+});
+/** Ataque que termina en mate o en ganancia clara, con el rey rival donde la lección lo pide. */
+const contraRey = (temas: string[], donde: (rey: string, pos: Chess, line: string[]) => boolean, dificultad: [number, number] = [1200, 2300]): Receta => ({
+  cupos: { mate: 80, gana: 70 }, temas, dificultad,
+  regla(f) {
+    const pos = f.despues;
+    const line = f.jugadas.slice(1);
+    if (line.length < 3 || line.length > 9 || pos.isCheck() || !noPromotion(pos)) return undefined;
+    const king = makeSquare(pos.board.kingOf(rival(pos))!);
+    if (!donde(king, pos, line)) return undefined;
+    const end = line.reduce(play, pos);
+    return end.isCheckmate() ? tras(f, 'mate') : ganancia(pos, line) >= 2 && mejorCuenta(end) < 2 ? tras(f, 'gana') : undefined;
+  },
+  async analiza(r, e) {
+    const s = await solucion(r, e);
+    if (!s || s.l!.length < 3) return undefined;
+    const line = s.l!.length % 2 ? s.l! : s.l!.slice(0, -1);
+    // Si se recortó la línea, lo que queda todavía cumple lo que anuncia el tipo.
+    return (r.t === 'mate' ? s.l!.length === r.l!.length : ganancia(posicionDe(r), line) >= 2) ? { ...s, l: line } : undefined;
+  },
+});
+/** Final en el que cada bando tiene solo reyes, peones y las piezas que acepta `son`. `salva` es la posición donde alguien falló de verdad: había una jugada que mantenía el equilibrio. */
+const final = (temas: string[], son: (pos: Chess) => boolean): Receta => ({
+  cupos: { gana: 90, salva: 60 }, temas, dificultad: [1000, 2300], votos: 70,
+  regla(f) {
+    const salva = f.rating % 3 !== 0;
+    const pos = salva ? f.antes : f.despues;
+    if (!son(pos) || pos.isCheck() || legalMoves(pos).length < 5) return undefined;
+    return salva ? antes(f, 'salva') : tras(f, 'gana');
+  },
+  async analiza(r, e) {
+    if (r.t === 'gana') return solucion(r, e, 20, 200);
+    const j = await todas(posicionDe(r), e);
+    const best = Object.keys(j).reduce((a, b) => (j[b]![0] > j[a]![0] ? b : a));
+    const s = Math.abs(j[best]![0]) <= 60 ? await solucion({ ...r, l: [best] }, e, 25, -60) : undefined;
+    return s && buenas(s.j!)[0] === best && buenas(s.j!).length === 1 ? s : undefined;
+  },
+});
+const solo = (pos: Chess, roles: ('bishop' | 'knight' | 'rook' | 'queen')[]) => pos.board.occupied.diff(pos.board.king).diff(pos.board.pawn).diff(roles.reduce((s, r) => s.union(pos.board[r]), pos.board.king)).isEmpty();
+const cuantas = (pos: Chess, role: 'bishop' | 'knight' | 'rook' | 'queen') => (['white', 'black'] as const).map((c) => pos.board[c].intersect(pos.board[role]).size());
+const ambos = (pos: Chess, role: 'bishop' | 'knight' | 'rook' | 'queen') => solo(pos, [role]) && cuantas(pos, role).every((n) => n === 1);
 
 export const RECETAS: Record<Avanzado, Receta> = {
   horquilla: {
@@ -324,6 +378,76 @@ export const RECETAS: Record<Avanzado, Receta> = {
     },
     async analiza(r, e) { const s = await solucion(r, e, 12); return s && s.l!.length >= 5 ? s : undefined; },
   },
+  atraccion: {
+    cupos: { rey: 90, pieza: 50 }, temas: ['attraction'], dificultad: [1000, 2100],
+    regla(f) {
+      const line = f.jugadas.slice(1);
+      if (!noPromotion(f.despues) || line.length > 7) return undefined;
+      const x = atraida(f.despues, line);
+      return x ? tras(f, x.quien, { q: [x.casilla] }) : undefined;
+    },
+    analiza: entera,
+  },
+  interferencia: {
+    cupos: { corta: 120 }, temas: ['interference'], dificultad: [1000, 2400], votos: 75,
+    regla(f) {
+      const pos = f.despues;
+      const line = f.jugadas.slice(1);
+      const x = noPromotion(pos) ? interferida(pos, line) : undefined;
+      if (!x) return undefined;
+      const third = line.slice(0, 2).reduce(play, pos);
+      // Lo que cuidaba el defensor cae de verdad: se captura una pieza o es mate.
+      return (at(third, x.objetivo) && at(third, x.objetivo)!.role !== 'pawn') || play(third, line[2]!).isCheckmate() ? tras(f, 'corta', { q: [x.corte, x.defensor, x.objetivo] }) : undefined;
+    },
+    analiza: entera,
+  },
+  despeje: {
+    cupos: { linea: 90, casilla: 50 }, temas: ['clearance'], dificultad: [1000, 2300], votos: 75,
+    regla(f) {
+      const line = f.jugadas.slice(1);
+      if (!noPromotion(f.despues) || line.length > 7) return undefined;
+      const x = despejada(f.despues, line);
+      return x ? tras(f, x.clase, { q: [x.libre, x.usa] }) : undefined;
+    },
+    analiza: entera,
+  },
+  rayosx: {
+    cupos: { mate: 60, gana: 60 }, temas: ['xRayAttack'], dificultad: [900, 2300], votos: 70,
+    regla(f) {
+      const line = f.jugadas.slice(1);
+      const x = noPromotion(f.despues) ? rayosX(f.despues, line) : undefined;
+      return x ? tras(f, line.reduce(play, f.despues).isCheckmate() ? 'mate' : 'gana', { q: [x.desde, x.en, x.hasta] }) : undefined;
+    },
+    analiza: entera,
+  },
+  corona: {
+    cupos: { avanza: 70, abre: 60, otra: 40 }, temas: ['promotion', 'underPromotion'], dificultad: [900, 2200], votos: 75,
+    regla(f) {
+      const pos = f.despues;
+      const line = f.jugadas.slice(1);
+      const i = line.findIndex((u, n) => n % 2 === 0 && u.length > 4);
+      if (i < 0 || line.length > 7 || pos.isCheck()) return undefined;
+      if (!line[i]!.endsWith('q')) return tras(f, 'otra', { q: [destino(line[i]!), line[i]![4]!] });
+      if (i === 0) return undefined;
+      return tras(f, at(pos, origen(line[0]!))!.role === 'pawn' ? 'avanza' : 'abre', { q: [destino(line[i]!), 'q'] });
+    },
+    async analiza(r, e) { const s = await solucion(r, e); return s && s.l!.some((u, n) => n % 2 === 0 && u.length > 4) && s.l!.length % 2 === 1 ? s : undefined; },
+  },
+  coz: figura({ coz: [50, 90] }, ['smotheredMate']),
+  torrealfil: figura({ opera: [20, 40], morphy: [18, 36], pillsbury: [18, 36] }, ['operaMate', 'morphysMate', 'pillsburysMate']),
+  torrecaballo: figura({ arabe: [18, 36], anastasia: [18, 36], gancho: [18, 36] }, ['arabianMate', 'anastasiaMate', 'hookMate']),
+  alfiles: figura({ boden: [25, 50], vecinos: [25, 50] }, ['bodenMate', 'doubleBishopMate']),
+  damasola: figura({ charreteras: [18, 36], paloma: [18, 36], golondrina: [16, 30] }, ['epauletteMate', 'dovetailMate', 'swallowtailMate']),
+  septima: figura({ septima: [50, 70] }, ['blindSwineMate', 'mateIn2']),
+  peondebil: contraRey(['attackingF2F7'], (_, pos, line) => destino(line[0]!) === (pos.turn === 'white' ? 'f7' : 'f2') && at(pos, destino(line[0]!))?.role === 'pawn', [900, 2100]),
+  reycentro: contraRey(['exposedKing', 'middlegame', 'opening'], (k, pos) => 'de'.includes(k[0]!) && pos.board.occupied.size() >= 18 && pos.board.queen.intersect(pos.board[pos.turn]).nonEmpty()),
+  enroquecorto: contraRey(['kingsideAttack'], (k, pos) => 'gh'.includes(k[0]!) && k[1] === (pos.turn === 'white' ? '8' : '1') && pos.board.occupied.size() >= 16, [1400, 2400]),
+  enroquelargo: contraRey(['queensideAttack'], (k, pos) => 'abc'.includes(k[0]!) && k[1] === (pos.turn === 'white' ? '8' : '1') && pos.board.occupied.size() >= 14),
+  finpeones: final(['pawnEndgame'], (pos) => solo(pos, [])),
+  fintorres: final(['rookEndgame'], (pos) => ambos(pos, 'rook')),
+  finalfiles: { ...final(['bishopEndgame'], (pos) => ambos(pos, 'bishop')), cupos: { gana: 90, salva: 50 } },
+  fincaballos: { ...final(['knightEndgame'], (pos) => ambos(pos, 'knight')), cupos: { gana: 90, salva: 50 } },
+  findamas: { ...final(['queenEndgame'], (pos) => ambos(pos, 'queen')), cupos: { gana: 90, salva: 50 } },
 };
 
 const sinTurno = (pos: Chess): Chess => { const next = pos.clone(); next.turn = rival(pos); next.epSquare = undefined; return next; };

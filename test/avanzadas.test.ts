@@ -1,14 +1,15 @@
 /** Etapas 4 a 11: cada posición guardada cumple, según las reglas del juego, lo que su ejercicio afirma. */
 import { readFileSync } from 'node:fs';
 import type { Chess } from 'chessops/chess';
-import { parseSquare } from 'chessops/util';
+import { makeSquare, parseSquare } from 'chessops/util';
 import { describe, expect, it } from 'vitest';
 import { BIG_LOSS, winLoss } from '../src/analysis/score.ts';
 import { buenas, posicionDe } from '../src/content/reales.ts';
 import type { Lote, Real } from '../src/content/types.ts';
 import { aislados, columnaAbierta, doblados, esPuesto, estructuraDe, factores, filaDe, peones, peorPieza, retrasados, semiabierta, type Factor } from '../src/rules/posicional.ts';
-import { isLegal, legalMoves, load, material, passTurn, play } from '../src/rules/position.ts';
-import { clavadas, descubiertos, destino, enfiladas, entrega, esJaqueDoble, horquilla, origen, piezasAtrapadas, sinDefensor } from '../src/rules/temas.ts';
+import { isLegal, legalMoves, load, matesInOne, material, passTurn, play } from '../src/rules/position.ts';
+import { patrones } from '../src/rules/patrones.ts';
+import { atraida, clavadas, despejada, interferida, rayosX, descubiertos, destino, enfiladas, entrega, esJaqueDoble, horquilla, origen, piezasAtrapadas, sinDefensor } from '../src/rules/temas.ts';
 
 const LOTES: Lote[] = [
   'horquilla', 'clavada', 'enfilada', 'descubierto', 'defensor', 'atrapada', 'sacrificio', 'combinacion',
@@ -18,6 +19,8 @@ const LOTES: Lote[] = [
   'factores', 'peorpieza', 'columnas', 'debiles', 'menor', 'cambios', 'prevenir',
   'estructura', 'rupturas', 'tipicas', 'ataque',
   'criticos', 'modelo', 'incierto', 'reloj', 'transforma', 'compensa', 'defensa',
+  'atraccion', 'interferencia', 'despeje', 'rayosx', 'corona', 'coz', 'torrealfil', 'torrecaballo', 'alfiles', 'damasola', 'septima',
+  'peondebil', 'reycentro', 'enroquecorto', 'enroquelargo', 'finpeones', 'fintorres', 'finalfiles', 'fincaballos', 'findamas',
 ];
 const read = (lote: string) => JSON.parse(readFileSync(new URL(`../src/content/reales/${lote}.json`, import.meta.url), 'utf8')) as Real[];
 const all = new Map(LOTES.map((l) => [l, read(l)]));
@@ -53,7 +56,7 @@ describe('posiciones de las etapas 4 a 11', () => {
       return true;
     })).toEqual([]);
   });
-  it.each(['horquilla', 'clavada', 'enfilada', 'descubierto', 'defensor', 'atrapada', 'sacrificio', 'combinacion', 'intermedia', 'ramas', 'largo', 'tranquila', 'castiga', 'ataque', 'defensa', 'reyactivo', 'simplifica', 'desarrollo', 'centro', 'reyseguro', 'peorpieza', 'columnas', 'debiles', 'rupturas', 'tipicas', 'modelo', 'prevenir', 'transforma'] as Lote[])('%s: la jugada enseñada está entre las mejores', (lote) => {
+  it.each(['horquilla', 'clavada', 'enfilada', 'descubierto', 'defensor', 'atrapada', 'sacrificio', 'combinacion', 'intermedia', 'ramas', 'largo', 'tranquila', 'castiga', 'ataque', 'defensa', 'reyactivo', 'simplifica', 'desarrollo', 'centro', 'reyseguro', 'peorpieza', 'columnas', 'debiles', 'rupturas', 'tipicas', 'modelo', 'prevenir', 'transforma', ...LOTES.slice(LOTES.indexOf('atraccion'))] as Lote[])('%s: la jugada enseñada está entre las mejores', (lote) => {
     expect(failing(lote, (r) => buenas(r.j!).includes(r.l![0]!) && buenas(r.j!).length <= 4)).toEqual([]);
   });
   it('horquilla, clavada, enfilada, descubierto, defensor y atrapada: el tema existe', () => {
@@ -63,6 +66,34 @@ describe('posiciones de las etapas 4 a 11', () => {
     expect(failing('descubierto', (r, p) => (r.t === 'doble' ? esJaqueDoble(p, r.l![0]!) : descubiertos(p, r.l![0]!).some((d) => d.desde === r.q![0] && d.hasta === r.q![1])))).toEqual([]);
     expect(failing('defensor', (r, p) => sinDefensor(p, r.l!)?.clase === r.t)).toEqual([]);
     expect(failing('atrapada', (r, p) => same(piezasAtrapadas(play(p, r.l![0]!)), r.q!))).toEqual([]);
+  });
+  it('atracción, interferencia, despeje, rayos X y coronación: el tema existe', () => {
+    expect(failing('atraccion', (r, p) => { const x = atraida(p, r.l!); return x !== undefined && x.casilla === r.q![0] && x.quien === r.t; })).toEqual([]);
+    expect(failing('interferencia', (r, p) => { const x = interferida(p, r.l!); return x !== undefined && [x.corte, x.defensor, x.objetivo].join() === r.q!.join(); })).toEqual([]);
+    expect(failing('despeje', (r, p) => { const x = despejada(p, r.l!); return x !== undefined && x.clase === r.t && [x.libre, x.usa].join() === r.q!.join(); })).toEqual([]);
+    expect(failing('rayosx', (r, p) => { const x = rayosX(p, r.l!); return x !== undefined && [x.desde, x.en, x.hasta].join() === r.q!.join(); })).toEqual([]);
+    expect(failing('corona', (r) => r.l!.some((u, i) => i % 2 === 0 && u.length > 4 && destino(u) === r.q![0] && u[4] === r.q![1]))).toEqual([]);
+  });
+  it('figuras de mate: la línea termina en la figura anunciada y no hay otro mate más corto', () => {
+    for (const lote of ['coz', 'torrealfil', 'torrecaballo', 'alfiles', 'damasola', 'septima'] as Lote[]) expect(failing(lote, (r, p) => {
+      const [figura, cuanto] = r.t.split('-');
+      return patrones(r.l!.reduce(play, p)).some((x) => x === figura) && (cuanto === 'una') === (r.l!.length === 1) && (cuanto === 'una' || matesInOne(p).length === 0);
+    })).toEqual([]);
+  });
+  it('ataques: el rey rival está donde dice la lección', () => {
+    const king = (p: Chess) => makeSquare(p.board.kingOf(rival(p))!);
+    expect(failing('peondebil', (r, p) => destino(r.l![0]!) === (p.turn === 'white' ? 'f7' : 'f2') && roleOf(p, destino(r.l![0]!)) === 'pawn')).toEqual([]);
+    expect(failing('reycentro', (_r, p) => 'de'.includes(king(p)[0]!))).toEqual([]);
+    expect(failing('enroquecorto', (_r, p) => 'gh'.includes(king(p)[0]!))).toEqual([]);
+    expect(failing('enroquelargo', (_r, p) => 'abc'.includes(king(p)[0]!))).toEqual([]);
+    for (const lote of ['peondebil', 'reycentro', 'enroquecorto', 'enroquelargo'] as Lote[]) expect(failing(lote, (r, p) => { const end = r.l!.reduce(play, p); return r.t === 'mate' ? end.isCheckmate() : lead(end, p.turn) > lead(p, p.turn); })).toEqual([]);
+  });
+  it('finales de partidas: solo quedan las piezas anunciadas y el valor es el que se afirma', () => {
+    for (const [lote, role] of [['finpeones', undefined], ['fintorres', 'rook'], ['finalfiles', 'bishop'], ['fincaballos', 'knight'], ['findamas', 'queen']] as const) expect(failing(lote, (r, p) => {
+      const rest = [...p.board.occupied.diff(p.board.king).diff(p.board.pawn)].map((s) => p.board.getRole(s));
+      const v = r.j![mejor(r)]![0];
+      return rest.length === (role ? 2 : 0) && rest.every((x) => x === role) && (r.t === 'gana' ? v >= 200 : Math.abs(v) <= 60);
+    })).toEqual([]);
   });
   it('sacrificio y ataque: se entrega y se cobra', () => {
     expect(failing('sacrificio', (r, p) => { const end = r.l!.reduce(play, p); return entrega(p, r.l![0]!) >= 2 && (r.t === 'mate' ? end.isCheckmate() : lead(end, p.turn) > lead(p, p.turn)); })).toEqual([]);

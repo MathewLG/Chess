@@ -27,7 +27,13 @@ export type Lote = 'salvar' | 'amenaza' | 'responde' | 'evaluar' | 'rutina' | 'm
 /** Etapas 4 a 11. Los genera `scripts/importa-avanzadas.ts`. */
 export type Avanzado =
   | 'horquilla' | 'clavada' | 'enfilada' | 'descubierto' | 'defensor' | 'atrapada' | 'sacrificio' | 'combinacion'
-  | 'refuta' | 'quieta' | 'intermedia' | 'compara' | 'ramas' | 'largo' | 'tranquila' | 'reyactivo' | 'simplifica' | 'castiga' | 'ataque' | 'defensa';
+  | 'refuta' | 'quieta' | 'intermedia' | 'compara' | 'ramas' | 'largo' | 'tranquila' | 'reyactivo' | 'simplifica' | 'castiga' | 'ataque' | 'defensa' | Ampliado;
+/** Lecciones que amplían las etapas 4, 6, 7 y 9. */
+export type Ampliado =
+  | 'atraccion' | 'interferencia' | 'despeje' | 'rayosx' | 'corona'
+  | 'coz' | 'torrealfil' | 'torrecaballo' | 'alfiles' | 'damasola' | 'septima'
+  | 'peondebil' | 'reycentro' | 'enroquecorto' | 'enroquelargo'
+  | 'finpeones' | 'fintorres' | 'finalfiles' | 'fincaballos' | 'findamas';
 /** Finales con resultado exacto. Los genera `scripts/genera-tablas.ts`. */
 export type Final = 'finalpeon' | 'carrera' | 'zugzwang' | 'torre' | 'menores';
 /** Repertorio propio comprobado con Stockfish. Lo genera `scripts/genera-repertorio.ts`. */

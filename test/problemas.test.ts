@@ -77,7 +77,7 @@ describe('problema como tarea', () => {
 describe('temas', () => {
   it('una etiqueta que el tablero contradice no se nombra', () => {
     // Torre en la columna de la dama y alfil en otra diagonal: es mate de la ópera, no de Pillsbury.
-    const fen = '3r1k1r/pq3pp1/4p3/5nBp/7P/5N2/P4PP1/3R2K1 b - - 0 1';
+    const fen = '3rk2r/pq3pp1/4p3/5nBp/7P/5N2/P4PP1/3R2K1 b - - 0 1';
     expect(soloCiertos(['operaMate', 'pillsburysMate', 'mateIn1'], fen, ['a7a6', 'd1d8'])).toEqual(['operaMate', 'mateIn1']);
   });
   it('cada tema tiene un código propio y una definición', () => {
