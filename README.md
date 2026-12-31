@@ -21,9 +21,9 @@ En el iPhone, con el teléfono y la computadora en la misma red wifi:
 npm run dev -- --host
 ```
 
-Abre en Safari la dirección «Network». Nada se publica en internet. Si la dirección cambia, Safari la trata como otro sitio y el progreso empieza vacío; para llevarlo, exporta una copia en Ajustes.
+Abre en Safari la dirección «Network». Si la dirección cambia, Safari la trata como otro sitio y el progreso empieza vacío; para llevarlo, exporta una copia en Ajustes.
 
-Instalarla en la pantalla de inicio y usarla sin conexión requiere un sitio con HTTPS, así que en el iPhone solo se puede probar cuando esté publicada. En la computadora sí funciona: `npm run build && npm run preview`.
+Instalarla en la pantalla de inicio y usarla sin conexión requiere un sitio con HTTPS: en el iPhone, usa la versión publicada. En la computadora también funciona con `npm run build && npm run preview`.
 
 ## Comandos
 
@@ -57,11 +57,12 @@ Después de importar, ejecuta la validación correspondiente.
 
 ## Publicarla
 
-No está publicada. Cuando lo decidas, el plan gratuito de Cloudflare basta:
+Está en <https://chess.mathewlopezg.workers.dev/>. Cloudflare la compila y la publica cada vez que se sube un cambio a la rama principal del repositorio, así que las pruebas van antes de subir.
+
+Para recorrer la versión publicada:
 
 ```sh
-npm run build
-npx wrangler deploy
+SITIO=https://chess.mathewlopezg.workers.dev/ node e2e/flujo.mjs sin-conexion principiante
 ```
 
 Quien abra la app recibe una copia del programa, así que debe poder leer el código fuente. Ver [LICENSES.md](LICENSES.md).

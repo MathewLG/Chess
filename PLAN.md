@@ -1,6 +1,6 @@
 # Plan y arquitectura
 
-Estado: **las once etapas están construidas, en espera de revisión.** Falta probarla en un iPhone real. Cómo abrir la app: [README.md](README.md).
+Estado: **las once etapas están construidas y publicadas, en espera de revisión.** Falta probarla en un iPhone real. Cómo abrir la app: [README.md](README.md).
 
 ## Qué se construye
 

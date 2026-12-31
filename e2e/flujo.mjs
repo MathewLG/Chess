@@ -484,9 +484,10 @@ function quietMove(p) {
   return Object.keys(p.jugadas).find((uci) => !occupied.has(uci.slice(2, 4)));
 }
 
-const server = await preview({ build: { outDir: process.env.DIST ?? 'dist' }, preview: { port: 0 }, logLevel: 'error' });
-const url = server.resolvedUrls.local[0];
-const browser = await chromium.launch();
+/** Con `SITIO=https://…` recorre la app publicada en lugar de la compilada aquí. */
+const server = process.env.SITIO ? undefined : await preview({ build: { outDir: process.env.DIST ?? 'dist' }, preview: { port: 0 }, logLevel: 'error' });
+const url = process.env.SITIO ?? server.resolvedUrls.local[0];
+const browser = await chromium.launch(process.env.SITIO && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {});
 const wanted = process.argv.slice(2);
 const results = await Promise.all(Object.entries(scenarios).filter(([name]) => (wanted.length === 0 ? !name.startsWith('curso:') && name !== 'texto-libre' : wanted.includes(name))).map(async ([name, run]) => {
   const started = Date.now();
@@ -510,5 +511,5 @@ const results = await Promise.all(Object.entries(scenarios).filter(([name]) => (
   }
 }));
 await browser.close();
-await server.close();
+await server?.close();
 process.exit(results.every(Boolean) ? 0 : 1);

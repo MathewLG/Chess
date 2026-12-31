@@ -127,3 +127,4 @@ Decisiones menores tomadas durante la construcción. Las que necesitan tu aproba
 95. **Las explicaciones escritas se releyeron una por una contra su tablero** (211 en total). Se corrigieron las que decían algo que el tablero no mostraba.
 96. **El mapa tiene un atajo a la etapa en curso.** Con 90 habilidades, buscarla bajando era lento.
 97. **«Código fuente» enlaza a la versión exacta publicada,** no a la portada del repositorio. La GPL pide el código que corresponde a lo que se usa.
+98. **Cloudflare publica desde GitHub.** Lo conectó el dueño del proyecto. Subir a la rama principal equivale a publicar.
