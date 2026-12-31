@@ -1,4 +1,4 @@
-import { Message } from './block.tsx';
+import { Page } from './shell.tsx';
 
 /** Lleva a la versión exacta que se está usando. */
 const CODIGO = `https://github.com/MathewLG/Chess${import.meta.env.VITE_COMMIT ? `/tree/${import.meta.env.VITE_COMMIT}` : ''}`;
@@ -11,6 +11,7 @@ const PARTS: { nombre: string; uso: string; licencia: string; archivo?: string; 
   { nombre: 'Ejercicios de Lichess', uso: 'Posiciones de práctica, examen y repaso.', licencia: 'CC0', fuente: 'https://database.lichess.org/#puzzles' },
   { nombre: 'Partidas de torneo difundidas por Lichess', uso: 'Posiciones de estrategia, planes y análisis. Cada una dice de qué partida sale; se tomó la posición y se analizó de nuevo.', licencia: 'CC BY-SA 4.0', archivo: 'cc-by-sa-4.0', fuente: 'https://database.lichess.org/#broadcasts' },
   { nombre: 'Atkinson Hyperlegible Next', uso: 'Tipografía del Braille Institute.', licencia: 'OFL-1.1', archivo: 'atkinson-hyperlegible-next', fuente: 'https://github.com/googlefonts/atkinson-hyperlegible-next' },
+  { nombre: 'Material Symbols', uso: 'Iconos de Google, sin modificar.', licencia: 'Apache-2.0', archivo: 'material-symbols', fuente: 'https://github.com/google/material-design-icons' },
   { nombre: 'Preact', uso: 'Interfaz.', licencia: 'MIT', archivo: 'preact', fuente: 'https://github.com/preactjs/preact' },
   { nombre: 'ts-fsrs', uso: 'Calcula cuándo toca repasar.', licencia: 'MIT', archivo: 'ts-fsrs', fuente: 'https://github.com/open-spaced-repetition/ts-fsrs' },
   { nombre: 'idb', uso: 'Guarda tu progreso en el dispositivo.', licencia: 'ISC', archivo: 'idb', fuente: 'https://github.com/jakearchibald/idb' },
@@ -18,14 +19,14 @@ const PARTS: { nombre: string; uso: string; licencia: string; archivo?: string; 
 
 export function About() {
   return (
-    <Message titulo="Acerca de">
+    <Page titulo="Acerca de" seccion="ajustes" volver={{ href: '#/ajustes', texto: 'Ajustes' }}>
       <p>Maestro es software libre bajo la licencia GPL, versión 3 o posterior, sin garantía. Puedes usarlo, estudiarlo, modificarlo y compartirlo.</p>
       <p class="enlaces">
         <a href="/licencias/maestro-gpl-3.0.txt">Leer la licencia</a>
         <a href={CODIGO}>Código fuente</a>
       </p>
       <h2>Con qué está hecho</h2>
-      <dl class="definiciones">
+      <dl class="grupo definiciones">
         {PARTS.map((p) => (
           <div key={p.nombre}>
             <dt>{p.nombre}</dt>
@@ -39,6 +40,6 @@ export function About() {
           </div>
         ))}
       </dl>
-    </Message>
+    </Page>
   );
 }

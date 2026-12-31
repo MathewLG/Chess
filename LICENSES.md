@@ -27,6 +27,7 @@ En la práctica:
 | ts-fsrs (repaso espaciado) | 5.4.2 | MIT | Sí | Conservar el aviso |
 | idb | 8.0.4 | ISC | Sí | Conservar el aviso |
 | Atkinson Hyperlegible Next, del Braille Institute | 6.0.0 (paquete de Fontsource) | OFL-1.1 | Sí, se distribuye junto a la app | Conservar la licencia; no venderla por separado |
+| Iconos Material Symbols (Rounded), de Google | trazos copiados en `src/ui/iconos.ts` | Apache-2.0 | Sí | Conservar la licencia |
 | Ejercicios de Lichess | exportación mensual | CC0 | Sí | Ninguna; se dará crédito |
 | Posiciones de partidas de torneo difundidas por Lichess | abril a noviembre de 2026 | CC BY-SA 4.0 | Sí, en un solo sentido: lo tomado de ahí puede distribuirse bajo GPLv3 | Atribución, enlace a la licencia y decir que hubo cambios |
 
