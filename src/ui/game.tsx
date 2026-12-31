@@ -29,14 +29,14 @@ const PAUSAS = [6, 12, 20];
 const RESULTADO = { ganada: 'Ganaste', perdida: 'Ganó el rival', tablas: 'Tablas' };
 
 /** Partida completa contra Stockfish: preparar, jugar, revisar. */
-export function Game() {
+export function Game({ que }: { que: string | undefined }) {
   const { state } = useStore();
   const [reviewing, setReviewing] = useState<number>();
   if (state.partidaAbierta) return <Playing key={state.partidas?.length ?? 0} open={state.partidaAbierta} onReview={() => setReviewing((state.partidas?.length ?? 0))} />;
   if (state.libre) return <Libre key={state.libre.id} open={state.libre} onReview={() => setReviewing(state.partidas?.length ?? 0)} />;
   const chosen = reviewing !== undefined ? state.partidas?.[Math.min(reviewing, state.partidas.length - 1)] : undefined;
   if (chosen) return <Review key={reviewing} index={state.partidas!.indexOf(chosen)} game={chosen} onClose={() => setReviewing(undefined)} />;
-  return <Setup onReview={setReviewing} />;
+  return <Setup pide={que === 'pc' || que === 'dos' ? que : undefined} onReview={setReviewing} />;
 }
 
 /** Sube después de dos victorias seguidas y baja después de dos derrotas. */
@@ -59,12 +59,12 @@ const SEGUNDOS = [0, 1, 2, 3, 5, 10, 15, 20, 30, 60];
 
 type Modo = 'guiada' | Opciones['modo'];
 
-function Setup({ onReview }: { onReview: (index: number) => void }) {
+function Setup({ pide, onReview }: { pide: Modo | undefined; onReview: (index: number) => void }) {
   const { state, update, now } = useStore();
   const games = state.partidas ?? [];
   const ready = isApproved(state, REGLAS);
   const last = state.opcionesLibre ?? OPCIONES;
-  const [mode, setMode] = useState<Modo>(state.opcionesLibre?.modo ?? (ready ? 'guiada' : 'pc'));
+  const [mode, setMode] = useState<Modo>(pide ?? state.opcionesLibre?.modo ?? (ready ? 'guiada' : 'pc'));
   const [level, setLevel] = useState(state.opcionesLibre?.nivel ?? nivelSugerido(games));
   const [side, setSide] = useState<Bando>(state.opcionesLibre?.bando ?? (games.at(-1)?.bando === 'white' ? 'black' : 'white'));
   const [seat, setSeat] = useState<Asiento>(last.asiento);

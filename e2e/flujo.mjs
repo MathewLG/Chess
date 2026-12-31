@@ -327,7 +327,9 @@ scenarios.libre = async (open) => {
   const user = await open({ ...devices['iPhone 15'], colorScheme: 'light' }, 'tocar', CourseUser);
   const { page } = user;
   user.notation = true;
-  await user.goTo('partida');
+  await user.shot('inicio');
+  await user.press(/^Contra la computadora/);
+  assert.ok(await page.getByRole('radio', { name: 'Libre', exact: true }).isChecked());
   await page.getByRole('radio', { name: '5 min', exact: true }).check();
   await page.getByRole('radio', { name: /Nivel 3/ }).check();
   await user.shot('preparar');
@@ -376,8 +378,8 @@ scenarios.dos = async (open) => {
   const user = await open({ ...devices['iPhone 15'], colorScheme: 'light' }, 'tocar', CourseUser);
   const { page } = user;
   user.notation = true;
-  await user.goTo('partida');
-  await page.getByRole('radio', { name: 'Dos personas', exact: true }).check();
+  await user.press(/^Dos personas/);
+  assert.ok(await page.getByRole('radio', { name: 'Dos personas', exact: true }).isChecked());
   await user.shot('preparar');
   await user.press('Jugar');
   await user.move('g2g4');
@@ -464,6 +466,37 @@ scenarios['sin-conexion'] = async (open) => {
   await user.turn('e2e4');
   await user.goTo('leccion/mate-pasillo');
   await user.page.locator('cg-board').waitFor();
+  return user;
+};
+
+/** Una versión nueva llega con la app abierta: no interrumpe la partida y se aplica al volver a una pantalla tranquila. */
+scenarios.actualiza = async (open) => {
+  const user = await open({ ...devices['iPhone 15'], colorScheme: 'light' }, 'tocar', CourseUser);
+  const { page } = user;
+  user.notation = true;
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await page.reload();
+  const versions = () => page.evaluate(async () => (await caches.keys()).filter((k) => k.startsWith('maestro-')).sort().join());
+  const old = await versions();
+  await user.press(/^Contra la computadora/);
+  await user.press('Jugar');
+  await user.turn('e2e4');
+  await page.evaluate(() => { globalThis.sinRecargar = true; });
+  await page.context().addCookies([{ name: 'version', value: 'nueva', url }]);
+  await page.evaluate(async () => {
+    const changed = new Promise((r) => { navigator.serviceWorker.addEventListener('controllerchange', r); });
+    document.dispatchEvent(new Event('visibilitychange'));
+    await changed;
+  });
+  await user.turn('d2d4');
+  assert.ok(await page.evaluate(() => globalThis.sinRecargar), 'la partida sigue sin recargarse');
+  await user.goTo('inicio');
+  await page.waitForFunction(() => globalThis.sinRecargar === undefined);
+  await user.sees('Volver a tu partida');
+  await page.waitForTimeout(500);
+  const now = await versions();
+  assert.ok(now !== old && !now.includes(','), `solo queda la versión nueva: ${now}`);
   return user;
 };
 
@@ -836,8 +869,20 @@ function quietMove(p) {
   return Object.keys(p.jugadas).find((uci) => !occupied.has(uci.slice(2, 4)));
 }
 
+/** Con la galleta `version`, el servidor entrega la app como si acabara de publicarse otra versión. */
+const conVersionNueva = {
+  name: 'version-nueva',
+  configurePreviewServer(s) {
+    s.middlewares.use('/sw.js', (req, res, next) => {
+      if (!req.headers.cookie?.includes('version=nueva')) return next();
+      res.setHeader('content-type', 'text/javascript');
+      res.end(readFileSync(`${process.env.DIST ?? 'dist'}/sw.js`, 'utf8').replace(/maestro-\$\{"/, '$&nueva-'));
+    });
+  },
+};
+
 /** Con `SITIO=https://…` recorre la app publicada en lugar de la compilada aquí. */
-const server = process.env.SITIO ? undefined : await preview({ build: { outDir: process.env.DIST ?? 'dist' }, preview: { port: 0 }, logLevel: 'error' });
+const server = process.env.SITIO ? undefined : await preview({ build: { outDir: process.env.DIST ?? 'dist' }, preview: { port: 0 }, logLevel: 'error', plugins: [conVersionNueva] });
 const url = process.env.SITIO ?? server.resolvedUrls.local[0];
 const browser = await chromium.launch(process.env.SITIO && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {});
 const wanted = process.argv.slice(2);

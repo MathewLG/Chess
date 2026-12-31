@@ -8,6 +8,7 @@ import { isOpen, logActivity } from '../mastery/plan.ts';
 import { loadState, saveState } from '../storage/db.ts';
 import { initialState, type AppState } from '../storage/state.ts';
 import { About } from './about.tsx';
+import { instala } from './actualiza.ts';
 import { BlockScreen } from './block.tsx';
 import { CourseLesson } from './course-lesson.tsx';
 import { CourseMap } from './course-map.tsx';
@@ -93,7 +94,7 @@ function Screen({ route }: { route: Route }) {
   if (!('skill' in route)) {
     if (route.page === 'mapa') return <CourseMap />;
     if (route.page === 'diagnostico') return <Placement />;
-    if (route.page === 'partida') return <Game />;
+    if (route.page === 'partida') return <Game key={route.que} que={route.que} />;
     if (route.page === 'ajustes') return <Settings />;
     if (route.page === 'problemas') return <Problemas key={route.que} que={route.que} />;
     if (route.page === 'estudios') return <Estudios key={route.que} que={route.que} />;
@@ -130,6 +131,6 @@ function Learn() {
 }
 
 // Después de la primera visita, la app abre y funciona sin conexión.
-if (import.meta.env.PROD && 'serviceWorker' in navigator) addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+if (import.meta.env.PROD && 'serviceWorker' in navigator) addEventListener('load', instala);
 
 render(<App />, document.getElementById('app')!);

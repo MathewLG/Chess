@@ -95,6 +95,17 @@ export function Home() {
           {fresh && <a class="secundario" href="#/diagnostico">Ya sé algo de ajedrez</a>}
         </div>
       </section>
+      <section>
+        <h2>Jugar</h2>
+        {state.libre || state.partidaAbierta
+          ? <a class="grupo renglon-lista" href="#/partida"><Icono nombre="partidas" /><span class="crece"><strong>Volver a tu partida</strong><span class="dato">Se quedó donde la dejaste</span></span><Icono nombre="adelante" /></a>
+          : (
+            <ul class="grupo">
+              <li><a class="renglon-lista" href="#/partida/pc"><Icono nombre="partidas" /><span class="crece"><strong>Contra la computadora</strong><span class="dato">Tú eliges el nivel y el tiempo</span></span><Icono nombre="adelante" /></a></li>
+              <li><a class="renglon-lista" href="#/partida/dos"><Icono nombre="partidas" /><span class="crece"><strong>Dos personas</strong><span class="dato">Por turnos en este dispositivo</span></span><Icono nombre="adelante" /></a></li>
+            </ul>
+          )}
+      </section>
       {session.hechas.length > 0 && (
         <section>
           <h2>Hecho hoy</h2>

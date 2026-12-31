@@ -1,5 +1,5 @@
-// Guarda la app completa en el dispositivo. La versión nueva se activa al cerrar y volver a abrir la app,
-// nunca a la mitad de una lección.
+// Guarda la app completa en el dispositivo. La versión nueva toma el control en cuanto termina de bajar.
+// La página decide cuándo recargarse, para no interrumpir una lección ni una partida (ver actualiza.ts).
 const CACHE = `maestro-${__VERSION__}`;
 const FILES = __ARCHIVOS__;
 // Problemas y estudios: pesan mucho para bajarlos todos al instalar. Se guardan al usarlos y pasan de una versión a otra.
@@ -7,12 +7,12 @@ const CONTENIDO = 'contenido-__CONTENIDO__';
 const ES_CONTENIDO = /^\/(problemas|estudios)\//;
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES.map((url) => new Request(url, { cache: 'reload' })))));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES.map((url) => new Request(url, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    for (const key of await caches.keys()) if ((key.startsWith('maestro-') && key !== CACHE) || (key.startsWith('contenido-') && key !== CONTENIDO)) await caches.delete(key);
+    for (const key of await caches.keys()) if (key.startsWith('contenido-') && key !== CONTENIDO) await caches.delete(key);
     await self.clients.claim();
   })());
 });
@@ -34,7 +34,10 @@ self.addEventListener('fetch', (event) => {
   }
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const saved = await cache.match(event.request.mode === 'navigate' ? '/' : url.pathname);
-    return saved ?? fetch(event.request);
+    const page = event.request.mode === 'navigate';
+    const saved = await cache.match(page ? '/' : url.pathname);
+    // Una página abierta con la versión anterior todavía puede pedir sus archivos. Se borran cuando se carga la nueva.
+    if (page) event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith('maestro-') && key !== CACHE).map((key) => caches.delete(key)))));
+    return saved ?? await caches.match(url.pathname) ?? fetch(event.request);
   })());
 });
