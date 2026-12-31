@@ -8,7 +8,7 @@
  * y las jugadas son hechos; no se copian comentarios. Lo ya analizado se guarda y no se repite.
  */
 import { fork } from 'node:child_process';
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Chess } from 'chessops/chess';
@@ -21,12 +21,12 @@ import { motorNativo } from '../src/validator/nativo.ts';
 
 /** Nombre en los archivos y nombre para mostrar, en orden histórico. */
 const JUGADORES: [busca: string, nombre: string][] = [
-  ['Anderssen', 'Adolf Anderssen'], ['Morphy', 'Paul Morphy'], ['Steinitz', 'Wilhelm Steinitz'], ['Zukertort', 'Johannes Zukertort'], ['Chigorin', 'Mijaíl Chigorin'],
+  ['Anderssen', 'Adolf Anderssen'], ['Morphy, P', 'Paul Morphy'], ['Steinitz', 'Wilhelm Steinitz'], ['Zukertort', 'Johannes Zukertort'], ['Chigorin', 'Mijaíl Chigorin'],
   ['Tarrasch', 'Siegbert Tarrasch'], ['Pillsbury', 'Harry Pillsbury'], ['Lasker, Emanuel|Lasker Emanuel', 'Emanuel Lasker'], ['Marshall, Frank', 'Frank Marshall'], ['Rubinstein, Akiba', 'Akiba Rubinstein'],
   ['Spielmann, Rudolf', 'Rudolf Spielmann'], ['Nimzowitsch', 'Aron Nimzowitsch'], ['Capablanca, Jose', 'José Raúl Capablanca'], ['Alekhine, Alexander', 'Alexander Alekhine'], ['Reti, Richard', 'Richard Réti'],
   ['Torre-Repetto|Torre, Carlos|Torre Repetto', 'Carlos Torre'], ['Menchik', 'Vera Menchik'], ['Euwe, Max', 'Max Euwe'], ['Botvinnik, Mikhail', 'Mijaíl Botvinnik'], ['Keres, Paul', 'Paul Keres'],
-  ['Smyslov, Vas', 'Vasili Smyslov'], ['Bronstein, David', 'David Bronstein'], ['Geller, Efim', 'Yefim Geller'], ['Petrosian, Tigran V', 'Tigran Petrosian'], ['Tal, Mikhail', 'Mijaíl Tal'],
-  ['Spassky, Boris', 'Boris Spassky'], ['Fischer, Robert', 'Bobby Fischer'], ['Larsen, Bent', 'Bent Larsen'], ['Kortschnoj|Korchnoi|Kortchnoi', 'Víktor Korchnói'], ['Karpov, Anatoly', 'Anatoli Karpov'],
+  ['Smyslov, Vas', 'Vasili Smyslov'], ['Bronstein, David', 'David Bronstein'], ['Geller, Efim', 'Efim Geller'], ['Petrosian, Tigran V', 'Tigrán Petrosián'], ['Tal, Mikhail', 'Mijaíl Tal'],
+  ['Spassky, Boris', 'Borís Spaski'], ['Fischer, Robert', 'Robert Fischer'], ['Larsen, Bent', 'Bent Larsen'], ['Kortschnoj|Korchnoi|Kortchnoi', 'Víktor Korchnói'], ['Karpov, Anatoly', 'Anatoli Kárpov'],
   ['Kasparov, Gar', 'Garri Kaspárov'], ['Short, Nigel', 'Nigel Short'], ['Ivanchuk', 'Vasili Ivanchuk'], ['Anand, Vis', 'Viswanathan Anand'], ['Shirov, Alexei', 'Alexéi Shírov'],
   ['Polgar, Judit', 'Judit Polgár'], ['Kramnik, Vladimir', 'Vladímir Krámnik'], ['Topalov, Veselin', 'Veselin Topálov'], ['Carlsen, Magnus', 'Magnus Carlsen'],
 ];
@@ -39,6 +39,38 @@ const LENTO = 700_000;
 
 interface Cruda { hero: number; white: boolean; blancas: string; negras: string; lugar: string; año: string; moves: string[] }
 interface Hecha { clave: string; mala?: true; puntos?: number; pasos?: Paso[] }
+
+interface Nombre { nombre: string; apellido: string }
+/** `Nombre|Apellido`: el apellido no siempre es la última palabra. */
+const partes = (s: string): Nombre => {
+  const [first, last] = s.split('|');
+  return last ? { nombre: `${first} ${last}`.trim(), apellido: last } : { nombre: s, apellido: s.split(' ').at(-1)! };
+};
+/** Los archivos parten apellidos compuestos, quitan acentos y escriben «ue» por «ü». */
+const CORREGIDO: Record<string, string> = {
+  'Von': 'Curt|von Bardeleben', 'Zoltan Von Balla': 'Zoltán|von Balla', 'Jan Te Kolste': 'Jan|te Kolste', 'Loek Van Wely': 'Loek|van Wely', 'Johannes Van Mil': 'Johan|van Mil',
+  'Philip Milner Barry': 'Philip|Milner-Barry', 'Miguel Cuellar Gacharna': 'Miguel|Cuéllar', 'Miguel Illescas Cordoba': 'Miguel|Illescas', 'Alfonso Romero Holmes': 'Alfonso|Romero', 'Ricardo Calvo Minguez': 'Ricardo|Calvo',
+  'Jesus De la Villa Garcia': 'Jesús|de la Villa', 'Ivan Morovic Fernandez': 'Iván|Morovic', 'Fedor Dus Chotimirsky': 'Fiódor|Dus-Chotimirsky', 'Hermann Steiner': 'Steiner', 'Ernst Gruenfeld': 'Ernst Grünfeld', 'Robert Huebner': 'Robert Hübner',
+  'Hans Mueller': 'Hans Müller', 'Jorgen Moeller': 'Jørgen Møller', 'Erik Jensen': 'Erik Jensen', 'Geza Maroczy': 'Géza Maróczy', 'Gideon Stahlberg': 'Gideon Ståhlberg', 'Gosta Stoltz': 'Gösta Stoltz', 'Eero Book': 'Eero Böök', 'Vaatainen': 'Väätäinen',
+  'Boris Gelfand': 'Borís Gelfand', 'Oldrich Duras': 'Oldřich Duras', 'Karel Opocensky': 'Karel Opočenský', 'Dawid Przepiorka': 'Dawid Przepiórka', 'Laszlo Kovacs': 'László Kovács', 'Pal Benko': 'Pál Benkő', 'Julio Bolbochan': 'Julio Bolbochán', 'Viktor Korchnoi': 'Víktor Korchnói', 'Efim Bogoljubov': 'Yefim Bogoljubov', 'Saviely Tartakower': 'Savielly Tartakower', 'Tigran Petrosian': 'Tigrán Petrosián',
+  'Aronian': 'Levon Aronian', 'Mamedyarov': 'Shakhriyar Mamedyarov', 'Movsesian': 'Sergei Movsesian',
+};
+const muestra = (raw: string): Nombre => {
+  const hero = JUGADORES.find(([, n]) => CLAVES[raw] === n)?.[1];
+  return partes(hero ?? CORREGIDO[raw] ?? raw);
+};
+/** Rivales que también son protagonistas de otras partidas: se escriben siempre igual. */
+const CLAVES: Record<string, string> = {
+  'Akiba Rubinstein': 'Akiba Rubinstein', 'Alexei Shirov': 'Alexéi Shírov', 'Anatoly Karpov': 'Anatoli Kárpov', 'Boris Spassky': 'Borís Spaski', 'Efim Geller': 'Efim Geller', 'Gary Kasparov': 'Garri Kaspárov', 'Ivanchuk': 'Vasili Ivanchuk', 'Vassily Ivanchuk': 'Vasili Ivanchuk',
+  'Jose Capablanca': 'José Raúl Capablanca', 'Judit Polgar': 'Judit Polgár', 'Mikhail Botvinnik': 'Mijaíl Botvinnik', 'Mikhail Chigorin': 'Mijaíl Chigorin', 'Chigorin': 'Mijaíl Chigorin', 'Mikhail Tal': 'Mijaíl Tal', 'Vassily Smyslov': 'Vasili Smyslov', 'Veselin Topalov': 'Veselin Topálov',
+  'Viktor Korchnoi': 'Víktor Korchnói', 'Vladimir Kramnik': 'Vladímir Krámnik', 'Robert Fischer': 'Robert Fischer', 'Steinitz': 'Wilhelm Steinitz',
+};
+const SEDE: Record<string, string> = {
+  'Nuerenberg': 'Núremberg', 'Goteborg': 'Gotemburgo', 'Ostend': 'Ostende', 'Hanover': 'Hannover', 'San Sebastian': 'San Sebastián', 'Bad Pistyan': 'Piešťany', 'Teplitz-Schoenau': 'Teplice', 'Opatija Abbazia': 'Opatija', 'Maehrisch-Ostrau': 'Ostrava', 'Palma de Majorca': 'Palma de Mallorca',
+  'Rovinj Zagreb': 'Rovinj y Zagreb', 'St Stefan Belgrade': 'Sveti Stefan', 'Curacao': 'Curazao', 'Milwaukee Northwestern': 'Milwaukee', 'Baku': 'Bakú', 'Parnu': 'Pärnu', 'Reykjavik': 'Reikiavik', 'Szczawno Zdroj': 'Szczawno-Zdrój', 'Salzburg': 'Salzburgo', 'Baguio City': 'Baguio', 'Rotterdam': 'Róterdam',
+  'Arnhem Amsterdam': 'Arnhem y Ámsterdam', 'Leon': 'León', 'Sao Paulo': 'São Paulo', 'Monaco': 'Mónaco', 'Germany': '', 'Kherson': 'Jersón', 'Novgorod': 'Nóvgorod', 'Marienbad': 'Marienbad', 'Groningen': 'Groninga', 'Naestved': 'Næstved',
+};
+const sede = (g: Cruda) => (g.negras === 'Von' ? 'Hastings' : SEDE[g.lugar] ?? g.lugar);
 
 if (process.send) {
   let nodes = RAPIDO;
@@ -102,6 +134,10 @@ if (process.send) {
   });
   console.log(`${chosen.length} partidas elegidas`);
   const full = await reparte(join(work, 'lento.jsonl'), chosen.map((g) => ({ ...g, clave: claveDe(g), dudas: quick.get(claveDe(g))!.pasos!.flatMap((p, i) => (p.b ? [i] : [])) })));
+  const out = new URL('../public/estudios/', import.meta.url);
+  for (const f of readdirSync(out)) if (f.startsWith('jugada-')) rmSync(new URL(f, out));
+  /** Partidas que ya están comentadas en los estudios: no se preguntan dos veces. */
+  const written = new Set(readdirSync(out).filter((f) => f.startsWith('partida-')).flatMap((f) => (JSON.parse(readFileSync(new URL(f, out), 'utf8')) as EstudioListo).capitulos.map((c) => c.pasos.slice(0, 30).map((x) => x.u).join())));
   const fichas: Ficha[] = [];
   const used = new Set<string>();
   for (const g of chosen) {
@@ -109,13 +145,16 @@ if (process.send) {
     const asked = pasos.filter((p) => p.b).length;
     if (asked < PREGUNTAS[0] - 1) continue;
     const nombre = JUGADORES[g.hero]![1];
-    const base = `jugada-${llano(apellido(g.blancas))}-${llano(apellido(g.negras))}-${g.año}`;
+    if (written.has(g.moves.slice(0, 30).join())) { console.log(`ya comentada: ${claveDe(g).slice(0, 50)}`); continue; }
+    const blancas = g.white ? partes(nombre) : muestra(g.blancas);
+    const negras = g.white ? muestra(g.negras) : partes(nombre);
+    const base = `jugada-${llano(blancas.apellido)}-${llano(negras.apellido)}-${g.año}`;
     let id = base;
     for (let k = 2; used.has(id); k++) id = `${base}-${k}`;
     used.add(id);
-    const lugar = [g.lugar, g.año].filter(Boolean).join(', ');
+    const lugar = [sede(g), g.año].filter(Boolean).join(', ');
     const listo: EstudioListo = {
-      id, partida: { blancas: g.white ? nombre : g.blancas, negras: g.white ? g.negras : nombre, lugar },
+      id, partida: { blancas: blancas.nombre, negras: negras.nombre, lugar },
       capitulos: [{
         titulo: 'La partida completa', fen: INICIO, bando: g.white ? 'white' : 'black',
         texto: [`Te sientas en el lugar de ${nombre}, con las ${g.white ? 'blancas' : 'negras'}. Ganó esta partida.`, 'La apertura corre sola. Cuando te toque decidir, piensa qué quiere el rival antes de mover.'],
@@ -123,7 +162,7 @@ if (process.send) {
       }],
     };
     writeFileSync(new URL(`../public/estudios/${id}.json`, import.meta.url), JSON.stringify(listo));
-    fichas.push({ id, area: 'Adivina la jugada', titulo: `${apellido(listo.partida!.blancas)} contra ${apellido(listo.partida!.negras)}, ${lugar}`, resumen: nombre, antes: 'partidas-modelo', capitulos: 1, jugadas: asked });
+    fichas.push({ id, area: 'Adivina la jugada', titulo: `${blancas.apellido[0]!.toUpperCase()}${blancas.apellido.slice(1)} contra ${negras.apellido}, ${lugar}`, resumen: nombre, antes: 'partidas-modelo', capitulos: 1, jugadas: asked });
   }
   writeFileSync(new URL('../src/estudios/adivina.json', import.meta.url), `[\n${fichas.map((f) => JSON.stringify(f)).join(',\n')}\n]\n`);
   console.log(`${fichas.length} partidas, ${fichas.reduce((n, f) => n + f.jugadas, 0)} jugadas por adivinar`);
@@ -132,7 +171,7 @@ if (process.send) {
 function squareOf(name: string): number { return name.charCodeAt(0) - 97 + (Number(name[1]) - 1) * 8; }
 function claveDe(g: Cruda) { return `${g.hero}|${g.blancas}|${g.negras}|${g.año}|${g.moves.slice(0, 40).join('')}`; }
 function llano(s: string) { return s.normalize('NFD').replace(/[^\w]/g, '').toLowerCase(); }
-function apellido(s: string) { return s.split(' ').at(-1)!; }
+
 
 function lee(dir: string): Cruda[] {
   const by: Cruda[][] = JUGADORES.map(() => []);

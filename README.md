@@ -51,6 +51,7 @@ Para volver a elegir contenido, con la [base de ejercicios de Lichess](https://d
 | `node scripts/importa-problemas.ts <archivo> <carpeta de trabajo>` | Todos los problemas. Va después de los demás importadores: aparta los que ya usan las lecciones |
 | `node scripts/compila-estudios.ts <carpeta de trabajo>` | Comprueba los estudios de `src/estudios/contenido` y los publica solo si no hay ninguna falla |
 | `node scripts/importa-adivina.ts <carpeta de trabajo> <carpeta con PGN>` | «Adivina la jugada» |
+| `node scripts/valida-adivina.ts <archivo de avance> --retirar` | Segunda revisión de «Adivina la jugada» |
 | `node scripts/importa-aperturas.ts <carpeta con nombres> <archivos PGN>` | Explorador de aperturas |
 | `node scripts/genera-repertorio.ts` | Repertorio y sus sorpresas |
 | `node scripts/genera-tablas.ts <programa> <carpeta>` | Finales exactos. El programa se compila desde `scripts/tablas/tablas.cpp` |

@@ -164,7 +164,7 @@ function Abierto({ ficha, inicial }: { ficha: Ficha; inicial: number | undefined
             ? (PARTIDAS.includes(ficha) ? 'Cuando algo no coincida, pregúntate qué vio esa persona que tú no buscaste.' : e!.vueltas <= 2 ? `Lo volverás a ver en ${e!.vueltas === 1 ? 'dos semanas' : 'dos meses'}, para comprobar que se quedó.` : 'Ya lo repasaste tres veces. Puedes abrirlo cuando quieras.')
             : `Sigue el capítulo ${next + 1} de ${ficha.capitulos}: «${study.capitulos[next]!.titulo}».`}</p>
         </section>
-        {finished ? <a class="principal" href="#/inicio">Seguir con la sesión</a> : <button type="button" class="principal" onClick={() => { setCap(next); setResult(undefined); }}>Siguiente capítulo</button>}
+        {finished ? <><a class="principal" href="#/inicio">Seguir con la sesión</a>{PARTIDAS.includes(ficha) && <a class="secundario" href="#/estudios/adivina">Elegir otra partida</a>}</> : <button type="button" class="principal" onClick={() => { setCap(next); setResult(undefined); }}>Siguiente capítulo</button>}
         {!finished && <a class="secundario" href="#/inicio">Dejarlo aquí por hoy</a>}
       </Page>
     );
@@ -263,7 +263,7 @@ function Capitulo({ capitulo: c, avance, partida, onFin }: { capitulo: CapituloL
   }
   const finished = !next && !inside && !running;
   const cierre = finished && c.cierre !== undefined && !closing && last?.t !== undefined;
-  const title = wrong ? 'Todavía no' : asks ? (next!.q ? text(next!.q) : '¿Qué juegas aquí?') : closing || (finished && !cierre) ? 'Lo que hay que llevarse' : verdict?.v.bien ? (verdict.v.igual ? 'Bien' : 'También sirve') : inside ? 'Otra posibilidad' : c.titulo;
+  const title = wrong ? 'Todavía no' : asks ? (next!.q ? text(next!.q) : '¿Qué juegas aquí?') : closing || (finished && !cierre) ? (c.cierre ? 'Lo que hay que llevarse' : partida ? 'Fin de la partida' : 'Fin del capítulo') : verdict?.v.bien ? (verdict.v.igual ? 'Bien' : 'También sirve') : inside ? 'Otra posibilidad' : c.titulo;
   const side = pos.turn === 'white' ? 'blancas' : 'negras';
   return (
     <>
@@ -297,7 +297,7 @@ function Capitulo({ capitulo: c, avance, partida, onFin }: { capitulo: CapituloL
         {wrong ? (
           <p>Con {san(pos, verdict!.uci, notation)} {conPalabras(wrong.valor)}, y aquí hay una jugada con la que {conPalabras(wrong.mejor)}.{refute ? ` La respuesta que duele es ${san(shown, refute, notation)}.` : ''}</p>
         ) : closing || (finished && !cierre) ? (
-          <>{!closing && from && <p><strong>{from}</strong></p>}{(c.cierre ?? ['Llegaste al final de este capítulo.']).map((t, i) => <p key={i}>{text(t)}</p>)}</>
+          <>{!closing && from && <p><strong>{from}</strong></p>}{(c.cierre ?? [partida ? `Así terminó. Ganaron las ${c.bando === 'black' ? 'negras' : 'blancas'}.` : 'Llegaste al final de este capítulo.']).map((t, i) => <p key={i}>{text(t)}</p>)}</>
         ) : (
           <>
             {from && !running && <p><strong>{from}</strong></p>}

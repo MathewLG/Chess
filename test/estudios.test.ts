@@ -91,3 +91,36 @@ describe('estudios publicados', () => {
     }
   });
 });
+
+describe('partidas para adivinar', () => {
+  const games = PARTIDAS.map((f) => ({ ...f, partida: (JSON.parse(readFileSync(`public/estudios/${f.id}.json`, 'utf8')) as EstudioListo).partida! }));
+  const year = (s: string) => Number(/\d{4}$/.exec(s)?.[0]);
+  it('nadie juega fuera de sus años: cada persona cabe en una carrera de verdad', () => {
+    const by = new Map<string, number[]>();
+    for (const { partida: p } of games) for (const who of [p.blancas, p.negras]) by.set(who, [...(by.get(who) ?? []), year(p.lugar)]);
+    for (const [who, years] of by) {
+      expect(Math.min(...years), who).toBeGreaterThan(1840);
+      // Lasker ganó torneos de 1892 a 1935 y Korchnói jugó sesenta años.
+      expect(Math.max(...years) - Math.min(...years), who).toBeLessThan(60);
+    }
+  });
+  it('ningún nombre queda a medias ni escrito de dos maneras', () => {
+    const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    const seen = new Map<string, string>();
+    /** Personas distintas con el mismo apellido. */
+    const HOMONIMOS = new Set(['byrne', 'sokolov', 'torre', 'lasker', 'muller']);
+    const surname = new Map<string, string>();
+    const written = ESTUDIOS.flatMap((f) => { const p = (JSON.parse(readFileSync(`public/estudios/${f.id}.json`, 'utf8')) as EstudioListo).partida; return p ? [p.blancas, p.negras] : []; });
+    for (const who of [...written, ...games.flatMap(({ partida: p }) => [p.blancas, p.negras])]) {
+      const last = plain(who.split(' ').at(-1)!);
+      if (!HOMONIMOS.has(last)) expect(surname.get(last) ?? who, last).toBe(who);
+      surname.set(last, who);
+    }
+    for (const { id, titulo, partida: p } of games) for (const who of [p.blancas, p.negras]) {
+      expect(who, id).not.toMatch(/^(von|van|te|de|dus)$|,|\?|\d/i);
+      expect(seen.get(plain(who)) ?? who, id).toBe(who);
+      seen.set(plain(who), who);
+      expect(plain(titulo), id).toContain(plain(who.split(' ').at(-1)!));
+    }
+  });
+});
