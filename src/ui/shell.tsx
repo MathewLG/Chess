@@ -21,7 +21,7 @@ export type Seccion = (typeof SECCIONES)[number]['id'];
 function Navegacion({ seccion }: { seccion: Seccion | undefined }) {
   return (
     <nav class="navegacion" aria-label="Secciones">
-      <p class="marca"><img src="/icono-192.png" alt="" width="36" height="36" />Maestro</p>
+      <p class="nombre-app"><img src="/icono-192.png" alt="" width="36" height="36" />Maestro</p>
       {SECCIONES.map(({ id, texto }) => (
         <a key={id} href={RUTA[id]} data-seccion={id} aria-current={id === seccion ? 'page' : undefined}>
           <Icono nombre={id === seccion ? `${id}-lleno` : id} />

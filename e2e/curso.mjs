@@ -22,6 +22,8 @@ export class CourseUser extends User {
     else if (correcta[0] === 'ninguna') await this.press(exact(accion.ninguna));
     else if (accion.tipo === 'casillas') {
       for (const square of correcta) await this.pick(square);
+      // La descripción de la casilla no basta: la marca también debe verse.
+      if (accion.varias) await this.page.waitForFunction((n) => [...document.querySelectorAll('.tablero square.marca')].filter((e) => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0).length === n, correcta.length, { timeout: 3000 });
       if (accion.varias) await this.press('Comprobar');
     } else if (accion.tipo === 'opcion') await this.press(exact(accion.opciones.find((o) => o.id === correcta[0]).texto));
     else if (accion.tipo === 'nombre') {

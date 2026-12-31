@@ -107,7 +107,7 @@ button:not(:disabled):active, .principal:active, .secundario:active, a.renglon-l
 }
 
 /* Marco: navegación y página */
-.marca { display: none; }
+.nombre-app { display: none; }
 .navegacion { position: fixed; z-index: 10; inset: auto 0 0; display: grid; grid-template-columns: repeat(5, 1fr); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background: var(--superficie); border-top: 1px solid var(--linea); }
 .navegacion a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem; min-width: 0; min-height: var(--barra); color: var(--tinta-2); font-size: min(0.8rem, 1rem); font-weight: 600; text-decoration: none; }
 .navegacion a[aria-current] { color: var(--accion); }
@@ -322,8 +322,8 @@ dialog::backdrop { background: rgb(8 14 11 / 0.6); }
 @media (min-width: 62rem) {
   .marco { display: grid; grid-template-columns: 15rem minmax(0, 1fr); min-height: 100svh; }
   .navegacion { position: sticky; top: 0; align-self: start; display: flex; flex-direction: column; gap: 0.25rem; height: 100svh; padding: 1.5rem 0.9rem; border-top: 0; border-inline-end: 1px solid var(--linea); }
-  .marca { display: flex; align-items: center; gap: 0.7rem; padding: 0 0.6rem 1.25rem; font-size: 1.25rem; font-weight: 750; }
-  .marca img { border-radius: 8px; }
+  .nombre-app { display: flex; align-items: center; gap: 0.7rem; padding: 0 0.6rem 1.25rem; font-size: 1.25rem; font-weight: 750; }
+  .nombre-app img { border-radius: 8px; }
   .a-ajustes { display: none; }
   .titular:has(.a-ajustes) h1 { padding-inline-end: 0; }
   .navegacion a { flex-direction: row; justify-content: start; gap: 0.8rem; min-height: 3rem; padding: 0.5rem 0.9rem; border-radius: 10px; font-size: 1rem; }

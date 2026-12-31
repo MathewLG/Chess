@@ -152,9 +152,9 @@ export const captura: Leccion = {
     idea('Concepto', 'Capturar: ocupar la casilla del rival', ['Si una pieza rival está en una casilla a la que puedes llegar, puedes ir ahí y sacarla del tablero. Eso es capturar.', 'Mira cómo la torre blanca captura la torre negra. La que captura se queda en esa casilla.'], { fen: TORRES, previa: ['d1d5'] }),
     haz('unica|6k1/8/8/2n5/8/4B3/8/K7 w - - 0 1'),
     idea('Contraste', 'La captura termina la jugada', ['Una pieza rival también cierra el paso. La torre puede llegar hasta d5 y capturar, pero no seguir hasta d7.', 'Las piezas de tu bando nunca se capturan. Y capturar no es obligatorio: es una opción más.'], { fen: TORRES, foco: 'd1', destinos: ['a1', 'b1', 'c1', 'e1', 'f1', 'g1', 'd2', 'd3', 'd4', 'd5'] }),
-    haz('destinos|7k/8/8/1n2R2q/8/8/4K3/8 w - - 0 1|e5'),
+    haz('destinos|7k/8/8/1n2R2q/8/8/8/4K3 w - - 0 1|e5'),
     idea('Concepto', 'Atacar es poder capturar', ['Una pieza ataca las casillas donde podría capturar en su siguiente jugada. Atacar no mueve nada: es lo que está a su alcance.', 'Esta dama ataca dos piezas: la torre de d8 y el caballo de g4. El alfil de g7 está fuera de sus líneas.'], { fen: '3r2k1/6b1/8/8/3Q2n1/8/8/K7 w - - 0 1', foco: 'd4', flechas: [{ desde: 'd4', hasta: 'd8', papel: 'ataca' }, { desde: 'd4', hasta: 'g4', papel: 'ataca' }] }),
-    haz('atacadas|6k1/2r5/5b2/3N4/1q6/4r3/8/K7 w - - 0 1|d5'),
+    haz('atacadas|6k1/2r5/5b2/3N4/1q6/4r3/8/7K w - - 0 1|d5'),
     haz('recoge|8/8/6n1/8/8/r5b1/8/R7 w - - 0 1|a1|3'),
   ],
   bloques: {

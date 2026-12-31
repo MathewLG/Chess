@@ -85,7 +85,7 @@ export const coronacion: Leccion = {
   pasos: [
     idea('Concepto', 'El premio del peón', ['El peón no retrocede, pero si llega a la última fila se convierte en otra pieza de su bando: dama, torre, alfil o caballo. Eso es coronar.', 'Ocurre en la misma jugada. Mira al peón convertirse en dama.'], { fen: '8/4P3/7k/8/8/8/8/K7 w - - 0 1', previa: ['e7e8q'] }),
     haz('corona|8/2P5/7k/8/8/8/8/K7 w - - 0 1'),
-    idea('Concepto', 'Casi siempre, dama', ['Se elige dama porque alcanza más casillas. No importa si la tuya sigue en el tablero: puedes tener dos o más.', 'Las blancas ya tienen una dama y coronaron otra.'], { fen: '8/1P6/7k/8/8/8/3Q4/K7 w - - 0 1', previa: ['b7b8q'] }),
+    idea('Concepto', 'Casi siempre, dama', ['Se elige dama porque alcanza más casillas. No importa si la tuya sigue en el tablero: puedes tener dos o más.', 'Las blancas ya tienen una dama y coronaron otra.'], { fen: '8/1P5k/8/8/8/8/3Q4/K7 w - - 0 1', previa: ['b7b8q'] }),
     haz('corona|8/8/8/8/k7/8/5p2/3K4 b - - 0 1'),
     idea('Contraste', 'También se corona capturando', ['Si el camino recto está cerrado, el peón puede entrar en diagonal con una captura.', 'Este peón de c7 puede avanzar a c8 o capturar en d8. En los dos casos corona.'], { fen: '3r4/2P5/7k/8/8/8/8/K7 w - - 0 1', foco: 'c7', destinos: ['c8', 'd8'] }),
     haz('corona|3rb3/4P3/7k/8/8/8/8/K7 w - - 0 1'),

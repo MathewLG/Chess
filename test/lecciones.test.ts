@@ -70,6 +70,16 @@ describe.each([...lecciones.values()].map((l) => [l.id, l] as const))('lección 
     expect(byId.get(id)?.nivel).toBe('detalle');
   });
 
+  it('antes de enseñar el jaque, ningún rey está atacado', async () => {
+    if (id === 'jaque' || ancestors(id, byId).has('jaque')) return;
+    const views = [
+      ...leccion.pasos.map((p) => (p.tipo === 'idea' ? p.tablero : construye(leccion, p.tarea, level).vista)),
+      ...(await generated(leccion)).flatMap(({ ids }) => ids ?? []).map((t) => construye(leccion, t, level).vista),
+    ];
+    const attacked = views.filter((v) => v.fen && !v.ocultaJaque).map((v) => (v.previa ?? []).reduce(play, loadLoose(v.fen))).filter((p) => p.isCheck()).map(fenOf);
+    expect([...new Set(attacked)]).toEqual([]);
+  });
+
   it('nunca pone dos ideas seguidas sin algo que hacer', () => {
     const kinds = leccion.pasos.map((p) => p.tipo);
     expect(kinds.some((k, i) => k === 'idea' && kinds[i + 1] !== 'haz')).toBe(false);
