@@ -10,12 +10,12 @@ export default [
       {
         titulo: 'Cuando funciona', vale: 'igual', acaba: 'gana-blancas',
         texto: ['La pregunta de siempre: ¿tengo caballo a g5 con jaque, dama a h5 y ningún defensor que llegue a h7?'],
-        linea: 'e4 e6 d4 d5 Cc3 Cf6 >e5 {Echa al único defensor de h7.} Cfd7 >Cf3 Ae7 h4 {Un peón que apoya g5. Todavía no se ve para qué.} c5 >Ad3 O-O? {Enroca justo hacia el ataque.} >Axh7+! Rxh7 >Cg5+ Rg8 (Axg5 hxg5+ Rg8 Dh5) >Dh5! Axg5 >hxg5 f5 {Le da aire al rey.} {?Ciérrale la puerta.} >g6 {No hay defensa contra el mate en h8.}',
+        linea: 'e4 e6 d4 d5 Cc3 Cf6 >e5 {Echa al único defensor de h7.} Cfd7 >Cf3 Ae7 h4 {Un peón que apoya g5. Todavía no se ve para qué.} c5 >Ad3 O-O? {Enroca justo hacia el ataque.} >Axh7+! Rxh7 >Cg5+ Rg8 (Axg5 hxg5+ Rg8 Dh5) >Dh5! Axg5 >hxg5 f5 {Le da aire al rey.} {?Ciérrale la puerta.} >g6 {El mate en h8 solo se puede retrasar.}',
       },
       {
         titulo: 'Cuando no funciona', vale: 'igual', acaba: 'mejor-negras',
-        texto: ['La misma idea con una pieza distinta. El caballo negro puede llegar a f8 y la dama negra vigila. Entregar el alfil aquí es un error.'],
-        linea: 'd4 d5 >Cf3 Cf6 >e3 e6 >Ad3 c5 >c3 Cc6 >Cbd2 Ad6 >O-O O-O >dxc5 {Prepara e4.} Axc5 >e4 Dc7 >De2 Td8 >e5 Cd7 {Todo se parece al ejemplo anterior: el caballo se fue de f6. Falta algo: el camino hacia g5 lo tiene el caballo, pero la dama blanca no llega a h5 a tiempo y f8 está libre.} Axh7+? {La tentación.} Rxh7 Cg5+ Rg8 {La dama llega con un turno de retraso y las negras se defienden.} ',
+        texto: ['La misma idea con una pieza distinta. Entregar el alfil aquí es un error. Busca qué casilla quedó libre junto al rey negro.'],
+        linea: 'd4 d5 >Cf3 Cf6 >e3 e6 >Ad3 c5 >c3 Cc6 >Cbd2 Ad6 >O-O O-O >dxc5 {Prepara e4.} Axc5 >e4 Dc7 >De2 Td8 >e5 Cd7 {Todo se parece al ejemplo anterior: el caballo se fue de f6. Pero la torre negra también se fue de f8, y esa casilla quedó libre.} Axh7+? {La tentación.} Rxh7 Cg5+ Rg8 {Si la dama va a h5, el caballo negro vuelve a f8 y cuida h7. No hay mate y las blancas dieron un alfil por un peón.} ',
         cierre: ['Antes de sacrificar, juega en tu cabeza las tres respuestas: el rey a g8, el rey a g6 y el rey a h6. Las tres tienen que ganar.'],
       },
     ],
