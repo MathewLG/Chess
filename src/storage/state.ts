@@ -2,12 +2,18 @@ import { emptyProgress } from '../mastery/mastery.ts';
 import type { Momento } from '../analysis/revision.ts';
 import { isLegal, load, play } from '../rules/position.ts';
 import { esPartidaLibre, sonOpciones, type Opciones, type PartidaLibre } from '../partida/libre.ts';
+import { esEstadoProblemas, type EstadoProblemas } from '../problemas/motor.ts';
+import { sonEstudios, type EstadoEstudios } from '../estudios/motor.ts';
 import type { Progress } from '../mastery/types.ts';
 
 export type Theme = 'sistema' | 'claro' | 'oscuro';
 
 /** `curso`: se usa solo lo que ya se enseñó. `es` y `en` muestran notación aunque falte la lección. */
 export type NotationSetting = 'curso' | 'es' | 'en';
+
+/** Minutos al día que se pueden proponer. */
+export const METAS = [15, 30, 60, 90, 120] as const;
+export const META_BASE = 15;
 
 export interface Session {
   dia: string;
@@ -35,7 +41,7 @@ export interface AppState {
   habilidades: Record<string, Progress>;
   /** Posiciones ya mostradas. No vuelven a contar para aprobar. */
   vistas: string[];
-  ajustes: { notacion: NotationSetting; tema: Theme };
+  ajustes: { notacion: NotationSetting; tema: Theme; /** Minutos por día. Sin valor, 15. */ meta?: number };
   /** Partidas completas terminadas, de la más antigua a la más reciente. */
   partidas?: SavedGame[];
   partidaAbierta?: OpenGame;
@@ -46,6 +52,11 @@ export interface AppState {
   /** Mini-partida o partida de una lección a medias, para no perderla al cerrar la app. */
   enCurso?: { clave: string; jugadas: string[] };
   sesion?: Session;
+  /** Problemas sueltos: nivel, los ya vistos y los que hay que repetir. */
+  problemas?: EstadoProblemas;
+  estudios?: EstadoEstudios;
+  /** Día en que se terminó un capítulo por última vez. */
+  ultimoEstudio?: string;
   /** Día de la última copia exportada o importada. */
   ultimaCopia?: string;
 }
@@ -116,12 +127,15 @@ export function isState(v: unknown): v is AppState {
     && isObject(v.habilidades) && Object.values(v.habilidades).every(isProgress)
     && isStrings(v.vistas)
     && isObject(v.ajustes) && ['curso', 'es', 'en'].includes(v.ajustes.notacion as string) && ['sistema', 'claro', 'oscuro'].includes(v.ajustes.tema as string)
+    && (v.ajustes.meta === undefined || (METAS as readonly unknown[]).includes(v.ajustes.meta))
     && (v.partidas === undefined || (Array.isArray(v.partidas) && v.partidas.every((g) => isGame(g) && isDay(g.dia) && ['ganada', 'perdida', 'tablas'].includes(g.resultado as string)
       && (g.momentos === undefined || (Array.isArray(g.momentos) && g.momentos.every(isMoment))))))
     && (v.partidaAbierta === undefined || isGame(v.partidaAbierta))
     && (v.libre === undefined || (esPartidaLibre(v.libre) && isObject(v.libre) && isStrings(v.libre.jugadas) && isPlayable(v.libre.jugadas)))
     && (v.opcionesLibre === undefined || sonOpciones(v.opcionesLibre))
     && (v.enCurso === undefined || (isObject(v.enCurso) && typeof v.enCurso.clave === 'string' && isStrings(v.enCurso.jugadas)))
+    && (v.problemas === undefined || esEstadoProblemas(v.problemas))
+    && (v.estudios === undefined || sonEstudios(v.estudios)) && (v.ultimoEstudio === undefined || isDay(v.ultimoEstudio))
     && (v.ultimaCopia === undefined || isDay(v.ultimaCopia))
     && (v.sesion === undefined || (isObject(v.sesion) && isDay(v.sesion.dia) && Number.isFinite(v.sesion.minutos) && isStrings(v.sesion.hechas)));
 }

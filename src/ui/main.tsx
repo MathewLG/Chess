@@ -11,10 +11,13 @@ import { About } from './about.tsx';
 import { BlockScreen } from './block.tsx';
 import { CourseLesson } from './course-lesson.tsx';
 import { CourseMap } from './course-map.tsx';
+import { Camino } from './camino.tsx';
+import { Estudios } from './estudios.tsx';
 import { Game } from './game.tsx';
 import { Home } from './home.tsx';
 import { HangingLesson } from './lesson.tsx';
 import { Placement } from './placement.tsx';
+import { Problemas } from './problemas.tsx';
 import { pendingBlock, Result } from './result.tsx';
 import { Settings } from './settings.tsx';
 import { SkillPage } from './skill-page.tsx';
@@ -92,6 +95,9 @@ function Screen({ route }: { route: Route }) {
     if (route.page === 'diagnostico') return <Placement />;
     if (route.page === 'partida') return <Game />;
     if (route.page === 'ajustes') return <Settings />;
+    if (route.page === 'problemas') return <Problemas key={route.que} que={route.que} />;
+    if (route.page === 'estudios') return <Estudios key={route.que} que={route.que} />;
+    if (route.page === 'camino') return <Camino />;
     if (route.page === 'acerca') return <About />;
     return <Home />;
   }

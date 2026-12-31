@@ -43,7 +43,11 @@ describe('diagnóstico inicial', () => {
     expect(isState(JSON.parse(JSON.stringify(state)))).toBe(true);
     const missing = ids.filter((id) => !isOpen(state, skills.get(id)!) && !skills.get(id)!.prerequisitos.includes('tablero'));
     expect(missing).toEqual([]);
-    expect(nextActivity(state, course, now).tipo).toBe('leccion');
+    // Con el mate en una aprobado, la sesión abre con problemas; después sigue la lección.
+    const first = nextActivity(state, course, now);
+    if (first.tipo !== 'problemas') return expect(first.tipo).toBe('leccion');
+    const warm = { ...logActivity(state, 'problemas', 'hoy', now), ultimoEstudio: dayOf(now) };
+    expect(nextActivity(warm, course, now).tipo).toBe('leccion');
   });
 
   it('no cambia lo que ya estaba aprobado', () => {
@@ -54,10 +58,12 @@ describe('diagnóstico inicial', () => {
 
 describe('después del curso', () => {
   const finished = aplica(initialState(), course.map((s) => s.id), now);
-  const played = { ...finished, partidas: [{ dia: dayOf(now) }] } as unknown as typeof finished;
+  const played = { ...finished, partidas: [{ dia: dayOf(now) }], ultimoEstudio: dayOf(now) } as unknown as typeof finished;
   it('mezcla todo el curso y luego refuerza una habilidad; al terminar no queda nada', () => {
-    expect(nextActivity(played, course, now)).toEqual({ tipo: 'practica', skill: 'plan-entrenamiento' });
-    const once = logActivity(played, 'propia', 'plan-entrenamiento', now);
+    expect(nextActivity(played, course, now)).toEqual({ tipo: 'problemas', que: 'hoy' });
+    const warm = logActivity(played, 'problemas', 'hoy', now);
+    expect(nextActivity(warm, course, now)).toEqual({ tipo: 'practica', skill: 'plan-entrenamiento' });
+    const once = logActivity(warm, 'propia', 'plan-entrenamiento', now);
     const second = nextActivity(once, course, now);
     expect(second.tipo).toBe('practica');
     expect(second).not.toEqual({ tipo: 'practica', skill: 'plan-entrenamiento' });

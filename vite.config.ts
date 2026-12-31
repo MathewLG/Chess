@@ -15,7 +15,11 @@ function offline(): Plugin {
     apply: 'build',
     configResolved: (config) => { out = config.build.outDir; },
     writeBundle(_options, bundle) {
-      const publicFiles = filesIn('public').filter((f) => !f.endsWith('_headers'));
+      const all = filesIn('public').filter((f) => !f.endsWith('_headers'));
+      const onDemand = (f: string) => /^public\/(problemas|estudios)\//.test(f);
+      const publicFiles = all.filter((f) => !onDemand(f));
+      const content = createHash('sha256');
+      for (const f of all.filter(onDemand)) content.update(f).update(readFileSync(f));
       const version = createHash('sha256');
       for (const f of publicFiles) version.update(f).update(readFileSync(f));
       const built = Object.keys(bundle).sort();
@@ -25,7 +29,7 @@ function offline(): Plugin {
       }
       const files = [...built.filter((f) => f !== 'index.html').map((f) => `/${f}`), ...publicFiles.map((f) => `/${relative('public', f)}`), '/'];
       const template = readFileSync('src/ui/sw.template.js', 'utf8');
-      writeFileSync(join(out, 'sw.js'), template.replace('__VERSION__', JSON.stringify(version.digest('hex').slice(0, 12))).replace('__ARCHIVOS__', JSON.stringify(files)));
+      writeFileSync(join(out, 'sw.js'), template.replace('__VERSION__', JSON.stringify(version.digest('hex').slice(0, 12))).replace('__CONTENIDO__', content.digest('hex').slice(0, 12)).replace('__ARCHIVOS__', JSON.stringify(files)));
     },
   };
 }

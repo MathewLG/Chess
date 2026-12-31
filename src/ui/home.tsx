@@ -1,14 +1,16 @@
 import { useMemo } from 'preact/hooks';
 import { curriculum } from '../curriculum/index.ts';
 import { dayOf, stateOf } from '../mastery/mastery.ts';
-import { isSessionDone, MEZCLA, nextActivity, sessionOf, type Activity } from '../mastery/plan.ts';
+import { fichaDe } from '../estudios/carga.ts';
+import { temaDe } from '../problemas/temas.ts';
+import { ANTES_DE_PROBLEMAS, isSessionDone, metaDe, MEZCLA, nextActivity, sessionOf, type Activity } from '../mastery/plan.ts';
 import { leccion } from '../content/leccion.ts';
 import { etapas } from '../curriculum/index.ts';
+import { capituloPendiente } from '../estudios/motor.ts';
 import { lecciones } from '../lecciones/index.ts';
-import { fenOf, loadLoose, play } from '../rules/position.ts';
+import { fenOf, INICIO, loadLoose, play } from '../rules/position.ts';
 import type { Vista } from '../tareas/types.ts';
 import { Board } from './board.tsx';
-import { INICIO } from './game.tsx';
 import type { Line } from './parts.tsx';
 import { Icono, Page } from './shell.tsx';
 import { course, HANGING, screensOf, skillOf } from './skills.ts';
@@ -19,19 +21,31 @@ import { faltaCopia, type AppState } from '../storage/state.ts';
 /** Tablero que representa lo que sigue: el de la explicación de esa habilidad. */
 function boardOf(activity: Activity, fresh: boolean): Vista {
   const start = { fen: INICIO };
-  if (fresh || !('skill' in activity) || activity.skill === MEZCLA) return start;
-  const board = lecciones.get(activity.skill)?.pasos.find((p) => p.tipo === 'idea')?.tablero;
-  if (!board) return activity.skill === HANGING ? { fen: leccion.intento.fen } : start;
+  const skill = activity.tipo === 'problemas' ? ANTES_DE_PROBLEMAS : activity.tipo === 'estudio' ? fichaDe(activity.id)!.antes : 'skill' in activity ? activity.skill : MEZCLA;
+  if (fresh || skill === MEZCLA) return start;
+  const board = lecciones.get(skill)?.pasos.find((p) => p.tipo === 'idea')?.tablero;
+  if (!board) return skill === HANGING ? { fen: leccion.intento.fen } : start;
   const { previa = [], ...rest } = board;
   return previa.length > 0 ? { ...rest, fen: fenOf(previa.reduce(play, loadLoose(board.fen))), ultima: previa.at(-1) } : rest;
 }
 
-const DONE: Record<string, string> = { leccion: 'Lección', propia: 'Práctica', examen: 'Examen', repaso: 'Repaso', partida: 'Partida' };
+const DONE: Record<string, string> = { leccion: 'Lección', propia: 'Práctica', examen: 'Examen', repaso: 'Repaso', partida: 'Partida', problemas: 'Problemas', estudio: 'Estudio' };
+const SERIES: Record<string, string> = { hoy: 'Problemas mezclados', repetir: 'Los que fallaste', largo: 'Cálculo largo', ciegas: 'Sin mover las piezas', reloj: 'Contra reloj' };
+
+/** Nombre de algo ya hecho: `tipo:qué`. */
+function nombreDe(kind: string, what: string): string {
+  if (kind === 'partida') return 'Partida completa con revisión';
+  if (kind === 'problemas') return SERIES[what] ?? temaDe(what)?.nombre ?? 'Problemas';
+  if (kind === 'estudio') return fichaDe(what)?.titulo ?? 'Estudio';
+  return skillOf(what).titulo;
+}
 
 /** Lo que sigue, en un renglón. */
 function describe(activity: Activity, state: AppState, now: Date): Line & { detalle?: string } {
   if (activity.tipo === 'nada') return { rotulo: 'Al día', texto: 'No queda ninguna lección pendiente' };
   if (activity.tipo === 'partida') return { rotulo: 'Partida', texto: 'Una partida completa con revisión' };
+  if (activity.tipo === 'problemas') return { rotulo: 'Problemas', texto: SERIES[activity.que]!, detalle: activity.que === 'repetir' ? 'Para comprobar que ya los ves' : 'Diez posiciones de partidas reales' };
+  if (activity.tipo === 'estudio') { const f = fichaDe(activity.id)!; return { rotulo: f.area === 'Adivina la jugada' ? 'Adivina la jugada' : 'Estudio', texto: f.titulo, detalle: f.area === 'Adivina la jugada' ? f.resumen : `Capítulo ${capituloPendiente(state.estudios?.[f.id], f.capitulos) + 1} de ${f.capitulos}` }; }
   const { titulo } = skillOf(activity.skill);
   if (activity.tipo === 'practica') return { rotulo: 'Práctica', texto: activity.skill === MEZCLA ? 'Posiciones mezcladas de todo el curso' : titulo };
   if (activity.tipo === 'repaso') return { rotulo: 'Repaso', texto: titulo };
@@ -56,6 +70,8 @@ export function Home() {
 
   const start = () => {
     if (activity.tipo === 'partida' || activity.tipo === 'nada') return go('partida');
+    if (activity.tipo === 'problemas') return go(`problemas/${activity.que}`);
+    if (activity.tipo === 'estudio') return go(`estudios/${activity.id}`);
     go(`leccion/${activity.skill}`);
   };
   const board = useMemo(() => boardOf(activity, fresh), [JSON.stringify(activity), fresh]);
@@ -85,7 +101,7 @@ export function Home() {
           <ul class="grupo">
             {session.hechas.map((entry, i) => {
               const [kind, skill] = entry.split(':') as [string, string];
-              return <li class="renglon-lista" key={i}><span class="estado" data-estado="Aprobada"><Icono nombre="bien" /></span><span class="crece">{kind === 'partida' ? 'Partida completa con revisión' : skillOf(skill).titulo}</span><span class="dato">{DONE[kind]}</span></li>;
+              return <li class="renglon-lista" key={i}><span class="estado" data-estado="Aprobada"><Icono nombre="bien" /></span><span class="crece">{nombreDe(kind, skill)}</span><span class="dato">{DONE[kind]}</span></li>;
             })}
           </ul>
         </section>
@@ -102,6 +118,7 @@ export function Home() {
             </span>
             <Icono nombre="adelante" />
           </a>
+          <a class="grupo renglon-lista" href="#/camino"><Icono nombre="ruta" /><span class="crece"><strong>El camino completo</strong><span class="dato">Sesión de {metaDe(state)} minutos al día</span></span><Icono nombre="adelante" /></a>
         </section>
       )}
       {finished && <p>Terminaste las lecciones. Desde aquí cada sesión mezcla todo el curso, refuerza lo que peor recuerdas y te pide partidas.</p>}

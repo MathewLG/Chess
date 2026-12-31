@@ -9,10 +9,12 @@ export function Icono({ nombre }: { nombre: NombreIcono }) {
 const SECCIONES = [
   { id: 'inicio', texto: 'Inicio' },
   { id: 'curso', texto: 'Curso' },
+  { id: 'problemas', texto: 'Problemas' },
+  { id: 'estudios', texto: 'Estudios' },
   { id: 'partidas', texto: 'Partidas' },
   { id: 'ajustes', texto: 'Ajustes' },
 ] as const;
-const RUTA = { inicio: '#/inicio', curso: '#/mapa', partidas: '#/partida', ajustes: '#/ajustes' } as const;
+const RUTA = { inicio: '#/inicio', curso: '#/mapa', problemas: '#/problemas', estudios: '#/estudios', partidas: '#/partida', ajustes: '#/ajustes' } as const;
 export type Seccion = (typeof SECCIONES)[number]['id'];
 
 /** Barra de abajo en el teléfono, barra lateral en pantallas anchas. */
@@ -21,7 +23,7 @@ function Navegacion({ seccion }: { seccion: Seccion | undefined }) {
     <nav class="navegacion" aria-label="Secciones">
       <p class="marca"><img src="/icono-192.png" alt="" width="36" height="36" />Maestro</p>
       {SECCIONES.map(({ id, texto }) => (
-        <a key={id} href={RUTA[id]} aria-current={id === seccion ? 'page' : undefined}>
+        <a key={id} href={RUTA[id]} data-seccion={id} aria-current={id === seccion ? 'page' : undefined}>
           <Icono nombre={id === seccion ? `${id}-lleno` : id} />
           <span>{texto}</span>
         </a>
@@ -49,6 +51,7 @@ export function Page({ titulo, seccion, volver, ancha, children }: PageProps) {
         <header class="titular">
           {volver && <a class="volver" href={volver.href}><Icono nombre="atras" />{volver.texto}</a>}
           <h1>{titulo}</h1>
+          {seccion === 'inicio' && <a class="redondo a-ajustes" href="#/ajustes" aria-label="Ajustes"><Icono nombre="ajustes" /></a>}
         </header>
         {children}
       </main>

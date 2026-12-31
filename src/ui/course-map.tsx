@@ -30,6 +30,7 @@ export function CourseMap() {
   return (
     <Page titulo="Mapa del curso" seccion="curso" ancha>
       <p class="entrada">Cada habilidad se abre al aprobar las que necesita. Dominada significa que también pasaste dos repasos en días distintos.</p>
+      <a class="grupo renglon-lista" href="#/camino"><Icono nombre="ruta" /><span class="crece"><strong>El camino completo</strong><span class="dato">Qué hay después de las lecciones y cuánto trabajo pide</span></span><Icono nombre="adelante" /></a>
       <div class="etapas">
         {stages.map((e) => {
           const asks = e.skills.filter((s) => ['Toca repasar', 'Necesita repaso'].includes(s.estado)).length;

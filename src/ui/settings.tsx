@@ -1,7 +1,7 @@
 import { useRef, useState } from 'preact/hooks';
 import { guardaCodigo, interpreta, leeCodigo } from '../analysis/texto-libre.ts';
 import { dayOf } from '../mastery/mastery.ts';
-import { exportState, importState, initialState, type AppState, type NotationSetting, type Theme } from '../storage/state.ts';
+import { exportState, importState, initialState, META_BASE, METAS, type AppState, type NotationSetting, type Theme } from '../storage/state.ts';
 import { Dialog } from './parts.tsx';
 import { Icono, Page } from './shell.tsx';
 import { useStore } from './store.ts';
@@ -37,6 +37,13 @@ export function Settings() {
 
   return (
     <Page titulo="Ajustes" seccion="ajustes">
+      <fieldset>
+        <legend>Minutos por día</legend>
+        <div class="segmentos">
+          {METAS.map((m) => <label key={m}><input type="radio" name="meta" checked={(state.ajustes.meta ?? META_BASE) === m} onChange={() => set({ meta: m })} />{m}</label>)}
+        </div>
+        <p class="nota">Decide cuánto te propone la sesión de cada día. Con más tiempo entran más problemas y un estudio diario, no solo más lecciones. Conviene repartirlo: poco cada día se recuerda mejor que todo junto.</p>
+      </fieldset>
       <fieldset>
         <legend>Apariencia</legend>
         <div class="segmentos">

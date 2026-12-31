@@ -38,14 +38,14 @@ export function useStore() {
   };
 }
 
-const PAGES = ['inicio', 'mapa', 'ajustes', 'acerca', 'diagnostico', 'partida'] as const;
+const PAGES = ['inicio', 'mapa', 'ajustes', 'acerca', 'diagnostico', 'partida', 'problemas', 'estudios', 'camino'] as const;
 export type Page = (typeof PAGES)[number];
-export type Route = { page: Page } | { page: 'habilidad' | 'leccion' | 'resultado'; skill: string };
+export type Route = { page: Page; que?: string | undefined } | { page: 'habilidad' | 'leccion' | 'resultado'; skill: string };
 
 export function parseRoute(hash: string, exists: (skill: string) => boolean): Route {
   const [page, skill] = hash.replace(/^#\//, '').split('/');
   if ((page === 'habilidad' || page === 'leccion' || page === 'resultado') && skill && exists(skill)) return { page, skill };
-  return { page: PAGES.find((p) => p === page) ?? 'inicio' };
+  return { page: PAGES.find((p) => p === page) ?? 'inicio', ...(skill ? { que: skill } : {}) };
 }
 
 export const go = (path: string) => {
