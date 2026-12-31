@@ -3,18 +3,20 @@
  *
  *   node scripts/importa-reales.ts <lichess_db_puzzle.csv.zst> [lección...]
  *
+ * Con `AGREGA=40` suma hasta 40 por grupo sin tocar las publicadas, y con `DESDE=2000000` empieza en esa fila.
  * Primero filtra con las reglas y después, donde la lección afirma qué jugada es buena, analiza con Stockfish.
  */
 import { fork } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Real } from '../src/content/types.ts';
+import { posicionDe } from '../src/content/reales.ts';
 import { load, play } from '../src/rules/position.ts';
-import { createNodeEngine } from '../src/validator/node-engine.ts';
+import { motorNativo } from '../src/validator/nativo.ts';
 import { ANALISIS, CUPOS, PORREGLAS, type Fila, type Importado } from '../src/validator/reales.ts';
+import { clave, cupo, escribe, yaUsadas } from './agrega.ts';
 import { pzstdLines } from './pzstd.ts';
 
-const WORKERS = 4;
+const WORKERS = Number(process.env.HILOS ?? 4);
 /** Candidatas por cada posición que se necesita, donde Stockfish descarta muchas. */
 const MARGEN = 40;
 /** Las amenazas claras de ganar material son escasas: hacen falta más candidatas. */
@@ -25,7 +27,7 @@ const COMPLETA = 700_000;
 
 if (process.send) {
   let nodes = RAPIDA;
-  const engine = createNodeEngine('lite-single', () => nodes);
+  const engine = motorNativo(() => nodes);
   const confirma = async (lote: Importado, c: Real) => {
     nodes = RAPIDA;
     if (!await ANALISIS[lote]!(c, engine)) return undefined;
@@ -41,8 +43,7 @@ if (process.send) {
   for (const lote of lotes) {
     const list = found.get(lote)!;
     const accepted = ANALISIS[lote] ? await analyse(lote, list) : list;
-    const out = new URL(`../src/content/reales/${lote}.json`, import.meta.url);
-    writeFileSync(out, `[\n${accepted.sort((a, b) => a.t.localeCompare(b.t) || a.id.localeCompare(b.id)).map((r) => JSON.stringify(r)).join(',\n')}\n]\n`);
+    escribe(lote, accepted);
     console.log(lote, JSON.stringify(count(accepted)), 'de', JSON.stringify(count(list)));
   }
 }
@@ -56,19 +57,15 @@ function count(list: Real[]) {
 async function filter(path: string, lotes: Importado[]): Promise<Map<Importado, Real[]>> {
   const found = new Map(lotes.map((l) => [l, [] as Real[]]));
   const counts = new Map<string, number>();
-  const boards = new Set<string>();
-  const need = (l: Importado, t: string) => (CUPOS[l][t] ?? 0) * (ANALISIS[l] ? MARGENES[l] ?? MARGEN : 1);
+  const need = (l: Importado, t: string) => cupo(CUPOS[l][t]) * (ANALISIS[l] ? MARGENES[l] ?? MARGEN : 1);
   const open = (l: Importado) => Object.keys(CUPOS[l]).some((t) => (counts.get(`${l}|${t}`) ?? 0) < need(l, t));
   // Tampoco se repiten posiciones de las lecciones que esta vez no se importan.
-  const used = new Set((Object.keys(CUPOS) as Importado[]).filter((l) => !lotes.includes(l)).flatMap((l) => {
-    const file = new URL(`../src/content/reales/${l}.json`, import.meta.url);
-    return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as Real[]).map((r) => r.id) : [];
-  }));
+  const { ids: used, tableros: boards } = yaUsadas(lotes);
   let row = 0;
   let pending = lotes;
   const deadline = Date.now() + 15 * 60_000;
   for await (const line of pzstdLines(path)) {
-    if (row++ === 0) continue;
+    if (row++ < Number(process.env.DESDE ?? 1)) continue;
     const [id, fen, moves, rating, deviation, popularity, plays, themes] = line.split(',') as [string, string, string, string, string, string, string, string];
     if (Number(rating) > 1500 || Number(deviation) > 95 || Number(popularity) < 80 || Number(plays) < 200 || used.has(id!)) continue;
     const list = moves.split(' ');
@@ -79,7 +76,7 @@ async function filter(path: string, lotes: Importado[]): Promise<Map<Importado, 
       if (!c || !(c.t in CUPOS[lote])) continue;
       const key = `${lote}|${c.t}`;
       if ((counts.get(key) ?? 0) >= need(lote, c.t)) continue;
-      const board = c.fen.split(' ')[0]!;
+      const board = clave(posicionDe(c));
       if (boards.has(board)) continue;
       boards.add(board);
       counts.set(key, (counts.get(key) ?? 0) + 1);
@@ -98,7 +95,7 @@ function analyse(lote: Importado, list: Real[]): Promise<Real[]> {
   const accepted: Real[] = [];
   const have = (t: string) => accepted.filter((r) => r.t === t).length;
   const next = () => {
-    const i = queue.findIndex((c) => have(c.t) < CUPOS[lote][c.t]!);
+    const i = queue.findIndex((c) => have(c.t) < cupo(CUPOS[lote][c.t]));
     return i < 0 ? undefined : queue.splice(i, 1)[0];
   };
   return new Promise((resolve) => {
@@ -112,7 +109,7 @@ function analyse(lote: Importado, list: Real[]): Promise<Real[]> {
         if (--alive === 0) resolve(accepted);
       };
       child.on('message', ({ result }: { result?: Real }) => {
-        if (result && have(result.t) < (CUPOS[lote][result.t] ?? 0)) accepted.push(result);
+        if (result && have(result.t) < cupo(CUPOS[lote][result.t])) accepted.push(result);
         feed();
       });
       feed();

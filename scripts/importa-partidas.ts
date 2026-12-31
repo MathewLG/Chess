@@ -4,30 +4,30 @@
  *   node scripts/importa-partidas.ts <carpeta con lichess_db_broadcast_*.pgn.zst> [lote...]
  *
  * Fuente: partidas retransmitidas por Lichess, licencia CC BY-SA 4.0. Cada posición guarda su partida y su dirección.
+ * Con `AGREGA=40` suma hasta 40 por grupo sin tocar las publicadas.
  * Con `--cuenta` solo filtra y dice cuántas hay.
  * Primero filtran las reglas y la evaluación publicada (`src/validator/partidas.ts`); después confirma un Stockfish nativo.
  */
 import { fork } from 'node:child_process';
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Chess } from 'chessops/chess';
 import { parseSan } from 'chessops/san';
 import { makeUci } from 'chessops/util';
-import { posicionDe } from '../src/content/reales.ts';
 import type { Posicional, Real } from '../src/content/types.ts';
 import { conEnroque, fenOf } from '../src/rules/position.ts';
 import { motorNativo } from '../src/validator/nativo.ts';
 import { CRITERIOS, type Momento } from '../src/validator/partidas.ts';
+import { clave, cupo, escribe, yaUsadas } from './agrega.ts';
 import { pzstdLines } from './pzstd.ts';
 
-const WORKERS = 4;
+const WORKERS = Number(process.env.HILOS ?? 4);
 const MARGEN = 10;
 const RAPIDA = 60_000;
 const COMPLETA = 700_000;
 /** Nivel mínimo de los dos jugadores para que sus jugadas sirvan de modelo. */
 const MAESTROS = 2400;
-const DIR = new URL('../src/content/reales/', import.meta.url);
 
 if (process.send) {
   let nodes = RAPIDA;
@@ -50,14 +50,9 @@ if (process.send) {
   const lotes = (Object.keys(CRITERIOS) as Posicional[]).filter((l) => only.length === 0 || only.includes(l));
   const found = await filtra(dir, lotes);
   if (soloCuenta) process.exit();
-  for (const [lote, list] of await analiza(lotes, found)) { guarda(lote, list); console.log(lote, JSON.stringify(cuenta(list)), 'de', JSON.stringify(cuenta(found.get(lote)!))); }
+  for (const [lote, list] of await analiza(lotes, found)) { escribe(lote, list); console.log(lote, JSON.stringify(cuenta(list)), 'de', JSON.stringify(cuenta(found.get(lote)!))); }
 }
 
-function guarda(lote: Posicional, list: Real[]) {
-  writeFileSync(new URL(`${lote}.json`, DIR), `[\n${[...list].sort((a, b) => a.t.localeCompare(b.t) || a.id.localeCompare(b.id)).map((r) => JSON.stringify(r)).join(',\n')}\n]\n`);
-}
-/** Piezas y turno: dos partidas pueden llegar a lo mismo con otra cuenta de jugadas. */
-const clave = (pos: Chess) => fenOf(pos).split(' ').slice(0, 2).join(' ');
 function cuenta(list: Real[]) {
   const n: Record<string, number> = {};
   for (const r of list) n[r.t] = (n[r.t] ?? 0) + 1;
@@ -94,15 +89,14 @@ function* momentos(text: string, elo: number, ganador: Momento['ganador']): Gene
 async function filtra(folder: string, lotes: Posicional[]): Promise<Map<Posicional, Real[]>> {
   const found = new Map(lotes.map((l) => [l, [] as Real[]]));
   const counts = new Map<string, number>();
-  const seen = new Set<string>();
-  const need = (l: Posicional, t: string) => (CRITERIOS[l].cupos[t] ?? 0) * (CRITERIOS[l].margen ?? MARGEN);
+  const need = (l: Posicional, t: string) => cupo(CRITERIOS[l].cupos[t]) * (CRITERIOS[l].margen ?? MARGEN);
   const open = (l: Posicional) => Object.keys(CRITERIOS[l].cupos).some((t) => (counts.get(`${l}|${t}`) ?? 0) < need(l, t));
   let pending = lotes;
   let games = 0;
   const deadline = Date.now() + Number(process.env.MINUTOS ?? 8) * 60_000;
   let tags: Record<string, string> = {};
   // Las otras lecciones ya usan estas partidas: así una posición no se repite entre lotes.
-  for (const f of readdirSync(DIR)) if (!lotes.includes(f.replace('.json', '') as Posicional)) for (const r of JSON.parse(readFileSync(new URL(f, DIR), 'utf8')) as Real[]) seen.add(clave(posicionDe(r)));
+  const { tableros: seen } = yaUsadas(lotes);
   for (const file of readdirSync(folder).filter((f) => f.endsWith('.pgn.zst')).sort().reverse()) {
     for await (const line of pzstdLines(join(folder, file))) {
       if (line.startsWith('[Event ')) tags = {};
@@ -145,7 +139,7 @@ function analiza(lotes: Posicional[], found: Map<Posicional, Real[]>): Promise<M
   const next = () => {
     for (const l of lotes) {
       const queue = queues.get(l)!;
-      const i = queue.findIndex((c) => have(l, c.t) < CRITERIOS[l].cupos[c.t]!);
+      const i = queue.findIndex((c) => have(l, c.t) < cupo(CRITERIOS[l].cupos[c.t]));
       if (i >= 0) return { lote: l, c: queue.splice(i, 1)[0]! };
     }
     return undefined;
@@ -162,9 +156,9 @@ function analiza(lotes: Posicional[], found: Map<Posicional, Real[]>): Promise<M
       };
       child.on('message', ({ lote, result }: { lote: Posicional; result?: Real }) => {
         const list = accepted.get(lote)!;
-        if (result && have(lote, result.t) < (CRITERIOS[lote].cupos[result.t] ?? 0)) {
+        if (result && have(lote, result.t) < cupo(CRITERIOS[lote].cupos[result.t])) {
           list.push(result);
-          if (list.length % 20 === 0) guarda(lote, list);
+          if (list.length % 20 === 0) escribe(lote, list);
         }
         feed();
       });

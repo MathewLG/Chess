@@ -34,7 +34,7 @@ Instalarla en la pantalla de inicio y usarla sin conexión requiere un sitio con
 | `npm run e2e` | Recorre la app en un navegador. Necesita Playwright, ver `e2e/flujo.mjs` |
 | `node e2e/flujo.mjs curso:torre` | Recorre una sola habilidad de principio a fin, con la app ya compilada |
 | `npm run validar` | Revisa las posiciones de «Capturar lo que está colgado» con el Stockfish completo |
-| `npm run validar:etapas` | Lo mismo con las posiciones reales de todo el curso. Tarda alrededor de una hora; acepta nombres de grupos para revisar solo algunos. Con `-- --retirar` quita las que no pasen |
+| `npm run validar:etapas` | Lo mismo con las posiciones reales de todo el curso. Tarda alrededor de una hora; acepta nombres de grupos para revisar solo algunos. Con `-- --nuevas` revisa solo las que no están en el último commit y con `-- --retirar` quita las que no pasen |
 | `npm run curriculum:render` | Vuelve a escribir CURRICULUM.md desde los datos |
 
 Para volver a elegir contenido, con la [base de ejercicios de Lichess](https://database.lichess.org/#puzzles) descargada:
@@ -55,6 +55,8 @@ Para volver a elegir contenido, con la [base de ejercicios de Lichess](https://d
 | `node scripts/importa-aperturas.ts <carpeta con nombres> <archivos PGN>` | Explorador de aperturas |
 | `node scripts/genera-repertorio.ts` | Repertorio y sus sorpresas |
 | `node scripts/genera-tablas.ts <programa> <carpeta>` | Finales exactos. El programa se compila desde `scripts/tablas/tablas.cpp` |
+
+Los que eligen posiciones para las lecciones aceptan `AGREGA=40`: suman hasta 40 por grupo al final de cada lista, sin mover las publicadas.
 
 Los importadores usan un Stockfish instalado en la computadora (`STOCKFISH=<ruta>`); la validación usa otro, el del paquete.
 

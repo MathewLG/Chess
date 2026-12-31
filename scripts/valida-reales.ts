@@ -3,10 +3,11 @@
  *
  *   npm run validar:etapas -- [lote...]     # informa y falla si hay problemas
  *   npm run validar:etapas -- [lote...] --retirar
+ *   npm run validar:etapas -- [lote...] --nuevas   # solo las que no están en el último commit
  *
  * Los mates (mate1, apoyo, pasillo, mate2) no pasan por aquí: `test/reales.test.ts` los demuestra con las reglas.
  */
-import { fork } from 'node:child_process';
+import { execFileSync, fork } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { SMALL_LOSS, winLoss } from '../src/analysis/score.ts';
@@ -118,9 +119,11 @@ if (process.send) {
   const wanted = LOTES.filter((l) => !args.some((a) => LOTES.includes(a)) || args.includes(l));
   const file = (lote: string) => new URL(`../src/content/${lote === 'contadas' ? '' : 'reales/'}${lote}.json`, import.meta.url);
   const read = (lote: string) => JSON.parse(readFileSync(file(lote), 'utf8'));
-  const queue: Pieza[] = wanted.flatMap((lote): Pieza[] => (lote === 'contadas'
+  /** Lo del último commit ya pasó por aquí. */
+  const old = (lote: string) => new Set(!args.includes('--nuevas') || lote === 'contadas' ? [] : (JSON.parse(execFileSync('git', ['show', `HEAD:src/content/reales/${lote}.json`], { encoding: 'utf8', maxBuffer: 1 << 28 })) as Real[]).map((r) => r.id));
+  const queue: Pieza[] = wanted.flatMap((lote): Pieza[] => { const known = old(lote); return lote === 'contadas'
     ? Object.entries(read(lote) as Record<string, string[]>).flatMap(([grupo, ids]) => ids.map((id) => ({ lote, id, grupo })))
-    : (read(lote) as Real[]).filter((r) => r.j || r.a).map((r) => ({ lote, id: r.id, r }))));
+    : (read(lote) as Real[]).filter((r) => (r.j || r.a) && !known.has(r.id)).map((r) => ({ lote, id: r.id, r })); });
   const total = queue.length;
   const bad: { p: Pieza; why: string[] }[] = [];
   await Promise.all(Array.from({ length: WORKERS }, () => new Promise<void>((done) => {

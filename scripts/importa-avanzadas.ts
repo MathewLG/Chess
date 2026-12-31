@@ -5,16 +5,18 @@
  *
  * `SIGUE=si` conserva lo que ya está en cada lote y solo completa lo que falta. `HILOS` y `NODOS` ajustan el trabajo.
  *
+ * `AGREGA=40` suma hasta 40 por grupo sin tocar las publicadas, y `DESDE=2000000` empieza en esa fila.
  * Primero filtra con las reglas (`src/validator/avanzadas.ts`) y después confirma con un Stockfish nativo.
  */
 import { fork } from 'node:child_process';
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { posicionDe } from '../src/content/reales.ts';
 import type { Avanzado, Real } from '../src/content/types.ts';
 import { load, play } from '../src/rules/position.ts';
 import { RECETAS } from '../src/validator/avanzadas.ts';
 import { motorNativo } from '../src/validator/nativo.ts';
 import type { Fila } from '../src/validator/reales.ts';
+import { AGREGA, clave, cupo, escribe, leeLote as read, yaUsadas } from './agrega.ts';
 import { pzstdLines } from './pzstd.ts';
 
 const WORKERS = Number(process.env.HILOS ?? 4);
@@ -22,8 +24,6 @@ const WORKERS = Number(process.env.HILOS ?? 4);
 const MARGEN = Number(process.env.MARGEN ?? 14);
 const RAPIDA = 60_000;
 const COMPLETA = Number(process.env.NODOS ?? 700_000);
-const DIR = new URL('../src/content/reales/', import.meta.url);
-const read = (lote: string) => JSON.parse(readFileSync(new URL(`${lote}.json`, DIR), 'utf8')) as Real[];
 
 if (process.send) {
   let nodes = RAPIDA;
@@ -44,13 +44,9 @@ if (process.send) {
   const accepted = await analyse(lotes, found);
   for (const lote of lotes) {
     const list = accepted.get(lote)!;
-    save(lote, list);
+    escribe(lote, list);
     console.log(lote, JSON.stringify(count(list)), 'de', JSON.stringify(count(found.get(lote)!)));
   }
-}
-
-function save(lote: Avanzado, list: Real[]) {
-  writeFileSync(new URL(`${lote}.json`, DIR), `[\n${[...list].sort((a, b) => a.t.localeCompare(b.t) || a.id.localeCompare(b.id)).map((r) => JSON.stringify(r)).join(',\n')}\n]\n`);
 }
 
 function count(list: Real[]) {
@@ -62,14 +58,14 @@ function count(list: Real[]) {
 async function filter(path: string, lotes: Avanzado[]): Promise<Map<Avanzado, Real[]>> {
   const found = new Map(lotes.map((l) => [l, [] as Real[]]));
   const counts = new Map<string, number>();
-  const used = new Set(readdirSync(DIR).map((f) => f.replace('.json', '')).filter((l) => !lotes.includes(l as Avanzado)).flatMap((l) => read(l).map((r) => r.id)));
-  const need = (l: Avanzado, t: string) => (RECETAS[l].cupos[t] ?? 0) * MARGEN;
+  const { ids: used, tableros } = yaUsadas(lotes);
+  const need = (l: Avanzado, t: string) => cupo(RECETAS[l].cupos[t]) * MARGEN;
   const open = (l: Avanzado) => Object.keys(RECETAS[l].cupos).some((t) => (counts.get(`${l}|${t}`) ?? 0) < need(l, t));
   let pending = lotes;
   let row = 0;
   const deadline = Date.now() + 8 * 60_000;
   for await (const line of pzstdLines(path)) {
-    if (row++ === 0) continue;
+    if (row++ < Number(process.env.DESDE ?? 1)) continue;
     const [id, fen, moves, rating, deviation, popularity, plays, themes] = line.split(',') as [string, string, string, string, string, string, string, string];
     const n = Number(rating);
     if (n < 800 || Number(deviation) > 100 || Number(popularity) < 50 || Number(plays) < 100 || used.has(id)) continue;
@@ -83,7 +79,8 @@ async function filter(path: string, lotes: Avanzado[]): Promise<Map<Avanzado, Re
       const missing = (l: Avanzado) => found.get(l)!.length / (Object.values(RECETAS[l].cupos).reduce((a, b) => a + b, 0) * MARGEN);
       for (const l of fits.sort((a, b) => missing(a) - missing(b))) {
         const c = RECETAS[l].regla(fila);
-        if (!c || !(c.t in RECETAS[l].cupos) || (counts.get(`${l}|${c.t}`) ?? 0) >= need(l, c.t)) continue;
+        if (!c || !(c.t in RECETAS[l].cupos) || (counts.get(`${l}|${c.t}`) ?? 0) >= need(l, c.t) || (AGREGA && tableros.has(clave(posicionDe(c))))) continue;
+        tableros.add(clave(posicionDe(c)));
         counts.set(`${l}|${c.t}`, (counts.get(`${l}|${c.t}`) ?? 0) + 1);
         found.get(l)!.push(c);
         break;
@@ -98,13 +95,13 @@ async function filter(path: string, lotes: Avanzado[]): Promise<Map<Avanzado, Re
 
 function analyse(lotes: Avanzado[], found: Map<Avanzado, Real[]>): Promise<Map<Avanzado, Real[]>> {
   const queues = new Map(lotes.map((l) => [l, [...found.get(l)!]]));
-  const accepted = new Map(lotes.map((l) => [l, process.env.SIGUE ? read(l) : []]));
+  const accepted = new Map(lotes.map((l) => [l, process.env.SIGUE && !AGREGA ? read(l) : []]));
   for (const l of lotes) { const kept = new Set(accepted.get(l)!.map((r) => r.id)); queues.set(l, queues.get(l)!.filter((r) => !kept.has(r.id))); }
   const have = (l: Avanzado, t: string) => accepted.get(l)!.filter((r) => r.t === t).length;
   const next = () => {
     for (const l of lotes) {
       const queue = queues.get(l)!;
-      const i = queue.findIndex((c) => have(l, c.t) < RECETAS[l].cupos[c.t]!);
+      const i = queue.findIndex((c) => have(l, c.t) < cupo(RECETAS[l].cupos[c.t]));
       if (i >= 0) return { lote: l, c: queue.splice(i, 1)[0]! };
     }
     return undefined;
@@ -120,10 +117,10 @@ function analyse(lotes: Avanzado[], found: Map<Avanzado, Real[]>): Promise<Map<A
         if (--alive === 0) resolve(accepted);
       };
       child.on('message', ({ lote, result }: { lote: Avanzado; result?: Real }) => {
-        if (result && have(lote, result.t) < (RECETAS[lote].cupos[result.t] ?? 0)) {
+        if (result && have(lote, result.t) < cupo(RECETAS[lote].cupos[result.t])) {
           accepted.get(lote)!.push(result);
           // Guarda sobre la marcha: el análisis completo tarda y se puede consultar mientras tanto.
-          if (accepted.get(lote)!.length % 20 === 0) save(lote, accepted.get(lote)!);
+          if (accepted.get(lote)!.length % 20 === 0) escribe(lote, accepted.get(lote)!);
         }
         feed();
       });

@@ -7,6 +7,7 @@ import type { Lote, Real } from '../src/content/types.ts';
 import { enRiesgo } from '../src/rules/cambios.ts';
 import { isLegal, legalMoves, load, matesInOne, passTurn, play } from '../src/rules/position.ts';
 import { matesEnDos } from '../src/validator/reales.ts';
+import { junta } from '../scripts/agrega.ts';
 
 const LOTES: Lote[] = ['salvar', 'amenaza', 'responde', 'evaluar', 'rutina', 'mate1', 'apoyo', 'pasillo', 'mate2', 'defender', 'temprano'];
 const read = (lote: Lote) => JSON.parse(readFileSync(new URL(`../src/content/reales/${lote}.json`, import.meta.url), 'utf8')) as Real[];
@@ -69,5 +70,10 @@ describe('posiciones reales', () => {
     };
     expect(failing('defender', ok)).toEqual([]);
     expect(failing('temprano', (r) => (r.t.startsWith('mate') ? matesInOne(posicionDe(r)).join() === r.s : ok(r)))).toEqual([]);
+  });
+  it('agregar posiciones no cambia de lugar las publicadas: práctica y examen se reparten por orden', () => {
+    const r = (id: string, t: string): Real => ({ id, t, fen: '' });
+    const before = [r('m', 'a'), r('z', 'b')];
+    expect(junta(before, [r('c', 'b'), r('b', 'a'), r('a', 'a')]).map((x) => x.id)).toEqual(['m', 'z', 'a', 'b', 'c']);
   });
 });
