@@ -49,7 +49,7 @@ export default [
     resumen: 'Cortar al rey, acercarse a tiempo y evitar los ahogados del rincón.',
     capitulos: [
       {
-        titulo: 'Cortar al rey en la quinta fila', fen: '7R/8/8/4k3/4p3/8/8/K7 w - - 0 1', vale: 'gana-blancas', acaba: 'gana-blancas',
+        titulo: 'El rey llega a tiempo', fen: '7R/8/8/4k3/4p3/8/8/K7 w - - 0 1', vale: 'gana-blancas', acaba: 'gana-blancas',
         texto: ['La torre vale mucho más que un peón, pero si el rey negro acompaña a su peón puedes tener que entregarla.', 'Tu rey está cerca de la casilla de coronación: eso basta. Solo tiene que llegar a pararse delante del peón.'],
         linea: '>Rb2 {El rey camina directo a donde corona el peón.} e3 >Rc2 {Cada paso cuenta. El peón no puede llegar solo.} Re4 >Te8+ {Un jaque para que el rey negro elija mal lado.} Rf3 >Rd3 {Ya llegaste. El peón está rodeado.} Rf2 Tf8+',
       },
