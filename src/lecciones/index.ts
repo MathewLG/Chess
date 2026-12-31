@@ -1,3 +1,4 @@
+import { publicadas } from '../curriculum/pendientes.ts';
 import type { Notation } from '../rules/names.ts';
 import type { Tarea } from '../tareas/types.ts';
 import { bandos } from './bandos.ts';
@@ -25,7 +26,7 @@ import { etapaPreparacion } from './avanzado/preparacion.ts';
 import { masFinales, masPosicional, masTactica } from './avanzado/ampliacion.ts';
 import type { Leccion } from './types.ts';
 
-const all: Leccion[] = [tablero, bandos, rey, torre, alfil, dama, caballo, captura, peon, posicionInicial, coronacion, jaque, jaqueMate, ahogado, enroque, alPaso, otrasTablas, notacion, primeraPartida, valorDePiezas, defendida, casillaSegura, salvarPieza, intercambios, contar, amenaza, evaluarBasico, rutina, mateEnUno, mateApoyado, matePasillo, escalera, mateDama, mateTorre, mateEnDos, defenderMate, matesTempranos, ...etapaTactica, ...masTactica, ...etapaCalculo, ...etapaFinales, ...masFinales, ...masPosicional, ...etapaPosicional, ...etapaPreparacion];
+const all: Leccion[] = publicadas<Leccion>([tablero, bandos, rey, torre, alfil, dama, caballo, captura, peon, posicionInicial, coronacion, jaque, jaqueMate, ahogado, enroque, alPaso, otrasTablas, notacion, primeraPartida, valorDePiezas, defendida, casillaSegura, salvarPieza, intercambios, contar, amenaza, evaluarBasico, rutina, mateEnUno, mateApoyado, matePasillo, escalera, mateDama, mateTorre, mateEnDos, defenderMate, matesTempranos, ...etapaTactica, ...masTactica, ...etapaCalculo, ...etapaFinales, ...masFinales, ...masPosicional, ...etapaPosicional, ...etapaPreparacion]);
 export const lecciones = new Map(all.map((l) => [l.id, l]));
 
 export function construye(leccion: Leccion, id: string, notacion: Notation): Tarea {

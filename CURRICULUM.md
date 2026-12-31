@@ -2,7 +2,7 @@
 
 # Currículo
 
-110 habilidades en 11 etapas. Todas tienen lección, práctica, examen y repaso.
+90 habilidades en 11 etapas. Todas tienen lección, práctica, examen y repaso.
 
 El currículo describe habilidades observables. No equivale a un título ni a un Elo.
 
@@ -28,12 +28,12 @@ Cuántas habilidades entrenan cada paso:
 | 1. Reglas y movimiento |  |  |  |  |  |  |
 | 2. Seguridad de piezas | 4 | 3 | 3 | 3 | 3 | 2 |
 | 3. Mates básicos | 3 |  | 2 | 4 | 2 | 2 |
-| 4. Táctica | 7 |  | 16 | 12 | 1 |  |
+| 4. Táctica | 4 |  | 6 | 2 | 1 |  |
 | 5. Cálculo |  | 2 | 2 | 5 | 2 | 2 |
-| 6. Finales |  | 9 | 2 | 10 | 1 |  |
-| 7. Principios de apertura | 1 | 4 | 3 | 2 | 1 |  |
+| 6. Finales |  | 4 | 1 | 5 | 1 |  |
+| 7. Principios de apertura |  | 3 | 1 |  | 1 |  |
 | 8. Estrategia | 2 | 3 | 3 |  | 2 |  |
-| 9. Planes y estructuras de peones |  | 6 | 2 | 4 | 3 |  |
+| 9. Planes y estructuras de peones |  | 4 |  | 2 | 3 |  |
 | 10. Análisis de partidas |  | 2 | 1 |  |  | 3 |
 | 11. Preparación avanzada |  | 2 | 1 | 1 | 5 | 2 |
 
@@ -1624,9 +1624,6 @@ graph TD
   defender_mate(["Etapa 3: Defenderse de un mate"])
   contar(["Etapa 2: Contar atacantes y defensores"])
   mate_en_dos(["Etapa 3: Mate en dos: calcular una línea forzada"])
-  coronacion(["Etapa 1: La coronación"])
-  mate_apoyado(["Etapa 3: La dama con apoyo"])
-  escalera(["Etapa 3: La escalera con dos torres"])
   horquilla["La horquilla"]
   clavada["La clavada"]
   enfilada["La enfilada"]
@@ -1635,17 +1632,6 @@ graph TD
   pieza_atrapada["La pieza atrapada"]
   sacrificio["El sacrificio"]
   combinacion["Combinar temas"]
-  atraccion["La atracción"]
-  interferencia["La interferencia"]
-  despeje["El despeje"]
-  rayos_x["Los rayos X"]
-  peon_corona["El peón que corona"]
-  mate_coz["El mate de la coz"]
-  mate_torre_alfil["Mates de torre y alfil"]
-  mate_torre_caballo["Mates de torre y caballo"]
-  mate_alfiles["Mates de dos alfiles"]
-  mate_dama_figuras["Figuras de mate con la dama"]
-  mate_septima["Dos torres en la fila de los peones"]
   rutina --> horquilla
   defender_mate --> horquilla
   rutina --> clavada
@@ -1662,24 +1648,6 @@ graph TD
   descubierto --> combinacion
   sacrificio --> combinacion
   pieza_atrapada --> combinacion
-  sacrificio --> atraccion
-  descubierto --> atraccion
-  atraccion --> interferencia
-  atraccion --> despeje
-  sacrificio --> rayos_x
-  contar --> rayos_x
-  sacrificio --> peon_corona
-  coronacion --> peon_corona
-  sacrificio --> mate_coz
-  descubierto --> mate_coz
-  mate_coz --> mate_torre_alfil
-  mate_apoyado --> mate_torre_alfil
-  mate_torre_alfil --> mate_torre_caballo
-  mate_torre_alfil --> mate_alfiles
-  mate_coz --> mate_dama_figuras
-  mate_apoyado --> mate_dama_figuras
-  mate_coz --> mate_septima
-  escalera --> mate_septima
 ```
 
 <a id="horquilla"></a>
@@ -1996,464 +1964,6 @@ graph TD
 - Jugar combinaciones de tres jugadas o más. (base de Lichess)
 
 **Criterio de dominio:** 7 de 9 posiciones nuevas con temas mezclados y sin avisar cuál es. Aquí es normal fallar más.
-
-<a id="atraccion"></a>
-
-### La atracción
-
-**Objetivo:** Obliga a una pieza rival a ir a la casilla donde te conviene.
-
-**Prerrequisitos:** [El sacrificio](#sacrificio), [Ataque descubierto y jaque doble](#descubierto)
-
-**Pasos del método que entrena:** candidatas, calcular
-
-**Términos nuevos:**
-
-- **atracción**: Entregar algo para que una pieza rival tenga que ir a una casilla mala para ella.
-
-**Explicación:**
-
-1. Muchas ideas fallan solo porque el rey o una pieza del rival está a un paso de donde te conviene.
-2. En vez de descartar la idea, busca una entrega que la lleve ahí. Casi siempre es un jaque que solo se puede contestar capturando.
-3. El rey es la pieza que más se atrae, porque un jaque deja pocas respuestas. También se atrae a la dama o a una torre.
-4. Antes de entregar, calcula la línea completa: si el rival puede no aceptar, la idea cambia.
-
-**Ejemplos verificados:**
-
-- La torre se entrega en h8. El rey la captura y el caballo ataca rey y dama desde f7.
-  `3q2k1/6p1/8/4N3/8/8/5PP1/6KR w - - 0 1`
-- La misma idea con la dama en d6.
-  `6k1/6p1/3q4/4N3/8/8/5PP1/6KR w - - 0 1`
-- Réti contra Tartakower, Viena 1910: la dama se entrega en d8 para dar jaque doble al rey.
-  `rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 1`
-
-**Errores típicos:**
-
-- Descartar una idea porque el rey no está en el lugar exacto. (candidata omitida)
-- Entregar sin revisar qué pasa si el rival no captura. (cálculo incompleto; repasar: [El sacrificio](#sacrificio))
-
-**Ejercicios:**
-
-- Encontrar la entrega y decir qué pieza se atrajo. (base de Lichess; con «¿Por qué jugaste eso?»)
-- Jugar la línea completa. (base de Lichess)
-
-**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
-
-<a id="interferencia"></a>
-
-### La interferencia
-
-**Objetivo:** Corta la línea entre un defensor lejano y lo que cuida.
-
-**Prerrequisitos:** [La atracción](#atraccion)
-
-**Pasos del método que entrena:** observar, candidatas
-
-**Términos nuevos:**
-
-- **interferencia**: Poner una pieza en medio de la línea entre un defensor y lo que cuidaba.
-
-**Explicación:**
-
-1. Las torres, los alfiles y las damas defienden desde lejos. Su defensa depende de que la línea esté libre.
-2. Si te pones en medio con una jugada que obliga, el defensor deja de servir por un turno. Con eso basta.
-3. Es de los temas más difíciles de ver, porque la pieza se coloca en una casilla vacía donde muchas veces la pueden capturar.
-4. Para encontrarla, haz la lista de lo que el rival cuida desde lejos y recorre las casillas que hay en medio.
-
-**Ejemplos verificados:**
-
-- El caballo salta a d5 con jaque y tapa la línea de la torre. El caballo de h5 queda sin defensa, y si la torre captura en d5 la recaptura el peón.
-  `8/4kpp1/8/r6n/4P3/2N5/5PP1/6KR w - - 0 1`
-
-**Errores típicos:**
-
-- Creer que una pieza está defendida sin mirar si la línea se puede cortar. (candidata omitida; repasar: [Piezas atacadas, defendidas y colgadas](#defendida))
-- Atravesarse con una jugada que no obliga a nada. (cálculo incompleto)
-
-**Ejercicios:**
-
-- Encontrar dónde ponerse en medio y decir a quién se le cortó la línea. (base de Lichess; con «¿Por qué jugaste eso?»)
-- Jugar la línea y cobrar. (base de Lichess)
-
-**Criterio de dominio:** 5 de 7 posiciones nuevas al primer intento.
-
-<a id="despeje"></a>
-
-### El despeje
-
-**Objetivo:** Quita una pieza propia que estorba a otra, sin regalarle un turno al rival.
-
-**Prerrequisitos:** [La atracción](#atraccion)
-
-**Pasos del método que entrena:** observar, candidatas, calcular
-
-**Términos nuevos:**
-
-- **despeje**: Mover una pieza propia para dejarle a otra su casilla o su línea.
-
-**Explicación:**
-
-1. A veces lo que impide ganar no es el rival, sino una pieza tuya parada en el lugar equivocado.
-2. La solución es quitarla con una jugada que obligue: un jaque, una captura o una amenaza. Incluso vale entregarla.
-3. Hay dos formas: dejar libre una casilla que otra pieza va a ocupar, o dejar libre una línea por la que va a pasar.
-
-**Ejemplos verificados:**
-
-- La torre se entrega en h8 para dejarle la columna a la dama. Este mate se estudia desde hace más de 500 años.
-  `5rk1/6p1/6P1/8/8/8/1PK5/3Q3R w - - 0 1`
-
-**Errores típicos:**
-
-- Descartar un ataque porque una pieza propia está en medio. (candidata omitida)
-- Quitarla despacio y darle un turno al rival. (cálculo incompleto)
-
-**Ejercicios:**
-
-- Encontrar la pieza que estorba y decir quién aprovecha el lugar. (base de Lichess; con «¿Por qué jugaste eso?»)
-- Jugar la línea completa. (base de Lichess)
-
-**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
-
-<a id="rayos-x"></a>
-
-### Los rayos X
-
-**Objetivo:** Cuenta los apoyos que atraviesan una pieza rival.
-
-**Prerrequisitos:** [El sacrificio](#sacrificio), [Contar atacantes y defensores](#contar)
-
-**Pasos del método que entrena:** observar, calcular
-
-**Términos nuevos:**
-
-- **rayos X**: Apoyo de una torre, un alfil o una dama a través de una pieza que está en medio y que va a moverse.
-
-**Explicación:**
-
-1. Cuando cuentas atacantes y defensores de una casilla, la línea no termina en la primera pieza.
-2. Si la pieza rival que está en medio captura en esa casilla, deja libre el paso y la tuya recaptura.
-3. Por eso una captura que parece regalar la dama puede ser correcta. También funciona en tu contra.
-
-**Ejemplos verificados:**
-
-- La dama captura en d8. La dama negra recaptura y la torre de d1 da mate.
-  `3r2k1/5ppp/2p5/3q4/7Q/8/5PPP/3R2K1 w - - 0 1`
-- La misma idea en la columna b.
-  `1r4k1/5ppp/2p5/1q6/5Q2/8/5PPP/1R4K1 w - - 0 1`
-
-**Errores típicos:**
-
-- Contar solo las piezas que tocan la casilla de forma directa. (cálculo incompleto; repasar: [Contar atacantes y defensores](#contar))
-- Creer que toda captura con la dama es un regalo. (candidata omitida)
-
-**Ejercicios:**
-
-- Señalar la pieza que apoya a través de una rival. (base de Lichess; con «¿Por qué jugaste eso?»)
-- Jugar la línea que lo aprovecha. (base de Lichess)
-
-**Criterio de dominio:** 5 de 7 posiciones nuevas al primer intento.
-
-<a id="peon-corona"></a>
-
-### El peón que corona
-
-**Objetivo:** Usa un peón avanzado para ganar y elige bien en qué se convierte.
-
-**Prerrequisitos:** [El sacrificio](#sacrificio), [La coronación](#coronacion)
-
-**Pasos del método que entrena:** candidatas, calcular
-
-**Explicación:**
-
-1. Un peón cerca del final obliga al rival a vigilarlo todo el tiempo. Esa obligación crea tácticas.
-2. Las tres formas de ayudarlo: avanzar, capturar hacia una casilla libre y quitar a la pieza que lo bloquea.
-3. Casi siempre conviene la dama. Las excepciones son un caballo que da un jaque decisivo, y una torre o un alfil para no dejar ahogado al rey.
-4. Cuenta qué pieza del rival puede capturar el peón convertido. Aun así puede valer la pena si gastó una torre en ello.
-
-**Ejemplos verificados:**
-
-- La torre se entrega en e8. Al capturarla, la torre negra deja que el peón capture, corone y dé mate.
-  `3r2k1/3P1ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1`
-- La misma idea del otro lado.
-  `2r3k1/2P2ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1`
-- Convertirse en caballo da jaque y ataca la dama.
-  `8/4P1k1/3q4/8/8/8/5PP1/6K1 w - - 0 1`
-- Otra vez el caballo gana la dama.
-  `8/1k1P4/4q3/8/8/8/5PP1/6K1 w - - 0 1`
-
-**Errores típicos:**
-
-- Elegir la dama sin mirar si el caballo hace algo mejor. (candidata omitida)
-- Avanzar el peón cuando todavía lo pueden bloquear o capturar. (cálculo incompleto; repasar: [¿Es segura la casilla?](#casilla-segura))
-
-**Ejercicios:**
-
-- Encontrar cómo llega el peón y en qué se convierte. (base de Lichess; con «¿Por qué jugaste eso?»)
-- Jugar la línea completa. (base de Lichess)
-
-**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
-
-<a id="mate-coz"></a>
-
-### El mate de la coz
-
-**Objetivo:** Reconoce y prepara el mate de caballo a un rey encerrado por los suyos.
-
-**Prerrequisitos:** [El sacrificio](#sacrificio), [Ataque descubierto y jaque doble](#descubierto)
-
-**Pasos del método que entrena:** candidatas, calcular
-
-**Términos nuevos:**
-
-- **mate de la coz**: Mate de caballo a un rey rodeado por sus propias piezas.
-
-**Explicación:**
-
-1. Los jugadores fuertes no calculan cada mate desde cero: reconocen figuras que ya vieron muchas veces. Esta es la primera.
-2. La señal es un rey en el rincón con una torre y peones propios a su lado, y un caballo tuyo cerca.
-3. Si todavía le queda una salida, busca cómo obligar a sus piezas a taparla. La entrega de la dama junto al rey es la forma clásica.
-
-**Ejemplos verificados:**
-
-- El caballo da mate en f7: la torre y los peones encierran a su rey.
-  `6rk/6pp/7N/8/8/8/6PP/7K w - - 0 1`
-- El mismo mate desde g5.
-  `1n4rk/6pp/8/6N1/8/8/6PP/7K w - - 0 1`
-- Jaque doble, el rey al rincón, la dama se entrega en g1 y el caballo termina.
-  `7k/6pp/1q6/8/8/8/5nPP/R4RK1 b - - 0 1`
-
-**Errores típicos:**
-
-- No considerar la entrega de la dama porque parece absurda. (candidata omitida)
-- Dar el jaque de caballo cuando el rey todavía tiene una casilla. (cálculo incompleto; repasar: [Mate en una jugada](#mate-en-uno))
-
-**Ejercicios:**
-
-- Dar el mate y decir por qué el rey no puede huir. (base de Lichess; con «¿Por qué jugaste eso?»)
-- Preparar la figura en dos o tres jugadas. (base de Lichess)
-
-**Criterio de dominio:** 5 de 7 posiciones nuevas al primer intento.
-
-<a id="mate-torre-alfil"></a>
-
-### Mates de torre y alfil
-
-**Objetivo:** Reconoce las figuras de la ópera, de Morphy y de Pillsbury.
-
-**Prerrequisitos:** [El mate de la coz](#mate-coz), [La dama con apoyo](#mate-apoyado)
-
-**Pasos del método que entrena:** candidatas, calcular
-
-**Términos nuevos:**
-
-- **mate de la ópera**: La torre da mate junto al rey en su última fila, protegida por un alfil.
-- **mate de Morphy**: El alfil da jaque al rey del rincón y la torre le cierra la columna de al lado.
-- **mate de Pillsbury**: La torre da jaque por la columna del rey y el alfil le quita el rincón.
-
-**Explicación:**
-
-1. La torre domina columnas y filas; el alfil, diagonales. Juntos cierran todas las salidas de un rey en la orilla.
-2. En la figura de la ópera la torre toca al rey y el alfil la protege.
-3. En las otras dos falta el peón que cubría la columna. La torre la ocupa y el alfil apunta al rincón. Cambia solo quién da el jaque.
-4. La señal para buscarlas: una columna libre hacia el rey y un alfil en una diagonal larga.
-
-**Ejemplos verificados:**
-
-- La torre da mate en d8 con apoyo del alfil.
-  `4k3/5ppp/8/6B1/8/8/5PPP/3R2K1 w - - 0 1`
-- Morphy, París 1858: la dama se entrega en b8 y la torre da mate en d8.
-  `4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 1`
-- El alfil da mate desde c3 y la torre cierra la columna g.
-  `7k/7p/8/5p2/8/8/3B1P1P/6RK w - - 0 1`
-- La torre da mate desde g1 y el alfil cubre h8.
-  `5rk1/5p1p/8/8/8/2B5/5P2/R6K w - - 0 1`
-
-**Errores típicos:**
-
-- Ver la columna libre y olvidar la diagonal. (candidata omitida)
-- No revisar si el rival puede poner una pieza en medio. (cálculo incompleto; repasar: [La dama con apoyo](#mate-apoyado))
-
-**Ejercicios:**
-
-- Dar el mate y nombrar la figura. (base de Lichess; con «¿Por qué jugaste eso?»)
-- Llegar a la figura en dos o tres jugadas. (base de Lichess)
-
-**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
-
-<a id="mate-torre-caballo"></a>
-
-### Mates de torre y caballo
-
-**Objetivo:** Reconoce el mate árabe, el de Anastasia y el del gancho.
-
-**Prerrequisitos:** [Mates de torre y alfil](#mate-torre-alfil)
-
-**Pasos del método que entrena:** candidatas, calcular
-
-**Términos nuevos:**
-
-- **mate árabe**: La torre toca al rey del rincón y un caballo la protege.
-- **mate de Anastasia**: La torre da jaque por la orilla y un caballo le quita al rey las casillas de al lado.
-- **mate del gancho**: La torre toca al rey, el caballo la protege y un peón protege al caballo.
-
-**Explicación:**
-
-1. El caballo hace dos trabajos a la vez: protege a la torre y quita casillas que ella no alcanza.
-2. En el mate árabe el caballo está a dos pasos en diagonal del rey, que está en el rincón.
-3. En el de Anastasia el rey está en la orilla y el caballo en su misma fila, a tres casillas.
-4. Mira siempre dónde está el caballo antes de dar jaque con la torre: a veces primero hay que traerlo.
-
-**Ejemplos verificados:**
-
-- Mate árabe: la torre llega a h7 y el caballo la protege.
-  `7k/R7/5N2/8/8/8/5PPP/6K1 w - - 0 1`
-- El mismo mate en el otro rincón.
-  `k7/7R/2N5/8/8/8/5PPP/6K1 w - - 0 1`
-- Mate de Anastasia: la torre da jaque desde h4.
-  `8/4N1pk/8/8/R7/8/5PP1/6K1 w - - 0 1`
-- El mismo mate en la otra orilla.
-  `8/kp1N4/8/8/7R/8/5PP1/6K1 w - - 0 1`
-- Mate del gancho: torre, caballo y peón en cadena.
-  `5k2/5pp1/5N2/6P1/8/8/8/4R1K1 w - - 0 1`
-
-**Errores típicos:**
-
-- Dar jaque con la torre donde el rey puede capturarla. (cálculo incompleto; repasar: [La dama con apoyo](#mate-apoyado))
-- No notar que el caballo ya cubre la salida. (candidata omitida)
-
-**Ejercicios:**
-
-- Dar el mate y nombrar la figura. (base de Lichess; con «¿Por qué jugaste eso?»)
-- Llegar a la figura en dos o tres jugadas. (base de Lichess)
-
-**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
-
-<a id="mate-alfiles"></a>
-
-### Mates de dos alfiles
-
-**Objetivo:** Reconoce los mates en diagonales cruzadas y vecinas.
-
-**Prerrequisitos:** [Mates de torre y alfil](#mate-torre-alfil)
-
-**Pasos del método que entrena:** candidatas, calcular
-
-**Términos nuevos:**
-
-- **mate de Boden**: Dos alfiles dan mate en diagonales que se cruzan.
-- **mate de los alfiles vecinos**: Dos alfiles dan mate en diagonales pegadas una a la otra.
-
-**Explicación:**
-
-1. Un alfil solo cubre un color. Dos alfiles cubren los dos, y juntos forman un muro que el rey no cruza.
-2. El de Boden aparece mucho contra el enroque largo: un alfil apunta a las casillas junto al rey y el otro entra por la orilla.
-3. Suele prepararse entregando la dama para que un peón abra la diagonal.
-
-**Ejemplos verificados:**
-
-- Mate de Boden: el alfil entra en a6.
-  `2kr4/p2p4/8/8/5B2/8/4BPPP/6K1 w - - 0 1`
-- El mismo mate en el lado corto.
-  `4rk2/4p2p/8/8/2B5/8/PPPB4/1K6 w - - 0 1`
-- Diagonales vecinas: el alfil da mate desde c3.
-  `6bk/8/8/8/8/3B4/3B1PPP/6K1 w - - 0 1`
-
-**Errores típicos:**
-
-- Olvidar que un alfil lejano también quita casillas. (candidata omitida)
-- No ver que un peón propio del rey le tapa la salida. (cálculo incompleto)
-
-**Ejercicios:**
-
-- Dar el mate y nombrar la figura. (base de Lichess; con «¿Por qué jugaste eso?»)
-- Llegar a la figura en dos o tres jugadas. (base de Lichess)
-
-**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
-
-<a id="mate-dama-figuras"></a>
-
-### Figuras de mate con la dama
-
-**Objetivo:** Reconoce las charreteras, la cola de paloma y la golondrina.
-
-**Prerrequisitos:** [El mate de la coz](#mate-coz), [La dama con apoyo](#mate-apoyado)
-
-**Pasos del método que entrena:** candidatas, calcular
-
-**Términos nuevos:**
-
-- **mate de las charreteras**: Dos piezas propias tapan los costados del rey y el jaque llega de frente.
-- **mate de la cola de paloma**: La dama da mate pegada en diagonal y dos piezas propias del rey tapan lo que ella no alcanza.
-- **mate de la golondrina**: La dama da mate pegada de frente y dos piezas propias del rey tapan las casillas de atrás.
-
-**Explicación:**
-
-1. La dama pegada al rey le quita casi todas las casillas. Siempre le faltan las mismas dos.
-2. Si esas dos están ocupadas por piezas del propio rey, es mate.
-3. Por eso, cuando el rey rival está rodeado de sus piezas, no está más seguro: tiene menos salidas.
-4. La dama pegada al rey necesita protección. De lejos, no.
-
-**Ejemplos verificados:**
-
-- Charreteras: la dama da mate desde e6.
-  `3rkr2/8/8/8/6Q1/8/5PPP/6K1 w - - 0 1`
-- El mismo mate, con la dama desde el otro lado.
-  `3rkr2/8/8/8/2Q5/8/5PPP/6K1 w - - 0 1`
-- Cola de paloma: la dama en e6, protegida por el peón.
-  `5b2/5kp1/8/3P4/4Q3/8/5PPP/6K1 w - - 0 1`
-- Golondrina: la dama de frente en e6 y las torres tapan d8 y f8.
-  `3r1r2/4k3/8/3P4/6Q1/8/5PPP/6K1 w - - 0 1`
-
-**Errores típicos:**
-
-- Acercar la dama sin protección. (cálculo incompleto; repasar: [La dama con apoyo](#mate-apoyado))
-- Pensar que un rey rodeado de piezas está seguro. (mala evaluación)
-
-**Ejercicios:**
-
-- Dar el mate y nombrar la figura. (base de Lichess; con «¿Por qué jugaste eso?»)
-- Llegar a la figura en dos o tres jugadas. (base de Lichess)
-
-**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
-
-<a id="mate-septima"></a>
-
-### Dos torres en la fila de los peones
-
-**Objetivo:** Da mate o gana con dos torres en la fila de los peones rivales.
-
-**Prerrequisitos:** [El mate de la coz](#mate-coz), [La escalera con dos torres](#escalera)
-
-**Pasos del método que entrena:** candidatas, calcular
-
-**Términos nuevos:**
-
-- **mate de las dos torres**: Dos torres juntas en la fila donde empezaron los peones rivales: una da el jaque y la otra la protege.
-
-**Explicación:**
-
-1. Una torre en la fila de los peones rivales los ataca a todos y encierra al rey en su última fila.
-2. Dos torres ahí suelen decidir la partida: hay mate o jaques sin fin.
-3. El orden importa. Da jaque con la torre más cercana al rey y conserva la otra en la fila.
-
-**Ejemplos verificados:**
-
-- Tres jaques en la fila de los peones y mate. La torre de b7 llega al final a proteger.
-  `5rk1/1R1R4/8/8/8/8/5PPP/6K1 w - - 0 1`
-- La torre de h7 protege a la que da mate en g7.
-  `5rk1/1R5R/8/8/8/8/5PPP/6K1 w - - 0 1`
-
-**Errores típicos:**
-
-- Dar jaque con la torre equivocada y perder la fila. (cálculo incompleto)
-- Capturar peones cuando había mate. (candidata omitida; repasar: [Mate en dos: calcular una línea forzada](#mate-en-dos))
-
-**Ejercicios:**
-
-- Dar el mate y decir quién protege a la torre. (base de Lichess; con «¿Por qué jugaste eso?»)
-- Llegar al mate en dos o tres jugadas. (base de Lichess)
-
-**Criterio de dominio:** 5 de 7 posiciones nuevas al primer intento.
 
 ## Etapa 5. Cálculo
 
@@ -2784,7 +2294,6 @@ graph TD
   coronacion(["Etapa 1: La coronación"])
   rutina(["Etapa 2: El método: pensar antes de mover"])
   comparar(["Etapa 5: Comparar y decidir"])
-  calculo_largo(["Etapa 5: Calcular líneas largas"])
   final_rey_peon["Rey y peón contra rey"]
   regla_cuadrado["La carrera del peón"]
   rey_activo["El rey activo"]
@@ -2792,11 +2301,6 @@ graph TD
   finales_torre["Finales de torre esenciales"]
   finales_menores["Finales de alfil y caballo"]
   convertir["Convertir una ventaja"]
-  finales_peones["Finales de peones de partidas reales"]
-  finales_torres["Finales de torres de partidas reales"]
-  finales_alfiles["Finales de alfiles de partidas reales"]
-  finales_caballos["Finales de caballos de partidas reales"]
-  finales_damas["Finales de damas de partidas reales"]
   mate_torre --> final_rey_peon
   mate_dama --> final_rey_peon
   coronacion --> final_rey_peon
@@ -2813,15 +2317,6 @@ graph TD
   finales_torre --> convertir
   finales_menores --> convertir
   comparar --> convertir
-  convertir --> finales_peones
-  calculo_largo --> finales_peones
-  convertir --> finales_torres
-  finales_torre --> finales_torres
-  convertir --> finales_alfiles
-  finales_menores --> finales_alfiles
-  convertir --> finales_caballos
-  finales_menores --> finales_caballos
-  convertir --> finales_damas
 ```
 
 <a id="final-rey-peon"></a>
@@ -3109,176 +2604,6 @@ graph TD
 
 **Criterio de dominio:** 7 de 8 al primer intento, incluida una partida completa.
 
-<a id="finales-peones"></a>
-
-### Finales de peones de partidas reales
-
-**Objetivo:** Calcula finales con varios peones hasta el resultado.
-
-**Prerrequisitos:** [Convertir una ventaja](#convertir), [Calcular líneas largas](#calculo-largo)
-
-**Pasos del método que entrena:** calcular, evaluar
-
-**Explicación:**
-
-1. Los finales de peones no perdonan: casi siempre hay una sola jugada buena y se puede calcular hasta el final.
-2. Entregar peones para que otro pase es un recurso normal cuando los reyes están lejos.
-3. Antes de cambiar la última pieza, calcula el final de peones que queda. Es irreversible.
-4. Cuenta los movimientos de espera de cada lado: quien se queda sin ellos tiene que mover el rey.
-
-**Ejemplos verificados:**
-
-- El rey negro está más cerca. Aun así, el peón de en medio se entrega y al final nadie alcanza al de la orilla.
-  `8/ppp5/8/PPP5/5k2/8/8/7K w - - 0 1`
-
-**Errores típicos:**
-
-- Jugar por intuición en lugar de contar. (cálculo incompleto; repasar: [La carrera del peón](#regla-cuadrado))
-- No considerar la entrega de un peón. (candidata omitida)
-
-**Ejercicios:**
-
-- Encontrar la jugada y decir cómo queda la posición. (base de Lichess; con «¿Por qué jugaste eso?»)
-- Decidir si se gana o se salva, y jugar la línea. (base de Lichess)
-
-**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
-
-<a id="finales-torres"></a>
-
-### Finales de torres de partidas reales
-
-**Objetivo:** Pone la torre a trabajar y decide entre atacar, defender o avanzar.
-
-**Prerrequisitos:** [Convertir una ventaja](#convertir), [Finales de torre esenciales](#finales-torre)
-
-**Pasos del método que entrena:** evaluar, candidatas, calcular
-
-**Explicación:**
-
-1. Son los finales que más aparecen. Con material casi igual, decide quién tiene la torre y el rey con más trabajo.
-2. La torre va detrás del peón pasado, sea tuyo o del rival.
-3. Entregar un peón por actividad suele ser mejor que quedarse defendiendo.
-4. Desde lejos la torre da jaques sin que el rey se le acerque. Déjale distancia.
-
-**Ejemplos verificados:**
-
-- La torre se pone detrás del peón pasado.
-  `6k1/5pp1/7p/P7/8/2r5/5PPP/3R2K1 w - - 0 1`
-
-**Errores típicos:**
-
-- Poner la torre delante de su propio peón. (concepto faltante; repasar: [Finales de torre esenciales](#finales-torre))
-- Defender un peón de forma pasiva cuando se podía contraatacar. (mala evaluación)
-
-**Ejercicios:**
-
-- Encontrar la jugada y decir cómo queda la posición. (base de Lichess; con «¿Por qué jugaste eso?»)
-- Decidir si se gana o se salva, y jugar la línea. (base de Lichess)
-
-**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
-
-<a id="finales-alfiles"></a>
-
-### Finales de alfiles de partidas reales
-
-**Objetivo:** Usa los colores de las casillas y los peones lejanos a tu favor.
-
-**Prerrequisitos:** [Convertir una ventaja](#convertir), [Finales de alfil y caballo](#finales-menores)
-
-**Pasos del método que entrena:** evaluar, calcular
-
-**Explicación:**
-
-1. El alfil trabaja en los dos lados del tablero a la vez. Un peón pasado lejano le da ventaja.
-2. Con alfiles del mismo color, pon tus peones en el color contrario y ataca los que el rival dejó en el tuyo.
-3. Con alfiles de distinto color, un peón o dos de más muchas veces no bastan.
-
-**Ejemplos verificados:**
-
-- Los dos alfiles van por el mismo color. El peón libre está lejos y el alfil blanco lo acompaña desde el otro lado.
-  `6k1/5pp1/3b3p/8/P7/4B3/5PPP/6K1 w - - 0 1`
-- Alfiles de distinto color: las blancas tienen un peón de más y no basta.
-  `8/8/3k4/3p1b2/3P1P2/3KB3/8/8 w - - 0 1`
-
-**Errores típicos:**
-
-- Poner los peones en el color de tu propio alfil. (concepto faltante; repasar: [Finales de alfil y caballo](#finales-menores))
-- Dar por ganado un final de distinto color. (mala evaluación)
-
-**Ejercicios:**
-
-- Encontrar la jugada y decir cómo queda la posición. (base de Lichess; con «¿Por qué jugaste eso?»)
-- Decidir si se gana o se salva, y jugar la línea. (base de Lichess)
-
-**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
-
-<a id="finales-caballos"></a>
-
-### Finales de caballos de partidas reales
-
-**Objetivo:** Aprovecha que el caballo es lento y que sus jaques ganan piezas.
-
-**Prerrequisitos:** [Convertir una ventaja](#convertir), [Finales de alfil y caballo](#finales-menores)
-
-**Pasos del método que entrena:** calcular, evaluar
-
-**Explicación:**
-
-1. Se juegan casi como finales de peones: importan el rey activo y el peón pasado lejano.
-2. El peón de la orilla es el que más le cuesta detener al caballo.
-3. Con tan pocas piezas, una horquilla decide. Revísala antes de cada jugada de rey, para los dos bandos.
-
-**Ejemplos verificados:**
-
-- El peón avanza a a6 y el caballo negro no llega a detenerlo.
-  `6k1/5pp1/6n1/P7/8/1N6/5PP1/6K1 w - - 0 1`
-
-**Errores típicos:**
-
-- Mover el rey a una casilla donde recibe una horquilla. (amenaza no vista; repasar: [La horquilla](#horquilla))
-- Creer que el caballo alcanza cualquier peón. (mala evaluación)
-
-**Ejercicios:**
-
-- Encontrar la jugada y decir cómo queda la posición. (base de Lichess; con «¿Por qué jugaste eso?»)
-- Decidir si se gana o se salva, y jugar la línea. (base de Lichess)
-
-**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
-
-<a id="finales-damas"></a>
-
-### Finales de damas de partidas reales
-
-**Objetivo:** Avanza un peón pasado sin caer en jaques sin fin.
-
-**Prerrequisitos:** [Convertir una ventaja](#convertir)
-
-**Pasos del método que entrena:** evaluar, calcular
-
-**Explicación:**
-
-1. Un peón muy avanzado vale más que varios peones atrasados.
-2. La dama puede acompañar sola al peón, porque cubre muchas casillas a la vez.
-3. La defensa es el jaque sin fin. Quien gana necesita un refugio para su rey; quien pierde busca abrirlo.
-4. Ofrecer el cambio de damas es un arma: si el rival tiene que evitarlo, gasta un turno.
-
-**Ejemplos verificados:**
-
-- Las negras tienen más peones, pero el blanco de a6 está a dos pasos.
-  `6k1/5pp1/P2q3p/4p3/4p3/1Q5P/5PP1/6K1 w - - 0 1`
-
-**Errores típicos:**
-
-- Contar peones en vez de ver cuál está más cerca. (mala evaluación)
-- Avanzar sin pensar en los jaques del rival. (amenaza no vista; repasar: [¿Qué quiere mi rival?](#amenaza))
-
-**Ejercicios:**
-
-- Encontrar la jugada y decir cómo queda la posición. (base de Lichess; con «¿Por qué jugaste eso?»)
-- Decidir si se gana o se salva, y jugar la línea. (base de Lichess)
-
-**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
-
 ## Etapa 7. Principios de apertura
 
 ```mermaid
@@ -3292,8 +2617,6 @@ graph TD
   seguridad_rey["La seguridad del rey"]
   castigar["Castigar errores de apertura"]
   primer_repertorio["Un primer repertorio"]
-  punto_debil["El peón que solo cuida el rey"]
-  rey_centro["El rey que se quedó en el centro"]
   mates_tempranos --> desarrollo
   rutina --> desarrollo
   desarrollo --> centro
@@ -3302,9 +2625,6 @@ graph TD
   seguridad_rey --> castigar
   combinacion --> castigar
   castigar --> primer_repertorio
-  castigar --> punto_debil
-  punto_debil --> rey_centro
-  seguridad_rey --> rey_centro
 ```
 
 <a id="desarrollo"></a>
@@ -3496,73 +2816,6 @@ graph TD
 - Jugar una línea completa. (contenido propio)
 
 **Criterio de dominio:** 7 de 9 posiciones al primer intento, con los dos colores.
-
-<a id="punto-debil"></a>
-
-### El peón que solo cuida el rey
-
-**Objetivo:** Aprovecha la debilidad de f7 o f2 y protege la tuya.
-
-**Prerrequisitos:** [Castigar errores de apertura](#castigar)
-
-**Pasos del método que entrena:** observar, candidatas, calcular
-
-**Explicación:**
-
-1. En la posición inicial, f7 y f2 son los únicos peones que solo cuida el rey.
-2. Un alfil y un caballo apuntando ahí ya son una amenaza seria. Con la dama, más.
-3. Entregar una pieza en ese punto solo sirve si recuperas material o si el rey queda expuesto a jaques que puedes calcular.
-4. Para no sufrirlo tú: desarrolla, enrócate pronto y cuenta cuántas piezas apuntan a tu peón.
-
-**Ejemplos verificados:**
-
-- El alfil se entrega en f7, el caballo da jaque desde g5 y la dama recupera el alfil.
-  `r2qkbnr/ppp1pppp/2np4/8/2B1P1b1/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 1`
-
-**Errores típicos:**
-
-- Entregar en f7 sin nada que recuperar. (cálculo incompleto; repasar: [El sacrificio](#sacrificio))
-- No contar quién apunta a tu propio peón. (amenaza no vista; repasar: [¿Qué quiere mi rival?](#amenaza))
-
-**Ejercicios:**
-
-- Señalar quién lo cuida y encontrar cómo empieza el ataque. (base de Lichess; con «¿Por qué jugaste eso?»)
-- Jugar la línea hasta cobrar. (base de Lichess)
-
-**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
-
-<a id="rey-centro"></a>
-
-### El rey que se quedó en el centro
-
-**Objetivo:** Abre líneas y suma piezas contra un rey sin enrocar.
-
-**Prerrequisitos:** [El peón que solo cuida el rey](#punto-debil), [La seguridad del rey](#seguridad-rey)
-
-**Pasos del método que entrena:** evaluar, candidatas, calcular
-
-**Explicación:**
-
-1. Un rey en el centro divide sus propias torres y queda en el camino de las columnas que se abren.
-2. Contra él, el tiempo vale más que el material. Abrir una columna puede valer un peón o una pieza.
-3. Pregunta siempre qué pieza tuya todavía no ataca. Sumarla suele ser más fuerte que un jaque apresurado.
-
-**Ejemplos verificados:**
-
-- Morphy, París 1858: la torre se entrega en d7 y la otra ocupa su lugar.
-  `3rkb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R w k - 0 1`
-
-**Errores típicos:**
-
-- Cambiar piezas y dejar que el rey se escape. (mala evaluación)
-- Atacar con pocas piezas mientras las demás duermen. (candidata omitida; repasar: [Desarrollo y tiempo](#desarrollo))
-
-**Ejercicios:**
-
-- Encontrar cómo empieza el ataque y qué consigue. (base de Lichess; con «¿Por qué jugaste eso?»)
-- Llevarlo hasta el final. (base de Lichess)
-
-**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
 
 ## Etapa 8. Estrategia
 
@@ -3874,15 +3127,11 @@ graph TD
   castigar(["Etapa 7: Castigar errores de apertura"])
   cambios_estrategicos(["Etapa 8: Qué intercambiar y qué conservar"])
   combinacion(["Etapa 4: Combinar temas"])
-  mate_torre_alfil(["Etapa 4: Mates de torre y alfil"])
-  mate_alfiles(["Etapa 4: Mates de dos alfiles"])
   estructura["Leer una estructura de peones"]
   crear_plan["De la evaluación al plan"]
   rupturas["Rupturas de peones"]
   estructuras_tipicas["Planes por estructura"]
   ataque_rey["Atacar al rey"]
-  ataque_enroque_corto["Contra el enroque corto"]
-  ataque_enroque_largo["Contra el enroque largo"]
   evaluar_completo --> estructura
   columnas_abiertas --> estructura
   estructura --> crear_plan
@@ -3894,10 +3143,6 @@ graph TD
   cambios_estrategicos --> estructuras_tipicas
   crear_plan --> ataque_rey
   combinacion --> ataque_rey
-  ataque_rey --> ataque_enroque_corto
-  mate_torre_alfil --> ataque_enroque_corto
-  ataque_enroque_corto --> ataque_enroque_largo
-  mate_alfiles --> ataque_enroque_largo
 ```
 
 <a id="estructura"></a>
@@ -4098,73 +3343,6 @@ graph TD
 - Encontrar la jugada que empieza el ataque y contar atacantes. (base de Lichess; con «¿Por qué jugaste eso?»)
 - Decidir si un ataque funciona o tiene defensa. (base de Lichess)
 - Llevar el ataque hasta el final. (base de Lichess)
-
-**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
-
-<a id="ataque-enroque-corto"></a>
-
-### Contra el enroque corto
-
-**Objetivo:** Encuentra el punto de entrada contra un rey enrocado corto.
-
-**Prerrequisitos:** [Atacar al rey](#ataque-rey), [Mates de torre y alfil](#mate-torre-alfil)
-
-**Pasos del método que entrena:** evaluar, candidatas, calcular
-
-**Explicación:**
-
-1. Los puntos de entrada se repiten: h7, g7 y f7. Cada uno pide piezas distintas.
-2. El caballo que está delante del rey es su mejor guardián. Sin él, h7 queda débil.
-3. Cada peón que el rival movió junto a su rey deja casillas que ya no puede cuidar.
-4. La entrega del alfil en h7 es la más conocida. Solo funciona si el caballo y la dama llegan de inmediato.
-
-**Ejemplos verificados:**
-
-- El alfil se entrega en h7. El caballo y la dama llegan antes que los defensores.
-  `rnbq1rk1/pppn1ppp/4p3/3pP3/1b1P4/2NB1N2/PPP2PPP/R1BQK2R w KQ - 0 1`
-
-**Errores típicos:**
-
-- Entregar en h7 de memoria, sin calcular a dónde va el rey. (cálculo incompleto)
-- Olvidar que el rival contraataca en el centro. (amenaza no vista; repasar: [Atacar al rey](#ataque-rey))
-
-**Ejercicios:**
-
-- Encontrar cómo empieza el ataque y qué consigue. (base de Lichess; con «¿Por qué jugaste eso?»)
-- Llevarlo hasta el final. (base de Lichess)
-
-**Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
-
-<a id="ataque-enroque-largo"></a>
-
-### Contra el enroque largo
-
-**Objetivo:** Encuentra el punto de entrada contra un rey enrocado largo.
-
-**Prerrequisitos:** [Contra el enroque corto](#ataque-enroque-corto), [Mates de dos alfiles](#mate-alfiles)
-
-**Pasos del método que entrena:** evaluar, candidatas, calcular
-
-**Explicación:**
-
-1. Después de enrocar largo, el rey deja sin cuidado el peón de la orilla. Muchos jugadores gastan un turno en acercarse a él.
-2. La columna c y las dos diagonales hacia el rey son los caminos más frecuentes.
-3. Con enroques en lados distintos, los dos atacan. Cuenta turnos: si vas un paso atrás, primero frena al rival.
-
-**Ejemplos verificados:**
-
-- La dama se entrega en c6 para abrir la diagonal y el alfil da mate en a6.
-  `2kr3r/pp1n1p1q/2p5/8/5B2/2Q5/4BPPP/6K1 w - - 0 1`
-
-**Errores típicos:**
-
-- Atacar sin contar cuánto tarda el ataque del rival. (amenaza no vista)
-- No considerar la entrega que abre la diagonal. (candidata omitida; repasar: [Mates de dos alfiles](#mate-alfiles))
-
-**Ejercicios:**
-
-- Encontrar cómo empieza el ataque y qué consigue. (base de Lichess; con «¿Por qué jugaste eso?»)
-- Llevarlo hasta el final. (base de Lichess)
 
 **Criterio de dominio:** 6 de 8 posiciones nuevas al primer intento.
 

@@ -260,7 +260,7 @@ scenarios.terminado = async (open) => {
   user.notation = true;
   await user.seed({ ...approvedState(curriculum.map((s) => s.id)), partidas: [] });
   await user.sees('Terminaste las lecciones');
-  await user.sees('90 de 90 habilidades aprobadas');
+  await user.sees(`${curriculum.length} de ${curriculum.length} habilidades aprobadas`);
   await user.shot('inicio');
   await user.goTo('mapa');
   await user.sees('Etapa 11');

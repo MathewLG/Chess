@@ -2,7 +2,7 @@
 
 App web personal para aprender ajedrez desde cero. Nombre provisional.
 
-Incluye 110 lecciones en once etapas, de las reglas a la preparación avanzada, con diagnóstico inicial y repaso espaciado. Además tiene más de cien mil problemas con dificultad que se ajusta, estudios a fondo, partidas históricas para adivinar la jugada, un explorador de aperturas y partidas contra Stockfish con evaluación y calificación de cada jugada. También se puede jugar libremente, con reloj y nivel a elegir, contra la computadora o entre dos personas en el mismo dispositivo. Funciona sin cuenta, sin servidor y sin conexión después de la primera visita. El plan está en [PLAN.md](PLAN.md), el curso en [CURRICULUM.md](CURRICULUM.md) y las decisiones en [DECISIONS.md](DECISIONS.md).
+Incluye 90 lecciones en once etapas, de las reglas a la preparación avanzada, con diagnóstico inicial y repaso espaciado. Además tiene más de cien mil problemas con dificultad que se ajusta, estudios a fondo, partidas históricas para adivinar la jugada, un explorador de aperturas y partidas contra Stockfish con evaluación y calificación de cada jugada. También se puede jugar libremente, con reloj y nivel a elegir, contra la computadora o entre dos personas en el mismo dispositivo. Funciona sin cuenta, sin servidor y sin conexión después de la primera visita. El plan está en [PLAN.md](PLAN.md), el curso en [CURRICULUM.md](CURRICULUM.md) y las decisiones en [DECISIONS.md](DECISIONS.md).
 
 ## Probarla
 
