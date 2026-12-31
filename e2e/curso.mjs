@@ -75,7 +75,9 @@ export class CourseUser extends User {
       if (pos.turn === meta.bando) {
         // El motor entrega piezas si aun así gana; hay metas que lo prohíben.
         const keeps = ({ move }) => { const after = play(pos, move); return !legalMoves(after).some((u) => after.board.get(parseSquare(u.slice(2, 4)))); };
-        const lines = await engine.analyse(fenOf(pos), meta.conserva ? legalMoves(pos).length : 1);
+        // Con pocas líneas calcula más hondo; solo si ninguna conserva las piezas las mira todas.
+        let lines = await engine.analyse(fenOf(pos), meta.conserva ? 4 : 1);
+        if (meta.conserva && !lines.some(keeps)) lines = await engine.analyse(fenOf(pos), legalMoves(pos).length);
         const best = (meta.conserva && lines.find(keeps)) || lines[0];
         await this.sees('Te toca');
         await this.play(best.move);

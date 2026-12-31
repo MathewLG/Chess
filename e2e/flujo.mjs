@@ -349,6 +349,17 @@ scenarios.libre = async (open) => {
   assert.equal(await mine.innerText(), stopped, 'el tiempo no se guardó');
   await user.press('Continuar la partida');
   await user.turn('g1f3');
+  // Salir con el reloj andando también lo detiene.
+  await page.waitForTimeout(1300);
+  await page.getByRole('link', { name: 'Salir al inicio' }).or(page.getByRole('button', { name: 'Salir al inicio' })).tap();
+  await page.waitForURL(/inicio/);
+  const { white } = (await user.state()).libre.quedan;
+  await page.waitForTimeout(700);
+  await user.goTo('partida');
+  await user.sees('Partida en pausa');
+  assert.equal((await user.state()).libre.quedan.white, white, 'el reloj siguió fuera de la partida');
+  assert.ok(white < 298_500, 'no se descontó el tiempo antes de salir');
+  await user.press('Continuar la partida');
   await user.press('Abandonar');
   await page.getByRole('dialog').getByRole('button', { name: 'Abandonar' }).tap();
   await user.sees('Ganó la computadora');
