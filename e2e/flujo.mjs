@@ -157,7 +157,6 @@ const scenarios = {
     assert.equal((await user.progress()).bloque.intentos.length, 1);
     user.notation = false;
 
-    await user.press('Inicio');
     await user.press('Acerca de');
     await user.shot('acerca');
     for (const link of await page.locator('a[href^="/licencias/"]').all()) {
@@ -233,7 +232,7 @@ const scenarios = {
     await user.shot('aprobada');
     await user.press('Seguir con la sesión');
     await user.shot('inicio');
-    await user.press('Mapa del curso');
+    await user.press('Curso');
     await user.sees('Aprobada');
     await user.shot('mapa');
     return user;
@@ -267,17 +266,18 @@ scenarios.terminado = async (open) => {
   return user;
 };
 
-/** Con muchas etapas aprobadas, el mapa lleva a donde vas. */
+/** Con muchas etapas aprobadas, el mapa se abre en la etapa donde vas. */
 scenarios.mapa = async (open) => {
   const user = await open({ ...devices['iPhone 15'], colorScheme: 'light' }, 'tocar', CourseUser);
   user.notation = true;
   await user.seed({ ...approvedState(curriculum.filter((s) => s.etapa < 6).map((s) => s.id)), partidas: [] });
   await user.goTo('mapa');
   await user.shot('arriba');
-  await user.press('Ir a donde vas: etapa 6');
-  const box = await user.page.locator('#etapa-6').boundingBox();
-  assert.ok(box && box.y >= 0 && box.y < 300, `la etapa 6 quedó en ${box?.y}`);
-  await user.shot('etapa');
+  assert.deepEqual(await user.page.locator('details[open] h2').evaluateAll((all) => all.map((h) => h.id)), ['etapa-6']);
+  await user.page.locator('#etapa-1').tap();
+  await user.sees('El tablero');
+  await user.page.locator('#etapa-1').scrollIntoViewIfNeeded();
+  await user.shot('dos-abiertas');
   return user;
 };
 
@@ -287,7 +287,7 @@ scenarios.partida = async (open) => {
   await user.seed(approvedState([...before('primera-partida'), 'primera-partida']));
   user.notation = true;
   await user.goTo('partida');
-  await user.sees('Partida contra la computadora');
+  await user.sees('Tus piezas');
   await user.shot('preparar');
   await user.press('Jugar');
   // Jugadas malas a propósito: la dama sale y se regala.
@@ -317,6 +317,89 @@ scenarios.partida = async (open) => {
   await user.sees(/, 1 de/);
   await user.goTo('partida');
   await user.sees('Tus últimas partidas');
+  return user;
+};
+
+/** Partida libre contra la computadora, con reloj: corre, se pausa, se guarda y termina. Está abierta desde el primer día. */
+scenarios.libre = async (open) => {
+  const user = await open({ ...devices['iPhone 15'], colorScheme: 'light' }, 'tocar', CourseUser);
+  const { page } = user;
+  user.notation = true;
+  await user.goTo('partida');
+  await page.getByRole('radio', { name: '5 min', exact: true }).check();
+  await page.getByRole('radio', { name: /Nivel 3/ }).check();
+  await user.shot('preparar');
+  await user.press('Jugar');
+  await user.sees('El reloj empieza después de la primera jugada');
+  await user.turn('e2e4');
+  await user.turn('d2d4');
+  await user.shot('jugando');
+  const mine = page.getByRole('timer', { name: 'Tiempo de Tú' });
+  const before = await mine.innerText();
+  await page.waitForTimeout(1300);
+  assert.notEqual(await mine.innerText(), before, 'el reloj no avanza');
+  await user.press('Pausa');
+  await user.sees('Partida en pausa');
+  await user.shot('pausa');
+  const stopped = await mine.innerText();
+  await page.waitForTimeout(1300);
+  assert.equal(await mine.innerText(), stopped, 'el reloj sigue en la pausa');
+  await page.reload();
+  await user.sees('Partida en pausa');
+  assert.equal(await mine.innerText(), stopped, 'el tiempo no se guardó');
+  await user.press('Continuar la partida');
+  await user.turn('g1f3');
+  await user.press('Abandonar');
+  await page.getByRole('dialog').getByRole('button', { name: 'Abandonar' }).tap();
+  await user.sees('Ganó la computadora');
+  await user.shot('final');
+  await user.press('Jugar otra vez');
+  await user.sees('Pausa');
+  return user;
+};
+
+/** Dos personas en el mismo dispositivo: mate, deshacer, tablas, tiempo agotado y las tres formas de sentarse. */
+scenarios.dos = async (open) => {
+  const user = await open({ ...devices['iPhone 15'], colorScheme: 'light' }, 'tocar', CourseUser);
+  const { page } = user;
+  user.notation = true;
+  await user.goTo('partida');
+  await page.getByRole('radio', { name: 'Dos personas', exact: true }).check();
+  await user.shot('preparar');
+  await user.press('Jugar');
+  await user.move('g2g4');
+  await user.sees('Juegan las negras');
+  await user.press('Deshacer');
+  await user.sees('Juegan las blancas');
+  for (const uci of ['f2f3', 'e7e5', 'g2g4']) await user.move(uci);
+  await user.shot('frente');
+  await user.move('d8h4');
+  await user.sees('Ganan las negras');
+  await user.sees('Jaque mate: el rey');
+  await user.shot('mate');
+  await user.press('Cambiar opciones');
+  await page.getByRole('radio', { name: /Del mismo lado/ }).check();
+  await page.getByRole('radio', { name: 'Otro', exact: true }).check();
+  await page.getByLabel('Minutos').selectOption('1');
+  await page.getByLabel('Segundos extra').selectOption('2');
+  await user.shot('reloj-propio');
+  await user.press('Jugar');
+  await user.move('e2e4');
+  await user.sees('Juegan las negras');
+  assert.equal(await page.locator('[role=gridcell]').first().getAttribute('data-casilla'), 'h1', 'el tablero no giró');
+  await user.press('Acordar tablas');
+  await user.shot('acordar');
+  await user.press('Terminar en tablas');
+  await user.sees('De común acuerdo');
+  await user.press('Jugar otra vez');
+  await user.move('e2e4');
+  await user.sees('Juegan las negras');
+  await page.clock.install();
+  await page.clock.setFixedTime(new Date(Date.now() + 61_000));
+  await page.clock.runFor(200);
+  await user.sees('Se acabó el tiempo.');
+  await user.sees('Ganan las blancas');
+  await user.shot('tiempo');
   return user;
 };
 
@@ -375,9 +458,30 @@ scenarios['sin-conexion'] = async (open) => {
 scenarios.pantallas = async (open) => {
   const pages = ['inicio', 'mapa', 'ajustes', 'acerca', 'diagnostico', 'partida', 'habilidad/valor', 'leccion/salvar-pieza', 'leccion/evaluar-basico', 'leccion/rutina'];
   const user = await open({ viewport: { width: 390, height: 844 }, hasTouch: true }, 'tocar', CourseUser);
-  const { page } = user;
   user.notation = true;
   await user.seed(approvedState([...before('rutina')]));
+  return inspectPages(user, pages);
+};
+
+/** Lo mismo para jugar libremente: opciones, partida en marcha, pausa y final. */
+const freeScreens = {
+  opciones: { opcionesLibre: { modo: 'pc', nivel: 2, bando: 'white', asiento: 'frente', reloj: { minutos: 45, incremento: 5 } } },
+  'opciones-dos': { opcionesLibre: { modo: 'dos', nivel: 2, bando: 'white', asiento: 'frente' } },
+  frente: { libre: { id: 1, modo: 'dos', nivel: 1, bando: 'white', asiento: 'frente', jugadas: ['e2e4', 'e7e5', 'g1f3'] } },
+  pausa: { libre: { id: 2, modo: 'pc', nivel: 2, bando: 'white', asiento: 'frente', reloj: { minutos: 120, incremento: 5 }, quedan: { white: 7_000_000, black: 9_000 }, jugadas: ['e2e4', 'e7e5'] } },
+  final: { libre: { id: 3, modo: 'pc', nivel: 2, bando: 'white', asiento: 'frente', jugadas: ['e2e4', 'e7e5'], fin: { gana: 'black', motivo: 'rendicion' } } },
+};
+for (const [name, extra] of Object.entries(freeScreens)) {
+  scenarios[`pantallas-${name}`] = async (open) => {
+    const user = await open({ viewport: { width: 390, height: 844 }, hasTouch: true }, 'tocar', CourseUser);
+    user.notation = true;
+    await user.seed({ ...approvedState([...before('rutina')]), ...extra });
+    return inspectPages(user, ['partida']);
+  };
+}
+
+async function inspectPages(user, pages) {
+  const { page } = user;
   const found = [];
   for (const [width, height, size] of [[320, 568, 100], [390, 844, 100], [390, 844, 200], [1280, 800, 100]]) {
     await page.setViewportSize({ width, height });
@@ -397,7 +501,7 @@ scenarios.pantallas = async (open) => {
   }
   assert.equal(found.length, 0, [...new Set(found)].join('\n'));
   return user;
-};
+}
 
 /** Corre dentro de la página: desbordes, botones chicos, contraste y contenido tapado por la barra de abajo. */
 function inspect() {
@@ -423,6 +527,7 @@ function inspect() {
     const box = el.getBoundingClientRect();
     if (box.right > root.clientWidth + 1 || box.left < -1) problems.push(`${name(el)} se sale del ancho`);
   }
+  for (const el of document.querySelectorAll('.jugador > .crece')) if (el.scrollWidth > el.clientWidth) problems.push(`${name(el)} no cabe junto al reloj`);
   // Con la página hasta abajo, la barra fija no debe tapar lo último.
   window.scrollTo(0, root.scrollHeight);
   const fixed = [...document.querySelectorAll('main *')].filter((e) => ['fixed', 'sticky'].includes(getComputedStyle(e).position) && visible(e));

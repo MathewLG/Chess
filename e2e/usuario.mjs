@@ -18,8 +18,36 @@ export class User {
     const text = await this.page.evaluate(() => [document.body.innerText, ...[...document.querySelectorAll('[aria-label]')].map((e) => e.getAttribute('aria-label')), ...[...document.querySelectorAll('coords')].map((e) => `letras-visibles ${e.textContent}`)].join('\n'));
     assert.doesNotMatch(text, /\b[a-h][1-8]\b|x[a-h][1-8]|O-O|letras-visibles/);
   }
+  /** El tablero no se mueve ni cambia de tamaño entre pantallas de trabajo: depende de la ventana, no del texto. */
+  async steadyBoard() {
+    const now = await this.page.evaluate(() => {
+      const area = document.querySelector('.mesa-tablero');
+      if (!area) return;
+      const { x, y, width, height } = area.getBoundingClientRect();
+      const board = area.querySelector('.pareja') ? width : area.querySelector('.tablero').getBoundingClientRect().width;
+      return { key: [innerWidth, innerHeight, getComputedStyle(document.documentElement).fontSize].join(' '), box: [x, y + scrollY, width, height, board].map((n) => Math.round(n)).join(' ') };
+    });
+    if (!now) return;
+    // Al leer un texto largo se desplaza solo el texto; la página y el tablero se quedan quietos.
+    const moved = await this.page.evaluate(() => {
+      const panel = document.querySelector('.mesa-panel');
+      const top = () => document.querySelector('.mesa-tablero').getBoundingClientRect().top;
+      const [before, at] = [top(), panel.scrollTop];
+      panel.scrollTop = panel.scrollHeight;
+      scrollTo(0, 9999);
+      const result = { page: scrollY, board: top() - before, rest: panel.scrollHeight - panel.clientHeight - panel.scrollTop };
+      panel.scrollTop = at;
+      return result;
+    });
+    assert.ok(moved.page === 0 && moved.board === 0 && moved.rest <= 1, `se desplaza más que el texto: ${JSON.stringify(moved)}`);
+    this.boards ??= new Map();
+    const known = this.boards.get(now.key) ?? now.box;
+    assert.equal(now.box, known, `el tablero cambió de lugar o de tamaño (${now.key})`);
+    this.boards.set(now.key, known);
+  }
   async press(name) {
     await this.noNotation();
+    await this.steadyBoard();
     const target = this.page.getByRole('button', { name }).or(this.page.getByRole('link', { name })).first();
     if (this.input === 'teclado') {
       await target.waitFor();
@@ -77,6 +105,7 @@ export class User {
   }
   async shot(name) {
     await this.noNotation();
+    await this.steadyBoard();
     const overflow = await this.page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     assert.ok(overflow <= 0, `${name}: se desborda ${overflow}px`);
     if (!SHOTS) return;

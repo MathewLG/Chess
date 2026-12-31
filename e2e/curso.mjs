@@ -114,7 +114,7 @@ export class CourseUser extends User {
   /** En la partida completa: espera el turno, juega y espera la respuesta. */
   async turn(uci) {
     await this.sees(/Te toca|Pausa para pensar/);
-    const count = async () => (await this.state()).partidaAbierta.jugadas.length;
+    const count = async () => (({ partidaAbierta, libre }) => (partidaAbierta ?? libre).jugadas.length)(await this.state());
     const before = await count();
     await this.play(uci);
     for (let i = 0; i < 40 && (await count()) < before + 2; i++);
