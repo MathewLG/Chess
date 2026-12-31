@@ -144,3 +144,17 @@ Decisiones menores tomadas durante la construcción. Las que necesitan tu aproba
 109. **Evaluación y calificación de jugadas.** Una barra junto al tablero muestra quién va mejor, una gráfica recorre la partida completa y cada jugada recibe una calificación. La cuenta usa la probabilidad de ganar (curva pública de Lichess), no los centipeones: perder un peón con la partida ganada no es un error. Cortes: menos de 5 puntos, buena; de 5 a 10, imprecisa; de 10 a 20, error; 20 o más, error grave. «Gran jugada» exige que la segunda opción pierda 10 puntos o más; «brillante», que la jugada entregue material que antes no estaba en riesgo y siga siendo de las mejores. Lo que parece un fallo se mira por segunda vez con más tiempo antes de mostrarse.
 110. **La barra vive en el margen.** Así el tablero mide lo mismo con ella o sin ella. En las partidas libres se puede ocultar; en la partida guiada y en los ejercicios no aparece, porque la idea es que la persona evalúe primero.
 111. **La precisión no se convierte en nivel ni en Elo.** Es el promedio de las jugadas con la fórmula pública de Lichess y la app dice que una partida sencilla da una precisión alta.
+
+## Problemas, estudios y curso ampliado
+
+112. **Más de cien mil problemas, no unos cuantos.** Reconocer patrones pide volumen. Salen de la base de Lichess con filtros de votos y confiabilidad, repartidos por dificultad y tema, y cada solución se comprueba con Stockfish.
+113. **La dificultad se ajusta sola y se muestra como nivel, no como Elo.** Busca que salga bien alrededor de siete de cada diez. Se puede pedir más fácil o más difícil.
+114. **Los fallados vuelven** al día siguiente, a los tres días, a la semana y a las tres semanas.
+115. **Los problemas descansan de los exámenes.** Una posición que se usa en una lección no aparece en Problemas, para que el examen siga siendo nuevo.
+116. **Los estudios se escriben en texto y se compilan.** Un programa comprueba cada jugada por encontrar, cada error señalado y cada evaluación afirmada. Con una sola falla no se publica ninguno.
+117. **En los estudios cuenta cualquier jugada igual de buena,** aunque no sea la de la partida.
+118. **Veinte lecciones nuevas** (de 90 a 110): once de táctica y figuras de mate, cinco de finales de partidas reales, dos de apertura y dos de ataque según el enroque.
+119. **Los finales de «salvar» empiezan un paso antes.** Se toma la posición previa al error real de la partida, donde todavía había una sola jugada que aguantaba.
+120. **Minutos por día a elegir, de 15 a 120.** Con 15 minutos el curso avanza, pero el volumen de un jugador fuerte pide más. La app lo dice con cifras publicadas y no promete resultado.
+121. **Problemas y estudios se descargan al usarlos.** Instalarlos todos de golpe pesaría demasiado en la primera visita. En Ajustes hay un botón para bajarlos completos.
+122. **Los temas se comprueban en el tablero.** Las etiquetas de Lichess usan reglas más amplias que nuestras definiciones: de los «mates de Pillsbury» solo uno de cada veinte tenía la figura que la app describe. Cada tema tiene su regla y el que no se confirma se quita. Cuatro no se pueden comprobar así (jugada intermedia, defensa precisa, rey expuesto y obligado a mover) y conservan la etiqueta original.

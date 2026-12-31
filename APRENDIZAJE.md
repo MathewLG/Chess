@@ -78,6 +78,8 @@ Tomo esas ideas generales. No se copian sus lecciones, textos ni ejercicios.
 | Ejemplo resuelto | Ver cómo se piensa | Pensar sin guía | Dentro de la lección; se retira poco a poco |
 | Práctica de un tema | Fijar el patrón | Reconocerlo sin aviso | Después del ejemplo |
 | Práctica mezclada | Saber cuándo se aplica | Enseñar algo nuevo | Examen y repaso |
+| Problemas en volumen | Reconocer patrones sin buscarlos | Decir qué patrón te falta | Sección propia y bloque de la sesión diaria |
+| Estudio a fondo | Entender un tema completo, con sus excepciones | Usarlo bajo presión | Sección propia, desde la etapa 4 |
 | Mini-partida | Aplicar una idea con pocas piezas | Manejar una posición completa | Puente hacia la partida |
 | Partida completa | Integrar todo y descubrir huecos | Explicar qué concepto faltó | Una sesión de cada tres, aproximadamente |
 | Revisión de partida | Elegir qué estudiar después | Sustituir la lección | Máximo tres momentos; cada uno lleva a una lección |

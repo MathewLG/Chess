@@ -57,6 +57,7 @@ Solo si activas la interpretación de texto libre. `@anthropic-ai/sdk` 1.25.0 (A
 - El FEN es la posición **antes** de la jugada del rival. La primera jugada de `Moves` es del rival y la solución empieza en la segunda.
 - Todas las jugadas de la solución son únicas, salvo en mates en una, donde puede haber varios.
 - `Rating` mide la dificultad del ejercicio. La app no lo mostrará como tu Elo.
+- La sección **Problemas** usa más de cien mil, escogidos por tema y dificultad. Un proceso propio repasa cada solución con Stockfish antes de publicarla.
 - El nombre y el logo de Lichess no se usan como marca.
 
 ## Partidas de torneo difundidas por Lichess
@@ -67,6 +68,17 @@ Solo si activas la interpretación de texto libre. `@anthropic-ai/sdk` 1.25.0 (A
 - Cada posición guarda jugadores, torneo y dirección de la partida. La app los muestra al resolver y **Acerca de** da crédito a la fuente.
 - En los ejercicios sobre errores no se guardan los nombres de los jugadores: solo el torneo y la dirección.
 - El texto de la licencia viaja con la app en `licencias/cc-by-sa-4.0.txt`.
+
+## Nombres de aperturas
+
+- `lichess-org/chess-openings`, licencia CC0. Los nombres se tradujeron al español en `scripts/nombres-aperturas.ts`.
+
+## Partidas históricas
+
+- Los estudios y «Adivina la jugada» usan partidas jugadas entre el siglo XIX y la actualidad: jugadores, lugar, año, jugadas y resultado. Son hechos, y así los trata la app.
+- Se leyeron de colecciones públicas en PGN (`rozim/ChessData` y otras). **No se copió ningún comentario, signo de calificación ni variante** de esas colecciones; los importadores descartan todo lo que no sea una jugada.
+- Los comentarios y las variantes de los estudios se escribieron para este proyecto y cada afirmación se comprobó con Stockfish.
+- Esas colecciones no declaran una licencia. Si algún país protegiera la compilación como base de datos, el riesgo se reduce porque aquí solo viaja una selección propia y, en el explorador, solo cuentas. Es una valoración del proyecto, no un dictamen legal.
 
 ## Tablas de finales
 

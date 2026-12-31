@@ -14,6 +14,7 @@ Un curso dirigido de ajedrez en forma de app web personal. Enseña un concepto a
 | 2 | Una habilidad completa: **Capturar lo que está colgado** | Que la pruebes en tu iPhone y en escritorio |
 | 3 | Etapas 1 a 3, diagnóstico inicial, partidas y revisión, mapa, sesión diaria, PWA | Tu revisión |
 | 3 bis | Etapas 4 a 11 y entrenamiento después del curso | Tu revisión |
+| 3 ter | Juego libre, problemas en volumen, estudios a fondo, evaluación de cada jugada y veinte lecciones más | Tu revisión |
 | 4 | Pruebas completas, recorrido en navegador y revisión de accesibilidad | Tu confirmación para desplegar |
 
 Se eligió esa habilidad para la fase 2 porque obliga a probar todo: posiciones reales, capturas engañosas, «¿Por qué jugaste eso?», un error que lleva a otra habilidad y repaso.
@@ -44,6 +45,18 @@ Una sesión de 15 a 20 minutos se compone así. Las proporciones son mi punto de
 | Aplicación | 2 a 3 | Mini-partida o posición para explicar el porqué |
 
 La partida completa con revisión ocupa una sesión propia, cada tres sesiones aproximadamente y solo a partir del final de la etapa 1. Siempre puedes jugar más por tu cuenta.
+
+Con más tiempo por día (hasta 120 minutos, en Ajustes) la sesión agrega bloques de problemas y un estudio, no solo más lecciones.
+
+### Volumen: problemas, estudios y partidas
+
+Las lecciones enseñan las ideas; el nivel pide repetirlas muchas veces. Para eso hay tres espacios aparte:
+
+- **Problemas.** Posiciones de partidas reales, mezcladas o por tema, con dificultad que sigue a tus respuestas. Lo fallado vuelve al día siguiente y después cada vez más espaciado. También se puede calcular largo, resolver sin mover las piezas y entrenar contra reloj.
+- **Estudios.** Un tema por estudio, trabajado jugada por jugada: finales, ataque, estrategia, estructuras, aperturas, partidas comentadas y composiciones. Pide encontrar las jugadas importantes y explica por qué fallan las otras.
+- **Adivina la jugada.** Partidas completas de grandes jugadores. Decides antes de ver qué hicieron.
+
+La pantalla **El camino completo** dice cuánto trabajo pide cada tramo y qué no puede dar una app: torneos, rivales fuertes y un título.
 
 ## Aprender a pensar
 
@@ -106,6 +119,8 @@ graph LR
 ### Validador de contenido
 
 Un ejercicio se publica solo si pasa todo: posición legal, jugadas legales, línea reproducible, evaluación coherente con lo afirmado y solución única cuando se exige. En mates en una se acepta cualquier jugada que dé mate. Si algo falla, el build falla.
+
+Los problemas pasan por un proceso aparte, antes de guardarse: Stockfish repasa cada jugada de la solución. Los estudios se compilan igual: cada jugada por encontrar, cada error señalado y cada evaluación escrita se compara con el motor o con tablas exactas, y una sola falla detiene la publicación de todos.
 
 ### Posiciones nuevas
 

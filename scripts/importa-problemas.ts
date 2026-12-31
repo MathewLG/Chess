@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ARCHIVO, NIVELES, nivelDe } from '../src/problemas/formato.ts';
 import { CODIGO, TEMAS } from '../src/problemas/temas.ts';
+import { soloCiertos } from '../src/problemas/comprueba-temas.ts';
 import { fenOf, isLegal, load, play } from '../src/rules/position.ts';
 import { motorNativo } from '../src/validator/nativo.ts';
 import { pzstdLines } from './pzstd.ts';
@@ -129,7 +130,11 @@ function check(list: Fila[], log: string): Promise<Map<string, boolean>> {
   });
 }
 
-function write(levels: Fila[][]) {
+/** Deja solo los temas que se confirman en el tablero. */
+const ciertos = (f: Fila) => soloCiertos([...f.temas].map((c) => TEMAS[CODIGO.indexOf(c)]!.id), f.fen, f.moves.split(' ')).map((t) => CODIGO[TEMAS.findIndex((x) => x.id === t)]!).join('');
+
+function write(all: Fila[][]) {
+  const levels = all.map((list) => list.map((f) => ({ ...f, temas: ciertos(f) })).filter((f) => f.temas !== ''));
   const dir = new URL('../public/problemas/', import.meta.url);
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });

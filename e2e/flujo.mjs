@@ -18,6 +18,8 @@ import { initialState } from '../src/storage/state.ts';
 import { describe, HangingUser, positions } from './colgadas.mjs';
 import { lecciones } from '../src/lecciones/index.ts';
 import { construye } from '../src/lecciones/index.ts';
+import { lee } from '../src/problemas/formato.ts';
+import { fenOf, legalMoves, load, play } from '../src/rules/position.ts';
 import { CourseUser } from './curso.mjs';
 import { SHOTS } from './usuario.mjs';
 
@@ -556,6 +558,171 @@ for (const [name, extra] of Object.entries(freeScreens)) {
     user.notation = true;
     await user.seed({ ...approvedState([...before('rutina')]), ...extra });
     return inspectPages(user, ['partida']);
+  };
+}
+
+/** Guarda los problemas que la app descarga y reconoce el que está en el tablero. */
+function conProblemas(user) {
+  const known = [];
+  const { page } = user;
+  page.on('response', async (r) => {
+    if (r.url().includes('/problemas/')) known.push(...lee(await r.text()));
+  });
+  const grid = () => page.locator('main .tablero [role=gridcell]').evaluateAll((cells) => cells.map((c) => `${c.dataset.casilla}, ${c.getAttribute('aria-label').split(', ').at(-1)}`).sort().join('|'));
+  const same = (fen) => describe(fen).split('|').sort().join('|');
+  return async (antes) => {
+    for (let i = 0; i < 100; i++) {
+      const now = (await page.locator('main .tablero').count()) ? await grid() : '';
+      const p = known.find((x) => x.id !== antes && now === same(fenOf(play(load(x.fen), x.jugadas[0]))));
+      if (p) return p;
+      await page.waitForTimeout(100);
+    }
+    throw new Error('no reconozco el problema en pantalla');
+  };
+}
+scenarios['resuelve-problemas'] = async (open) => {
+  const user = await open({ ...devices['iPhone 15'], colorScheme: 'light' }, 'tocar', CourseUser);
+  const { page } = user;
+  user.notation = true;
+  const current = conProblemas(user);
+  await user.seed(approvedState(before('mate-en-dos')));
+  await user.press('Problemas');
+  await user.press('Resolver 10 problemas mezclados');
+  let last;
+  for (let i = 0; i < 10; i++) {
+    const p = await current(last);
+    last = p.id;
+    await page.waitForTimeout(300);
+    if (i === 1) {
+      // Falla a propósito: una jugada que no es la solución ni un mate.
+      const pos = play(load(p.fen), p.jugadas[0]);
+      await user.move(legalMoves(pos).find((u) => u.length === 4 && u !== p.jugadas[1] && !play(pos, u).isCheckmate()));
+      await user.shot('fallo');
+      await user.press(/^Ver la solución/);
+    } else for (const [k, uci] of p.jugadas.slice(1).entries()) if (k % 2 === 0) { await user.play(uci); await page.waitForTimeout(500); }
+    if (i < 2) await user.shot(`resuelto-${i}`);
+    await user.press(i === 9 ? 'Ver mi resultado' : 'Siguiente problema');
+  }
+  await user.sees('de 10 a la primera');
+  await user.shot('serie');
+  const { problemas } = await user.state();
+  assert.equal(problemas.hechos, 10);
+  assert.equal(problemas.bien, 9);
+  // El fallado vuelve al día siguiente.
+  await page.clock.install({ time: Date.now() + 86_400_000 });
+  await page.reload();
+  await user.goTo('problemas');
+  await user.press('Repetir el que fallaste');
+  await current();
+  user.boards.clear();
+  // Contra reloj: dos aciertos y tres fallas terminan la ronda.
+  await user.goTo('problemas/reloj');
+  await user.press('Empezar');
+  last = undefined;
+  for (let i = 0; i < 5; i++) {
+    const p = await current(last);
+    last = p.id;
+    const pos = play(load(p.fen), p.jugadas[0]);
+    if (i < 2) for (const [k, uci] of p.jugadas.slice(1).entries()) { if (k % 2 === 0) { await user.play(uci); await page.waitForTimeout(300); } }
+    else await user.move(legalMoves(pos).find((u) => u.length === 4 && u !== p.jugadas[1] && !play(pos, u).isCheckmate()));
+    await page.waitForTimeout(300);
+  }
+  await user.sees('Tres equivocaciones');
+  await user.shot('reloj');
+  assert.equal((await user.state()).problemas.marca, 2);
+  return user;
+};
+scenarios['resuelve-estudio'] = async (open) => {
+  const user = await open({ viewport: { width: 1280, height: 800 }, colorScheme: 'light' }, 'raton', CourseUser);
+  const { page } = user;
+  user.notation = true;
+  await user.seed(approvedState(curriculum.map((s) => s.id)));
+  const study = JSON.parse(readFileSync(new URL('../public/estudios/lucena-philidor.json', import.meta.url), 'utf8'));
+  await user.goTo('estudios/lucena-philidor');
+  for (const [n, chapter] of study.capitulos.entries()) {
+    await page.getByRole('heading', { name: chapter.titulo }).waitFor();
+    if (n === 0) await user.shot('inicio');
+    await user.press(/^(Empezar|Ver las jugadas)$/);
+    const finds = chapter.pasos.map((p, i) => (p.b ? i : -1)).filter((i) => i >= 0);
+    const board = () => page.locator('main .tablero [role=gridcell]').evaluateAll((cells) => cells.map((c) => `${c.dataset.casilla}, ${c.getAttribute('aria-label').split(', ').at(-1)}`).sort().join('|'));
+    for (const i of finds) {
+      const fen = fenOf(chapter.pasos.slice(0, i).reduce((p, s) => play(p, s.u), load(chapter.fen)));
+      const goal = describe(fen).split('|').sort().join('|');
+      const asking = page.getByText(/^Juegan las (blancas|negras)\./);
+      for (let k = 0; k < 80 && !((await board()) === goal && (await asking.count())); k++) {
+        const go = page.getByRole('button', { name: 'Continuar', exact: true });
+        if (await go.count()) await go.click();
+        await page.waitForTimeout(120);
+      }
+      if (n === 0 && i === finds[0]) {
+        const bad = Object.entries(chapter.pasos[i].j).sort((a, b) => a[1][0] - b[1][0])[0][0];
+        await user.play(bad);
+        await user.sees('Todavía no');
+        await user.shot('fallo');
+        await user.press('Intentar otra vez');
+      }
+      await user.play(chapter.pasos[i].u);
+      await page.getByRole('heading', { name: /^(Bien|También sirve)$/ }).or(page.getByRole('button', { name: /Continuar|Terminar/ })).first().waitFor();
+      if (n === 0 && i === finds[0]) await user.shot('acierto');
+    }
+    for (let k = 0; k < 80 && !(await page.getByRole('button', { name: 'Terminar', exact: true }).count()); k++) {
+      const go = page.getByRole('button', { name: 'Continuar', exact: true });
+      if (await go.count()) await go.click();
+      await page.waitForTimeout(120);
+    }
+    await user.shot(`cierre-${n}`);
+    await user.press('Terminar');
+    user.boards.clear();
+    await user.shot(`resultado-${n}`);
+    if (n < study.capitulos.length - 1) await user.press('Siguiente capítulo');
+  }
+  await user.sees('Estudio terminado');
+  const asked = study.capitulos.flatMap((c) => c.pasos).filter((p) => p.b).length;
+  assert.deepEqual((await user.state()).estudios['lucena-philidor'].ultima, [asked - 1, asked]);
+  // Explorador: jugar la apertura española y ver su nombre.
+  await user.goTo('estudios/aperturas');
+  await user.sees('Mueve para empezar');
+  for (const uci of ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1b5']) { await user.move(uci); await page.waitForTimeout(250); }
+  await user.sees('Apertura española');
+  await user.shot('espanola');
+  return user;
+};
+scenarios['descarga-todo'] = async (open) => {
+  const user = await open({ ...devices['iPhone 15'], colorScheme: 'light' }, 'tocar', CourseUser);
+  const { page } = user;
+  user.notation = true;
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await user.seed(approvedState(curriculum.map((s) => s.id)));
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+  await user.goTo('ajustes');
+  await user.press(/^Descargar problemas y estudios/);
+  await page.getByText('Todo está descargado').waitFor({ timeout: 60_000 });
+  await user.shot('descargado');
+  await page.context().setOffline(true);
+  await page.reload();
+  await user.goTo('problemas/hoy');
+  await user.sees('Encuentra la mejor jugada');
+  await user.goTo('estudios/lucena-philidor');
+  await user.sees('Construir el puente');
+  await user.goTo('estudios/aperturas');
+  await user.sees('Mueve para empezar');
+  return user;
+};
+
+/** Pantallas de problemas, estudios, explorador y camino, con y sin historial. */
+const training = {
+  problemas: ['problemas', 'problemas/hoy'],
+  'problemas-formas': ['problemas/largo', 'problemas/ciegas', 'problemas/reloj'],
+  estudios: ['estudios', 'estudios/lucena-philidor'],
+  'estudios-explora': ['estudios/adivina', 'estudios/aperturas'],
+  camino: ['camino', 'ajustes'],
+};
+for (const [name, pages] of Object.entries(training)) {
+  scenarios[`entrena-${name}`] = async (open) => {
+    const user = await open({ viewport: { width: 390, height: 844 }, hasTouch: true }, 'tocar', CourseUser);
+    user.notation = true;
+    await user.seed(approvedState(curriculum.map((s) => s.id)));
+    return inspectPages(user, pages);
   };
 }
 

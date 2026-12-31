@@ -4,6 +4,7 @@ import { ARCHIVO, lee, NIVELES, nivelDe, type Problema } from '../src/problemas/
 import { archivosPara, elige, ESPERAS, esEstadoProblemas, estaVisto, inicial, marcaVisto, porRepetir, registra, repite } from '../src/problemas/motor.ts';
 import tamanos from '../src/problemas/archivos.json' with { type: 'json' };
 import { aCiegas, tareaDe } from '../src/problemas/tarea.ts';
+import { soloCiertos } from '../src/problemas/comprueba-temas.ts';
 import { CODIGO, TEMAS } from '../src/problemas/temas.ts';
 import { isLegal, load, play } from '../src/rules/position.ts';
 
@@ -74,6 +75,11 @@ describe('problema como tarea', () => {
 });
 
 describe('temas', () => {
+  it('una etiqueta que el tablero contradice no se nombra', () => {
+    // Torre en la columna de la dama y alfil en otra diagonal: es mate de la ópera, no de Pillsbury.
+    const fen = '3r1k1r/pq3pp1/4p3/5nBp/7P/5N2/P4PP1/3R2K1 b - - 0 1';
+    expect(soloCiertos(['operaMate', 'pillsburysMate', 'mateIn1'], fen, ['a7a6', 'd1d8'])).toEqual(['operaMate', 'mateIn1']);
+  });
   it('cada tema tiene un código propio y una definición', () => {
     expect(new Set(CODIGO).size).toBe(CODIGO.length);
     expect(CODIGO.length).toBeGreaterThanOrEqual(TEMAS.length);
@@ -96,6 +102,8 @@ describe('archivos publicados', () => {
       for (const p of list) {
         if (ids.has(p.id) || nivelDe(p.rating) !== n - 1 || p.jugadas.length % 2 || p.temas.length === 0) throw new Error(`${f} ${p.id}`);
         ids.add(p.id);
+        const ciertos = soloCiertos(p.temas, p.fen, p.jugadas);
+        if (ciertos.length < p.temas.length) throw new Error(`${f} ${p.id}: el tablero contradice ${p.temas.filter((t) => !ciertos.includes(t))}`);
         let pos = load(p.fen);
         for (const u of p.jugadas) { if (!isLegal(pos, u)) throw new Error(`${f} ${p.id} ${u}`); pos = play(pos, u); }
       }

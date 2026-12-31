@@ -2,7 +2,7 @@
 
 App web personal para aprender ajedrez desde cero. Nombre provisional.
 
-Incluye once etapas, de las reglas a la preparación avanzada, con diagnóstico inicial, repaso espaciado y partidas contra Stockfish con revisión. También se puede jugar libremente, con reloj y nivel a elegir, contra la computadora o entre dos personas en el mismo dispositivo. Funciona sin cuenta, sin servidor y sin conexión después de la primera visita. El plan está en [PLAN.md](PLAN.md), el curso en [CURRICULUM.md](CURRICULUM.md) y las decisiones en [DECISIONS.md](DECISIONS.md).
+Incluye 110 lecciones en once etapas, de las reglas a la preparación avanzada, con diagnóstico inicial y repaso espaciado. Además tiene más de cien mil problemas con dificultad que se ajusta, estudios a fondo, partidas históricas para adivinar la jugada, un explorador de aperturas y partidas contra Stockfish con evaluación y calificación de cada jugada. También se puede jugar libremente, con reloj y nivel a elegir, contra la computadora o entre dos personas en el mismo dispositivo. Funciona sin cuenta, sin servidor y sin conexión después de la primera visita. El plan está en [PLAN.md](PLAN.md), el curso en [CURRICULUM.md](CURRICULUM.md) y las decisiones en [DECISIONS.md](DECISIONS.md).
 
 ## Probarla
 
@@ -48,6 +48,10 @@ Para volver a elegir contenido, con la [base de ejercicios de Lichess](https://d
 | `node scripts/genera-tempranos.ts` | Mates de las primeras jugadas |
 | `node scripts/importa-avanzadas.ts <archivo> [lote...]` | Táctica, cálculo, ataque y defensa |
 | `node scripts/importa-partidas.ts <carpeta> [lote...]` | Estrategia, planes y análisis, desde las [partidas de torneo](https://database.lichess.org/#broadcasts) |
+| `node scripts/importa-problemas.ts <archivo> <carpeta de trabajo>` | Todos los problemas. Va después de los demás importadores: aparta los que ya usan las lecciones |
+| `node scripts/compila-estudios.ts <carpeta de trabajo>` | Comprueba los estudios de `src/estudios/contenido` y los publica solo si no hay ninguna falla |
+| `node scripts/importa-adivina.ts <carpeta de trabajo> <carpeta con PGN>` | «Adivina la jugada» |
+| `node scripts/importa-aperturas.ts <carpeta con nombres> <archivos PGN>` | Explorador de aperturas |
 | `node scripts/genera-repertorio.ts` | Repertorio y sus sorpresas |
 | `node scripts/genera-tablas.ts <programa> <carpeta>` | Finales exactos. El programa se compila desde `scripts/tablas/tablas.cpp` |
 
