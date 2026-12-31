@@ -153,14 +153,17 @@ const clasifica: Constructor = ([key], id, notacion) => {
     explica: `${FALLO[f]}.`, falla: 'Compara la posición antes y después de la jugada: ¿el problema ya existía o lo creó la jugada?', pista: 'Mira primero si la pieza que cae ya estaba atacada.', razon: razonDe('¿Qué costumbre lo evita?', CURA, f),
   });
 };
-const CORTO: Record<Fallo, string> = { amenaza: 'amenazas no atendidas', suelta: 'piezas que dejé sin defensa al mover', oportunidad: 'oportunidades que no vi', juicio: 'planes equivocados sin perder nada' };
+const CORTO: Record<Fallo, [uno: string, varios: string]> = {
+  amenaza: ['amenaza no atendida', 'amenazas no atendidas'], suelta: ['pieza que dejé sin defensa al mover', 'piezas que dejé sin defensa al mover'],
+  oportunidad: ['oportunidad que no vi', 'oportunidades que no vi'], juicio: ['plan equivocado sin perder nada', 'planes equivocados sin perder nada'],
+};
 const ENTRENA: Record<Fallo, string> = { amenaza: 'Ejercicios de defensa y de encontrar amenazas', suelta: 'La revisión antes de mover y seguridad de piezas', oportunidad: 'Táctica: jaques y capturas', juicio: 'Evaluación y planes' };
 /** `agrupa|a-b-c-d`: cuántos errores de cada clase. La mayor es única. */
 const agrupa: Constructor = ([counts], id) => {
   const n = counts!.split('-').map(Number);
   const keys = Object.keys(CORTO) as Fallo[];
   const top = keys[n.indexOf(Math.max(...n))]!;
-  return pregunta(id, { titulo: '¿Qué entrenas primero?', texto: `Ejemplo de lista después de varias partidas: ${keys.map((k, i) => `${n[i]} ${CORTO[k]}`).join(', ')}. Todos costaron más o menos lo mismo.`, vista: { fen: '8/8/8/8/8/8/8/8 w - - 0 1' }, opciones: keys.map((k) => ({ id: k, texto: ENTRENA[k] })), correcta: top, explica: `Es el error repetido: ${n[keys.indexOf(top)]} veces. Los demás pueden esperar.`, falla: 'No todos a la vez. ¿Cuál aparece más?', pista: 'Busca el número más grande.' });
+  return pregunta(id, { titulo: '¿Qué entrenas primero?', texto: `Ejemplo de lista después de varias partidas: ${keys.map((k, i) => `${n[i]} ${CORTO[k][n[i] === 1 ? 0 : 1]}`).join(', ')}. Todos costaron más o menos lo mismo.`, vista: { fen: '8/8/8/8/8/8/8/8 w - - 0 1' }, opciones: keys.map((k) => ({ id: k, texto: ENTRENA[k] })), correcta: top, explica: `Es el error repetido: ${n[keys.indexOf(top)]} veces. Los demás pueden esperar.`, falla: 'No todos a la vez. ¿Cuál aparece más?', pista: 'Busca el número más grande.' });
 };
 const dAgrupa: Ranura = (azar) => { const top = ruedo(azar, 4); const max = 4 + ruedo(azar, 4); return `agrupa|${[0, 1, 2, 3].map((i) => (i === top ? max : ruedo(azar, max - 1))).join('-')}`; };
 const dK = (parte: [number, number], f?: Fallo) => de('clasifica', 'criticos', ['cambia'], parte, undefined, (r) => (f ? fallo(r) === f : fallo(r) !== undefined));
