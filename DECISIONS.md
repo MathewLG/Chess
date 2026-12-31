@@ -128,3 +128,16 @@ Decisiones menores tomadas durante la construcción. Las que necesitan tu aproba
 96. **El mapa tiene un atajo a la etapa en curso.** Con 90 habilidades, buscarla bajando era lento.
 97. **«Código fuente» enlaza a la versión exacta publicada,** no a la portada del repositorio. La GPL pide el código que corresponde a lo que se usa.
 98. **Cloudflare publica desde GitHub.** Lo conectó el dueño del proyecto. Subir a la rama principal equivale a publicar.
+
+## Pulido y juego libre
+
+99. **El tablero no cambia de tamaño ni se mueve.** Su medida depende solo de la ventana. Si el texto no cabe, se desliza el texto. Una prueba lo comprueba en cada pantalla que recorre.
+100. **Navegación fija con cuatro secciones:** Inicio, Curso, Partidas y Ajustes. Durante una lección o una partida se oculta para dejarle el espacio al tablero.
+101. **El mapa se abre en la etapa en curso** y las demás quedan plegadas. Reemplaza el atajo de la decisión 96.
+102. **Iconos de Material Symbols,** con licencia Apache-2.0. Reemplaza la regla de no usar iconos.
+103. **Jugar libremente está abierto desde el primer día.** Lo pidió el dueño del proyecto. La partida guiada, con pausas y revisión, sigue abriéndose al aprender todas las reglas.
+104. **Las partidas libres no cuentan para aprobar.** Contra la computadora se pueden mandar a revisión al terminar; entonces sí quedan en la lista.
+105. **Dos personas en el mismo dispositivo,** con tres formas de sentarse. Frente a frente gira las piezas negras, no el tablero. Sigue fuera de alcance jugar por internet.
+106. **El reloj empieza después de la primera jugada** y se detiene solo al salir de la app. Es para practicar, no para competir.
+107. **Sin tiempo se pierde,** salvo que al otro bando no le alcancen las piezas para dar mate; entonces son tablas.
+108. **Deshacer solo existe sin reloj.** Contra la computadora regresa la jugada de los dos.

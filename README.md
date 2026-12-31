@@ -2,7 +2,7 @@
 
 App web personal para aprender ajedrez desde cero. Nombre provisional.
 
-Incluye once etapas, de las reglas a la preparación avanzada, con diagnóstico inicial, repaso espaciado y partidas contra Stockfish con revisión. Funciona sin cuenta, sin servidor y sin conexión después de la primera visita. El plan está en [PLAN.md](PLAN.md), el curso en [CURRICULUM.md](CURRICULUM.md) y las decisiones en [DECISIONS.md](DECISIONS.md).
+Incluye once etapas, de las reglas a la preparación avanzada, con diagnóstico inicial, repaso espaciado y partidas contra Stockfish con revisión. También se puede jugar libremente, con reloj y nivel a elegir, contra la computadora o entre dos personas en el mismo dispositivo. Funciona sin cuenta, sin servidor y sin conexión después de la primera visita. El plan está en [PLAN.md](PLAN.md), el curso en [CURRICULUM.md](CURRICULUM.md) y las decisiones en [DECISIONS.md](DECISIONS.md).
 
 ## Probarla
 
