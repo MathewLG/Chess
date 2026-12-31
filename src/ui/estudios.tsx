@@ -80,7 +80,7 @@ function Portada() {
       <section>
         <h2>Para explorar</h2>
         <ul class="grupo">
-          <li><a class="renglon-lista" href="#/estudios/adivina"><Icono nombre="partidas" /><span class="crece"><strong>Adivina la jugada</strong><span class="dato">{PARTIDAS.length} partidas de grandes jugadores. Te sientas en su lugar y decides antes de ver qué hicieron.{games > 0 ? ` Llevas ${games}.` : ''}</span></span><Icono nombre="adelante" /></a></li>
+          {PARTIDAS.length > 0 && <li><a class="renglon-lista" href="#/estudios/adivina"><Icono nombre="partidas" /><span class="crece"><strong>Adivina la jugada</strong><span class="dato">{PARTIDAS.length} partidas de grandes jugadores. Te sientas en su lugar y decides antes de ver qué hicieron.{games > 0 ? ` Llevas ${games}.` : ''}</span></span><Icono nombre="adelante" /></a></li>}
           <li><a class="renglon-lista" href="#/estudios/aperturas"><Icono nombre="explorar" /><span class="crece"><strong>Explorador de aperturas</strong><span class="dato">Mueve las piezas y mira cómo se llama cada camino y qué se suele jugar después.</span></span><Icono nombre="adelante" /></a></li>
         </ul>
       </section>

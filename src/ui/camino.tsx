@@ -9,14 +9,17 @@ import { useStore } from './store.ts';
 const miles = (n: number) => n.toLocaleString('es-MX');
 const PROBLEMAS = TAMANOS.reduce((a, b) => a + b, 0) * ARCHIVO;
 
+const HAY = ESTUDIOS.length + PARTIDAS.length;
 /** Metas de trabajo por tramo. Son volumen, no una promesa de nivel. */
-const TRAMOS: { nombre: string; etapas: [number, number]; problemas: number; estudios: number; partidas: number; senal: string }[] = [
+const METAS: { nombre: string; etapas: [number, number]; problemas: number; estudios: number; partidas: number; senal: string }[] = [
   { nombre: 'Jugar sin regalar piezas', etapas: [1, 3], problemas: 300, estudios: 0, partidas: 20, senal: 'Terminas partidas sin perder piezas en una jugada y sabes dar mate con dama o con torre.' },
   { nombre: 'Ver la táctica', etapas: [4, 6], problemas: 3000, estudios: 12, partidas: 150, senal: 'Reconoces de un vistazo los golpes de dos jugadas y ganas los finales básicos contra la computadora.' },
   { nombre: 'Jugar con un plan', etapas: [7, 9], problemas: 10_000, estudios: 40, partidas: 500, senal: 'Explicas qué quiere cada bando antes de calcular, y tus aperturas salen de ideas y no de memoria.' },
   { nombre: 'Encontrar tus propios errores', etapas: [10, 11], problemas: 30_000, estudios: 80, partidas: 1500, senal: 'Revisas tus partidas sin computadora y aciertas en dónde se decidieron.' },
   { nombre: 'Competir y especializarte', etapas: [11, 11], problemas: 60_000, estudios: 200, partidas: 3000, senal: 'Preparas rivales concretos y tu nivel lo miden los torneos, no una app.' },
 ];
+/** Nunca se piden más estudios de los publicados. */
+const TRAMOS = METAS.map((t) => ({ ...t, estudios: Math.min(t.estudios, HAY) }));
 /** Horas de práctica que reportaron los jugadores en el estudio de Campitelli y Gobet. */
 const HORAS_MINIMAS = 3000;
 
@@ -41,7 +44,7 @@ export function Camino() {
         <dl class="grupo cuentas">
           <div><dt>Lecciones aprobadas</dt><dd>{done.lecciones} <span class="dato">de {curriculum.length}</span></dd></div>
           <div><dt>Problemas</dt><dd>{miles(done.problemas)} <span class="dato">de {miles(PROBLEMAS)}</span></dd></div>
-          <div><dt>Estudios y partidas adivinadas</dt><dd>{done.estudios} <span class="dato">de {ESTUDIOS.length + PARTIDAS.length}</span></dd></div>
+          <div><dt>Estudios y partidas adivinadas</dt><dd>{done.estudios} <span class="dato">de {HAY}</span></dd></div>
           <div><dt>Partidas con revisión</dt><dd>{done.partidas}</dd></div>
         </dl>
       </section>

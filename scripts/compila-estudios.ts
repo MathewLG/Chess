@@ -1,7 +1,7 @@
 /**
  * Comprueba los estudios de `src/estudios/contenido/` y los publica en `public/estudios/`.
  *
- *   node scripts/compila-estudios.ts <carpeta de trabajo> [--tablas <programa> <carpeta>] [--lee] [id...]
+ *   node scripts/compila-estudios.ts <carpeta de trabajo> [--tablas <programa> <carpeta>] [--lee | --listos] [id...]
  *
  * Los finales de hasta cinco piezas usan las tablas exactas; lo demás, Stockfish con todas las jugadas legales.
  * Los análisis se guardan en la carpeta de trabajo para no repetirlos. `--lee` solo revisa que todo se pueda jugar.
@@ -31,7 +31,9 @@ if (process.send) {
   const at = args.indexOf('--tablas');
   const tablas = at >= 0 ? args.splice(at, 3).slice(1) as [string, string] : undefined;
   const soloLee = args.includes('--lee');
-  const only = args.filter((a) => a !== '--lee');
+  /** Publica lo que ya está completo sin analizar nada más. */
+  const listos = args.includes('--listos');
+  const only = args.filter((a) => a !== '--lee' && a !== '--listos');
   const dir = new URL('../src/estudios/contenido/', import.meta.url);
   const todos: Estudio[] = [];
   for (const f of readdirSync(dir).filter((x) => x.endsWith('.ts')).sort()) todos.push(...((await import(new URL(f, dir).href)) as { default: Estudio[] }).default);
@@ -42,7 +44,7 @@ if (process.send) {
   const elegidos = todos.filter((e) => only.length === 0 || only.includes(e.id));
   const missing = new Set(elegidos.flatMap((e) => revisaEstudio(e, (fen) => known.get(fen)).faltan));
   console.log(`${elegidos.length} estudios, ${known.size} posiciones analizadas, faltan ${missing.size}`);
-  if (!soloLee && missing.size > 0) {
+  if (!soloLee && !listos && missing.size > 0) {
     if (tablas) for (const [fen, j] of exactas([...missing], tablas)) { known.set(fen, j); missing.delete(fen); appendFileSync(log, `${JSON.stringify({ fen, j })}\n`); }
     await analiza([...missing], (fen, j) => { known.set(fen, j); appendFileSync(log, `${JSON.stringify({ fen, j })}\n`); });
   }
@@ -50,13 +52,14 @@ if (process.send) {
   let bad = 0;
   mkdirSync(new URL('../public/estudios/', import.meta.url), { recursive: true });
   for (const e of elegidos) {
-    const { capitulos, problemas } = revisaEstudio(e, (fen) => known.get(fen));
+    const { capitulos, problemas, faltan } = revisaEstudio(e, (fen) => known.get(fen));
     for (const p of problemas) console.log(`  ${p}`);
     if (problemas.length > 0) { bad++; continue; }
+    if (faltan.length > 0 && !soloLee) { console.log(`  ${e.id}: faltan ${faltan.length} posiciones, no se publica`); continue; }
     fichas.push({ id: e.id, area: e.area, titulo: e.titulo, resumen: e.resumen, antes: e.antes, capitulos: capitulos.length, jugadas: capitulos.reduce((n, c) => n + c.pasos.filter((p) => p.b).length, 0) });
     if (!soloLee) writeFileSync(new URL(`../public/estudios/${e.id}.json`, import.meta.url), JSON.stringify({ id: e.id, ...(e.partida ? { partida: e.partida } : {}), capitulos } satisfies EstudioListo));
   }
-  if (!soloLee && only.length === 0 && bad === 0) writeFileSync(new URL('../src/estudios/indice.json', import.meta.url), `[\n${fichas.map((f) => JSON.stringify(f)).join(',\n')}\n]\n`);
+  if (!soloLee && only.length === 0 && (bad === 0 || listos)) writeFileSync(new URL('../src/estudios/indice.json', import.meta.url), `[\n${fichas.map((f) => JSON.stringify(f)).join(',\n')}\n]\n`);
   console.log(`${bad === 0 ? 'Todo bien' : `${bad} con problemas`}. Jugadas por encontrar: ${fichas.reduce((n, f) => n + f.jugadas, 0)}`);
   if (bad > 0) process.exitCode = 1;
 }
