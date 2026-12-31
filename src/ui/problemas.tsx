@@ -73,7 +73,7 @@ function Portada() {
         <p class="marcador"><strong>Nivel {nivelVisible(e)}</strong> de {NIVELES.length}</p>
         <p>{e.hechos === 0
           ? 'El nivel sube y baja con tus respuestas. Los primeros diez problemas sirven para encontrarlo.'
-          : `${miles(e.hechos)} ${e.hechos === 1 ? 'problema hecho' : 'problemas hechos'}, ${Math.round((e.bien / e.hechos) * 100)} % a la primera. Hoy llevas ${doneToday}.`}</p>
+          : `${miles(e.hechos)} ${e.hechos === 1 ? 'problema hecho' : 'problemas hechos'}, ${Math.round((e.bien / e.hechos) * 100)} % a la primera. Hoy llevas ${doneToday}.`}</p>
         {e.hechos > 0 && (
           <ol class="semana" aria-label="Problemas por día, última semana">
             {week.map(({ d, n }) => (

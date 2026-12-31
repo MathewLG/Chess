@@ -64,7 +64,7 @@ export function Explorador() {
                       <strong>{san(pos, u, notation)}</strong>
                       {child ? <span class="dato">{tree.nombres[child - 1]}</span> : null}
                       {n >= BASTAN && <span class="reparto" aria-hidden="true"><span style={{ flexGrow: a }} /><span style={{ flexGrow: b }} /><span style={{ flexGrow: c }} /></span>}
-                      {n >= BASTAN && <span class="dato">Ganan blancas {pct(a)} %, tablas {pct(b)} %, ganan negras {pct(c)} %</span>}
+                      {n >= BASTAN && <span class="dato">Ganan blancas {pct(a)} %, tablas {pct(b)} %, ganan negras {pct(c)} %</span>}
                     </span>
                     <span class="dato">{n > 0 ? miles(n) : ''}</span>
                   </button>

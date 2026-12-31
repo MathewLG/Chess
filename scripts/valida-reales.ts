@@ -18,7 +18,7 @@ import { fenOf, legalMoves, load, material, passTurn, play } from '../src/rules/
 import { createNodeEngine } from '../src/validator/node-engine.ts';
 import { ANALISIS } from '../src/validator/reales.ts';
 
-const WORKERS = 4;
+const WORKERS = Number(process.env.HILOS ?? 4);
 const NODES = 400_000;
 /** Tolerancia entre los dos motores, en puntos de probabilidad de ganar. */
 const MARGEN = 10;
@@ -27,7 +27,7 @@ const BASICOS = ['salvar', 'amenaza', 'responde', 'evaluar', 'rutina', 'defender
 const EXACTOS = ['finalpeon', 'carrera', 'zugzwang', 'torre', 'menores'];
 /** Lo que se guarda no es el análisis de todas las jugadas, sino una comparación. */
 const PARCIALES = ['refuta', 'quieta', 'compara', 'factores', 'compensa'];
-const COMPLETOS = ['horquilla', 'clavada', 'enfilada', 'descubierto', 'defensor', 'atrapada', 'sacrificio', 'combinacion', 'intermedia', 'ramas', 'largo', 'tranquila', 'reyactivo', 'simplifica', 'desarrollo', 'centro', 'reyseguro', 'castiga', 'repertorio', 'peorpieza', 'columnas', 'debiles', 'menor', 'cambios', 'prevenir', 'rupturas', 'tipicas', 'ataque', 'criticos', 'modelo', 'incierto', 'reloj', 'transforma', 'defensa'];
+const COMPLETOS = ['horquilla', 'clavada', 'enfilada', 'descubierto', 'defensor', 'atrapada', 'sacrificio', 'combinacion', 'intermedia', 'ramas', 'largo', 'tranquila', 'reyactivo', 'simplifica', 'desarrollo', 'centro', 'reyseguro', 'castiga', 'repertorio', 'peorpieza', 'columnas', 'debiles', 'menor', 'cambios', 'prevenir', 'rupturas', 'tipicas', 'ataque', 'criticos', 'modelo', 'incierto', 'reloj', 'transforma', 'defensa', 'atraccion', 'interferencia', 'despeje', 'rayosx', 'corona', 'coz', 'torrealfil', 'torrecaballo', 'alfiles', 'damasola', 'septima', 'peondebil', 'reycentro', 'enroquecorto', 'enroquelargo', 'finpeones', 'fintorres', 'finalfiles', 'fincaballos', 'findamas'];
 const LOTES = [...BASICOS, ...EXACTOS, ...PARCIALES, ...COMPLETOS];
 /** Jugada que el ejercicio presenta como error. */
 const errorDe = (lote: string, r: Real) => (lote === 'criticos' ? r.l![0] : lote === 'incierto' || ((lote === 'menor' || lote === 'cambios') && r.t !== 'cambia') ? r.s : undefined);

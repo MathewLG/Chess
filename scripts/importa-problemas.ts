@@ -47,13 +47,19 @@ if (process.send) {
   if (!existsSync(chosenFile)) writeFileSync(chosenFile, JSON.stringify(await choose(source)));
   const chosen = JSON.parse(readFileSync(chosenFile, 'utf8')) as Fila[][];
   const verdict = await check(chosen.flat(), join(work, 'comprobados.txt'));
-  write(chosen.map((list) => list.filter((f) => verdict.get(f.id))));
+  // Una lección nueva puede haber tomado posiciones ya elegidas aquí.
+  const used = usadas();
+  write(chosen.map((list) => list.filter((f) => verdict.get(f.id) && !used.has(f.id))));
+}
+
+/** Los exámenes del curso necesitan posiciones que no se hayan visto en los problemas. */
+function usadas(): Set<string> {
+  const DIR = new URL('../src/content/reales/', import.meta.url);
+  return new Set(readdirSync(DIR).flatMap((f) => (JSON.parse(readFileSync(new URL(f, DIR), 'utf8')) as { id: string }[]).map((r) => r.id)));
 }
 
 async function choose(path: string): Promise<Fila[][]> {
-  const DIR = new URL('../src/content/reales/', import.meta.url);
-  // Los exámenes del curso necesitan posiciones que no se hayan visto aquí.
-  const used = new Set(readdirSync(DIR).flatMap((f) => (JSON.parse(readFileSync(new URL(f, DIR), 'utf8')) as { id: string }[]).map((r) => r.id)));
+  const used = usadas();
   const code = new Map(TEMAS.map((t, i) => [t.id, CODIGO[i]!]));
   const random = seeded(20261231);
   const pool: Fila[][] = NIVELES.map(() => []);

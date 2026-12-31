@@ -3,6 +3,8 @@
  *
  *   node scripts/importa-avanzadas.ts <lichess_db_puzzle.csv.zst> [lote...]
  *
+ * `SIGUE=si` conserva lo que ya está en cada lote y solo completa lo que falta. `HILOS` y `NODOS` ajustan el trabajo.
+ *
  * Primero filtra con las reglas (`src/validator/avanzadas.ts`) y después confirma con un Stockfish nativo.
  */
 import { fork } from 'node:child_process';
@@ -15,11 +17,11 @@ import { motorNativo } from '../src/validator/nativo.ts';
 import type { Fila } from '../src/validator/reales.ts';
 import { pzstdLines } from './pzstd.ts';
 
-const WORKERS = 4;
+const WORKERS = Number(process.env.HILOS ?? 4);
 /** Candidatas por cada posición que se necesita. */
-const MARGEN = 14;
+const MARGEN = Number(process.env.MARGEN ?? 14);
 const RAPIDA = 60_000;
-const COMPLETA = 700_000;
+const COMPLETA = Number(process.env.NODOS ?? 700_000);
 const DIR = new URL('../src/content/reales/', import.meta.url);
 const read = (lote: string) => JSON.parse(readFileSync(new URL(`${lote}.json`, DIR), 'utf8')) as Real[];
 
@@ -96,7 +98,8 @@ async function filter(path: string, lotes: Avanzado[]): Promise<Map<Avanzado, Re
 
 function analyse(lotes: Avanzado[], found: Map<Avanzado, Real[]>): Promise<Map<Avanzado, Real[]>> {
   const queues = new Map(lotes.map((l) => [l, [...found.get(l)!]]));
-  const accepted = new Map(lotes.map((l) => [l, [] as Real[]]));
+  const accepted = new Map(lotes.map((l) => [l, process.env.SIGUE ? read(l) : []]));
+  for (const l of lotes) { const kept = new Set(accepted.get(l)!.map((r) => r.id)); queues.set(l, queues.get(l)!.filter((r) => !kept.has(r.id))); }
   const have = (l: Avanzado, t: string) => accepted.get(l)!.filter((r) => r.t === t).length;
   const next = () => {
     for (const l of lotes) {

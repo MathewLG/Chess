@@ -17,6 +17,8 @@ Aprobada con el plan de la fase 1 y pulida el 31 de diciembre de 2026. Lectura: 
 | Radios: 20 px fieltro, 14 grupos, 12 botones, 6 tablero | El tamaño del radio sigue la jerarquía |
 | Movimiento solo en las piezas | Muestra qué pasó en el tablero. Se apaga con «reducir movimiento» |
 | Iconos de Material Symbols, siempre junto a su nombre o con etiqueta | Se reconocen rápido en la navegación y en acciones secundarias. No hay ilustraciones: las piezas (cburnett) son las únicas imágenes |
+| Barra de evaluación en el margen, blanca y negra | Usa los colores de los dos bandos; no necesita leyenda y no le quita espacio al tablero |
+| Calificación de la jugada con palabra y signo | El color acompaña; nunca es la única señal |
 | Un reloj en tinta sólida para quien juega | Se ve de quién es el turno sin leer |
 
 Acierto y error se dicen con palabras. El color solo acompaña.

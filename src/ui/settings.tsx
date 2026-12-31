@@ -1,7 +1,8 @@
-import { useRef, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { guardaCodigo, interpreta, leeCodigo } from '../analysis/texto-libre.ts';
 import { dayOf } from '../mastery/mastery.ts';
 import { exportState, importState, initialState, META_BASE, METAS, type AppState, type NotationSetting, type Theme } from '../storage/state.ts';
+import { CONTENIDO, faltan, guardaTodo, MEGAS, puedeGuardar } from '../storage/sin-conexion.ts';
 import { Dialog } from './parts.tsx';
 import { Icono, Page } from './shell.tsx';
 import { useStore } from './store.ts';
@@ -86,6 +87,8 @@ export function Settings() {
         <p class="nota">Tu avance se guarda solo en este dispositivo. Safari puede borrarlo si pasas tiempo sin abrir la app.</p>
       </section>
 
+      <SinConexion />
+
       <a class="grupo renglon-lista" href="#/acerca"><Icono nombre="info" /><span class="crece">Acerca de</span><Icono nombre="adelante" /></a>
 
       {incoming && (
@@ -105,5 +108,42 @@ export function Settings() {
         </Dialog>
       )}
     </Page>
+  );
+}
+
+/** Descarga los problemas y los estudios para usarlos sin internet. */
+function SinConexion() {
+  const [hechos, setHechos] = useState<number>();
+  const [notice, setNotice] = useState('');
+  const job = useRef<AbortController>(undefined);
+  const [working, setWorking] = useState(false);
+  useEffect(() => {
+    faltan().then((list) => setHechos(CONTENIDO.length - list.length)).catch(() => setHechos(0));
+    return () => job.current?.abort();
+  }, []);
+  const start = async () => {
+    if (!puedeGuardar()) return setNotice('La app todavía se está instalando en este navegador. Ciérrala, ábrela otra vez con internet e inténtalo de nuevo.');
+    const control = new AbortController();
+    job.current = control;
+    setWorking(true);
+    setNotice('');
+    try {
+      await guardaTodo(setHechos, control.signal);
+      if (!control.signal.aborted) setNotice('Listo. Ya puedes usar todo sin internet.');
+    } catch {
+      if (!control.signal.aborted) setNotice('Se cortó la descarga. Revisa tu conexión y continúa: lo que ya bajó se conserva.');
+    }
+    setWorking(false);
+  };
+  const complete = hechos === CONTENIDO.length;
+  return (
+    <section>
+      <h2>Usar sin internet</h2>
+      <p>Las lecciones y las partidas ya funcionan sin conexión. Los problemas y los estudios se guardan conforme los abres, o puedes bajarlos todos de una vez.</p>
+      {working
+        ? <><progress max={CONTENIDO.length} value={hechos ?? 0} aria-label="Avance de la descarga" /><button type="button" onClick={() => { job.current?.abort(); setNotice('Descarga detenida. Puedes continuar cuando quieras.'); }}>Detener la descarga</button></>
+        : <div class="grupo"><button type="button" class="renglon-lista" disabled={complete} onClick={start}><Icono nombre="bajar" /><span class="crece">{complete ? 'Todo está descargado' : hechos ? 'Continuar la descarga' : 'Descargar problemas y estudios'}<span class="dato">Unos {MEGAS} MB</span></span></button></div>}
+      <p class="aviso" role="status">{notice}</p>
+    </section>
   );
 }

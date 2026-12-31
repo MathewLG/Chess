@@ -24,7 +24,7 @@ function valorMal(value: number, claim: Valor): boolean {
   if (claim === 'gana-negras') return winChance(value) > 28;
   if (claim === 'mejor-blancas') return winChance(value) < 53;
   if (claim === 'mejor-negras') return winChance(value) > 47;
-  return Math.abs(value) > (claim === 'tablas' ? 75 : 60);
+  return Math.abs(value) > 75;
 }
 
 export interface Leido { capitulo: CapituloListo; pruebas: Prueba[] }

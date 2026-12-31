@@ -113,6 +113,56 @@ export function entrega(pos: Chess, uci: string): number {
   return cambio(after, destino(uci)) - gained;
 }
 
+/** El rival captura en la casilla de la entrega y su rey o su pieza valiosa queda peor ahí. */
+export function atraida(pos: Chess, line: string[]): { casilla: string; quien: 'rey' | 'pieza' } | undefined {
+  const [a, b, c, , e] = line;
+  if (!a || !b || !c || destino(a) !== destino(b) || entrega(pos, a) < 2) return undefined;
+  const casilla = destino(b);
+  const there = play(play(pos, a), b);
+  const role = roleAt(there, casilla)!;
+  if (role === 'king') return play(there, c).isCheck() ? { casilla, quien: 'rey' } : undefined;
+  if (role !== 'queen' && role !== 'rook') return undefined;
+  if (!apunta(play(there, c), destino(c)).includes(casilla)) return undefined;
+  return e && destino(e) === casilla && worth(role) > worth(roleAt(pos, origen(a))!) - 1 ? { casilla, quien: 'pieza' } : undefined;
+}
+/** La primera jugada corta la línea entre un defensor y lo que cuidaba, que cae en la tercera. */
+export function interferida(pos: Chess, line: string[]): { corte: string; defensor: string; objetivo: string } | undefined {
+  const [a, b, c] = line;
+  if (!a || !b || !c || destino(c) === destino(a)) return undefined;
+  const corte = destino(a);
+  const objetivo = destino(c);
+  const them = opposite(pos.turn);
+  const after = play(pos, a);
+  if (origen(c) === corte) return undefined;
+  for (const from of pos.board[them]) {
+    const piece = pos.board.get(from)!;
+    if (!isSlider(piece.role) || !between(from, sq(objetivo)).has(sq(corte))) continue;
+    if (attacks(piece, from, pos.board.occupied).has(sq(objetivo)) && !attacks(piece, from, after.board.occupied).has(sq(objetivo))) return { corte, defensor: makeSquare(from), objetivo };
+  }
+  return undefined;
+}
+/** La primera jugada quita una pieza propia que estorbaba a la que mueve en la tercera. */
+export function despejada(pos: Chess, line: string[]): { libre: string; usa: string; clase: 'linea' | 'casilla' } | undefined {
+  const [a, , c] = line;
+  if (!a || !c) return undefined;
+  const libre = origen(a);
+  const from = origen(c);
+  if (from === destino(a) || from === libre || !pos.board[pos.turn].has(sq(from))) return undefined;
+  if (destino(c) === libre) return { libre, usa: from, clase: 'casilla' };
+  return between(sq(from), sq(destino(c))).has(sq(libre)) ? { libre, usa: from, clase: 'linea' } : undefined;
+}
+/** Una pieza de línea apoya la jugada a través de la pieza rival que va a recapturar. */
+export function rayosX(pos: Chess, line: string[]): { desde: string; en: string; hasta: string } | undefined {
+  const [a, b, c] = line;
+  if (!a || !b || !c) return undefined;
+  const hasta = destino(a);
+  if (destino(b) !== hasta || destino(c) !== hasta || origen(c) === origen(a)) return undefined;
+  const from = sq(origen(c));
+  if (!pos.board[pos.turn].has(from) || !isSlider(pos.board.getRole(from)!)) return undefined;
+  const middle = between(from, sq(hasta));
+  return middle.has(sq(origen(b))) && middle.intersect(play(pos, a).board.occupied).size() === 1 ? { desde: origen(c), en: origen(b), hasta } : undefined;
+}
+
 export type Tema = 'horquilla' | 'clavada' | 'enfilada' | 'descubierto' | 'doble' | 'defensor' | 'desvia' | 'sacrificio';
 /** Temas que las reglas confirman en la primera jugada de una línea. El primero es el que mejor la describe. */
 export function temasDe(pos: Chess, line: string[]): Tema[] {

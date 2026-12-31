@@ -52,7 +52,7 @@ export default [
         cierre: ['El blanco responde con c5 por el otro lado. Es una carrera: los dos planes son buenos y gana quien los ejecuta con más precisión.'],
       },
       {
-        titulo: 'La carrera desde el otro lado', acaba: 'mejor-blancas',
+        titulo: 'La carrera desde el otro lado', acaba: 'igual',
         fen: 'r1bq1rk1/ppp1n1bp/3p1np1/3Pp3/2P1Pp2/2NN1P2/PP1BB1PP/R2Q1RK1 w - - 0 13',
         texto: ['La misma posición, ahora con las blancas. Tu trabajo es abrir la columna c antes de que el ataque llegue.'],
         linea: '>c5 {La ruptura. No hay que prepararla demasiado: cada turno cuenta.} g5 >Tc1 {La torre toma la columna que se abrirá.} Cg6 >cxd6 cxd6 >Cb5 {Ataca d6 y amenaza entrar en c7.} Tf7 >Dc2 {Domina la columna.}',

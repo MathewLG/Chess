@@ -56,7 +56,7 @@ export default [
       {
         titulo: 'La trampa del peón de e5', vale: 'igual', acaba: 'mejor-negras', bando: 'black',
         texto: ['Tomar el peón de e5 demasiado pronto no gana nada. Juegas con las negras y lo compruebas.'],
-        linea: 'e4 e5 Cf3 Cc6 Ab5 a6 Axc6 dxc6 {Retoma hacia el lado que abre a tus alfiles y a tu dama.} Cxe5? {Parece un peón gratis.} >Dd4 {Doble ataque: al caballo y al peón de e4.} Cf3 >Dxe4+ De2 >Dxe2+ Rxe2 {Recuperaste el peón y tienes la pareja de alfiles.}',
+        linea: 'e4 e5 Cf3 Cc6 Ab5 a6 Axc6 dxc6 {Retoma hacia el lado que abre a tus alfiles y a tu dama.} Cxe5 {Parece un peón gratis.} >Dd4 {Doble ataque: al caballo y al peón de e4.} Cf3 >Dxe4+ De2 >Dxe2+ Rxe2 {Recuperaste el peón y tienes la pareja de alfiles.}',
       },
       {
         titulo: 'El contraataque de Marshall', bando: 'black', vale: 'igual', acaba: 'igual',
@@ -94,9 +94,9 @@ export default [
         cierre: ['Contra un gambito, muchas veces lo mejor es tomar el peón y devolverlo a cambio de un desarrollo completo.'],
       },
       {
-        titulo: 'Un rey sin peón de f', bando: 'black', vale: 'igual', acaba: 'gana-negras',
+        titulo: 'Un rey sin peón de f', bando: 'black', vale: 'igual', acaba: 'mejor-negras',
         texto: ['La columna f que abre el blanco también es una puerta hacia su propio rey.'],
-        linea: 'e4 e5 f4 >exf4 g3? {Quiere recuperar el peón deprisa.} >fxg3 hxg3 >d5 {Abre la diagonal del alfil y el centro a la vez.} exd5 >Dxd5 {La dama ataca la torre de h1 y no hay caballo que la eche de inmediato.} Df3 >De5+ De2 >Dxe2+ Axe2 >Af5',
+        linea: 'e4 e5 f4 >exf4 g3? {Quiere recuperar el peón deprisa.} >fxg3 hxg3 >d5 {Abre la diagonal del alfil y el centro a la vez.} exd5 >Dxd5 {La dama ataca la torre de h1 y no hay caballo que la eche de inmediato.} Df3 >De5+ De2 >Dxe2+ Axe2 >Ad6',
       },
     ],
   },
@@ -107,7 +107,7 @@ export default [
       {
         titulo: 'La simetría que no se debe copiar', vale: 'igual', acaba: 'gana-blancas',
         texto: ['Las negras atacan e4 en lugar de defender e5. El orden de las capturas importa mucho.'],
-        linea: 'e4 e5 Cf3 Cf6 >Cxe5 Cxe4? {Copiar pierde material. Primero hay que echar al caballo con d6.} >De2 {Ataca al caballo. Si se va, hay descubierta.} Cf6 {?La dama y el rey están en la misma columna.} >Cc6+ {Jaque a la descubierta: el caballo ataca a la dama mientras la tuya da jaque.} De7 >Cxe7',
+        linea: 'e4 e5 Cf3 Cf6 >Cxe5 Cxe4 {Copiar es arriesgado. Lo correcto era echar primero al caballo con d6.} >De2 {Ataca al caballo. Si se va, hay descubierta.} Cf6? {El error. Había que aceptar perder un peón con la dama a e7.} {?La dama y el rey están en la misma columna.} >Cc6+ {Jaque a la descubierta: el caballo ataca a la dama mientras la tuya da jaque.} De7 >Cxe7',
       },
       {
         titulo: 'El orden correcto', bando: 'black', vale: 'igual', acaba: 'igual',
